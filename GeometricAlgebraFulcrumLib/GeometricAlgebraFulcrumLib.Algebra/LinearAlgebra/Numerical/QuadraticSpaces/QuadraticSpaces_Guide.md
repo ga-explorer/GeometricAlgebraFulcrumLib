@@ -29,7 +29,7 @@ Some types used by these files are defined in other parts of the project and are
 | `CanonicalQuadraticSpace.cs` | `CanonicalQuadraticSpace` | Diagonal metric with entries in {−1, 0, +1}. Covers Euclidean, anti-Euclidean, semi-Euclidean, Minkowski, Lorentzian, Galilean, and "Witt-ordered" diagonal spaces. Contains the reflection factorisation and the bivector logarithm. | 1688 | 77 |
 | `EuclideanQuadraticSpace.cs` | `EuclideanQuadraticSpace` | The identity metric. Delegates almost everything to a `GrassmannSpace`. | 848 | 55 |
 | `GrassmannSpace.cs` | `GrassmannSpace` (sealed) | The identity-metric engine. Holds the real Schur spectral analysis, reflection factorisation, closed-form exponential, point fitting, and random generators. Used by every other space. | 3640 | 119 |
-| `SylvesterQuadraticSpace.cs` | `SylvesterQuadraticSpace` | A general symmetric metric written as $M=Q\,\operatorname{diag}(s\circ\eta)\,Q^T$. The factorisations, exponentials, logarithms, exp-image tests and random generators run in the canonical base space and are mapped back; inner products, metric products and the eigenspace decomposition run directly in user coordinates. | 1482 | 83 |
+| `SylvesterQuadraticSpace.cs` | `SylvesterQuadraticSpace` | A general symmetric metric written as $M=Q\,\mathop{\mathrm{diag}}(s\circ\eta)\,Q^T$. The factorisations, exponentials, logarithms, exp-image tests and random generators run in the canonical base space and are mapped back; inner products, metric products and the eigenspace decomposition run directly in user coordinates. | 1482 | 83 |
 | `WittQuadraticSpace.cs` | `WittQuadraticSpace` (sealed) | A metric with $p$ positive and $q$ negative directions in Witt layout, where null pairs occupy $2\times2$ hyperbolic blocks. Converts to a canonical space through an orthogonal Hadamard-type matrix. | 1409 | 57 |
 | `GrassmannSubspace.cs` | `GrassmannSubspace` (sealed) | Euclidean blade: basis, weight, geometric algebra, geometry, optimisation (Section 9) | 3758 | 190 |
 | `QuadraticSubspaceBase.cs` | `QuadraticSubspaceBase` (abstract) | Wraps the Grassmann engine; metric-independent predicates, Gram-based norms, reinterpretation, text and coordinate forms, distances | 1848 | 88 |
@@ -74,9 +74,9 @@ $$
 \langle v,v\rangle_M = v^{T} M\, v .
 $$
 
-A vector $v$ is **null** (isotropic) when $\langle v,v\rangle_M=0$ and $v\neq 0$. The **radical** is $\operatorname{Rad}(V)=\ker M$. The form is non-degenerate exactly when $\operatorname{Rad}(V)=\{0\}$. In the code, `IsDegenerate`, `MetricRank`, and `MetricMatrixDeterminant` expose these quantities.
+A vector $v$ is **null** (isotropic) when $\langle v,v\rangle_M=0$ and $v\neq 0$. The **radical** is $\mathop{\mathrm{Rad}}(V)=\ker M$. The form is non-degenerate exactly when $\mathop{\mathrm{Rad}}(V)=\{0\}$. In the code, `IsDegenerate`, `MetricRank`, and `MetricMatrixDeterminant` expose these quantities.
 
-By **Sylvester's law of inertia**, every real symmetric non-degenerate $M$ is congruent to $\operatorname{diag}(+1,\dots,+1,-1,\dots,-1)$, and the numbers $(p,q)$ of positive and negative entries are invariants. With a radical of dimension $r$, the signature becomes the triple $(p,q,r)$ with $p+q+r=n$. The code writes signatures this way throughout, for example `FromSignature(p, q, r)` and `CanonicalQuadraticSpace.Witt(p, q, r)`.
+By **Sylvester's law of inertia**, every real symmetric non-degenerate $M$ is congruent to $\mathop{\mathrm{diag}}(+1,\dots,+1,-1,\dots,-1)$, and the numbers $(p,q)$ of positive and negative entries are invariants. With a radical of dimension $r$, the signature becomes the triple $(p,q,r)$ with $p+q+r=n$. The code writes signatures this way throughout, for example `FromSignature(p, q, r)` and `CanonicalQuadraticSpace.Witt(p, q, r)`.
 
 The seven concrete metric families implemented across the files are summarised in Table 2.1.
 
@@ -86,10 +86,10 @@ The seven concrete metric families implemented across the files are summarised i
 |---|---|---|---|
 | Euclidean | $(n,0,0)$ | $M=I$ | `Euclidean`, `EuclideanQuadraticSpace`, `GrassmannSpace` |
 | Anti-Euclidean | $(0,n,0)$ | $M=-I$ | `CanonicalQuadraticSpace.AntiEuclidean` |
-| Semi-Euclidean | $(p,q,0)$ | $\operatorname{diag}(I_p,-I_q)$ | `SemiEuclidean` (canonical and Sylvester classes), and `Witt(p,q)` (Witt class, in Witt layout) |
-| Minkowski | $(n-1,1,0)$ | $\operatorname{diag}(1,\dots,1,-1)$ | `Minkowski` (canonical, Sylvester, and Witt classes; see Section 8 for a flag issue in the Witt class) |
-| Lorentzian | $(1,n-1,0)$ | $\operatorname{diag}(1,-1,\dots,-1)$ | `Lorentzian` |
-| Galilean | $(n-1,0,1)$ | $\operatorname{diag}(1,\dots,1,0)$ | `Galilean` |
+| Semi-Euclidean | $(p,q,0)$ | $\mathop{\mathrm{diag}}(I_p,-I_q)$ | `SemiEuclidean` (canonical and Sylvester classes), and `Witt(p,q)` (Witt class, in Witt layout) |
+| Minkowski | $(n-1,1,0)$ | $\mathop{\mathrm{diag}}(1,\dots,1,-1)$ | `Minkowski` (canonical, Sylvester, and Witt classes; see Section 8 for a flag issue in the Witt class) |
+| Lorentzian | $(1,n-1,0)$ | $\mathop{\mathrm{diag}}(1,-1,\dots,-1)$ | `Lorentzian` |
+| Galilean | $(n-1,0,1)$ | $\mathop{\mathrm{diag}}(1,\dots,1,0)$ | `Galilean` |
 | Witt | $(p,q,0)$ with null pairs | Hyperbolic $2\times2$ blocks | `WittQuadraticSpace` |
 
 The Galilean metric is the degenerate case in which the last basis vector is a radical direction.
@@ -228,7 +228,7 @@ The **sphere through points** is found by linearising $\|p_i-c\|^{2}=r^{2}$. Sub
 
 Every quadratic space in the library can be related to a canonical diagonal space by a change of basis. The two reductions are:
 
-- **Sylvester reduction.** A symmetric $M$ with eigendecomposition $M=Q\,\Lambda\,Q^{T}$ can be written as $M=Q\,\operatorname{diag}(s\circ\eta)\,Q^{T}$, where $\eta_i=\operatorname{sign}(\lambda_i)\in\{-1,0,+1\}$ and $s_i=|\lambda_i|$ (with $s_i=1$ when $\lambda_i=0$). The map $T=\operatorname{diag}(\sqrt{s})\,Q^{T}$ gives $T^{T}\operatorname{diag}(\eta)\,T=M$.
+- **Sylvester reduction.** A symmetric $M$ with eigendecomposition $M=Q\,\Lambda\,Q^{T}$ can be written as $M=Q\,\mathop{\mathrm{diag}}(s\circ\eta)\,Q^{T}$, where $\eta_i=\mathop{\mathrm{sign}}(\lambda_i)\in\{-1,0,+1\}$ and $s_i=|\lambda_i|$ (with $s_i=1$ when $\lambda_i=0$). The map $T=\mathop{\mathrm{diag}}(\sqrt{s})\,Q^{T}$ gives $T^{T}\mathop{\mathrm{diag}}(\eta)\,T=M$.
 
 - **Witt reduction.** A Witt-layout metric with $r=\min(p,q)$ null pairs has a $2\times 2$ block $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ for each pair. The orthogonal matrix $H$ with the Hadamard $2\times2$ block
 
@@ -236,7 +236,7 @@ $$
 H_2=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
 $$
 
-satisfies $H_2\,\operatorname{diag}(1,-1)\,H_2^{T}=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Assembling these blocks, with the tail of $|p-q|$ unit vectors in the middle, gives $M_{W}=H\,D\,H^{T}$, where $D$ is canonical. Section 5.9 gives the layout.
+satisfies $H_2\,\mathop{\mathrm{diag}}(1,-1)\,H_2^{T}=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Assembling these blocks, with the tail of $|p-q|$ unit vectors in the middle, gives $M_{W}=H\,D\,H^{T}$, where $D$ is canonical. Section 5.9 gives the layout.
 
 These reductions are what make every algorithm in the Sylvester and Witt classes a conjugation of a canonical algorithm, as Section 3 describes.
 
@@ -268,7 +268,7 @@ Each concrete space picks one of three strategies for every algorithm.
 
 **Delegation to GrassmannSpace.** `EuclideanQuadraticSpace` forwards rotations, reflections, composites, point fitting, eigenspaces, random generators, inner products, and the exp-image test to its base engine, then wraps the results in Euclidean types. `FromGrassmannSimilitude` is the wrapping step for similitudes. The Euclidean class implements only what depends on its own representation, such as its constructors, its constant metric data, and the matrix exponential of a generator.
 
-**Conjugation to a base space.** `SylvesterQuadraticSpace` maps the inputs of the factorisations, exponentials, logarithms, exp-image tests and random generators into the canonical base space by a fixed invertible map $T=\operatorname{diag}(\sqrt{s})\,Q^{T}$, runs the canonical algorithm there, and maps the result back. Inner products, metric products and the eigenspace decomposition instead run directly in user coordinates, on the stored matrix $M$. The maps are:
+**Conjugation to a base space.** `SylvesterQuadraticSpace` maps the inputs of the factorisations, exponentials, logarithms, exp-image tests and random generators into the canonical base space by a fixed invertible map $T=\mathop{\mathrm{diag}}(\sqrt{s})\,Q^{T}$, runs the canonical algorithm there, and maps the result back. Inner products, metric products and the eigenspace decomposition instead run directly in user coordinates, on the stored matrix $M$. The maps are:
 
 $$
 \begin{aligned}
@@ -951,7 +951,7 @@ SylvesterQuadraticSpace rotated = e3.ToSylvesterSpace(e3.RandomOrthonormalMatrix
 
 ### 4.3 `CanonicalQuadraticSpace` — the diagonal metric
 
-`CanonicalQuadraticSpace` represents a metric $M=\operatorname{diag}(\eta)$ with $\eta_i\in\{-1,0,+1\}$. It implements its own algorithms for the diagonal case. Its reflection factorisation and its bivector logarithm are the reference implementations, which the Sylvester and Witt spaces reuse through conjugation.
+`CanonicalQuadraticSpace` represents a metric $M=\mathop{\mathrm{diag}}(\eta)$ with $\eta_i\in\{-1,0,+1\}$. It implements its own algorithms for the diagonal case. Its reflection factorisation and its bivector logarithm are the reference implementations, which the Sylvester and Witt spaces reuse through conjugation.
 
 The class has three kinds of factory. The **named families** (Euclidean, AntiEuclidean, SemiEuclidean, Minkowski, Lorentzian, Galilean) fix the pattern of $\eta$. The **signature factories** (`FromSignature`, `Witt`) take counts $(p,q,r)$. The **explicit factories** (`Canonical`) accept an array or vector of diagonal entries. Each factory comes in up to three overloads: default tolerances for the dimension, a single zero tolerance, or a full tolerance set.
 
@@ -1145,7 +1145,7 @@ On the Lorentzian plane with $\eta=(1,-1)$, take the bivector with coefficient m
 
 $$
 \exp(\varphi L)=\Lambda(\varphi)=\begin{pmatrix}\cosh\varphi&\sinh\varphi\\ \sinh\varphi&\cosh\varphi\end{pmatrix},
-\qquad \Lambda(\varphi)^{T}\operatorname{diag}(1,-1)\Lambda(\varphi)=\operatorname{diag}(1,-1).
+\qquad \Lambda(\varphi)^{T}\mathop{\mathrm{diag}}(1,-1)\Lambda(\varphi)=\mathop{\mathrm{diag}}(1,-1).
 $$
 
 ```csharp
@@ -1237,10 +1237,10 @@ SylvesterQuadraticSpace asSylvester = mink.ToSylvesterSpace();     // identity f
 `SylvesterQuadraticSpace` represents any symmetric metric $M$ as
 
 $$
-M = Q\,\operatorname{diag}(s\circ\eta)\,Q^{T},
+M = Q\,\mathop{\mathrm{diag}}(s\circ\eta)\,Q^{T},
 $$
 
-with $Q$ orthogonal (the **orthogonal frame**), $s>0$ the **squared scales**, and $\eta$ the signs of a canonical base space. The base is `BaseMetricSpace`, a `CanonicalQuadraticSpace`. The linking map is $T=\operatorname{diag}(\sqrt{s})\,Q^{T}$, so that $T^{T}\operatorname{diag}(\eta)\,T=M$. This is the Sylvester form of a quadratic space, which allows metrics that are not diagonal in the user's coordinates while keeping all the canonical algorithms.
+with $Q$ orthogonal (the **orthogonal frame**), $s>0$ the **squared scales**, and $\eta$ the signs of a canonical base space. The base is `BaseMetricSpace`, a `CanonicalQuadraticSpace`. The linking map is $T=\mathop{\mathrm{diag}}(\sqrt{s})\,Q^{T}$, so that $T^{T}\mathop{\mathrm{diag}}(\eta)\,T=M$. This is the Sylvester form of a quadratic space, which allows metrics that are not diagonal in the user's coordinates while keeping all the canonical algorithms.
 
 Its public members come in four families: the factories, the metric and product members (computed in user coordinates), the coordinate maps between user coordinates and the base space, and the similitude and orthogonalisation methods, which work in the base space.
 
@@ -1249,10 +1249,10 @@ Its public members come in four families: the factories, the metric and product 
 | Member | Signature | Purpose |
 |---|---|---|
 | `Euclidean` | `static SylvesterQuadraticSpace Euclidean(int dimensions)` | Identity metric, with overloads for a zero tolerance and a tolerance set. |
-| `SemiEuclidean` | `static SylvesterQuadraticSpace SemiEuclidean(int p, int q)` | Metric $\operatorname{diag}(I_p,-I_q)$, with tolerance overloads. |
-| `Minkowski` | `static SylvesterQuadraticSpace Minkowski(int dimensions)` | Metric $\operatorname{diag}(1,\dots,1,-1)$. |
-| `Lorentzian` | `static SylvesterQuadraticSpace Lorentzian(int dimensions)` | Metric $\operatorname{diag}(1,-1,\dots,-1)$. |
-| `Galilean` | `static SylvesterQuadraticSpace Galilean(int dimensions)` | Metric $\operatorname{diag}(1,\dots,1,0)$. |
+| `SemiEuclidean` | `static SylvesterQuadraticSpace SemiEuclidean(int p, int q)` | Metric $\mathop{\mathrm{diag}}(I_p,-I_q)$, with tolerance overloads. |
+| `Minkowski` | `static SylvesterQuadraticSpace Minkowski(int dimensions)` | Metric $\mathop{\mathrm{diag}}(1,\dots,1,-1)$. |
+| `Lorentzian` | `static SylvesterQuadraticSpace Lorentzian(int dimensions)` | Metric $\mathop{\mathrm{diag}}(1,-1,\dots,-1)$. |
+| `Galilean` | `static SylvesterQuadraticSpace Galilean(int dimensions)` | Metric $\mathop{\mathrm{diag}}(1,\dots,1,0)$. |
 | `Diagonal` | `static SylvesterQuadraticSpace Diagonal(double[] metricMatrixDiagonalValues)` | Diagonal metric whose entries must be canonical, that is $-1$, $0$, or $+1$. Arbitrary real diagonals need the general `Sylvester` factory or the explicit-scales factory. |
 | `Diagonal` | `static SylvesterQuadraticSpace Diagonal(RealVector metricMatrixDiagonal)` | Same, from a vector. |
 | `Sylvester` | `static SylvesterQuadraticSpace Sylvester(RealMatrix metricMatrix)` | General symmetric $M$, decomposed by eigendecomposition. |
@@ -1260,7 +1260,7 @@ Its public members come in four families: the factories, the metric and product 
 | `Sylvester` | `static SylvesterQuadraticSpace Sylvester(CanonicalQuadraticSpace baseMetricSpace, RealVector squaredScalingVector, RealMatrix orthogonalFrame, double zeroTolerance)` | Explicit base, scales, and frame. |
 | `Sylvester` | `static SylvesterQuadraticSpace Sylvester(CanonicalQuadraticSpace baseMetricSpace, RealVector squaredScalingVector, RealMatrix orthogonalFrame, NumericalLinearAlgebraTolerances tolerances)` | The same, with a tolerance set. |
 
-The named factories `Euclidean`, `SemiEuclidean`, `Minkowski`, `Lorentzian`, and `Galilean` build the same families as the canonical class. Each wraps a canonical base in a Sylvester space with unit scales and identity frame, so $M=\operatorname{diag}(\eta)$ exactly. The `Diagonal` factory also wraps its canonical entries this way. To obtain a diagonal metric with arbitrary real entries $d_i$, use the explicit-scales factory with $\eta_i=\operatorname{sign}(d_i)$ and $s_i=|d_i|$. A zero entry then has $\eta_i=0$ and $s_i=1$, and the result is $M=\operatorname{diag}(d)$ exactly.
+The named factories `Euclidean`, `SemiEuclidean`, `Minkowski`, `Lorentzian`, and `Galilean` build the same families as the canonical class. Each wraps a canonical base in a Sylvester space with unit scales and identity frame, so $M=\mathop{\mathrm{diag}}(\eta)$ exactly. The `Diagonal` factory also wraps its canonical entries this way. To obtain a diagonal metric with arbitrary real entries $d_i$, use the explicit-scales factory with $\eta_i=\mathop{\mathrm{sign}}(d_i)$ and $s_i=|d_i|$. A zero entry then has $\eta_i=0$ and $s_i=1$, and the result is $M=\mathop{\mathrm{diag}}(d)$ exactly.
 
 The general `Sylvester(RealMatrix)` factory is the main constructor for arbitrary symmetric metrics. It symmetrises a copy of its input, computes the eigendecomposition, zeroes eigenvalues below `Tolerances.Zero` times the largest eigenvalue, and repairs the frame if its columns are not orthonormal to tolerance (Section 5.8).
 
@@ -1269,10 +1269,10 @@ The general `Sylvester(RealMatrix)` factory is the main constructor for arbitrar
 | Member | Meaning |
 |---|---|
 | `BaseMetricSpace` | The canonical base space, a `CanonicalQuadraticSpace`. |
-| `IsUnitScaling` | True when every squared scale equals one, so $M=Q\operatorname{diag}(\eta)Q^{T}$. |
+| `IsUnitScaling` | True when every squared scale equals one, so $M=Q\mathop{\mathrm{diag}}(\eta)Q^{T}$. |
 | `OrthogonalFrame` | Internal. The frame $Q$. |
 | `SquaredScalingVector` | Internal. The scales $s$. |
-| `MetricMatrix`, `MetricMatrixInverse` | Protected internal. $M$ and $M^{+}=Q\operatorname{diag}(\eta/s)Q^{T}$. |
+| `MetricMatrix`, `MetricMatrixInverse` | Protected internal. $M$ and $M^{+}=Q\mathop{\mathrm{diag}}(\eta/s)Q^{T}$. |
 | `MetricMatrixKind` | Always the symmetric kind. |
 | `IsPositiveDefinite`, `IsNegativeDefinite`, `IsDefinite` | Taken from the base space. |
 | `IsEuclidean` | Base is Euclidean and every scale is one. |
@@ -1300,7 +1300,7 @@ These maps are the bridge between user coordinates and the base space, described
 | `MapToDiagonal` | vector and matrix overloads of $T$ | Alias of `MapVectorToBaseSpace` and `MapColumnVectorsToBaseSpace`. |
 | `MapFromDiagonal` | vector and matrix overloads of $T^{-1}$ | Alias of the `From` maps. |
 
-In these formulas $T$ denotes the linking matrix and $T^{-1}=Q\operatorname{diag}(1/\sqrt{s})$. Each map is built from the two stored matrices and their transposes, so it costs two dense products.
+In these formulas $T$ denotes the linking matrix and $T^{-1}=Q\mathop{\mathrm{diag}}(1/\sqrt{s})$. Each map is built from the two stored matrices and their transposes, so it costs two dense products.
 
 #### 4.4.4 Metric operations
 
@@ -1453,7 +1453,7 @@ $$
 
 where the first two coordinates are one null pair and the third is the tail.
 
-Every null pair has signature $(1,1)$, so the form is equivalent to $\operatorname{diag}(+1^{\,p},-1^{\,q})$. The class keeps the Witt layout for its own inner products, metric products, and bivector conversions. It converts to a canonical space through an orthogonal matrix $H$ (Section 5.9) for factorisation, exponentials, logarithms, and exp-image tests. Because $M_W^{-1}=M_W$, the metric and its inverse are the same matrix.
+Every null pair has signature $(1,1)$, so the form is equivalent to $\mathop{\mathrm{diag}}(+1^{\,p},-1^{\,q})$. The class keeps the Witt layout for its own inner products, metric products, and bivector conversions. It converts to a canonical space through an orthogonal matrix $H$ (Section 5.9) for factorisation, exponentials, logarithms, and exp-image tests. Because $M_W^{-1}=M_W$, the metric and its inverse are the same matrix.
 
 #### 4.5.1 Construction and layout properties
 
@@ -1474,7 +1474,7 @@ Every null pair has signature $(1,1)$, so the form is equivalent to $\operatorna
 | `IsDefinite` | `bool` | $p=0$ or $q=0$. |
 | `IsEuclidean` | `bool` | $q=0$, so $M=I$ when $p=n$. |
 | `IsGalilean` | `bool` | Always false. |
-| `IsMinkowski` | `bool` | True only for the one-dimensional case $\operatorname{diag}(-1)$; see Section 8. |
+| `IsMinkowski` | `bool` | True only for the one-dimensional case $\mathop{\mathrm{diag}}(-1)$; see Section 8. |
 | `IsDiagonal`, `IsCanonical` | `bool` | True when $r=0$, that is, when there are no null pairs. |
 | `IsPseudoEuclidean` | `bool` | Always true. |
 | `IsValid` | `bool IsValid()` | Always true. |
@@ -1486,7 +1486,7 @@ Every null pair has signature $(1,1)$, so the form is equivalent to $\operatorna
 
 | Member | Signature | Purpose |
 |---|---|---|
-| `ToMetricSpace` | `CanonicalQuadraticSpace ToMetricSpace()` | The canonical space $\operatorname{diag}(+1^{p},\pm1^{t},-1^{q})$ in canonical order. Cached in `CanonicalSpace`. |
+| `ToMetricSpace` | `CanonicalQuadraticSpace ToMetricSpace()` | The canonical space $\mathop{\mathrm{diag}}(+1^{p},\pm1^{t},-1^{q})$ in canonical order. Cached in `CanonicalSpace`. |
 | `GetHadamardMatrix` | `RealMatrix GetHadamardMatrix()` | The orthogonal matrix $H$ with $M_W=HDH^{T}$, where $D$ is the canonical diagonal. |
 | `GetHadamardMatrixInverse` | `RealMatrix GetHadamardMatrixInverse()` | $H^{-1}=H^{T}$. |
 | `ToSylvesterSpace` | `SylvesterQuadraticSpace ToSylvesterSpace(RealMatrix? orthogonalMatrix = null)` | Sylvester space with base `ToMetricSpace()` and frame $Q=UH$ for a given orthogonal $U$, or $Q=H$ itself when $U$ is null. |
@@ -1582,7 +1582,7 @@ double orthErr = (H.Transpose() * H - RealMatrix.Build.DenseIdentity(3)).Frobeni
 
 **Example 4.5.D — A hyperbolic boost in null coordinates.**
 
-In a single null pair with $M=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the diagonal matrix $\Lambda=\operatorname{diag}(e^{\varphi},e^{-\varphi})$ preserves $M$, because $\Lambda^{T}M\Lambda=M$.
+In a single null pair with $M=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the diagonal matrix $\Lambda=\mathop{\mathrm{diag}}(e^{\varphi},e^{-\varphi})$ preserves $M$, because $\Lambda^{T}M\Lambda=M$.
 
 ```csharp
 var w = WittQuadraticSpace.Witt(1, 1);
@@ -1623,7 +1623,7 @@ bool sameSignature = canonical.IsSameMetric(canonical);                   // Tru
 | `MetricMatrixKind` | abstract | Kind enumeration of the metric. |
 | `MetricEntryScale` | property | Largest absolute entry of $M$, cached, used to scale tests. |
 | `MetricRank` | property | Numerical rank of $M$, cached. |
-| `IsDegenerate` | virtual | $\operatorname{rank} M<n$. |
+| `IsDegenerate` | virtual | $\mathop{\mathrm{rank}} M<n$. |
 | `IsPositiveDefinite`, `IsNegativeDefinite`, `IsDefinite`, `IsEuclidean`, `IsGalilean`, `IsMinkowski`, `IsPseudoEuclidean`, `IsCanonical`, `IsDiagonal` | abstract | Metric classification, implemented by each concrete class. |
 | `IsNonEuclidean` | property | $\neg$`IsEuclidean`. |
 | `IsNonEuclideanDiagonal`, `IsNonDiagonal` | properties | Combinations of the flags above. |
@@ -1923,7 +1923,7 @@ The spectral analysis is the shared core of `GetStandardEigenspaces`, `GetGenera
 
 **Step 1: real Schur decomposition.** The matrix is factorised as $A=Q\,T\,Q^{T}$, with $Q$ orthogonal and $T$ quasi-upper-triangular. The decomposition is delegated to the project's real Schur routine, which the code calls with the machine epsilon as its tolerance. The output records $\|A\|_F$ and $\tau=\max_{ij}|T_{ij}|$, which serves as a size scale.
 
-**Step 2: eigenvalue entries.** Each diagonal block of $T$ gives entries. A $1\times1$ block gives one real entry. A $2\times2$ block with real eigenvalues $\mu\pm\sqrt{\Delta}$ gives two real entries, but these are marked as split and do not start a whole Schur block. A $2\times2$ block with $\Delta<0$ gives a complex pair with $\operatorname{Re}\lambda=\mu$ and $\operatorname{Im}\lambda=\sqrt{-\Delta}$, where $\mu=\tfrac12(T_{11}+T_{22})$ and $\Delta=\tfrac14(T_{11}-T_{22})^{2}+T_{12}T_{21}$.
+**Step 2: eigenvalue entries.** Each diagonal block of $T$ gives entries. A $1\times1$ block gives one real entry. A $2\times2$ block with real eigenvalues $\mu\pm\sqrt{\Delta}$ gives two real entries, but these are marked as split and do not start a whole Schur block. A $2\times2$ block with $\Delta<0$ gives a complex pair with $\mathop{\mathrm{Re}}\lambda=\mu$ and $\mathop{\mathrm{Im}}\lambda=\sqrt{-\Delta}$, where $\mu=\tfrac12(T_{11}+T_{22})$ and $\Delta=\tfrac14(T_{11}-T_{22})^{2}+T_{12}T_{21}$.
 
 **Step 3: clustering.** Two entries are linked when their eigenvalues lie within a base tolerance $\varepsilon_{\mathrm{base}}=\varepsilon_{\mathrm{eq}}\max(1,\max|\lambda|)$, or within the splitting scale
 
@@ -1963,7 +1963,7 @@ which is zero exactly when $B$ spans an invariant subspace. The function `Invari
 
 ### 5.2 Factorisation of isometries into reflections (canonical and Grassmann)
 
-**Goal.** Given an isometry $A\in O(M)$ of a diagonal metric $M=\operatorname{diag}(\eta)$, find normals $n_0,\dots,n_{k-1}$ with $A=\mathrm{H}(n_0)\cdots\mathrm{H}(n_{k-1})$. The algorithm works column by column, reducing the columns to the standard basis vectors.
+**Goal.** Given an isometry $A\in O(M)$ of a diagonal metric $M=\mathop{\mathrm{diag}}(\eta)$, find normals $n_0,\dots,n_{k-1}$ with $A=\mathrm{H}(n_0)\cdots\mathrm{H}(n_{k-1})$. The algorithm works column by column, reducing the columns to the standard basis vectors.
 
 **Invariant used.** Since $A$ is an isometry, its columns satisfy $\langle Ae_j,Ae_j\rangle=\langle e_j,e_j\rangle=\eta_j$. Writing $v=Ae_j$ in the active coordinates (the not-yet-reduced rows, in processing order), this reads
 
@@ -2037,7 +2037,7 @@ p = a_1\,Mv + a_2\,(g_{12}\,Mv - g_{22}\,Mu),
 q = -a_1\,Mu - a_2\,(g_{11}\,Mv - g_{12}\,Mu).
 $$
 
-The scalars $f_1,f_2$ come from `PlaneExponential.Analyze`, which is part of the upload and classifies the plane into the identity case, the reflection-pair case, or the closed-form case. For the closed form it returns $F_1=S(\varphi)$ and $F_2=\tfrac12 S(\varphi/2)^{2}$ with $\varphi=|w|\sqrt{|\det G|}$, where $S$ is $\operatorname{sinc}$ for an elliptic plane ($\det G>0$) and $\operatorname{sinhc}$ otherwise. The full derivation, the reflection-pair normals, and the near-null threshold $|\lambda_P|\le\tfrac1{32}\mu E$ are in Section 10.8.
+The scalars $f_1,f_2$ come from `PlaneExponential.Analyze`, which is part of the upload and classifies the plane into the identity case, the reflection-pair case, or the closed-form case. For the closed form it returns $F_1=S(\varphi)$ and $F_2=\tfrac12 S(\varphi/2)^{2}$ with $\varphi=|w|\sqrt{|\det G|}$, where $S$ is $\mathop{\mathrm{sinc}}$ for an elliptic plane ($\det G>0$) and $\mathop{\mathrm{sinhc}}$ otherwise. The full derivation, the reflection-pair normals, and the near-null threshold $|\lambda_P|\le\tfrac1{32}\mu E$ are in Section 10.8.
 
 ### 5.4 Logarithm of an isometry with a degenerate radical
 
@@ -2090,7 +2090,7 @@ $$
 X = B\,(A^{\ast})^{T}M
 $$
 
-satisfies $XA=B$ on the span of $A$, because $(A^{\ast})^{T}MA=I$ there. When $A$ does not span the space, $X$ must be completed on the $M$-complement of $\operatorname{span}(A)$. The code first tries an explicit metric-complement completion (`TryMetricComplementCompletion`), and falls back to a projector-based completion if that fails. For a proper rotation it corrects the sign of the determinant with a metric reflection along the flip normal, which fixes $\operatorname{span}(A)$.
+satisfies $XA=B$ on the span of $A$, because $(A^{\ast})^{T}MA=I$ there. When $A$ does not span the space, $X$ must be completed on the $M$-complement of $\mathop{\mathrm{span}}(A)$. The code first tries an explicit metric-complement completion (`TryMetricComplementCompletion`), and falls back to a projector-based completion if that fails. For a proper rotation it corrects the sign of the determinant with a metric reflection along the flip normal, which fixes $\mathop{\mathrm{span}}(A)$.
 
 **Polar factor.** The metric polar factor is the isometry $Q$ that minimises $\|X-Q\|_{M}$ among isometries. It is a fixed point of the determinant-scaled Newton iteration
 
@@ -2133,9 +2133,9 @@ Given symmetric $M$, the constructor performs the following.
 2. Computes the eigendecomposition $M=Q\Lambda Q^{T}$ with real eigenvalues.
 3. Sets to exact zero every eigenvalue with $|\lambda|\le\varepsilon_{\mathrm{zero}}\max|\lambda|$.
 4. Repairs $Q$ if its columns are not orthonormal to tolerance. Each group of numerically equal eigenvalues is replaced by an orthonormal basis of its span from a QR factorisation, and each column is normalised. The sign of each repaired column is fixed so that its largest-magnitude entry is non-negative.
-5. Splits each eigenvalue into a sign $\eta_i=\operatorname{sign}(\lambda_i)$ (zero for zero eigenvalues) and a squared scale $s_i=|\lambda_i|$ (one for zero eigenvalues).
+5. Splits each eigenvalue into a sign $\eta_i=\mathop{\mathrm{sign}}(\lambda_i)$ (zero for zero eigenvalues) and a squared scale $s_i=|\lambda_i|$ (one for zero eigenvalues).
 
-The result satisfies $M=Q\operatorname{diag}(s\circ\eta)Q^{T}$ exactly up to rounding, because $s_i\eta_i=\lambda_i$. The constructor then checks that $Q$ is orthogonal and that every $s_i$ is strictly positive and finite.
+The result satisfies $M=Q\mathop{\mathrm{diag}}(s\circ\eta)Q^{T}$ exactly up to rounding, because $s_i\eta_i=\lambda_i$. The constructor then checks that $Q$ is orthogonal and that every $s_i$ is strictly positive and finite.
 
 ### 5.9 The Witt Hadamard layout
 
@@ -2690,10 +2690,10 @@ Geometric algebra does not add arbitrary blades of the same grade. The sum of tw
 | $k=0$ | $w=w_A+w_B$ | Scalar |
 | $k=1$ | $v=\texttt{ToVector}(A)+\texttt{ToVector}(B)$ | Vector |
 | $k=n-1$ | Add the oriented Euclidean normals $n=n_A+n_B$ | Hyperplane with normal $n$ |
-| $k=n$ | $w=w_A+s\,w_B$, with $s=\operatorname{sign}\det Q_A\cdot\operatorname{sign}\det Q_B$ | Pseudoscalar |
-| $2\le k\le n-2$ | Requires $\|Q_A^{T}Q_B\|_F^{2}=k$ to tolerance; then $w=w_A+s\,w_B$ with $s=\operatorname{sign}\det(Q_A^{T}Q_B)$ | Blade, only for parallel $A,B$ |
+| $k=n$ | $w=w_A+s\,w_B$, with $s=\mathop{\mathrm{sign}}\det Q_A\cdot\mathop{\mathrm{sign}}\det Q_B$ | Pseudoscalar |
+| $2\le k\le n-2$ | Requires $\|Q_A^{T}Q_B\|_F^{2}=k$ to tolerance; then $w=w_A+s\,w_B$ with $s=\mathop{\mathrm{sign}}\det(Q_A^{T}Q_B)$ | Blade, only for parallel $A,B$ |
 
-The grade-$(n-1)$ rule is exact. Every $(n-1)$-vector in $n$ dimensions is a blade, and the Hodge dual $\star$ is linear, so $\star(A+B)=\star A+\star B$ corresponds to adding normals. The parallel rule is also exact. If $\operatorname{span}(Q_B)=\operatorname{span}(Q_A)$, then $Q_B=Q_AR$ for an orthogonal $R$, and
+The grade-$(n-1)$ rule is exact. Every $(n-1)$-vector in $n$ dimensions is a blade, and the Hodge dual $\star$ is linear, so $\star(A+B)=\star A+\star B$ corresponds to adding normals. The parallel rule is also exact. If $\mathop{\mathrm{span}}(Q_B)=\mathop{\mathrm{span}}(Q_A)$, then $Q_B=Q_AR$ for an orthogonal $R$, and
 
 $$
 b_1\wedge\cdots\wedge b_k=\det(R)\,a_1\wedge\cdots\wedge a_k=\pm\,a_1\wedge\cdots\wedge a_k ,
@@ -2731,7 +2731,7 @@ $$
 
 When $k_A\neq k_B$ the method returns $0$. When $k=0$ the product is $w_Aw_B$. The determinant of the cross-Gram matrix is cached when a blade is compared with itself. `GaSp` returns the same value as a scalar subspace.
 
-**Left and right contraction.** `LeftContraction(B)` (`GaLcp`) computes $A\rfloor B$. Its nonzero result requires that the orthogonal projection of $A$ onto $\operatorname{span}(B)$ keeps full grade. Containment $A\subseteq B$ is the special case in which every singular value equals 1. The code takes the SVD of the cross-Gram matrix $Q_A^{T}MQ_B=U\Sigma V^{T}$ and requires that all $k_A$ singular values exceed $\varepsilon_{\mathrm{rank}}\max(\sigma_1,\mu)$, where $\mu=\texttt{MetricEntryScale}$ in the generic layer (the Grassmann class uses $\max(\sigma_1,1)$, since its metric scale is one). When that holds, the result is the blade of the unpaired directions of $B$, with weight
+**Left and right contraction.** `LeftContraction(B)` (`GaLcp`) computes $A\rfloor B$. Its nonzero result requires that the orthogonal projection of $A$ onto $\mathop{\mathrm{span}}(B)$ keeps full grade. Containment $A\subseteq B$ is the special case in which every singular value equals 1. The code takes the SVD of the cross-Gram matrix $Q_A^{T}MQ_B=U\Sigma V^{T}$ and requires that all $k_A$ singular values exceed $\varepsilon_{\mathrm{rank}}\max(\sigma_1,\mu)$, where $\mu=\texttt{MetricEntryScale}$ in the generic layer (the Grassmann class uses $\max(\sigma_1,1)$, since its metric scale is one). When that holds, the result is the blade of the unpaired directions of $B$, with weight
 
 $$
 w_Aw_B\prod_{i=1}^{k_A}\sigma_i\cdot(\text{orientation sign}),
@@ -2741,7 +2741,7 @@ the products being evaluated through logarithms to avoid overflow. In the Euclid
 
 `RightContraction(B)` (`GaRcp`) is the mirror image, $A\lfloor B$. `SymmetricInnerProduct(B)` (`GaFdp`, the fat dot product) is the left contraction when $k_A\le k_B$ and the right contraction otherwise. `VectorLeftContraction(v)` computes $v\rfloor A$. `VectorRightContraction(v)` computes $A\lfloor v=(-1)^{k-1}\,v\rfloor A$, which follows the sign rule of the geometric product.
 
-**Exponential of a bivector.** `GaExp()` requires a grade-2 blade and returns the pair $(\cos\alpha,\ \operatorname{sinc}(\alpha)\,B)$, where $\alpha=|w|$. This is the exponential of a simple Euclidean bivector, because $B^{2}=-w^{2}$ for a unit plane:
+**Exponential of a bivector.** `GaExp()` requires a grade-2 blade and returns the pair $(\cos\alpha,\ \mathop{\mathrm{sinc}}(\alpha)\,B)$, where $\alpha=|w|$. This is the exponential of a simple Euclidean bivector, because $B^{2}=-w^{2}$ for a unit plane:
 
 $$
 \exp(B) = \cos w + \frac{\sin w}{w}\,B .
@@ -2775,7 +2775,7 @@ The sign $(-1)^{k(k-1)/2}$ appears in reversion, in the scalar product and in th
 
 `HodgeDual(s)` builds the subspace from that data. `HodgeUndual(s)` is the Hodge dual with an extra sign.
 
-**Complement.** `Complement(newScale)` returns $\{x: Q^{T}Mx=0\}$, the $M$-orthogonal complement. In the Euclidean case this is the Hodge dual of $Q$. In a general metric it is the Hodge dual of $MQ$, because $\{x:Q^{T}Mx=0\}$ is the orthogonal complement of $\operatorname{span}(MQ)$. The complement of the zero subspace is the pseudoscalar, and the complement of the pseudoscalar is the scalar `newScale`.
+**Complement.** `Complement(newScale)` returns $\{x: Q^{T}Mx=0\}$, the $M$-orthogonal complement. In the Euclidean case this is the Hodge dual of $Q$. In a general metric it is the Hodge dual of $MQ$, because $\{x:Q^{T}Mx=0\}$ is the orthogonal complement of $\mathop{\mathrm{span}}(MQ)$. The complement of the zero subspace is the pseudoscalar, and the complement of the pseudoscalar is the scalar `newScale`.
 
 **Undual and dual.** `GaUndual(s)` computes the contraction onto the pseudoscalar,
 
@@ -2859,7 +2859,7 @@ $$
 
 The code computes the geodesic distance as the root-mean-square of the angles, $\sqrt{\tfrac1m\sum\theta_i^2}$, with the padding convention above. This is a normalised form. The Riemannian arc length of the Grassmannian with its canonical metric is $\sqrt{\sum_i\theta_i^2}$, which is $\sqrt m$ times larger. Callers who compare distances across different grades must account for this factor.
 
-The blade distance $\|A-B\|$ includes the weights. With $s=\operatorname{sign}\det(Q_A^{T}Q_B)$ and $\Pi=\prod_i\cos\theta_i$,
+The blade distance $\|A-B\|$ includes the weights. With $s=\mathop{\mathrm{sign}}\det(Q_A^{T}Q_B)$ and $\Pi=\prod_i\cos\theta_i$,
 
 $$
 \|A-B\|^{2}=w_A^{2}+w_B^{2}-2\,s\,w_Aw_B\,\Pi .
@@ -2875,7 +2875,7 @@ $$
 
 `GetVolumeOverlap` computes it through the logarithm of the cross-Gram determinant and then exponentiates. `GetFrechetVariance(list)` returns the mean of the squared chordal distances from this subspace to the list.
 
-**Metric-aware angles.** The Grassmann class computes all of these from Euclidean bases. The generic class computes the normalised cross-Gram $G_A^{-1/2}\,(Q_A^{T}MQ_B)\,G_B^{-1/2}$ and takes its singular values. When both Gram matrices are definite with the same sign and the largest normalised singular value is at most $1+\varepsilon_{\mathrm{eq}}$ (the elliptic case), it builds an $M$-orthonormal basis $U$ of the combined span $S=\operatorname{span}(A)+\operatorname{span}(B)$, truncated to the numerical rank with the fixed cut-off $\sigma_{1}\cdot10^{-13}$, which turns the metric problem into a Euclidean one on $S$; the angles are then computed from sines like the Euclidean branch, so they stay accurate for every angle including $\theta=10^{-12}$. Otherwise the singular values are converted by $\arccos$ (and by $\operatorname{arccosh}$ for values above one, the hyperbolic case). In that branch a direction shared by the two subspaces has $\sigma=1$ exactly, but $\arccos$ and $\operatorname{arccosh}$ of a value rounded near one return noise of order $\sqrt{\varepsilon}$, about $10^{-8}$; the number of shared directions is therefore found separately from the rank of $[Q_A,Q_B]$, and their angles are set to exactly zero. Directions that are close but not shared keep the $\sqrt{\varepsilon}$ resolution of $\arccos$.
+**Metric-aware angles.** The Grassmann class computes all of these from Euclidean bases. The generic class computes the normalised cross-Gram $G_A^{-1/2}\,(Q_A^{T}MQ_B)\,G_B^{-1/2}$ and takes its singular values. When both Gram matrices are definite with the same sign and the largest normalised singular value is at most $1+\varepsilon_{\mathrm{eq}}$ (the elliptic case), it builds an $M$-orthonormal basis $U$ of the combined span $S=\mathop{\mathrm{span}}(A)+\mathop{\mathrm{span}}(B)$, truncated to the numerical rank with the fixed cut-off $\sigma_{1}\cdot10^{-13}$, which turns the metric problem into a Euclidean one on $S$; the angles are then computed from sines like the Euclidean branch, so they stay accurate for every angle including $\theta=10^{-12}$. Otherwise the singular values are converted by $\arccos$ (and by $\mathop{\mathrm{arccosh}}$ for values above one, the hyperbolic case). In that branch a direction shared by the two subspaces has $\sigma=1$ exactly, but $\arccos$ and $\mathop{\mathrm{arccosh}}$ of a value rounded near one return noise of order $\sqrt{\varepsilon}$, about $10^{-8}$; the number of shared directions is therefore found separately from the rank of $[Q_A,Q_B]$, and their angles are set to exactly zero. Directions that are close but not shared keep the $\sqrt{\varepsilon}$ resolution of $\arccos$.
 
 ### 9.10 Interpolation, means, and the Grassmannian
 
@@ -2885,15 +2885,15 @@ $$
 |w(t)| = \exp\big((1-t)\log|w_A| + t\log|w_B|\big),
 $$
 
-and the basis moves along the geodesic from $Q_A$ to $Q_B$: the SVD $Q_A^{T}Q_B=U\Sigma V^{T}$ gives the aligned frames $U_A=Q_AU$ and $W=Q_BV-Q_AU\Sigma$, and each pair is rotated by $t\,\theta_j$ with $\theta_j=\operatorname{atan2}(\|w_j\|,\sigma_j)$. The orientation is continuous: with $s_A=\operatorname{sign}(w_A)\det U$ and $s_B=\operatorname{sign}(w_B)\det V$, the interpolated sign is $s_A$ when $s_A=s_B$, and otherwise it switches from $s_A$ to $s_B$ at $t=1/2$, because the blade then has to pass through zero. Both magnitudes are floored at $\varepsilon_{\mathrm{zero}}$ before taking logarithms.
+and the basis moves along the geodesic from $Q_A$ to $Q_B$: the SVD $Q_A^{T}Q_B=U\Sigma V^{T}$ gives the aligned frames $U_A=Q_AU$ and $W=Q_BV-Q_AU\Sigma$, and each pair is rotated by $t\,\theta_j$ with $\theta_j=\mathop{\mathrm{atan2}}(\|w_j\|,\sigma_j)$. The orientation is continuous: with $s_A=\mathop{\mathrm{sign}}(w_A)\det U$ and $s_B=\mathop{\mathrm{sign}}(w_B)\det V$, the interpolated sign is $s_A$ when $s_A=s_B$, and otherwise it switches from $s_A$ to $s_B$ at $t=1/2$, because the blade then has to pass through zero. Both magnitudes are floored at $\varepsilon_{\mathrm{zero}}$ before taking logarithms.
 
 **Karcher mean.** `GetKarcherMean(list, maxIterations)` computes the intrinsic mean on the Grassmannian by Riemannian gradient descent. The algorithm is as follows.
 
 1. Start from the basis $Q$ of the first subspace.
-2. For each subspace with basis $P$, form $X=P(Q^{T}P)^{-1}-Q$, which is the tangent vector at $Q$ in the direction of $P$. Take its thin SVD $X=U\,S\,V^{T}$. The logarithm map is $\log_Q(P)=U\,\operatorname{atan}(S)\,V^{T}$.
+2. For each subspace with basis $P$, form $X=P(Q^{T}P)^{-1}-Q$, which is the tangent vector at $Q$ in the direction of $P$. Take its thin SVD $X=U\,S\,V^{T}$. The logarithm map is $\log_Q(P)=U\,\mathop{\mathrm{atan}}(S)\,V^{T}$.
 3. Average the tangent vectors over the list: $\Delta=\tfrac1N\sum_j \log_Q(P_j)$.
 4. If $\|\Delta\|_F$ is below the convergence tolerance, stop. Otherwise step along the exponential map $\exp_Q(\Delta)$ and re-orthonormalise the result by QR.
-5. Repeat until the step is small (below `Tolerances.Convergence`) or `maxIterations` (default 30) is reached. The final weight is the mean of the magnitudes $\tfrac1N\sum_j|w_j|$, with the sign given by the majority vote of $\operatorname{sign}(w_j)\,\operatorname{sign}\det(Q_{\mathrm{mean}}^{T}Q_j)$.
+5. Repeat until the step is small (below `Tolerances.Convergence`) or `maxIterations` (default 30) is reached. The final weight is the mean of the magnitudes $\tfrac1N\sum_j|w_j|$, with the sign given by the majority vote of $\mathop{\mathrm{sign}}(w_j)\,\mathop{\mathrm{sign}}\det(Q_{\mathrm{mean}}^{T}Q_j)$.
 
 The method throws `ArgumentException` for an empty list or for subspaces of different grades. It returns the first subspace unchanged when the list has one element or the grade is 0.
 
@@ -2901,7 +2901,7 @@ The method throws `ArgumentException` for an empty list or for subspaces of diff
 
 ### 9.11 Least-squares solves restricted to a subspace
 
-Let $A\in\mathbb{R}^{m\times n}$ and $b\in\mathbb{R}^{m}$. The solutions are constrained to lie in the subspace $\operatorname{span}(Q)$.
+Let $A\in\mathbb{R}^{m\times n}$ and $b\in\mathbb{R}^{m}$. The solutions are constrained to lie in the subspace $\mathop{\mathrm{span}}(Q)$.
 
 **Constrained least squares.** `SolveConstrainedLeastSquares(A,b)` writes $x=Qz$ and solves
 
@@ -2997,10 +2997,10 @@ The code returns exactly these two numbers, multiplied by the weight. `GetCGaVec
 
 `EuclideanSubspace` adds to the generic layer the Euclidean-specific operations below. Because $M=I$, the metric-dependent formulas reduce to Euclidean ones.
 
-**Point fitting.** `FromPoints(space, points, k, weight)` delegates to `GrassmannSubspace.FromPoints`. That method takes the thin SVD of the $n\times N$ data matrix $X$ whose columns are the points, and it spans the leading $r=\min(k,\operatorname{rank})$ left singular vectors, where the rank counts the singular values above $\varepsilon_{\mathrm{rank}}\sigma_1$. The result is
+**Point fitting.** `FromPoints(space, points, k, weight)` delegates to `GrassmannSubspace.FromPoints`. That method takes the thin SVD of the $n\times N$ data matrix $X$ whose columns are the points, and it spans the leading $r=\min(k,\mathop{\mathrm{rank}})$ left singular vectors, where the rank counts the singular values above $\varepsilon_{\mathrm{rank}}\sigma_1$. The result is
 
 $$
-A=\operatorname{span}\big(u_1,\dots,u_r\big),
+A=\mathop{\mathrm{span}}\big(u_1,\dots,u_r\big),
 \qquad X\approx \sum_{i\le r} \sigma_i\,u_i v_i^{T}.
 $$
 
@@ -3054,7 +3054,7 @@ which is diagonal. The method does not divide by any metric norm, so it does not
 | `DiagonalDistanceSquared2(a, b, d)` | $\sum_i d_i(a_i-b_i)^{2}$, as if in twice the working precision | Each difference is split exactly with `TwoSum`, and each square is expanded as $x^{2}+2xx_{\mathrm{err}}$, with the rounding error of $x^{2}$ recovered by a fused multiply-add. Terms with $d_i=0$ are skipped. Used by the canonical `DistanceSquared` for non-definite metrics |
 | `ApplyWittMetric(x, y, nullPairs, tailSign)` | $y=M_Wx$ | Swaps each coordinate pair $(2k,2k+1)$ and multiplies the tail by `tailSign`. This is the Witt metric of Section 2.11 |
 | `SymmetricMultiply(m, n, x, y)` | $y=Mx$ for a symmetric matrix | Reads the matrix once in column-major order |
-| `SymmetricCongruence(q, n, d)` | $Q\,\operatorname{diag}(d)\,Q^{T}$ | Used for reconstructing a metric from its Sylvester data |
+| `SymmetricCongruence(q, n, d)` | $Q\,\mathop{\mathrm{diag}}(d)\,Q^{T}$ | Used for reconstructing a metric from its Sylvester data |
 | `Difference(a, b, result)` | $a-b$ into a span | Avoids temporary allocation |
 | `ColumnNorms`, `MaxAbs` | Column norms and the largest magnitude | Used for thresholds |
 | `IsNearSkewSymmetric(values, n, rel)` | Whether $\|A+A^T\|_F\le\mathrm{rel}\,\|A\|_F$ | Relative test |
@@ -3065,7 +3065,7 @@ which is diagonal. The method does not divide by any metric norm, so it does not
 | `SymmetricGram(b, mb, n, k)` | The Gram product $B^{T}(MB)$ | Its name and documentation give the symmetric Gram product. The body was not traced for the symmetry mechanism |
 | `CrossProduct(a, kA, x, m, n)` | The cross matrix $A^{T}X$ | Product of two column-major blocks |
 | `SymmetricOuterGram(b, n, k)` | $BB^{T}$ | Symmetric product of a column-major block |
-| `SymmetricSpectralFunction(v, k, f)` | $V\operatorname{diag}(f)V^{T}$ | Applies a scalar function to the eigenvalues. The pseudo-inverse and the inverse square root of the Gram matrix are built this way. Only the upper triangle is computed, then mirrored |
+| `SymmetricSpectralFunction(v, k, f)` | $V\mathop{\mathrm{diag}}(f)V^{T}$ | Applies a scalar function to the eigenvalues. The pseudo-inverse and the inverse square root of the Gram matrix are built this way. Only the upper triangle is computed, then mirrored |
 | `DeterminantSignInPlace(m, dim, tol, logAbs)` | Sign and logarithm of $\lvert\det M\rvert$ | LU decomposition with partial pivoting. The routine returns the log of the absolute determinant. A pivot test against `tol` detects singularity |
 
 Products of many factors are evaluated through logarithms in several places: the volume overlap of Section 9.9, the left contraction of Section 9.5, and the weight in `GetProductViaLog`. The implementation of that helper was not traced for this guide. For well-scaled values the logarithmic form avoids overflow and underflow in the intermediate products.
@@ -3614,7 +3614,7 @@ Two of these are `internal`, so client code cannot call them: `PlaneExponential`
 $$
 L = C\,M,
 \qquad
-L_{ij}=C_{ij}\,\eta_j\ \text{ for a diagonal metric } M=\operatorname{diag}(\eta).
+L_{ij}=C_{ij}\,\eta_j\ \text{ for a diagonal metric } M=\mathop{\mathrm{diag}}(\eta).
 $$
 
 As shown in Section 2.3, $L$ is metric-skew, so $ML$ is skew. The method `GetIsometryGeneratorMatrix` returns a copy of $L$, and the generic layer caches it in `GeneratorMatrix`. In the Grassmann space $M=I$, so $L=C$.
@@ -3622,7 +3622,7 @@ As shown in Section 2.3, $L$ is metric-skew, so $ML$ is skew. The method `GetIso
 **Norms.** The norm is defined through the generator:
 
 $$
-\langle B,B\rangle = -\tfrac12\operatorname{tr}(L^{2}) = \sum_{i<j}\eta_i\eta_j\,C_{ij}^{2}.
+\langle B,B\rangle = -\tfrac12\mathop{\mathrm{tr}}(L^{2}) = \sum_{i<j}\eta_i\eta_j\,C_{ij}^{2}.
 $$
 
 For a general metric the second form uses $\eta$, which is why a Sylvester metric with non-unit scales requires the base-space mapping (Section 10.6). The Grassmann class gives the same value as $\|C\|_F^{2}/2$, since $\eta\equiv1$. `Magnitude()` returns $\sqrt{|\langle B,B\rangle|}$. In the Grassmann class this equals $\|C\|_F/\sqrt2$, computed in an overflow- and underflow-safe way.
@@ -3630,7 +3630,7 @@ For a general metric the second form uses $\eta$, which is why a Sylvester metri
 **Inner product and distance.** The inner product is the generator trace form,
 
 $$
-\langle B_1,B_2\rangle = -\tfrac12\operatorname{tr}(L_1L_2),
+\langle B_1,B_2\rangle = -\tfrac12\mathop{\mathrm{tr}}(L_1L_2),
 $$
 
 and it is evaluated with compensated summation. The metric distance is $\sqrt{|\langle B_1-B_2,\,B_1-B_2\rangle|}$. `EuclideanDistanceTo` and `GrassmannDistanceTo` compare the strictly upper-triangular entries of the coefficient matrices without any metric, because those entries are exactly the independent coefficients.
@@ -3646,12 +3646,12 @@ $$
 **Quadratic blade invariant.** `QuadBladeNormSquared` returns
 
 $$
-2\langle B,B\rangle^{2}-\operatorname{tr}(L^{4}).
+2\langle B,B\rangle^{2}-\mathop{\mathrm{tr}}(L^{4}).
 $$
 
-For a Euclidean simple bivector $C=w(uv^{T}-vu^{T})$ with orthonormal $u,v$, one has $C^{2}=-w^{2}(uu^{T}+vv^{T})$, so $\operatorname{tr}(C^{4})=2w^{4}$ and $\langle B,B\rangle=w^{2}$. The invariant then vanishes. Section 10.4 uses this to test for simple blades. The invariant is a quadratic-form test for simple blades, and the code documents it as the blade norm of that form.
+For a Euclidean simple bivector $C=w(uv^{T}-vu^{T})$ with orthonormal $u,v$, one has $C^{2}=-w^{2}(uu^{T}+vv^{T})$, so $\mathop{\mathrm{tr}}(C^{4})=2w^{4}$ and $\langle B,B\rangle=w^{2}$. The invariant then vanishes. Section 10.4 uses this to test for simple blades. The invariant is a quadratic-form test for simple blades, and the code documents it as the blade norm of that form.
 
-**Determinant and Pfaffian.** `Determinant()` returns the determinant of $C$ as a log-sign pair, using the space's zero tolerance. `Pfaffian()` returns the Pfaffian $\operatorname{Pf}(C)$ by skew-symmetric Gaussian elimination with partial pivoting, also as a log-sign pair. It satisfies $\operatorname{Pf}(C)^{2}=\det C$. For a bivector in dimension 4, $\operatorname{Pf}(C)$ is the scalar of the wedge $B\wedge B$, so it vanishes exactly on simple bivectors in that dimension. The base-class `Pfaffian` returns `DeterminantData.Zero` for odd $n$, for an all-zero $C$, and when the best pivot of a step is at or below $\varepsilon_{\mathrm{zero}}\max|C|$, which keeps the sign of a rank-deficient bivector stable across coordinate systems. The Euclidean and Grassmann classes declare their own `Pfaffian` with the same elimination but an exact zero-pivot test, so the two versions can report different signs for a rank-deficient input (Section 8.21).
+**Determinant and Pfaffian.** `Determinant()` returns the determinant of $C$ as a log-sign pair, using the space's zero tolerance. `Pfaffian()` returns the Pfaffian $\mathop{\mathrm{Pf}}(C)$ by skew-symmetric Gaussian elimination with partial pivoting, also as a log-sign pair. It satisfies $\mathop{\mathrm{Pf}}(C)^{2}=\det C$. For a bivector in dimension 4, $\mathop{\mathrm{Pf}}(C)$ is the scalar of the wedge $B\wedge B$, so it vanishes exactly on simple bivectors in that dimension. The base-class `Pfaffian` returns `DeterminantData.Zero` for odd $n$, for an all-zero $C$, and when the best pivot of a step is at or below $\varepsilon_{\mathrm{zero}}\max|C|$, which keeps the sign of a rank-deficient bivector stable across coordinate systems. The Euclidean and Grassmann classes declare their own `Pfaffian` with the same elimination but an exact zero-pivot test, so the two versions can report different signs for a rank-deficient input (Section 8.21).
 
 ### 10.3 The Lie algebra of bivectors
 
@@ -3665,7 +3665,7 @@ $$
 
 which is the same as $C_1MC_2-C_2MC_1$ with $M$ applied on the right. In the Grassmann space this reduces to $C_1C_2-C_2C_1$. The generic code computes $L_1C_2-L_2C_1$ and then enforces exact skew-symmetry, because rounding can destroy it. `Commutator` returns the bivector, and the buffer overload writes into caller storage. In the Grassmann buffer form the result is $X-X^{T}$ with $X=C_1C_2$, which is the same skew matrix.
 
-**Adjoint action and Killing form.** The adjoint action is $\operatorname{ad}_{B}(T)=[B,T]$, which is `AdjointAction`. The Killing form of $\mathfrak{o}(p,q)$ is $(n-2)\operatorname{tr}(XY)$. Substituting $\operatorname{tr}(L_1L_2)=-2\langle B_1,B_2\rangle$ gives
+**Adjoint action and Killing form.** The adjoint action is $\mathop{\mathrm{ad}}_{B}(T)=[B,T]$, which is `AdjointAction`. The Killing form of $\mathfrak{o}(p,q)$ is $(n-2)\mathop{\mathrm{tr}}(XY)$. Substituting $\mathop{\mathrm{tr}}(L_1L_2)=-2\langle B_1,B_2\rangle$ gives
 
 $$
 K(B_1,B_2) = -2\,(n-2)\,\langle B_1,B_2\rangle,
@@ -3718,7 +3718,7 @@ Every real skew matrix has a block decomposition into planes. This is the most i
 **Theorem.** For a real skew matrix $K\in\mathbb{R}^{m\times m}$ there is an orthogonal $Q$ and positive weights $w_k$ such that
 
 $$
-K = Q\,\operatorname{blockdiag}\!\Big(\begin{pmatrix}0&w_1\\-w_1&0\end{pmatrix},\dots,\begin{pmatrix}0&w_r\\-w_r&0\end{pmatrix},0,\dots,0\Big)Q^{T}
+K = Q\,\mathop{\mathrm{blockdiag}}\!\Big(\begin{pmatrix}0&w_1\\-w_1&0\end{pmatrix},\dots,\begin{pmatrix}0&w_r\\-w_r&0\end{pmatrix},0,\dots,0\Big)Q^{T}
 = \sum_{k=1}^{r} w_k\,\big(u_k\,v_k^{T}-v_k\,u_k^{T}\big),
 $$
 
@@ -3757,8 +3757,8 @@ which equals $t_{i,i+1}$ for an exact skew block. The planes are $u_1=q_i$ and $
 In an indefinite metric the planes of $C$ are not automatically orthogonal in the metric, so the Euclidean Schur planes are not invariant planes of $L=CM$. `CanonicalBivector` therefore chooses its method as follows.
 
 - If $\dim\le3$, or if the metric is definite (positive or negative), it uses the Euclidean planes directly. In dimension at most 3 every bivector is simple. For a definite metric, Euclidean orthogonality of the planes is metric orthogonality, so the Euclidean planes are invariant.
-- Otherwise it calls `TryDecomposeMetricCommuting`. For a diagonal metric $M=\operatorname{diag}(\eta)$ it scales the columns of $C$ by $\eta$ to form $L=CM$ and sets $S=L^{2}$. The numerical rank of each power $S^{j}$ is counted above $64\,n\,\varepsilon\,\sigma_{1}(S)^{j}$ to find the nilpotency index $k$, after which $\ker S^{k}$ and $\operatorname{range}S^{k}$ split the space. Each invariant plane lies in one spectral block of $S$ on the range. The eigenvalues there are clustered at $10^{-9}\sigma_{1}(S)$, must be real to $10^{-7}\sigma_{1}(S)$, and the coupling between the kernel and range blocks must be at most $10^{-8}\sigma_{1}(S)$. The spectral projectors of $S$ are not orthogonal, but they split $C$ into block parts that sum to $C$. The null block, the kernel of $S^{k}$, is handled separately by `NullBlockPlanes`.
-- Each spectral block $\mathrm{proj}\cdot C\cdot\mathrm{proj}^{T}$ must have rank 0 or 2 at $10^{-9}\|C\|_F$; a rank-2 block contributes one plane read from its leading singular vectors, and any other rank rejects the decomposition. In the null block, a rank-2 block is again a single plane, while a mixed block is split through the Gram matrix of $\operatorname{range}(C_{0}M)$ in the $M^{+}$ metric, diagonalised by Jacobi rotations, with any eigenvalue at $10^{-9}$ of the largest forcing a rejection. Each plane is formed from a head vector and its partner, and it is re-orthonormalised by two Gram–Schmidt passes in `TryOrthonormalPlane`.
+- Otherwise it calls `TryDecomposeMetricCommuting`. For a diagonal metric $M=\mathop{\mathrm{diag}}(\eta)$ it scales the columns of $C$ by $\eta$ to form $L=CM$ and sets $S=L^{2}$. The numerical rank of each power $S^{j}$ is counted above $64\,n\,\varepsilon\,\sigma_{1}(S)^{j}$ to find the nilpotency index $k$, after which $\ker S^{k}$ and $\mathop{\mathrm{range}}S^{k}$ split the space. Each invariant plane lies in one spectral block of $S$ on the range. The eigenvalues there are clustered at $10^{-9}\sigma_{1}(S)$, must be real to $10^{-7}\sigma_{1}(S)$, and the coupling between the kernel and range blocks must be at most $10^{-8}\sigma_{1}(S)$. The spectral projectors of $S$ are not orthogonal, but they split $C$ into block parts that sum to $C$. The null block, the kernel of $S^{k}$, is handled separately by `NullBlockPlanes`.
+- Each spectral block $\mathrm{proj}\cdot C\cdot\mathrm{proj}^{T}$ must have rank 0 or 2 at $10^{-9}\|C\|_F$; a rank-2 block contributes one plane read from its leading singular vectors, and any other rank rejects the decomposition. In the null block, a rank-2 block is again a single plane, while a mixed block is split through the Gram matrix of $\mathop{\mathrm{range}}(C_{0}M)$ in the $M^{+}$ metric, diagonalised by Jacobi rotations, with any eigenvalue at $10^{-9}$ of the largest forcing a rejection. Each plane is formed from a head vector and its partner, and it is re-orthonormalised by two Gram–Schmidt passes in `TryOrthonormalPlane`.
 - The remainder of $C_{0}=P_{0}CP_{0}^{T}$ after subtracting the recovered planes lies in $\ker M$. The code requires that its norm, measured in the $M$-scaled sense, be at most $10^{-9}\|C\|_F$, and then decomposes it with `SkewSymmetricPlanes.Decompose`, since every plane in $\ker M$ has a zero generator.
 - Planes whose weight is at most $10^{-9}\|C\|_F$ are dropped, the remaining planes must reproduce $C$ to within $10^{-9}\|C\|_F$, and `VerifyInvariantCommuting` finally checks that each plane is invariant under $L$ and that the plane generators commute and have zero trace products, all to $10^{-8}$ relative to $\|L\|_F$. If any of these checks fails, the routine returns `null`, and the caller falls back to `SkewSymmetricPlanes.Decompose(C)`.
 
@@ -3856,22 +3856,22 @@ $$
 For an elliptic plane, $\det G>0$, so $a=-\varphi^{2}$ and the sums are
 
 $$
-F_1=\frac{\sin\varphi}{\varphi}=\operatorname{sinc}\varphi,
+F_1=\frac{\sin\varphi}{\varphi}=\mathop{\mathrm{sinc}}\varphi,
 \qquad
-F_2=\frac{1-\cos\varphi}{\varphi^{2}}=\tfrac12\operatorname{sinc}^{2}\!\tfrac{\varphi}{2}.
+F_2=\frac{1-\cos\varphi}{\varphi^{2}}=\tfrac12\mathop{\mathrm{sinc}}^{2}\!\tfrac{\varphi}{2}.
 $$
 
 For a hyperbolic plane, $\det G<0$, so $a=\varphi^{2}$ and
 
 $$
-F_1=\frac{\sinh\varphi}{\varphi}=\operatorname{sinhc}\varphi,
+F_1=\frac{\sinh\varphi}{\varphi}=\mathop{\mathrm{sinhc}}\varphi,
 \qquad
-F_2=\frac{\cosh\varphi-1}{\varphi^{2}}=\tfrac12\operatorname{sinhc}^{2}\!\tfrac{\varphi}{2}.
+F_2=\frac{\cosh\varphi-1}{\varphi^{2}}=\tfrac12\mathop{\mathrm{sinhc}}^{2}\!\tfrac{\varphi}{2}.
 $$
 
-These are the values in `PlaneExponential.Analyze`. The code uses $\operatorname{Sinc}$ for elliptic planes and $\operatorname{Sinhc}$ for hyperbolic ones, with $\varphi=|w|\sqrt{|\det G|}$ in both. For $\det G=0$ the two sums give $F_1=1$ and $F_2=\tfrac12$, which is the nilpotent case $\exp(L)=I+L+\tfrac12L^{2}$.
+These are the values in `PlaneExponential.Analyze`. The code uses $\mathop{\mathrm{Sinc}}$ for elliptic planes and $\mathop{\mathrm{Sinhc}}$ for hyperbolic ones, with $\varphi=|w|\sqrt{|\det G|}$ in both. For $\det G=0$ the two sums give $F_1=1$ and $F_2=\tfrac12$, which is the nilpotent case $\exp(L)=I+L+\tfrac12L^{2}$.
 
-**Reflection pair.** The closed form is replaced by a product of two reflections when the plane is not nearly null. The Jacobi rotation diagonalises $G$. Let $\theta=\tfrac12\operatorname{atan2}(2g_{12},\,g_{11}-g_{22})$, $c=\cos\theta$, $s=\sin\theta$. The vectors
+**Reflection pair.** The closed form is replaced by a product of two reflections when the plane is not nearly null. The Jacobi rotation diagonalises $G$. Let $\theta=\tfrac12\mathop{\mathrm{atan2}}(2g_{12},\,g_{11}-g_{22})$, $c=\cos\theta$, $s=\sin\theta$. The vectors
 
 $$
 w_1=c\,u+s\,v,
@@ -3884,23 +3884,23 @@ are $G$-orthogonal, with $w_1\wedge w_2=u\wedge v$. Let $\lambda_P$ be the eigen
 $$
 \hat P=\frac{P}{\sqrt{|\lambda_P|}},
 \qquad
-\sigma=\operatorname{sign}\lambda_P,
+\sigma=\mathop{\mathrm{sign}}\lambda_P,
 \qquad
 \psi=\tfrac14\,\varepsilon\,w\,\sqrt{|\det G|}.
 $$
 
-Let $\operatorname{ch}=\cos\psi$ and $\operatorname{sc}=\operatorname{sinc}\psi$ for an elliptic plane, or $\operatorname{ch}=\cosh\psi$ and $\operatorname{sc}=\operatorname{sinhc}\psi$ for a hyperbolic one. Define
+Let $\mathop{\mathrm{ch}}=\cos\psi$ and $\mathop{\mathrm{sc}}=\mathop{\mathrm{sinc}}\psi$ for an elliptic plane, or $\mathop{\mathrm{ch}}=\cosh\psi$ and $\mathop{\mathrm{sc}}=\mathop{\mathrm{sinhc}}\psi$ for a hyperbolic one. Define
 
 $$
-\kappa=\tfrac14\,\sigma\,\varepsilon\,w\,\sqrt{|\lambda_P|}\,\operatorname{sc}.
+\kappa=\tfrac14\,\sigma\,\varepsilon\,w\,\sqrt{|\lambda_P|}\,\mathop{\mathrm{sc}}.
 $$
 
 The two normals are
 
 $$
-n_1=\operatorname{ch}\,\hat P-\kappa\,Q,
+n_1=\mathop{\mathrm{ch}}\,\hat P-\kappa\,Q,
 \qquad
-n_2=\operatorname{ch}\,\hat P+\kappa\,Q,
+n_2=\mathop{\mathrm{ch}}\,\hat P+\kappa\,Q,
 $$
 
 and the exponential is $\exp(L)=\mathrm{H}(n_1)\,\mathrm{H}(n_2)$, with $\mathrm{H}(n)=I-2n(Mn)^{T}/\langle n,n\rangle$.
@@ -3908,13 +3908,13 @@ and the exponential is $\exp(L)=\mathrm{H}(n_1)\,\mathrm{H}(n_2)$, with $\mathrm
 **Verification.** Since $\langle\hat P,\hat P\rangle=\sigma$, $\langle Q,Q\rangle=\lambda_Q=\det G/\lambda_P$, and $\hat P\perp Q$, and since $|\lambda_P|\,\lambda_Q=\sigma\det G$, one gets $\kappa^{2}\lambda_Q=\tfrac1{16}w^{2}\sigma\det G\,\mathrm{sc}^{2}$. With $\psi^{2}=\tfrac1{16}w^{2}|\det G|$ this gives
 
 $$
-\langle n_1,n_1\rangle=\langle n_2,n_2\rangle=\sigma\big(\mathrm{ch}^{2}+\operatorname{sign}(\det G)\,\psi^{2}\,\mathrm{sc}^{2}\big)=\sigma .
+\langle n_1,n_1\rangle=\langle n_2,n_2\rangle=\sigma\big(\mathrm{ch}^{2}+\mathop{\mathrm{sign}}(\det G)\,\psi^{2}\,\mathrm{sc}^{2}\big)=\sigma .
 $$
 
 The last equality holds because $\psi\,\mathrm{sc}=\sin\psi$ for an elliptic plane, so $\cos^{2}\psi+\sin^{2}\psi=1$, and $\psi\,\mathrm{sc}=\sinh\psi$ for a hyperbolic plane, so $\cosh^{2}\psi-\sinh^{2}\psi=1$. The normals therefore have metric norm $\sigma\neq0$, and both reflections are defined. The cross term is
 
 $$
-\langle n_1,n_2\rangle=\sigma\big(\mathrm{ch}^{2}-\operatorname{sign}(\det G)\,\psi^{2}\,\mathrm{sc}^{2}\big)=
+\langle n_1,n_2\rangle=\sigma\big(\mathrm{ch}^{2}-\mathop{\mathrm{sign}}(\det G)\,\psi^{2}\,\mathrm{sc}^{2}\big)=
 \begin{cases}\sigma\cos2\psi, & \det G>0,\\ \sigma\cosh2\psi, & \det G<0.\end{cases}
 $$
 
@@ -3928,7 +3928,7 @@ $$
 E=\|u\|^{2}+\|v\|^{2},\quad \mu=\max_{ij}|M_{ij}| .
 $$
 
-Otherwise the closed form is used. The threshold is the point where the reflection normals lose accuracy, because $\kappa$ and $\operatorname{ch}$ are formed from quantities of size $\sqrt{|\lambda_P|}$. The closed form has no such loss.
+Otherwise the closed form is used. The threshold is the point where the reflection normals lose accuracy, because $\kappa$ and $\mathop{\mathrm{ch}}$ are formed from quantities of size $\sqrt{|\lambda_P|}$. The closed form has no such loss.
 
 **Special cases in the code.** A zero weight gives the identity. A Euclidean scale that is not positive gives the identity, and a NaN scale also gives the identity, silently (Section 8, observation 8.25). Non-finite Gram entries or weights throw `ArgumentException`. An overflow of $\sinh$ or of a normal throws `ArgumentOutOfRangeException`.
 
@@ -3962,11 +3962,11 @@ Otherwise the closed form is used. The threshold is the point where the reflecti
 
 **Mutation.** `AddInPlace`, `SubtractInPlace`, `ScaleInPlace`, and `NormalizeInPlace` change the coefficients and clear every cache. `Normalize()` returns a normalised copy, and `NormalizeInPlace()` divides by `Magnitude()`. Both special-case the zero bivector, the only null bivector of the identity metric: it is returned or left unchanged rather than divided by zero.
 
-**Norms and distances.** `NormSquared` returns $\sum_{i<j}C_{ij}^{2}$. `Magnitude` returns $\|C\|_F/\sqrt2$, computed with scaling so that it neither overflows nor underflows. `InnerProduct` returns $\tfrac12\sum_{ij}C^{(1)}_{ij}C^{(2)}_{ij}$, which equals $-\tfrac12\operatorname{tr}(C_1C_2)$ because $C_2$ is skew. `MetricDistanceTo` and `GrassmannDistanceTo` compare the difference of the coefficient matrices in the same way, and `GetDistanceTo` is the common entry point.
+**Norms and distances.** `NormSquared` returns $\sum_{i<j}C_{ij}^{2}$. `Magnitude` returns $\|C\|_F/\sqrt2$, computed with scaling so that it neither overflows nor underflows. `InnerProduct` returns $\tfrac12\sum_{ij}C^{(1)}_{ij}C^{(2)}_{ij}$, which equals $-\tfrac12\mathop{\mathrm{tr}}(C_1C_2)$ because $C_2$ is skew. `MetricDistanceTo` and `GrassmannDistanceTo` compare the difference of the coefficient matrices in the same way, and `GetDistanceTo` is the common entry point.
 
 **Exponentials.** The Grassmann class provides the closed form, the Taylor series, the Krylov approximation, and the Cayley rotor of Section 10.7. The closed form is the default for `ExpAsMatrix` and `Exp`, because the canonical planes are cached. `Exp()` returns the rotor as a Grassmann similitude, and `ExpAsMatrix()` returns the orthogonal matrix exp(C). `ApplyExponential`, `ApplyExponentialViaTaylor`, `ApplyExponentialViaKrylov`, and `ApplyExponentialClosedForm` act on vectors.
 
-**Support of the bivector.** The range of $C$ is the span of the planes, $\operatorname{range}(C)=\operatorname{span}\{u_{k},v_{k}\}$. With $J_k=u_kv_k^{T}-v_ku_k^{T}$, $J_k^{2}=-P_k$ and $P_k=u_ku_k^{T}+v_kv_k^{T}$, two formulas follow from the orthogonality of the planes:
+**Support of the bivector.** The range of $C$ is the span of the planes, $\mathop{\mathrm{range}}(C)=\mathop{\mathrm{span}}\{u_{k},v_{k}\}$. With $J_k=u_kv_k^{T}-v_ku_k^{T}$, $J_k^{2}=-P_k$ and $P_k=u_ku_k^{T}+v_kv_k^{T}$, two formulas follow from the orthogonality of the planes:
 
 $$
 P_{\mathrm{supp}}=\sum_k P_k,
@@ -3982,7 +3982,7 @@ The sums run over the **support planes** only, which are the planes whose weight
 
 **Blades and planes.** `GetCanonicalSubspaces` returns the coordinate blades $C_{ij}\,e_i\wedge e_j$ for $i<j$ in lexicographic order. `DecomposeToBlades`, `GetInvariantSubspaces`, and `GetCommutingSubspaces` return the canonical planes as `GrassmannSubspace` objects, which come from the cached plane list. `CanonicalPlaneList` is internal.
 
-**Determinant and Pfaffian.** `Determinant()` returns the log-sign pair of $\det C$, and `Pfaffian()` returns the log-sign pair of $\operatorname{Pf}C$, both through the space's zero tolerance. `GetSchurReduction` returns the sparse Schur reduction, as in the Euclidean class.
+**Determinant and Pfaffian.** `Determinant()` returns the log-sign pair of $\det C$, and `Pfaffian()` returns the log-sign pair of $\mathop{\mathrm{Pf}}C$, both through the space's zero tolerance. `GetSchurReduction` returns the sparse Schur reduction, as in the Euclidean class.
 
 **Simple blades.** `IsSimpleBlade(workspace)` is the probabilistic test of Section 10.4, with the workspace `SimpleBladeWorkspace`. `IsSimpleBladeDeterministic(tolerance)` is the deterministic test.
 
@@ -3996,7 +3996,7 @@ The sums run over the **support planes** only, which are the planes whose weight
 
 `QuadraticBivector<…>` supplies the operations that every concrete class inherits, and they depend on the metric only through the generator $L=CM$. The class stores the base space, the dimension, and the tolerances. The constructor validates the coefficient matrix: it must be square of the space's dimension, finite, and skew-symmetric relative to $\max|C|$ within the equivalence tolerance. Five values are cached and cleared together whenever the coefficients change: the generator in `GeneratorMatrix` (protected internal), the simple-blade flag, the support solver $(ML^{2})^{+}M$, the support projector, and the range solver $U(LU)^{+}$. The following operations appear in the generic layer.
 
-**Metric-dependent norms.** `NormSquared` is sealed and returns $-\tfrac12\operatorname{tr}(L^{2})=\sum_{i<j}\eta_i\eta_jC_{ij}^{2}$ for a diagonal metric, evaluated with TwoProduct/Neumaier compensation. `InnerProduct(B_2)` returns $-\tfrac12\operatorname{tr}(L_1L_2)$ with the same compensated summation. `MetricDistanceTo(B_2)` returns $\sqrt{|\langle B_1-B_2,B_1-B_2\rangle|}$, formed from the generator difference.
+**Metric-dependent norms.** `NormSquared` is sealed and returns $-\tfrac12\mathop{\mathrm{tr}}(L^{2})=\sum_{i<j}\eta_i\eta_jC_{ij}^{2}$ for a diagonal metric, evaluated with TwoProduct/Neumaier compensation. `InnerProduct(B_2)` returns $-\tfrac12\mathop{\mathrm{tr}}(L_1L_2)$ with the same compensated summation. `MetricDistanceTo(B_2)` returns $\sqrt{|\langle B_1-B_2,B_1-B_2\rangle|}$, formed from the generator difference.
 
 **Mutation and normalisation.** The generic layer also provides `AddInPlace`, `SubtractInPlace`, and `ScaleInPlace`, which mutate the coefficients and clear the five caches. `Normalize()` and `NormalizeInPlace()` divide by $\sqrt{|\langle B,B\rangle|}$ when the norm is clearly nonzero, that is when $|\langle B,B\rangle|>\varepsilon_{\mathrm{zero}}\,\mu^{2}\tfrac12\|C\|^{2}$ with $\mu=\max|M_{ij}|$; a null bivector is returned or left unchanged instead.
 
@@ -4014,7 +4014,7 @@ using $A^{T}M=MA^{-1}$, which holds for an isometry. The mapping `MapUsing(M)` c
 
 **Generator application.** `ApplyMatrix(v)` returns $Lv$, and `ApplyMatrix(input, output)` writes it into a span without allocating. Both detect aliasing between input and output and copy the input first; the span overload routes through a stack-allocated buffer of up to 256 doubles, or a rented array-pool buffer beyond that. The contractions are $v\rfloor B=-Lv$ and $B\lfloor v=Lv$. These signs match the Grassmann class (Section 10.11).
 
-**Projection and support.** `ProjectVector(v)` projects onto the support of the bivector, that is, the range of $L$, and `RejectionOfVector(v)` returns $v-Pv$. For a simple, non-null blade the closed form $P(v)=-L^{2}v/\langle B,B\rangle$ is used, with the simplicity decided once and cached. Otherwise the cached support projector is applied. It is the projector onto $\operatorname{range}(L)$ along $\ker(L)$: exactly the identity when $L$ has full numerical rank, the formula $I-K\,G^{-1}(MK)^{T}$ on an orthonormal kernel basis $K$ with Gram matrix $G=K^{T}MK$ when $G$ is well conditioned, and the form $L\,(ML^{2})^{+}ML$ when the kernel meets the range or the metric is degenerate. A generic bivector in even dimension therefore projects every vector to itself, and its rejection is exactly zero. `SolveSupport(y)` solves $Lx=y$ on the range: $-Ly/\langle B,B\rangle$ for a simple, non-null blade, and otherwise the cached range solver $U\,(LU)^{+}\,y$ on an orthonormal basis $U$ of the range, which returns the least-squares solution. Both caches are built once in $O(n^{3})$ from the SVD of $L$ and $ML^{2}$, with singular values cut at $\max(n\varepsilon,\varepsilon_{\mathrm{rank}})\,\sigma_{1}$. These are not the Grassmann formulas of Section 10.11: the generic layer works from the generator and its SVD, while the Grassmann class works from its cached planes.
+**Projection and support.** `ProjectVector(v)` projects onto the support of the bivector, that is, the range of $L$, and `RejectionOfVector(v)` returns $v-Pv$. For a simple, non-null blade the closed form $P(v)=-L^{2}v/\langle B,B\rangle$ is used, with the simplicity decided once and cached. Otherwise the cached support projector is applied. It is the projector onto $\mathop{\mathrm{range}}(L)$ along $\ker(L)$: exactly the identity when $L$ has full numerical rank, the formula $I-K\,G^{-1}(MK)^{T}$ on an orthonormal kernel basis $K$ with Gram matrix $G=K^{T}MK$ when $G$ is well conditioned, and the form $L\,(ML^{2})^{+}ML$ when the kernel meets the range or the metric is degenerate. A generic bivector in even dimension therefore projects every vector to itself, and its rejection is exactly zero. `SolveSupport(y)` solves $Lx=y$ on the range: $-Ly/\langle B,B\rangle$ for a simple, non-null blade, and otherwise the cached range solver $U\,(LU)^{+}\,y$ on an orthonormal basis $U$ of the range, which returns the least-squares solution. Both caches are built once in $O(n^{3})$ from the SVD of $L$ and $ML^{2}$, with singular values cut at $\max(n\varepsilon,\varepsilon_{\mathrm{rank}})\,\sigma_{1}$. These are not the Grassmann formulas of Section 10.11: the generic layer works from the generator and its SVD, while the Grassmann class works from its cached planes.
 
 **Cached exponentials.** `Exp()` returns the similitude through `SimilitudeFromBivectorCoefficientsMatrix`. `ExpAsMatrix()` returns the matrix from `ExpOfIsometryGeneratorCore`. `ApplyExponential`, `ApplyExponentialViaTaylor`, `ApplyExponentialViaKrylov`, and `GetCayleyTransformRotor` are inherited from the base layer and act through the generator.
 
@@ -4544,7 +4544,7 @@ The Grassmann class defines `HasBivectorLogarithm` as `IsScaledRotation()`, whic
 - *Dimension 2.* $R=\begin{pmatrix}c&-s\\s&c\end{pmatrix}$, so the method returns
 
 $$
-\theta = \left|\operatorname{atan2}\!\Big(\tfrac{R_{10}-R_{01}}{2},\ \tfrac{R_{00}+R_{11}}{2}\Big)\right| .
+\theta = \left|\mathop{\mathrm{atan2}}\!\Big(\tfrac{R_{10}-R_{01}}{2},\ \tfrac{R_{00}+R_{11}}{2}\Big)\right| .
 $$
 
 - *Dimension 3.* The skew part $R-R^{T}$ equals $2\sin\theta\,[a]_\times$, where $a$ is the unit axis, and the trace is $1+2\cos\theta$. With $\mathbf{v}=(R_{21}-R_{12},\,R_{02}-R_{20},\,R_{10}-R_{01})$,
@@ -4552,12 +4552,12 @@ $$
 $$
 \sin\theta = \tfrac12\|\mathbf{v}\|_2,
 \qquad
-\cos\theta = \tfrac12\big(\operatorname{tr}R-1\big),
+\cos\theta = \tfrac12\big(\mathop{\mathrm{tr}}R-1\big),
 \qquad
-\theta=\operatorname{atan2}(\sin\theta,\cos\theta).
+\theta=\mathop{\mathrm{atan2}}(\sin\theta,\cos\theta).
 $$
 
-This form avoids the $O(\sqrt{\varepsilon})$ error of $\arccos\big((\operatorname{tr}R-1)/2\big)$ near $0$ and $\pi$.
+This form avoids the $O(\sqrt{\varepsilon})$ error of $\arccos\big((\mathop{\mathrm{tr}}R-1)/2\big)$ near $0$ and $\pi$.
 
 - *Dimension four or more.* The method computes the logarithm $L$ and returns its largest singular value. For a skew $L$ with planes of rates $\omega_k$, the singular values are $|\omega_k|$ (each plane contributes twice), so the result is the largest rotation rate. If the logarithm cannot be computed, the method returns $\pi$.
 
@@ -4595,7 +4595,7 @@ The code applies this update once per reflection, starting from the last one. Af
 **Similitudes.** Conjugation is the central operation.
 
 - `ReflectInHyperplane(m)` returns $\mathrm{H}(m)\,S\,\mathrm{H}(m)^{-1}$. For an isometry $g$ one has $g\,\mathrm{H}(n)\,g^{-1}=\mathrm{H}(gn)$, so the result has normals $\mathrm{H}(m)\,n_i$ and the same scale. The hyperplane reflection is itself built as a one-normal similitude with scale one, so $m$ passes through the same validation as any normal.
-- `ReflectInSubspace(A)` returns $R_A\,S\,R_A^{-1}$ with $R_A=2P_A-I$. Its normals are $R_A\,n_i$ and its scale is unchanged. For $\operatorname{grade}(A)=n$ one has $R_A=I$, and for grade $0$ one has $R_A=-I$. Conjugation by $-I$ is trivial, so the normals are returned unchanged in both cases, as the code does. The generic implementation applies the subspace's own reflection of column vectors, which relies on its cached $MQ$ and $G^{+}$, so the result is the same map as reflecting a vector in $A$. A null subspace, whose Gram matrix is singular, has no reflection isometry, and the generic implementation throws `InvalidOperationException` for it; the Grassmann implementation, whose metric has no null subspaces, has no such check.
+- `ReflectInSubspace(A)` returns $R_A\,S\,R_A^{-1}$ with $R_A=2P_A-I$. Its normals are $R_A\,n_i$ and its scale is unchanged. For $\mathop{\mathrm{grade}}(A)=n$ one has $R_A=I$, and for grade $0$ one has $R_A=-I$. Conjugation by $-I$ is trivial, so the normals are returned unchanged in both cases, as the code does. The generic implementation applies the subspace's own reflection of column vectors, which relies on its cached $MQ$ and $G^{+}$, so the result is the same map as reflecting a vector in $A$. A null subspace, whose Gram matrix is singular, has no reflection isometry, and the generic implementation throws `InvalidOperationException` for it; the Grassmann implementation, whose metric has no null subspaces, has no such check.
 - `MapSimilitude(T)` returns $S\,T\,S^{-1}$ in the form $R_S\,T\,R_S^{-1}$. The scalars cancel, so only the isometry part of $S$ matters. The normals of $T$ are mapped by $R_S$ and the scale of $T$ is kept. The method checks that the scale of $S$ is nonzero, because $S^{-1}$ must exist.
 - `WithScalingFactor(s')` keeps the normals and replaces the scale.
 
@@ -4608,9 +4608,9 @@ The code applies this update once per reflection, starting from the last one. Af
 The eigen-structure refers to the isometry part $R$, not to the similitude $sR$. The scale changes every eigenvalue by the factor $s$, and the eigenspaces are unchanged.
 
 - `GetStandardEigenspaces()` and `GetGeneralizedEigenspaces()` call the space's spectral analysis of Section 5.1 on $R$ and return the eigenspaces keyed by complex eigenvalue.
-- `GetEigenvectors()` returns eigenpairs taken from the standard eigenspaces. An eigenvalue counts as real when $|\operatorname{Im}\lambda|\le\varepsilon_{\mathrm{zero}}\max(1,|\lambda|)$, which is the `IsRealEigenvalue` test of both implementations. For a real eigenvalue every basis column of its eigenspace is returned as an eigenvector. For a complex pair $a\pm ib$ on an invariant plane, the restriction $P^{T}RP$ of the map to the plane is a $2\times2$ matrix with entries $r_{ij}$, and the code returns the pairs $(a+ib,\,v_{\mathrm{re}})$ and $(a-ib,\,v_{\mathrm{im}})$, where $w=v_{\mathrm{re}}+i\,v_{\mathrm{im}}$ is the eigenvector of the restriction for $a+ib$, mapped back through the plane basis. The values are $a=\tfrac12(r_{11}+r_{22})$ and $b=\sqrt{-(h^{2}+r_{12}r_{21})}$ with $h=\tfrac12(r_{11}-r_{22})$, a form chosen to avoid the cancellation of $\sqrt{\det-a^{2}}$; the eigenvector is built from the row with the larger off-diagonal entry, $(r_{12},\,a+ib-r_{11})$ when $|r_{12}|\ge|r_{21}|$ and $(a+ib-r_{22},\,r_{21})$ otherwise, and the real and imaginary parts are normalised jointly to unit combined norm. Only genuine eigenvectors are returned, so a map that is not diagonalisable yields fewer than $n$ vectors.
+- `GetEigenvectors()` returns eigenpairs taken from the standard eigenspaces. An eigenvalue counts as real when $|\mathop{\mathrm{Im}}\lambda|\le\varepsilon_{\mathrm{zero}}\max(1,|\lambda|)$, which is the `IsRealEigenvalue` test of both implementations. For a real eigenvalue every basis column of its eigenspace is returned as an eigenvector. For a complex pair $a\pm ib$ on an invariant plane, the restriction $P^{T}RP$ of the map to the plane is a $2\times2$ matrix with entries $r_{ij}$, and the code returns the pairs $(a+ib,\,v_{\mathrm{re}})$ and $(a-ib,\,v_{\mathrm{im}})$, where $w=v_{\mathrm{re}}+i\,v_{\mathrm{im}}$ is the eigenvector of the restriction for $a+ib$, mapped back through the plane basis. The values are $a=\tfrac12(r_{11}+r_{22})$ and $b=\sqrt{-(h^{2}+r_{12}r_{21})}$ with $h=\tfrac12(r_{11}-r_{22})$, a form chosen to avoid the cancellation of $\sqrt{\det-a^{2}}$; the eigenvector is built from the row with the larger off-diagonal entry, $(r_{12},\,a+ib-r_{11})$ when $|r_{12}|\ge|r_{21}|$ and $(a+ib-r_{22},\,r_{21})$ otherwise, and the real and imaginary parts are normalised jointly to unit combined norm. Only genuine eigenvectors are returned, so a map that is not diagonalisable yields fewer than $n$ vectors.
 - `GetInvariantVectorSubspaces()` returns the real eigenspaces. A real eigenspace of dimension greater than one is split into its individual basis columns, which are returned as separate one-dimensional subspaces. These columns are Euclidean-orthonormal, but they are not necessarily orthogonal in the metric $M$ (Section 11.15).
-- `GetInvariantBivectorSubspaces()` returns the invariant planes that belong to complex eigenvalues. Complex eigenvalues of a real matrix come in conjugate pairs, so the eigenspace of a complex eigenvalue must have even dimension. The method throws `InvalidOperationException` if it does not. For a two-dimensional eigenspace the plane is returned as a subspace. For a larger even dimension $m=2p$ the private `SplitIntoInvariantPlanes` builds $p$ planes of the form $\operatorname{span}\{x,Ax\}$: the basis columns are taken as seeds, the seed $x$ of largest remaining norm is chosen and normalised, $Ax$ is orthogonalised against $x$ with two passes of Gram–Schmidt, and the plane $\operatorname{span}\{u_1,u_2\}$ is accepted only when $Au_2$ lies in it to within the geometric tolerance $\varepsilon_{\mathrm{geom}}\max(\|Au_2\|,\|Ax\|)$. Every remaining seed is then deflated against the accepted plane, again with two passes, and the process repeats. Invariance of $\operatorname{span}\{x,Ax\}$ does not depend on the metric, so the same routine serves the generic and Grassmann classes. A numerically dependent basis, a plane with $x$ and $Ax$ parallel, and a non-semisimple (Jordan) eigenspace each throw `InvalidOperationException`.
+- `GetInvariantBivectorSubspaces()` returns the invariant planes that belong to complex eigenvalues. Complex eigenvalues of a real matrix come in conjugate pairs, so the eigenspace of a complex eigenvalue must have even dimension. The method throws `InvalidOperationException` if it does not. For a two-dimensional eigenspace the plane is returned as a subspace. For a larger even dimension $m=2p$ the private `SplitIntoInvariantPlanes` builds $p$ planes of the form $\mathop{\mathrm{span}}\{x,Ax\}$: the basis columns are taken as seeds, the seed $x$ of largest remaining norm is chosen and normalised, $Ax$ is orthogonalised against $x$ with two passes of Gram–Schmidt, and the plane $\mathop{\mathrm{span}}\{u_1,u_2\}$ is accepted only when $Au_2$ lies in it to within the geometric tolerance $\varepsilon_{\mathrm{geom}}\max(\|Au_2\|,\|Ax\|)$. Every remaining seed is then deflated against the accepted plane, again with two passes, and the process repeats. Invariance of $\mathop{\mathrm{span}}\{x,Ax\}$ does not depend on the metric, so the same routine serves the generic and Grassmann classes. A numerically dependent basis, a plane with $x$ and $Ax$ parallel, and a non-semisimple (Jordan) eigenspace each throw `InvalidOperationException`.
 
 For a rotation in a definite metric the complex eigenvalues lie on the unit circle, and an invariant plane with eigenvalues $e^{\pm i\theta}$ is a rotation plane with angle $\theta$, which is the bivector plane of Section 10.5.
 
@@ -4621,7 +4621,7 @@ The generic constructor calls `ValidateAndWeightNormals`. The Grassmann construc
 1. The normal matrix must have as many rows as the space dimension. Otherwise `ArgumentException` is thrown.
 2. Every entry must be finite. Otherwise `InvalidOperationException` is thrown.
 3. Each normal must be nonzero. A zero column gives `InvalidOperationException`.
-4. Each normal is rescaled by a power of two. If $m=\max_i|n_i|$ and $e=\operatorname{ilogb}(m)$, the stored normal is $\hat n=2^{-e}n$, so its largest entry lies in $[1,2)$. The reflection is invariant under this rescaling. The scaling by a power of two is exact in binary floating point, so a well-scaled input gives bit-identical results. Entries far below the largest one may flush to zero, which does not change the result at double precision.
+4. Each normal is rescaled by a power of two. If $m=\max_i|n_i|$ and $e=\mathop{\mathrm{ilogb}}(m)$, the stored normal is $\hat n=2^{-e}n$, so its largest entry lies in $[1,2)$. The reflection is invariant under this rescaling. The scaling by a power of two is exact in binary floating point, so a well-scaled input gives bit-identical results. Entries far below the largest one may flush to zero, which does not change the result at double precision.
 5. The co-normals $M\hat n$ are computed, through `GetMetricWeightedColumnVectors`, unless the metric is Euclidean or there are no normals, in which case the normals array itself is used. The Grassmann class, whose metric is the identity, always takes this shortcut.
 6. The squared norm is $\langle\hat n,\hat n\rangle$, evaluated with the compensated dot product of Section 11.8. The normal is accepted when
 
@@ -4638,9 +4638,9 @@ The test in step 6 divides by $\|\hat n\|^2$, so it is unchanged by the rescalin
 
 `SimilitudeAccuracy` is `internal`, and every similitude kernel calls it. It provides the following primitives, each of which computes a result together with the rounding error that the naive floating-point operation discards.
 
-**Error-free addition.** Knuth's `TwoSum(a,b)` returns $(s,e)$ with $s=\operatorname{fl}(a+b)$ and $a+b=s+e$ exactly, for finite inputs without overflow. It needs no ordering of the operands and no fused multiply-add. The code computes $s=a+b$, $b_v=s-a$, and $e=(a-(s-b_v))+(b-b_v)$.
+**Error-free addition.** Knuth's `TwoSum(a,b)` returns $(s,e)$ with $s=\mathop{\mathrm{fl}}(a+b)$ and $a+b=s+e$ exactly, for finite inputs without overflow. It needs no ordering of the operands and no fused multiply-add. The code computes $s=a+b$, $b_v=s-a$, and $e=(a-(s-b_v))+(b-b_v)$.
 
-**Error-free multiplication.** `TwoProduct(a,b)` returns $(p,e)$ with $p=\operatorname{fl}(ab)$ and $e=\operatorname{fma}(a,b,-p)$, so that $ab=p+e$ exactly, barring underflow. The fused operation computes $ab-p$ with a single rounding, which is exact here.
+**Error-free multiplication.** `TwoProduct(a,b)` returns $(p,e)$ with $p=\mathop{\mathrm{fl}}(ab)$ and $e=\mathop{\mathrm{fma}}(a,b,-p)$, so that $ab=p+e$ exactly, barring underflow. The fused operation computes $ab-p$ with a single rounding, which is exact here.
 
 **Compensated dot product.** `CompensatedDot(a,b)` is the Dot2 algorithm of Ogita, Rump and Oishi. Each product is split with `TwoProduct` into $p$ and $p_e$, each partial sum with `TwoSum` into $s$ and $s_e$, and both error terms are accumulated in a compensation $c$. The result is $s+c$. In the standard analysis of Dot2, the error satisfies $|\mathrm{res}-a^{T}b|\le\varepsilon\,|a^{T}b|+\gamma_n^{2}\,|a|^{T}|b|$, with $\gamma_n\approx n\varepsilon$. This is the accuracy of a dot product computed in twice the working precision.
 
@@ -4678,7 +4678,7 @@ The similitude classes read the zero, geometric, and rank members of the space's
 | Scale-one test | $\lvert s-1\rvert\le\varepsilon_{\mathrm{zero}}$ | `IsRotation` | Rotation with unit scale |
 | Zero-scale test | $s=0$ exactly | `GetInverse`, `MapSimilitude`, `MapSubspace` | Non-invertible similitude |
 | Log round-trip | $\|\exp(L)-R\|_F\le\varepsilon_{\mathrm{geom}}\max(1,\|R\|_F)$ | `HasBivectorLogarithm` (non-definite metric) | Existence of a real logarithm |
-| Real-eigenvalue test | $\lvert\operatorname{Im}\lambda\rvert\le\varepsilon_{\mathrm{zero}}\max(1,\lvert\lambda\rvert)$ | eigen-structure methods | Classifies an eigenvalue as real |
+| Real-eigenvalue test | $\lvert\mathop{\mathrm{Im}}\lambda\rvert\le\varepsilon_{\mathrm{zero}}\max(1,\lvert\lambda\rvert)$ | eigen-structure methods | Classifies an eigenvalue as real |
 | Seed tolerance | $\max(n\varepsilon_{\mathrm{mach}},\varepsilon_{\mathrm{rank}})$ | `SplitIntoInvariantPlanes` | Dependent-basis and degenerate-plane detection |
 | Skip test | compensated dot product exactly zero | versor and bivector kernels | Reflection with no effect |
 | Stack buffer | $n\le512$ | all kernels | Allocation strategy |
@@ -4797,7 +4797,7 @@ The following identities hold for the mathematics above. Each can be checked on 
 | `ReflectInHyperplane` preserves the scale | equality | Conjugation by an isometry |
 | $\det(\text{GetSimilarityMatrix})=s^{n}(-1)^{k}$ | equality | Determinant (Section 11.2) |
 | `MapBivector` preserves $\langle C,C\rangle$ up to $s^{4}$ | equality | Isometry of the bivector action |
-| $\operatorname{GetLogarithmMatrix}$ followed by exponentiation returns $R$ | within $\varepsilon_{\mathrm{geom}}$ | Definition of the logarithm |
+| $\mathop{\mathrm{GetLogarithmMatrix}}$ followed by exponentiation returns $R$ | within $\varepsilon_{\mathrm{geom}}$ | Definition of the logarithm |
 | Principal angle of $S$ with $k$ odd | NaN | Odd reflection count (Section 11.4) |
 | Eigenvalues of $R$ on the unit circle in a definite metric | $\lvert\lambda\rvert=1$ | Isometry |
 
@@ -5052,12 +5052,12 @@ The observations below are gathered in Section 8 as items 8.28 to 8.34. The poin
 | $M^{+}$ | Moore–Penrose pseudo-inverse of $M$ |
 | $\langle u,v\rangle_M=u^{T}Mv$ | Inner product of the space |
 | Null vector | $v\neq0$ with $\langle v,v\rangle_M=0$ |
-| Radical $\operatorname{Rad}(V)$ | $\ker M$; vectors orthogonal to everything |
+| Radical $\mathop{\mathrm{Rad}}(V)$ | $\ker M$; vectors orthogonal to everything |
 | Signature $(p,q,r)$ | Counts of positive, negative, and zero eigenvalues (Sylvester's law of inertia) |
 | $\eta$ | Diagonal of a canonical metric, entries in $\{-1,0,+1\}$ |
 | $s$ | Squared scales in a Sylvester space, $s_i>0$ |
 | $Q$ | Orthogonal frame of a Sylvester space |
-| $T$ | Linking map $\operatorname{diag}(\sqrt{s})\,Q^{T}$ to the canonical base |
+| $T$ | Linking map $\mathop{\mathrm{diag}}(\sqrt{s})\,Q^{T}$ to the canonical base |
 | $O(M)$ | Isometry group, $A^{T}MA=M$ |
 | $\mathfrak{o}(M)$ | Metric-skew generators, $ML$ skew |
 | Anti-isometry | $A^{T}MA=-M$ |
