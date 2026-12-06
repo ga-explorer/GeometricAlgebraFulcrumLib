@@ -69,9 +69,9 @@ Counts of "public declarations" are lines beginning with `public`, so one overlo
 A **quadratic space** of dimension $n$ is a real vector space $V=\mathbb{R}^n$ with a symmetric, possibly singular matrix $M\in\mathbb{R}^{n\times n}$, the **metric matrix**. The bilinear form and the quadratic form are
 
 $$
-\langle u,v\rangle_M = u^{T} M\, v,
+\langle u,v\rangle_M = u^{T} M\ v,
 \qquad
-\langle v,v\rangle_M = v^{T} M\, v .
+\langle v,v\rangle_M = v^{T} M\ v .
 $$
 
 A vector $v$ is **null** (isotropic) when $\langle v,v\rangle_M=0$ and $v\neq 0$. The **radical** is $\mathop{\mathrm{Rad}}(V)=\ker M$. The form is non-degenerate exactly when $\mathop{\mathrm{Rad}}(V)=\{0\}$. In the code, `IsDegenerate`, `MetricRank`, and `MetricMatrixDeterminant` expose these quantities.
