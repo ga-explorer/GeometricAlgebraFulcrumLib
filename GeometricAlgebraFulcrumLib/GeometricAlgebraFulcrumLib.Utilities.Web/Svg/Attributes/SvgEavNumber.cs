@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
@@ -17,13 +17,12 @@ public sealed class SvgEavNumber<TParentElement>
         }
     }
 
-    private bool _isPercent;
     public bool IsPercent
     {
-        get => _isPercent;
+        get;
         set
         {
-            _isPercent = value;
+            field = value;
             IsValueComputed = true;
         }
     }

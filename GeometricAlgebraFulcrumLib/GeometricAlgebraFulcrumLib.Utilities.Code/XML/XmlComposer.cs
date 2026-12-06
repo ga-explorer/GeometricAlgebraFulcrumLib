@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Structures;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
@@ -89,7 +89,7 @@ public sealed class XGaFloat64VectorListOrthonormalizer
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private double Norm(XGaFloat64Vector a)
     {
-        return Euclidean ? a.ENorm() : a.Norm();
+        return Euclidean ? a.EMagnitude() : a.Magnitude();
     }
 
     

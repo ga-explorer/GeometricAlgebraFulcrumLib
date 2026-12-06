@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using PeterO.Numbers;
 
@@ -17,19 +17,18 @@ public sealed class ScalarProcessorOfEDecimal
 
     public EContext NumericalContext { get; set; }
         = EContext.Binary128;
-    
-    private double _zeroEpsilon = 1e-12;
+
     public double DefaultTolerance
     {
-        get => _zeroEpsilon;
+        get;
         set
         {
             if (value.IsNaN() || value.Abs() > 1)
                 throw new ArgumentException(nameof(value));
 
-            _zeroEpsilon = value.Abs();
+            field = value.Abs();
         }
-    }
+    } = 1e-12;
 
     public bool IsNumeric
         => true;

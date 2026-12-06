@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
+namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 
 public interface IXGaFloat64ProcessorContainer
 {

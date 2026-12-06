@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures;
+namespace GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures;
 
 public interface ISymbolicObject
 {

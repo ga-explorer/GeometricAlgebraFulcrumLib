@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz;
 
 public sealed class GvImageOutputFormat : GvOutputFormat
 {

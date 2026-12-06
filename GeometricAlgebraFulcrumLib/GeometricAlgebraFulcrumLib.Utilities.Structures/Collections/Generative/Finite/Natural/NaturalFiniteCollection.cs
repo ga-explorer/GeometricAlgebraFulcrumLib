@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Natural;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Natural;
 
 /// <summary>
 /// This class represents any collection that contains a number of elements

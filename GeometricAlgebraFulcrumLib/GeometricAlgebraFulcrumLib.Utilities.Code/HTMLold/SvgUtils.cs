@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Content;
 using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;

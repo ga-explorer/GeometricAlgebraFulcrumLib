@@ -1,19 +1,14 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
 
-public sealed class ParametricPointsPath2D 
-    : PSeqMapped1D<double, LinFloat64Vector2D>, IPointsPath2D
+public sealed class ParametricPointsPath2D(
+    IPeriodicSequence1D<double> parameterSequence,
+    Func<double, LinFloat64Vector2D> mapping)
+    : PSeqMapped1D<double, LinFloat64Vector2D>(parameterSequence), IPointsPath2D
 {
-    public Func<double, LinFloat64Vector2D> Mapping { get; }
-
-        
-    public ParametricPointsPath2D(IPeriodicSequence1D<double> parameterSequence, Func<double, LinFloat64Vector2D> mapping)
-        : base(parameterSequence)
-    {
-        Mapping = mapping;
-    }
+    public Func<double, LinFloat64Vector2D> Mapping { get; } = mapping;
 
 
     protected override LinFloat64Vector2D MappingFunction(double input)

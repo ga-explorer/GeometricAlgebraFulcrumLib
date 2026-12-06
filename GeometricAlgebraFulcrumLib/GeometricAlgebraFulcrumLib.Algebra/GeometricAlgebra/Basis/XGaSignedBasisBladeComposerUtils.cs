@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
+namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 
 public static class XGaSignedBasisBladeComposerUtils
 {

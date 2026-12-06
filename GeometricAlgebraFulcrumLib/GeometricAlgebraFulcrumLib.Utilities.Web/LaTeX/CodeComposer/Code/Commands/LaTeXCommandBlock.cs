@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Code.Commands;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Code.Commands;
 
 /// <summary>
 /// This abstract class represents a single LaTeX command block possible having inner commands,

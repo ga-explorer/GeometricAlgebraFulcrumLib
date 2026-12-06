@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Literals;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Literals;
 
 public static class HtmlLiterals
 {

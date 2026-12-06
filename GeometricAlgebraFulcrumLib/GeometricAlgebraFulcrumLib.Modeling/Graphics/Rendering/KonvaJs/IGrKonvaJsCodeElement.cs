@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs;
 
 public interface IGrKonvaJsCodeElement
 {

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections;
@@ -7,12 +7,14 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic2D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Textures;
 
-public sealed class GraphicsTextureCoordinatesGrid
+public sealed class GraphicsTextureCoordinatesGrid(
+    IReadOnlyList<double> textureURange,
+    IReadOnlyList<double> textureVRange)
     : IPeriodicSequence2D<ILinFloat64Vector2D>
 {
-    public IReadOnlyList<double> TextureURange { get; }
+    public IReadOnlyList<double> TextureURange { get; } = textureURange ?? throw new ArgumentNullException(nameof(textureURange));
 
-    public IReadOnlyList<double> TextureVRange { get; }
+    public IReadOnlyList<double> TextureVRange { get; } = textureVRange ?? throw new ArgumentNullException(nameof(textureVRange));
 
     public int Count1 
         => TextureURange.Count;
@@ -43,13 +45,6 @@ public sealed class GraphicsTextureCoordinatesGrid
 
     public bool IsOperator 
         => false;
-
-
-    public GraphicsTextureCoordinatesGrid(IReadOnlyList<double> textureURange, IReadOnlyList<double> textureVRange)
-    {
-        TextureURange = textureURange ?? throw new ArgumentNullException(nameof(textureURange));
-        TextureVRange = textureVRange ?? throw new ArgumentNullException(nameof(textureVRange));
-    }
 
 
     public PSeqSlice1D<ILinFloat64Vector2D> GetSliceAt(int dimension, int index)

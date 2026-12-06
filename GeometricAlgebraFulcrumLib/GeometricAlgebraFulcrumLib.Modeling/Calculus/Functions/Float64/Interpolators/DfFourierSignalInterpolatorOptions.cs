@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Interpolators;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Interpolators;
 
 public sealed class DfFourierSignalInterpolatorOptions :
     DfSignalInterpolatorOptions

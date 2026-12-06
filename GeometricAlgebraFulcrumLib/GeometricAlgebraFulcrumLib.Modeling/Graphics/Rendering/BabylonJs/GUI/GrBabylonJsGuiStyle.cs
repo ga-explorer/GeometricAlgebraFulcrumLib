@@ -1,12 +1,12 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
 
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.GUI.Style
 /// </summary>
-public class GrBabylonJsGuiStyle :
-    GrBabylonJsObject
+public class GrBabylonJsGuiStyle(string constName) :
+    GrBabylonJsObject(constName)
 {
     protected override string ConstructorName 
         => "new BABYLON.GUI.Style";
@@ -21,12 +21,6 @@ public class GrBabylonJsGuiStyle :
 
     public override GrBabylonJsObjectProperties ObjectProperties 
         => Properties;
-
-
-    public GrBabylonJsGuiStyle(string constName) 
-        : base(constName)
-    {
-    }
 
 
     protected override IEnumerable<string> GetConstructorArguments()

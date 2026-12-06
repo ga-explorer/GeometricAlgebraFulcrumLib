@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Dependency;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Dependency;
 
 /// <summary>
 /// This data structure can be used to store many-to-many relations between a set of items

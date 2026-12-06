@@ -1,4 +1,4 @@
-﻿using ILGPU;
+using ILGPU;
 using ILGPU.Runtime;
 
 namespace GeometricAlgebraFulcrumLib.Optimization.GradientDescent;

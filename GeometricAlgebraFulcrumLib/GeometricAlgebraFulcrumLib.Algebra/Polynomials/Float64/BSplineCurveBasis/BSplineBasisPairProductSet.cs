@@ -1,4 +1,4 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
 //using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.CurveBasis;
 //using MathNet.Numerics.LinearAlgebra;

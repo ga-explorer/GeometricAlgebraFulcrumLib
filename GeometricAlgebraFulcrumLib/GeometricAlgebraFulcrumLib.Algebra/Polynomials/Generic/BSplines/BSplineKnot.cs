@@ -1,9 +1,9 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Generic.BSplines;
 
-public sealed record BSplineKnot<T>
+public readonly record struct BSplineKnot<T>
 {
     public int Index1 { get; }
 

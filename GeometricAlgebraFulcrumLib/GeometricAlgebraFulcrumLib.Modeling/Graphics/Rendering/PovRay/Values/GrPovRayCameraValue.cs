@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Cameras;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Cameras;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 

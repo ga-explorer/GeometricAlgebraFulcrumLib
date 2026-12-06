@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.GMacDSL;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.GMacDSL;
 
 public static class CclGMacDslUtils
 {

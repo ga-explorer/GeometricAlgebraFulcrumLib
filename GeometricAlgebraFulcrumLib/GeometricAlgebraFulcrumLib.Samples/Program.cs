@@ -1,5 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra.Numerical;
-using GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.MatrixFunctions;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Geometry;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Samples;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations.Bivectors;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations.Similitudes;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations.Spaces;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations.Subspaces;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float256;
 using GeometricAlgebraFulcrumLib.Samples.Research;
 
 namespace GeometricAlgebraFulcrumLib.Samples
@@ -22,7 +30,7 @@ namespace GeometricAlgebraFulcrumLib.Samples
             //LinFloat64BivectorAlignment.Example();
             //LinFloat64BivectorUtils.Example();
 
-            BivectorSchurDecompositionSamples.TridiagonalBivectorEigenDecompositionExample4();
+            //BivectorSchurDecompositionSamples.TridiagonalBivectorEigenDecompositionExample4();
             //HouseholderReflectionUtils.FactorizationExample4();
             //RealSchurReductionUtils.SkewSymmetricTriDiagonalExample2();
             //HouseholderReflectionUtils.ReductionExample4();
@@ -35,6 +43,13 @@ namespace GeometricAlgebraFulcrumLib.Samples
             //Samples.Algebra.LinearAlgebra.BasisVectorSamples.ValidateVectorPairsNormals();
             //Samples.Algebra.LinearAlgebra.RotationSamples.ValidateVectorToVectorRotationAxisAngle();
             //Samples.Algebra.LinearAlgebra.RotationSamples.ValidateVectorToVectorRotationQuaternion();
+
+            //Samples.Algebra.Polynomials.BernsteinPolynomialSamples.PeriodicExample2();
+
+            //Samples.Algebra.Scalars.DecimalScalarsSamples.Example1();
+            //Algebra.GeometricAlgebra.Numerical.OrthogonalProcrustesProblemSamples.RotationComposerExample();
+
+            MinkowskiQuadraticSpaceSamples.BasicOperationsExample();
         }
         
         public static void RunModelingSamples()
@@ -184,7 +199,7 @@ namespace GeometricAlgebraFulcrumLib.Samples
             //Samples.Modeling.Temporal.Sample1.Example2();
             //Samples.Modeling.Graphics.PovRay.PolarGridGenerator.GenerateImage();
             
-            UavTrajectoryOptimization.Example1();
+            //UavTrajectoryOptimization.IllustratedExample();
             //PolygonRenderingSamples.Example3();
 
             //PhCurve2DSamples.ConstrainedPositionsExample();
@@ -194,11 +209,99 @@ namespace GeometricAlgebraFulcrumLib.Samples
             //PhCurve2DSamples.GetAreaExample1();
             //PhCurve2DSamples.LineJoinExample1();
 
+            Samples.Modeling.Geometry.CGa.CGaVoronoiSamples.Example2D();
+
+        }
+
+        public static void RunGraphicsSamples()
+        {
+            Modeling.Graphics.Blender.Samples.Example1();
+        }
+
+        public static void RunMatlabSamples()
+        {
+            Algebra.Matlab.GeometricAlgebra.Samples1.Example3();
         }
 
         static void Main(string[] args)
         {
-            RunModelingSamples();
+            //for (var i = 0; i < 10; i++)
+            //    UavTrajectoryOptimization.IllustratedExample();
+
+            //RunAlgebraSamples();
+
+            //EdlMultiPointGeneticOptimizer.Example1();
+            //DiagonalCGaValidations.ValidateAll();
+            //DiagonalCGaDecoderValidations.ValidateAll();
+            //new RealSchurMatrixFunctionsValidator().RunAllValidations();
+            // new SparseSkewSymmetricMatrixSchurReductionValidations2().ValidateAll();
+
+            //WittMetricQuadraticValidations.ValidateAll();
+            //MatrixExpRobustnessEvaluator.RunEvaluations();
+            //RotorPipelineTracer.Trace();
+            //WittSpaceRobustnessEvaluator.TestEvaluation();
+            //WittMetricConverterValidations.ValidateAll();
+
+            // MultiDoubleSelfTest.Run(Console.WriteLine);
+                
+            const int trials = 100;
+            var dimensionList = new[] {2, 3, 4, 5, 6, 7};
+            
+            // CGaImplementationComparisonEvaluator.RunFullComparisons(dimensionList, trials);
+            // WittSpaceCGaAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            
+            // GrassmannSpaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // GrassmannSubspaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // GrassmannBivectorAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // GrassmannSimilitudeAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            
+            // EuclideanSpaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // EuclideanSubspaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // EuclideanBivectorAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // EuclideanSimilitudeAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            
+            // CanonicalSpaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // CanonicalSubspaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // CanonicalBivectorAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // CanonicalSimilitudeAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            
+            // WittSpaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // WittSubspaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // WittBivectorAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // WittSimilitudeAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+
+            // SylvesterSpaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // SylvesterSubspaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // SylvesterBivectorAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // SylvesterSimilitudeAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+
+            // QuadraticSpacesEuclideanAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // QuadraticSubspacesEuclideanAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // QuadraticBivectorsEuclideanAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // QuadraticSimilitudesEuclideanAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+                
+            // QuadraticSpacesWittAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // QuadraticSubspacesWittAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // QuadraticBivectorsWittAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // QuadraticSimilitudesWittAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            
+            // SpacesAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // SubspacesAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            BivectorsAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            SimilitudesAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            
+            // PseudoEuclideanAccuracyEvaluator.RunFullBenchmarks(
+            //     [(10, 0), (0, 10), (7, 3), (3, 7), (5, 5)],
+            //     trials
+            // );
+
+            //QuadraticSpaceValidations.ValidateAll();
+
+            //GeometricAlgebraFulcrumLib.Utilities.Structures.Gpu.Samples2.RunSamples();
+            //GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ILGPU.Samples.SceneSamples.RenderAllPrimitivesScene();
+            //GeometricAlgebraFulcrumLib.Samples.Modeling.Graphics.HelixToolkit.Samples1.Example1();
+            //RenderEngineSamples.Example2();
+            //Samples3.Example1();
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
+using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
 

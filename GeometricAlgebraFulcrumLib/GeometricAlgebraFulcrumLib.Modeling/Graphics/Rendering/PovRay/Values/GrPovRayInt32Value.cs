@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 
 public sealed class GrPovRayInt32Value :
     GrPovRayValue<int>

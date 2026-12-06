@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
 
 /// <summary>
 /// This class can be used to operate on a region template to change any of its contents

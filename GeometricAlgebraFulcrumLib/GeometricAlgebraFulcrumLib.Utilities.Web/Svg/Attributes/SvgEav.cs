@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
@@ -9,13 +9,12 @@ public sealed class SvgEav<TValueType, TParentElement> :
     where TValueType : ISvgValue
 {
     //TODO: Implement default value computation based on parent element type
-    private TValueType _value;
     public TValueType Value
     {
-        get => _value;
+        get;
         set
         {
-            _value = value;
+            field = value;
             IsValueComputed = true;
         }
     }

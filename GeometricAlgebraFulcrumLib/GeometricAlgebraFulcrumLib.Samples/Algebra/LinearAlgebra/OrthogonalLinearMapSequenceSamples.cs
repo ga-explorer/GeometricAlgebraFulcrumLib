@@ -1,9 +1,10 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Scaling;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.SubSpaces.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 using MathNet.Numerics.LinearAlgebra;
@@ -67,7 +68,7 @@ public static class OrthogonalLinearMapSequenceSamples
 
         var scalingVectorList =
             random
-                .GetOrthonormalVectors(n, n / 2)
+                .GetMathNetOrthonormalVectors(n, n / 2)
                 .Select(v => v.ToArray().CreateLinVector())
                 .ToArray();
 
@@ -157,7 +158,7 @@ public static class OrthogonalLinearMapSequenceSamples
         //    VectorDirectionalScalingSequence.Create(n);
 
         var matrix =
-            NumericalLinearAlgebraUtils.ClarkeRotationMatrix(n);
+            MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(n);
         //random.GetOrthogonalMatrix(n);
         //random.GetFloat64Array2D(n, n).ToMatrix();
         //random.GetCirculantColumnArray(n).ToMatrix();
@@ -178,8 +179,8 @@ public static class OrthogonalLinearMapSequenceSamples
             );
 
             Console.WriteLine($"Subspace {j + 1}:");
-            Console.WriteLine($"Eigen Vector Real Part: {eigenVector.Real().ToLinFloat64Vector()}");
-            Console.WriteLine($"Eigen Vector Imag Part: {eigenVector.Imaginary().ToLinFloat64Vector()}");
+            Console.WriteLine($"Eigen Vector Real Part: {eigenVector.Real().ToVectorNd()}");
+            Console.WriteLine($"Eigen Vector Imag Part: {eigenVector.Imaginary().ToVectorNd()}");
             Console.WriteLine(subspace);
         }
 
@@ -467,8 +468,8 @@ public static class OrthogonalLinearMapSequenceSamples
             );
 
             Console.WriteLine($"Subspace {j + 1}:");
-            Console.WriteLine($"Eigen Vector Real Part: {eigenVector.Real().ToLinFloat64Vector()}");
-            Console.WriteLine($"Eigen Vector Imag Part: {eigenVector.Imaginary().ToLinFloat64Vector()}");
+            Console.WriteLine($"Eigen Vector Real Part: {eigenVector.Real().ToVectorNd()}");
+            Console.WriteLine($"Eigen Vector Imag Part: {eigenVector.Imaginary().ToVectorNd()}");
             Console.WriteLine(subspace);
         }
 

@@ -1,4 +1,4 @@
-﻿//namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Mutation;
+//namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Mutation;
 
 //public sealed class McGOptProbabilisticMutation :
 //    McGOptMutation

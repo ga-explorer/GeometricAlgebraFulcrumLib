@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.ComplexAlgebra;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
@@ -45,8 +45,7 @@ public static class LinVector2DUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinVector2D<T> ToVector2D<T>(this IPair<Scalar<T>> vector)
     {
-        return vector as LinVector2D<T>
-            ?? LinVector2D<T>.Create(vector.Item1, vector.Item2);
+        return LinVector2D<T>.Create(vector.Item1, vector.Item2);
     }
     
 

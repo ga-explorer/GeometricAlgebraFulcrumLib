@@ -1,4 +1,4 @@
-﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64.Parametric;
 

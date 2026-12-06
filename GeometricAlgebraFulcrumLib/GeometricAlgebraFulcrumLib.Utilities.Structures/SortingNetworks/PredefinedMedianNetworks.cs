@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SortingNetworks;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SortingNetworks;
 
 /// <summary>
 /// https://bertdobbelaere.github.io/median_networks.html

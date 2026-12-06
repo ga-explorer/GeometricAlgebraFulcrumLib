@@ -1,16 +1,11 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.GeometricAlgebra.CGA5D;
 
-public sealed class Cga5D3VectorGeometry 
-    : Cga5DkVectorGeometry
+public sealed class Cga5D3VectorGeometry(double[] bladeScalars, MultivectorNullSpaceKind nullSpaceKind)
+    : Cga5DkVectorGeometry(bladeScalars, nullSpaceKind)
 {
     public override int Grade => 3;
-
-
-    public Cga5D3VectorGeometry(double[] bladeScalars, MultivectorNullSpaceKind nullSpaceKind) : base(bladeScalars, nullSpaceKind)
-    {
-    }
 
 
     protected override double ComputeSdfOpns(ILinFloat64Vector3D point)

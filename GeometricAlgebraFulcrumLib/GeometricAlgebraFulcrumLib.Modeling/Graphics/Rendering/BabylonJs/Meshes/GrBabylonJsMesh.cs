@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text;

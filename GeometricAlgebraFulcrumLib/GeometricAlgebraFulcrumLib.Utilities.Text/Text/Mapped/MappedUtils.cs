@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.TextExpressions;
+using GeometricAlgebraFulcrumLib.Utilities.Text.TextExpressions;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Mapped;
 

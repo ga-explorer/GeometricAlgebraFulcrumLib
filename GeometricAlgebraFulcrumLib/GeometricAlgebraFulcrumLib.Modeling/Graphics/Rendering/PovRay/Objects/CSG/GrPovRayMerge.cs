@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Objects.CSG;
@@ -11,7 +11,7 @@ public sealed class GrPovRayMerge :
         => GrPovRayCsgOperation.Merge;
 
     public GrPovRaySolidObjectList Objects { get; }
-        = new GrPovRaySolidObjectList();
+        = [];
 
     public int Count 
         => Objects.Count;

@@ -1,6 +1,7 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using MathNet.Numerics.LinearAlgebra;
 
@@ -38,7 +39,7 @@ public sealed class LinFloat64MatrixLinearMap :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Vector MapBasisVector(int basisIndex)
     {
-        return _mapArray.Column(basisIndex).ToLinFloat64Vector();
+        return _mapArray.Column(basisIndex).ToVectorNd();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -82,13 +83,13 @@ public sealed class LinFloat64MatrixLinearMap :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsReflection()
     {
-        return _mapArray.IsOrthogonal(0);
+        return _mapArray.IsSquareOrthogonal(0);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsNearReflection(double tolerance = Float64Utils.DefaultTolerance)
     {
-        return _mapArray.IsOrthogonal(tolerance);
+        return _mapArray.IsSquareOrthogonal(tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

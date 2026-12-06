@@ -1,21 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Patterns;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Patterns;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Pigments;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Objects.FPP;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Grids;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Composers;
 
-public class GrPovRayGridElementsComposer :
-    GrPovRayElementsComposer
+public class GrPovRayGridElementsComposer(GrPovRayScene sceneObject, GrVisualSquareGrid3D visualSquareGrid)
+    :
+        GrPovRayElementsComposer(sceneObject)
 {
-    public GrVisualSquareGrid3D VisualSquareGrid { get; }
-
-
-    public GrPovRayGridElementsComposer(GrPovRayScene sceneObject, GrVisualSquareGrid3D visualSquareGrid) 
-        : base(sceneObject)
-    {
-        VisualSquareGrid = visualSquareGrid;
-    }
+    public GrVisualSquareGrid3D VisualSquareGrid { get; } = visualSquareGrid;
 
 
     public GrPovRayColorMapPigment RasterLinesPigment(double lineWidth, double lineIntensity)

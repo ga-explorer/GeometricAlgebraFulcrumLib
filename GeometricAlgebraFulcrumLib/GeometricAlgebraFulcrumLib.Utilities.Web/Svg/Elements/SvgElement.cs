@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Content;

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -18,7 +18,7 @@ namespace GeometricAlgebraFulcrumLib.Applications.Robotics
     /// </summary>
     public static class SnelliusPothenotProblemSamples
     {
-        public static Tuple<Triplet<LinFloat64Vector3D>, Triplet<LinFloat64Angle>> GetAngles(LinFloat64Vector3D pointA, LinFloat64Vector3D pointB, LinFloat64Vector3D pointC, LinFloat64Vector3D pointP)
+        public static Tuple<Triplet<LinFloat64Vector3D>, Triplet<ILinFloat64Angle>> GetAngles(LinFloat64Vector3D pointA, LinFloat64Vector3D pointB, LinFloat64Vector3D pointC, LinFloat64Vector3D pointP)
         {
             var ua = LinFloat64Vector2D.Create(pointA.X - pointP.X, pointA.Y - pointP.Y);
             var ub = LinFloat64Vector2D.Create(pointB.X - pointP.X, pointB.Y - pointP.Y);
@@ -32,8 +32,8 @@ namespace GeometricAlgebraFulcrumLib.Applications.Robotics
                 $"Angles ----> A: {thetaUa}, B: {thetaUb}, C: {thetaUc}"
             );
 
-            var alpha = thetaUa.AngleSubtract(thetaUb.ScalarValue);
-            var beta = thetaUb.AngleSubtract(thetaUc.ScalarValue);
+            var alpha = thetaUa.RadiansSubtract(thetaUb.ScalarValue);
+            var beta = thetaUb.RadiansSubtract(thetaUc.ScalarValue);
 
             var a = pointA;
             var b = pointB;
@@ -43,8 +43,8 @@ namespace GeometricAlgebraFulcrumLib.Applications.Robotics
             // the points is necessary.
             if (beta.IsZeroOrFull())
             {
-                alpha = thetaUb.AngleSubtract(thetaUa.ScalarValue);
-                beta = thetaUa.AngleSubtract(thetaUc.ScalarValue);
+                alpha = thetaUb.RadiansSubtract(thetaUa.ScalarValue);
+                beta = thetaUa.RadiansSubtract(thetaUc.ScalarValue);
 
                 Console.WriteLine(
                     "The angle beta = 0 ---> The position of A and B will be interchanged."
@@ -55,8 +55,8 @@ namespace GeometricAlgebraFulcrumLib.Applications.Robotics
 
             if (alpha.IsZeroOrFull())
             {
-                alpha = thetaUa.AngleSubtract(thetaUc.ScalarValue);
-                beta = thetaUc.AngleSubtract(thetaUb.ScalarValue);
+                alpha = thetaUa.RadiansSubtract(thetaUc.ScalarValue);
+                beta = thetaUc.RadiansSubtract(thetaUb.ScalarValue);
 
                 Console.WriteLine(
                     "The angle alpha = 0 ---> The position of C and B will be interchanged."
@@ -68,14 +68,14 @@ namespace GeometricAlgebraFulcrumLib.Applications.Robotics
             // if we are working in 2 dimensions, gamma is not used.
             //var gamma = Float64PlanarAngle.Angle0;
 
-            var gamma = LinFloat64PolarAngle.CreateFromVector(
+            var gamma = LinFloat64PolarAngle.FromVector(
                 ua.L2Norm(),
                 pointA.Z - pointP.Z
-            ).RadiansToPolarAngle();
+            );
 
-            return new Tuple<Triplet<LinFloat64Vector3D>, Triplet<LinFloat64Angle>>(
+            return new Tuple<Triplet<LinFloat64Vector3D>, Triplet<ILinFloat64Angle>>(
                 new Triplet<LinFloat64Vector3D>(a, b, c),
-                new Triplet<LinFloat64Angle>(alpha, beta, gamma)
+                new Triplet<ILinFloat64Angle>(alpha, beta, gamma)
             );
         }
 

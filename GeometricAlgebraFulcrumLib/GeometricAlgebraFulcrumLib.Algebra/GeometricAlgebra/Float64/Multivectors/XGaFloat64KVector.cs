@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -319,7 +319,7 @@ public abstract partial class XGaFloat64KVector :
         // independent of the actual metric
 
         // Normalize the current blade
-        var oldBlade = DivideByENorm();
+        var oldBlade = DivideByEMagnitude();
 
         // Repeat until the current blade is a single vector
         var basisVectorIndex = 0;
@@ -331,14 +331,14 @@ public abstract partial class XGaFloat64KVector :
             // Get orthogonal complement of basis vector inside the current blade
             // This is the new smaller blade for the next iteration
             var newBlade =
-                basisVector.ELcp(oldBlade).DivideByENorm();
+                basisVector.ELcp(oldBlade).DivideByEMagnitude();
 
             if (newBlade.Grade == oldBlade.Grade)
                 continue;
 
             // Get the Un-Dual of the new blade inside the current blade
             // This is one vector of the required vectors
-            var vector = newBlade.ELcp(oldBlade.EVersorInverse()).GetVectorPart().DivideByENorm();
+            var vector = newBlade.ELcp(oldBlade.EVersorInverse()).GetVectorPart().DivideByEMagnitude();
 
             vectorList.Add(vector);
 
@@ -349,7 +349,7 @@ public abstract partial class XGaFloat64KVector :
         // Add the current blade, which is a single vector
         if (vectorList.Count < Grade)
             vectorList.Add(
-                oldBlade.GetVectorPart().DivideByENorm()
+                oldBlade.GetVectorPart().DivideByEMagnitude()
             );
 
         return vectorList;

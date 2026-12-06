@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
 
 public enum McOptAtomicExpressionsPropagationKind
 {

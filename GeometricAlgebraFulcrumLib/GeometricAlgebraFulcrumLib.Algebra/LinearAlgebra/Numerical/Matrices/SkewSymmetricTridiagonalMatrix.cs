@@ -3,6 +3,7 @@ using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Double;
 using System.Runtime.CompilerServices;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 
@@ -137,7 +138,7 @@ public sealed class SkewSymmetricTridiagonalMatrix :
     {
         random ??= new Random();
         var superDiagonal = 
-            random.GetRealDenseVector(size - 1, -1d, 1d);
+            random.GetMathNetRealVector(size - 1, random.GetFloat64(-1, 1));
         
         return new SkewSymmetricTridiagonalMatrix(superDiagonal);
     }
@@ -153,7 +154,7 @@ public sealed class SkewSymmetricTridiagonalMatrix :
     {
         random ??= new Random();
         var superDiagonal = 
-            random.GetRealSparseVector(size - 1, -1d, 1d);
+            random.GetMathNetRealVector(size - 1, random.GetFloat64(-1, 1));
         
         return new SkewSymmetricTridiagonalMatrix(superDiagonal);
     }
@@ -170,7 +171,7 @@ public sealed class SkewSymmetricTridiagonalMatrix :
     {
         random ??= new Random();
         var superDiagonal = 
-            random.GetRealSparseVector(size - 1, scalarCount, -1d, 1d);
+            random.GetMathNetRealVector(size - 1, random.GetFloat64(-1, 1));
         
         return new SkewSymmetricTridiagonalMatrix(superDiagonal);
     }

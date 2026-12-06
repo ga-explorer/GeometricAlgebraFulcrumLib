@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
@@ -60,7 +60,7 @@ public sealed class Float64TranslateAffineMap3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public SquareMatrix4 GetSquareMatrix4()
     {
-        return SquareMatrix4.CreateTranslationMatrix3D(_translationVector);
+        return SquareMatrix4.AffineTranslation3D(_translationVector);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

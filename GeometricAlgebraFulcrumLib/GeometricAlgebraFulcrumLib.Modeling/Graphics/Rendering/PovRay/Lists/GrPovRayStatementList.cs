@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Atmospheric;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Atmospheric;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Cameras;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Directives;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials;

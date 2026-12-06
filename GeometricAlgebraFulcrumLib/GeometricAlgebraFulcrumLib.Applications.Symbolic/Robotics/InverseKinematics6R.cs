@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -81,8 +81,8 @@ namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.Robotics
             var theta3Cos = cgaLine2.Sp(cgaLine3) / (l22 * l33);
 
             // second and third joint angles
-            var theta2 = LinFloat64PolarAngle.CreateFromCos(theta2Cos);
-            var theta3 = LinFloat64PolarAngle.CreateFromCos(theta3Cos);
+            var theta2 = LinFloat64PolarAngle.FromCos(theta2Cos);
+            var theta3 = LinFloat64PolarAngle.FromCos(theta3Cos);
 
             Console.WriteLine(theta1.RadiansValue); // should equal 0.4375 radians
             Console.WriteLine(theta2.RadiansValue); // should equal 0.8590 radians

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Structured;
 

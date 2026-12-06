@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 using System.Collections.Concurrent;
 
@@ -10,8 +10,10 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
     /// </summary>
     public class BSplineBasisSet : IBSplineBasisSet
     {
-        private readonly ConcurrentDictionary<(int span, double t, int derivativeOrder), double[][]> _basisDerivativesCache = new();
-        private readonly ConcurrentDictionary<(int span, double t), double[]> _basisFunctionsCache = new();
+        private readonly ConcurrentDictionary<(int span, double t, int derivativeOrder), double[][]> _basisDerivativesCache =
+            new ConcurrentDictionary<(int span, double t, int derivativeOrder), double[][]>();
+        private readonly ConcurrentDictionary<(int span, double t), double[]> _basisFunctionsCache =
+            new ConcurrentDictionary<(int span, double t), double[]>();
 
         public int Degree { get; }
         public BSplineKnotVector KnotVector { get; }

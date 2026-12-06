@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -16,179 +16,234 @@ public sealed partial record CGaFloat64Blade
     /// <summary>
     /// Apply a CGA translation to this CGA blade
     /// </summary>
-    /// <param name="egaTranslationVectorX"></param>
-    /// <param name="egaTranslationVectorY"></param>
+    /// <param name="translationVectorX"></param>
+    /// <param name="translationVectorY"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslateBy(double egaTranslationVectorX, double egaTranslationVectorY)
+    public CGaFloat64Blade TranslateBy(double translationVectorX, double translationVectorY)
     {
         return TranslateBy(
             GeometricSpace.EncodeVGa.Vector(
-                egaTranslationVectorX, 
-                egaTranslationVectorY
+                translationVectorX, 
+                translationVectorY
             )
-        );
-    }
-
-    /// <summary>
-    /// Apply a CGA translation to this CGA blade
-    /// </summary>
-    /// <param name="egaTranslationVector"></param>
-    /// <returns></returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslateBy(LinFloat64Vector2D egaTranslationVector)
-    {
-        return TranslateBy(
-            GeometricSpace.EncodeVGa.Vector(egaTranslationVector)
         );
     }
     
     /// <summary>
     /// Apply a CGA translation to this CGA blade
     /// </summary>
-    /// <param name="egaTranslationVectorX"></param>
-    /// <param name="egaTranslationVectorY"></param>
-    /// <param name="egaTranslationVectorZ"></param>
+    /// <param name="translationVectorX"></param>
+    /// <param name="translationVectorY"></param>
+    /// <param name="translationVectorZ"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslateBy(double egaTranslationVectorX, double egaTranslationVectorY, double egaTranslationVectorZ)
+    public CGaFloat64Blade TranslateBy(double translationVectorX, double translationVectorY, double translationVectorZ)
     {
         return TranslateBy(
             GeometricSpace.EncodeVGa.Vector(
-                egaTranslationVectorX, 
-                egaTranslationVectorY, 
-                egaTranslationVectorZ
+                translationVectorX, 
+                translationVectorY, 
+                translationVectorZ
             )
         );
     }
-
+    
     /// <summary>
     /// Apply a CGA translation to this CGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslateBy(LinFloat64Vector3D egaTranslationVector)
+    public CGaFloat64Blade TranslateBy(params double[] translationVector)
     {
         return TranslateBy(
-            GeometricSpace.EncodeVGa.Vector(egaTranslationVector)
+            GeometricSpace.EncodeVGa.Vector(translationVector)
         );
     }
 
     /// <summary>
     /// Apply a CGA translation to this CGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslateBy(LinFloat64Vector egaTranslationVector)
+    public CGaFloat64Blade TranslateBy(LinFloat64Vector2D translationVector)
     {
         return TranslateBy(
-            GeometricSpace.EncodeVGa.Vector(egaTranslationVector)
+            GeometricSpace.EncodeVGa.Vector(translationVector)
+        );
+    }
+    
+    /// <summary>
+    /// Apply a CGA translation to this CGA blade
+    /// </summary>
+    /// <param name="translationVector"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade TranslateBy(LinFloat64Vector3D translationVector)
+    {
+        return TranslateBy(
+            GeometricSpace.EncodeVGa.Vector(translationVector)
         );
     }
 
     /// <summary>
     /// Apply a CGA translation to this CGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslateBy(XGaFloat64Vector egaTranslationVector)
+    public CGaFloat64Blade TranslateBy(LinFloat64Vector translationVector)
     {
         return TranslateBy(
-            GeometricSpace.EncodeVGa.Vector(egaTranslationVector)
+            GeometricSpace.EncodeVGa.Vector(translationVector)
         );
     }
 
     /// <summary>
     /// Apply a CGA translation to this CGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslateBy(CGaFloat64Blade egaTranslationVector)
+    public CGaFloat64Blade TranslateBy(XGaFloat64Vector translationVector)
+    {
+        return TranslateBy(
+            GeometricSpace.EncodeVGa.Vector(translationVector)
+        );
+    }
+
+    /// <summary>
+    /// Apply a CGA translation to this CGA blade
+    /// </summary>
+    /// <param name="translationVector"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade TranslateBy(CGaFloat64Blade translationVector)
     {
         Debug.Assert(
-            egaTranslationVector.IsVGaVector()
+            translationVector.IsVGaVector()
         );
 
         var eit =
-            0.5d * GeometricSpace.Ei.InternalKVector.Op(egaTranslationVector.InternalKVector);
+            0.5d * GeometricSpace.Ei.InternalKVector.Op(translationVector.InternalKVector);
 
         var kVector =
             (1 + eit).Gp(InternalKVector).Gp(1 - eit).GetKVectorPart(Grade);
 
         return new CGaFloat64Blade(GeometricSpace, kVector);
     }
-
+    
     /// <summary>
     /// Apply a PGA translation to this PGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVectorX"></param>
+    /// <param name="translationVectorY"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslatePGaBy(LinFloat64Vector2D egaTranslationVector)
+    public CGaFloat64Blade TranslatePGaBy(double translationVectorX, double translationVectorY)
     {
         return TranslatePGaBy(
-            GeometricSpace.EncodeVGa.Vector(egaTranslationVector)
+            GeometricSpace.EncodeVGa.Vector(translationVectorX, translationVectorY)
         );
     }
 
     /// <summary>
     /// Apply a PGA translation to this PGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVectorX"></param>
+    /// <param name="translationVectorY"></param>
+    /// <param name="translationVectorZ"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslatePGaBy(LinFloat64Vector3D egaTranslationVector)
+    public CGaFloat64Blade TranslatePGaBy(double translationVectorX, double translationVectorY, double translationVectorZ)
     {
         return TranslatePGaBy(
-            GeometricSpace.EncodeVGa.Vector(egaTranslationVector)
+            GeometricSpace.EncodeVGa.Vector(translationVectorX, translationVectorY, translationVectorZ)
         );
     }
 
     /// <summary>
     /// Apply a PGA translation to this PGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslatePGaBy(LinFloat64Vector egaTranslationVector)
+    public CGaFloat64Blade TranslatePGaBy(params double[] translationVector)
     {
         return TranslatePGaBy(
-            GeometricSpace.EncodeVGa.Vector(egaTranslationVector)
+            GeometricSpace.EncodeVGa.Vector(translationVector)
         );
     }
 
     /// <summary>
     /// Apply a PGA translation to this PGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslatePGaBy(XGaFloat64Vector egaTranslationVector)
+    public CGaFloat64Blade TranslatePGaBy(LinFloat64Vector2D translationVector)
     {
         return TranslatePGaBy(
-            GeometricSpace.EncodeVGa.Vector(egaTranslationVector)
+            GeometricSpace.EncodeVGa.Vector(translationVector)
         );
     }
 
     /// <summary>
     /// Apply a PGA translation to this PGA blade
     /// </summary>
-    /// <param name="egaTranslationVector"></param>
+    /// <param name="translationVector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade TranslatePGaBy(CGaFloat64Blade egaTranslationVector)
+    public CGaFloat64Blade TranslatePGaBy(LinFloat64Vector3D translationVector)
+    {
+        return TranslatePGaBy(
+            GeometricSpace.EncodeVGa.Vector(translationVector)
+        );
+    }
+
+    /// <summary>
+    /// Apply a PGA translation to this PGA blade
+    /// </summary>
+    /// <param name="translationVector"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade TranslatePGaBy(LinFloat64Vector translationVector)
+    {
+        return TranslatePGaBy(
+            GeometricSpace.EncodeVGa.Vector(translationVector)
+        );
+    }
+
+    /// <summary>
+    /// Apply a PGA translation to this PGA blade
+    /// </summary>
+    /// <param name="translationVector"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade TranslatePGaBy(XGaFloat64Vector translationVector)
+    {
+        return TranslatePGaBy(
+            GeometricSpace.EncodeVGa.Vector(translationVector)
+        );
+    }
+
+    /// <summary>
+    /// Apply a PGA translation to this PGA blade
+    /// </summary>
+    /// <param name="translationVector"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade TranslatePGaBy(CGaFloat64Blade translationVector)
     {
         Debug.Assert(
             IsPGaBlade() &&
-            egaTranslationVector.IsVGaBlade()
+            translationVector.IsVGaBlade()
         );
 
         var eot =
-            0.5d * GeometricSpace.EoVector.Op(egaTranslationVector.InternalVector);
+            0.5d * GeometricSpace.EoVector.Op(translationVector.InternalVector);
 
         var kVector =
             (1 - eot).Gp(InternalKVector).Gp(1 + eot).GetKVectorPart(InternalKVector.Grade);
@@ -221,17 +276,35 @@ public sealed partial record CGaFloat64Blade
     }
 
 
-    public CGaFloat64Blade RotateUsing(LinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Rotate2DUsing(double angleRadians, double axisPointX, double axisPointY)
+    {
+        return Rotate2DUsing(
+            angleRadians.RadiansToDirectedAngle(),
+            LinFloat64Vector2D.Create(axisPointX, axisPointY)
+        );
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Rotate2DUsing(double angleRadians, double[] axisPoint)
+    {
+        return Rotate2DUsing(
+            angleRadians.RadiansToDirectedAngle(),
+            LinFloat64Vector2D.Create(axisPoint)
+        );
+    }
+
+    public CGaFloat64Blade Rotate2DUsing(ILinFloat64Angle angle, LinFloat64Vector2D axisPoint)
     {
         var bivector =
             GeometricSpace.EncodeIpnsFlat.Point(
-                egaAxisPoint
+                axisPoint
             ).InternalBivector;
 
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
         var s0 = halfAngleCos;
-        var s2 = halfAngleSin / bivector.Norm();
+        var s2 = halfAngleSin / bivector.Magnitude();
 
         var mv = s0 + s2 * bivector;
         var mvInv = s0 - s2 * bivector;
@@ -242,18 +315,27 @@ public sealed partial record CGaFloat64Blade
             .KVectorPartToConformalBlade(Grade, GeometricSpace);
     }
 
-    public CGaFloat64Blade RotateUsing(LinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
+    public CGaFloat64Blade Rotate3DUsing(double angleRadians, double[] axisPoint, double[] axisVector)
+    {
+        return Rotate3DUsing(
+            angleRadians.RadiansToDirectedAngle(), 
+            LinFloat64Vector3D.Create(axisPoint), 
+            LinFloat64Vector3D.Create(axisVector)
+        );
+    }
+
+    public CGaFloat64Blade Rotate3DUsing(ILinFloat64Angle angle, LinFloat64Vector3D axisPoint, LinFloat64Vector3D axisVector)
     {
         var bivector =
-            GeometricSpace.EncodeIpnsFlat.Line3D(
-                egaAxisPoint,
-                egaAxisVector
+            GeometricSpace.EncodeIpnsFlat.Line(
+                axisPoint,
+                axisVector
             ).InternalBivector;
 
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
         var s0 = halfAngleCos;
-        var s2 = halfAngleSin / bivector.Norm();
+        var s2 = halfAngleSin / bivector.Magnitude();
 
         var mv = s0 + s2 * bivector;
         var mvInv = s0 - s2 * bivector;

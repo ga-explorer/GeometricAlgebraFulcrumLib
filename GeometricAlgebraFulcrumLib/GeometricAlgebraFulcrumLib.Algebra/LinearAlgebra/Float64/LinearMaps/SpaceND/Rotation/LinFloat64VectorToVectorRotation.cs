@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
@@ -73,9 +73,9 @@ public sealed class LinFloat64VectorToVectorRotation :
         var rotationAngle =
             useShortArc
                 ? rotatedVector.GetAngleWithUnit(basisVector1).ToPolarAngle()
-                : LinFloat64PolarAngle.Angle360.AngleSubtract(rotatedVector.GetAngleWithUnit(basisVector1).RadiansValue).ToPolarAngle();
+                : LinFloat64PolarAngle.Angle360.RadiansSubtract(rotatedVector.GetAngleWithUnit(basisVector1).RadiansValue).ToPolarAngle();
 
-        if (rotationAngle.IsNearStraight() || rotationAngle.IsNearZeroOrFull())
+        if (rotationAngle.IsStraight() || rotationAngle.IsZeroOrFull())
             return new LinFloat64VectorToVectorRotation(
                 basisVector1,
                 basisVector1.GetUnitNormal(),
@@ -113,7 +113,7 @@ public sealed class LinFloat64VectorToVectorRotation :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64VectorToVectorRotation CreateFromComplexEigenPair(double realValue, double imagValue, double[] realVector, double[] imagVector)
     {
-        var rotationAngle = LinFloat64PolarAngle.CreateFromVector(realValue, imagValue);
+        var rotationAngle = LinFloat64PolarAngle.FromVector(realValue, imagValue);
 
         //TODO: Why is this the correct one, but not the reverse??!!
         var basisVector1 = imagVector.CreateUnitLinVector();
@@ -241,7 +241,7 @@ public sealed class LinFloat64VectorToVectorRotation :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override LinFloat64Vector MapBasisVector1(LinFloat64Angle rotationAngle)
+    public override LinFloat64Vector MapBasisVector1(ILinFloat64Angle rotationAngle)
     {
         return LinFloat64VectorComposer
             .Create()
@@ -251,7 +251,7 @@ public sealed class LinFloat64VectorToVectorRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override LinFloat64Vector MapBasisVector2(LinFloat64Angle rotationAngle)
+    public override LinFloat64Vector MapBasisVector2(ILinFloat64Angle rotationAngle)
     {
         return LinFloat64VectorComposer
             .Create()

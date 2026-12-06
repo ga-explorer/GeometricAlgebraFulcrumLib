@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.CurveBasis;
+namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.CurveBasis;
 
 public interface IPolynomialBasisSet
 {

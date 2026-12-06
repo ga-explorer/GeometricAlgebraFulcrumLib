@@ -1,7 +1,8 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space4D;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
@@ -199,10 +200,11 @@ public static class LinAngleComposerUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinDirectedAngle<T> CreateAngleFromUnitVectors<T>(this IScalarProcessor<T> scalarProcessor, ILinFloat64Vector2D v1, ILinFloat64Vector2D v2)
     {
-        var angleInRadians = v1.VectorDot(v2).Clamp(-1, 1).ArcCos();
+        var angleInRadians = 
+            v1.VectorDot(v2).Clamp(-1, 1).ArcCos();
 
         return scalarProcessor.CreateAngle(
-            scalarProcessor.ScalarFromNumber(angleInRadians.ScalarValue)
+            scalarProcessor.ScalarFromNumber(angleInRadians)
         );
     }
 

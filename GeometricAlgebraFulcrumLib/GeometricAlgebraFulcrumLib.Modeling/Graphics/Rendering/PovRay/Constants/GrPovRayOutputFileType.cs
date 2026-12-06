@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Constants;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Constants;
 
 /// <summary>
 /// https://wiki.povray.org/content/Reference:File_Output_Options

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
@@ -131,7 +131,7 @@ public sealed class GrVisualGridImageComposer :
 
         for (var i = 0; i < width; i++)
             for (var j = 0; j < height; j++)
-                bitmap[i, j] = BaseSquareColor;
+                bitmap[i, j] = BaseSquareColor.ToPixel<Rgba32>();
     }
 
     private void AddBaseLines(Image<Rgba32> bitmap)
@@ -145,14 +145,14 @@ public sealed class GrVisualGridImageComposer :
         {
             for (var i = 0; i < BaseLineWidth; i++)
                 for (var j = 0; j < height; j++)
-                    bitmap[i + i1, j] = BaseLineColor;
+                    bitmap[i + i1, j] = BaseLineColor.ToPixel<Rgba32>();
         }
 
         for (var j1 = 0; j1 < width; j1 += TotalSquareSize)
         {
             for (var i = 0; i < width; i++)
                 for (var j = 0; j < BaseLineWidth; j++)
-                    bitmap[i, j + j1] = BaseLineColor;
+                    bitmap[i, j + j1] = BaseLineColor.ToPixel<Rgba32>();
         }
     }
 
@@ -170,11 +170,11 @@ public sealed class GrVisualGridImageComposer :
 
         for (var i = 0; i < width; i++)
             for (var j = 0; j < MidLineWidth; j++)
-                bitmap[i, j + midIndex1] = MidLineColor;
+                bitmap[i, j + midIndex1] = MidLineColor.ToPixel<Rgba32>();
 
         for (var i = 0; i < MidLineWidth; i++)
             for (var j = 0; j < height; j++)
-                bitmap[i + midIndex1, j] = MidLineColor;
+                bitmap[i + midIndex1, j] = MidLineColor.ToPixel<Rgba32>();
     }
 
     private void AddBorderLines(Image<Rgba32> bitmap)
@@ -187,15 +187,15 @@ public sealed class GrVisualGridImageComposer :
         for (var i = 0; i < width; i++)
             for (var j = 0; j < BorderLineWidth; j++)
             {
-                bitmap[i, j] = BorderLineColor;
-                bitmap[i, height - 1 - j] = BorderLineColor;
+                bitmap[i, j] = BorderLineColor.ToPixel<Rgba32>();
+                bitmap[i, height - 1 - j] = BorderLineColor.ToPixel<Rgba32>();
             }
 
         for (var i = 0; i < BorderLineWidth; i++)
             for (var j = 0; j < height; j++)
             {
-                bitmap[i, j] = BorderLineColor;
-                bitmap[width - 1 - i, j] = BorderLineColor;
+                bitmap[i, j] = BorderLineColor.ToPixel<Rgba32>();
+                bitmap[width - 1 - i, j] = BorderLineColor.ToPixel<Rgba32>();
             }
     }
 

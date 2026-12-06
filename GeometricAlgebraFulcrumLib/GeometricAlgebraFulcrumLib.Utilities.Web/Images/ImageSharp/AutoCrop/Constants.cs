@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop;
 
 public static class Constants
 {

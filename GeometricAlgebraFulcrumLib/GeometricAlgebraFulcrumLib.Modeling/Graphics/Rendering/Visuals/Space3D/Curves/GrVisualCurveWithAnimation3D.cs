@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Animations;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Styles;
@@ -6,8 +6,12 @@ using GeometricAlgebraFulcrumLib.Modeling.Signals;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Curves;
 
-public abstract class GrVisualCurveWithAnimation3D :
-    GrVisualElementWithAnimation3D
+public abstract class GrVisualCurveWithAnimation3D(
+    string name,
+    GrVisualCurveStyle3D style,
+    Float64SamplingSpecs samplingSpecs)
+    :
+        GrVisualElementWithAnimation3D(name, samplingSpecs)
 {
     public sealed record KeyPointsPathRecord(
         int FrameIndex, 
@@ -21,18 +25,11 @@ public abstract class GrVisualCurveWithAnimation3D :
     );
 
 
-    public GrVisualCurveStyle3D Style { get; }
+    public GrVisualCurveStyle3D Style { get; } = style;
 
     public abstract int PathPointCount { get; }
 
     public abstract double Length { get; }
-    
-    
-    protected GrVisualCurveWithAnimation3D(string name, GrVisualCurveStyle3D style, Float64SamplingSpecs samplingSpecs)
-        : base(name, samplingSpecs)
-    {
-        Style = style;
-    }
 
 
     public abstract IPointsPath3D GetPositionsPath();

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
@@ -11,7 +11,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space
 /// <summary>
 /// An immutable 2-tuple of scalars
 /// </summary>
-public sealed record LinVector2D<T> :
+public readonly record struct LinVector2D<T> :
     ILinVector2D<T>,
     ILinMultivector2D<T>
 {

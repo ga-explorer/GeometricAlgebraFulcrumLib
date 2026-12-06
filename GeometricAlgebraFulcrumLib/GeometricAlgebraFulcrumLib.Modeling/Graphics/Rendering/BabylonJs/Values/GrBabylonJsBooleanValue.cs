@@ -1,10 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
 public sealed class GrBabylonJsBooleanValue :
     SparseCodeAttributeValue<bool>
 {
+    public static GrBabylonJsBooleanValue True { get; } = new GrBabylonJsBooleanValue(true);
+    
+    public static GrBabylonJsBooleanValue False { get; } = new GrBabylonJsBooleanValue(false);
+    
+    
     public static implicit operator GrBabylonJsBooleanValue(string valueText)
     {
         return new GrBabylonJsBooleanValue(valueText);

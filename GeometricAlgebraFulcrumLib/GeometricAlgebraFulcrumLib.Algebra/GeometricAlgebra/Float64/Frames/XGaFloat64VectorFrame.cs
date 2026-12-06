@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -119,7 +119,7 @@ public class XGaFloat64VectorFrame :
         var orthogonalVector = _vectorList[0];
         var vectorStoragesList = new List<XGaFloat64Vector>
         {
-            orthogonalVector.Divide(orthogonalVector.Norm())
+            orthogonalVector.Divide(orthogonalVector.Magnitude())
         };
 
         XGaFloat64KVector mv1 = orthogonalVector;
@@ -132,7 +132,7 @@ public class XGaFloat64VectorFrame :
                 mv1.Reverse().Gp(mv2).GetVectorPart();
 
             vectorStoragesList.Add(
-                orthogonalVector.Divide(orthogonalVector.Norm())
+                orthogonalVector.Divide(orthogonalVector.Magnitude())
             );
 
             mv1 = mv2;
@@ -386,7 +386,7 @@ public class XGaFloat64VectorFrame :
         return new XGaFloat64VectorFrame(
             frameSpecs,
             _vectorList.Select(v => 
-                v.Divide(v.ENorm())
+                v.Divide(v.EMagnitude())
             ).ToArray()
         );
     }

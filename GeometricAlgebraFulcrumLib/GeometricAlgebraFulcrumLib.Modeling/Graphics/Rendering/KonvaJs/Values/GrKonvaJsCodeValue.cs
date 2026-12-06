@@ -1,19 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Values;
 
-public class GrKonvaJsCodeValue :
-    SparseCodeAttributeValue
+public class GrKonvaJsCodeValue(string valueText) :
+    SparseCodeAttributeValue(valueText)
 {
     public static implicit operator GrKonvaJsCodeValue(string valueText)
     {
         return new GrKonvaJsCodeValue(valueText);
-    }
-
-    
-    public GrKonvaJsCodeValue(string valueText) 
-        : base(valueText)
-    {
     }
 
 

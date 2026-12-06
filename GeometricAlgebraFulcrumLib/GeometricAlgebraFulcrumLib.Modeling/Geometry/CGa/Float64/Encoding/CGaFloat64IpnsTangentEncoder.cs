@@ -1,10 +1,10 @@
-﻿using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
 
@@ -94,7 +94,7 @@ public class CGaFloat64IpnsTangentEncoder :
     public CGaFloat64Blade Point(LinFloat64Vector egaPoint)
     {
         return Point(
-            egaPoint.ToXGaFloat64Vector()
+            egaPoint.ToXGaVector()
         );
     }
 
@@ -229,7 +229,7 @@ public class CGaFloat64IpnsTangentEncoder :
     {
         var direction =
             egaDirection
-                .EncodeVGaBlade(GeometricSpace)
+                .EncodeVGaVector(GeometricSpace)
                 .DivideByNorm()
                 .VGaDual()
                 .GradeInvolution();
@@ -368,7 +368,7 @@ public class CGaFloat64IpnsTangentEncoder :
     {
         var direction =
             egaDirection
-                .EncodeVGaBlade(GeometricSpace)
+                .EncodeVGaBivector(GeometricSpace)
                 .DivideByNorm()
                 .VGaDual()
                 .GradeInvolution();
@@ -405,11 +405,12 @@ public class CGaFloat64IpnsTangentEncoder :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Blade HyperPlane(double distance, XGaFloat64Vector egaNormalVector)
     {
-        Debug.Assert(GeometricSpace.IsValidVGaElement(egaNormalVector));
-
         return new CGaFloat64Blade(
             GeometricSpace,
-            egaNormalVector.DivideByNorm() + distance * GeometricSpace.EiVector
+            GeometricSpace
+                .EncodeVGa
+                .XGaVector(egaNormalVector)
+                .DivideByMagnitude() + distance * GeometricSpace.EiVector
         );
     }
 
@@ -420,7 +421,7 @@ public class CGaFloat64IpnsTangentEncoder :
     /// <param name="egaDirection"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Blade(XGaFloat64Vector egaPoint, XGaFloat64KVector egaDirection)
+    public CGaFloat64Blade Tangent(XGaFloat64Vector egaPoint, XGaFloat64KVector egaDirection)
     {
         var direction =
             egaDirection
@@ -436,7 +437,7 @@ public class CGaFloat64IpnsTangentEncoder :
     /// <param name="egaPointArray"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade BladeFromPoints(params XGaFloat64Vector[] egaPointArray)
+    public CGaFloat64Blade TangentFromPoints(params XGaFloat64Vector[] egaPointArray)
     {
         var egaPoint1 =
             egaPointArray[0];
@@ -447,7 +448,7 @@ public class CGaFloat64IpnsTangentEncoder :
                 .Select(egaPoint2 => egaPoint2 - egaPoint1)
                 .Op(GeometricSpace.Processor);
 
-        return Blade(
+        return Tangent(
             egaPoint1,
             egaDirection
         );
@@ -459,7 +460,7 @@ public class CGaFloat64IpnsTangentEncoder :
     /// <param name="egaPointList"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade BladeFromPoints(IReadOnlyList<XGaFloat64Vector> egaPointList)
+    public CGaFloat64Blade TangentFromPoints(IReadOnlyList<XGaFloat64Vector> egaPointList)
     {
         var egaPoint1 =
             egaPointList[0];
@@ -470,7 +471,7 @@ public class CGaFloat64IpnsTangentEncoder :
                 .Select(egaPoint2 => egaPoint2 - egaPoint1)
                 .Op(GeometricSpace.Processor);
 
-        return Blade(
+        return Tangent(
             egaPoint1,
             egaDirection
         );

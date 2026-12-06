@@ -1,4 +1,4 @@
-﻿//namespace GraphicsComposerLib.Rendering.Visuals.Space3D.Styles
+//namespace GraphicsComposerLib.Rendering.Visuals.Space3D.Styles
 //{
 //    public class GrVisualArrowHeadThickStyle3D
 //    {

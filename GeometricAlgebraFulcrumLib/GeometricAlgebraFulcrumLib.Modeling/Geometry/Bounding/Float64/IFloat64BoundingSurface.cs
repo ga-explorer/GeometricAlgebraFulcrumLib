@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;

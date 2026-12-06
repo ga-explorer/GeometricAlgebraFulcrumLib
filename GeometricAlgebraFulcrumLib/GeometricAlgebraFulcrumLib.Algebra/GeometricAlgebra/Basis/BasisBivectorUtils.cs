@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Combinations;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
@@ -20,7 +20,7 @@ public static class BasisBivectorUtils
 
         for (var i2 = 1; i2 < vSpaceDimensions; i2++)
         for (var i1 = 0; i1 < i2; i1++)
-            yield return IndexSet.CreatePair(i1, i2);
+            yield return IndexSet.Pair(i1, i2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -63,7 +63,7 @@ public static class BasisBivectorUtils
 
         Debug.Assert(index1 >= 0 && index2 >= 0 && index1 != index2);
 
-        return IndexSet.CreatePair(index1, index2);
+        return IndexSet.Pair(index1, index2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -71,7 +71,7 @@ public static class BasisBivectorUtils
     {
         Debug.Assert(index1 >= 0 && index2 >= 0 && index1 != index2);
 
-        return IndexSet.CreatePair(index1, index2);
+        return IndexSet.Pair(index1, index2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -79,7 +79,7 @@ public static class BasisBivectorUtils
     {
         Debug.Assert(index1 != index2);
 
-        return IndexSet.CreatePair((int) index1, (int) index2);
+        return IndexSet.Pair((int) index1, (int) index2);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -115,7 +115,7 @@ public static class BasisBivectorUtils
         var n2 = (ulong)(0.5d * (1d + Math.Sqrt(1UL + 8UL * (ulong)index)));
         var n1 = (ulong)index - ((n2 * (n2 - 1UL)) >> 1);
 
-        return IndexSet.CreatePair((int) n1, (int) n2);
+        return IndexSet.Pair((int) n1, (int) n2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -124,7 +124,7 @@ public static class BasisBivectorUtils
         var n2 = (ulong)(0.5d * (1d + Math.Sqrt(1UL + 8UL * index)));
         var n1 = index - ((n2 * (n2 - 1UL)) >> 1);
 
-        return IndexSet.CreatePair((int) n1, (int) n2);
+        return IndexSet.Pair((int) n1, (int) n2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
 
 internal sealed class PtcLine
 {

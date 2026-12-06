@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Cameras;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lights;
@@ -10,8 +10,8 @@ using Instances;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Composers;
 
-public abstract class GrPovRaySceneSequenceComposer :
-    GrVisualSceneSequenceComposer
+public abstract class GrPovRaySceneSequenceComposer(string workingFolder, Float64SamplingSpecs samplingSpecs) :
+    GrVisualSceneSequenceComposer(workingFolder, samplingSpecs)
 {
     public string PovRayFolder { get; set; }
         = @"C:\Program Files\POV-Ray\v3.7\bin\";
@@ -30,11 +30,6 @@ public abstract class GrPovRaySceneSequenceComposer :
     public GrPovRayRenderingOptions DefaultRenderingOptions { get; } 
         = new GrPovRayRenderingOptions();
 
-
-    protected GrPovRaySceneSequenceComposer(string workingFolder, Float64SamplingSpecs samplingSpecs)
-        : base(workingFolder, samplingSpecs)
-    {
-    }
 
     public override GrVisualSceneSequenceComposer SetCanvas(int width, int height)
     {

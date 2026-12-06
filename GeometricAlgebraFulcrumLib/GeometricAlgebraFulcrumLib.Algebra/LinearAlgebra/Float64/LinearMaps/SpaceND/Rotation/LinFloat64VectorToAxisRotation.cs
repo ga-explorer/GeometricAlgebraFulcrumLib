@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -148,7 +148,7 @@ public sealed class LinFloat64VectorToAxisRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override LinFloat64Vector MapBasisVector1(LinFloat64Angle rotationAngle)
+    public override LinFloat64Vector MapBasisVector1(ILinFloat64Angle rotationAngle)
     {
         return LinFloat64VectorComposer
             .Create()
@@ -158,7 +158,7 @@ public sealed class LinFloat64VectorToAxisRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override LinFloat64Vector MapBasisVector2(LinFloat64Angle rotationAngle)
+    public override LinFloat64Vector MapBasisVector2(ILinFloat64Angle rotationAngle)
     {
         return LinFloat64VectorComposer
             .Create()

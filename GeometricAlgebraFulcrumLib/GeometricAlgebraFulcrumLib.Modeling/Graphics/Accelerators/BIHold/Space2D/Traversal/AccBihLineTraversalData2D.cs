@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.BIHold.Space2D.Traversal;
 

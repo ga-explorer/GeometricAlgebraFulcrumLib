@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 

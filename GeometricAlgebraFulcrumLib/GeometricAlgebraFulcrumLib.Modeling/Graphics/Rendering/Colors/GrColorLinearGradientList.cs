@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Immutable;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using SixLabors.ImageSharp;
@@ -44,7 +44,7 @@ public sealed class GrColorLinearGradientList :
     }
 
 
-    private SortedDictionary<double, Color> _gradientStopValues;
+    private SortedDictionary<double, Color> _gradientStopValues = new SortedDictionary<double, Color>();
 
 
     public int Count
@@ -97,12 +97,6 @@ public sealed class GrColorLinearGradientList :
         => _gradientStopValues.Values;
 
 
-    public GrColorLinearGradientList()
-    {
-        _gradientStopValues = new SortedDictionary<double, Color>();
-    }
-
-        
     public bool IsNormalized()
     {
         if (_gradientStopValues.Count < 2) return false;

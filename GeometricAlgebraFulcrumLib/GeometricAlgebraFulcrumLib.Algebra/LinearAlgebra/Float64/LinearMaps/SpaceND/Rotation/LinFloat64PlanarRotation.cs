@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Reflection;
@@ -87,12 +87,12 @@ public abstract class LinFloat64PlanarRotation :
 
     public abstract LinFloat64Vector MapBasisVector2();
 
-    public abstract LinFloat64Vector MapBasisVector1(LinFloat64Angle rotationAngle);
+    public abstract LinFloat64Vector MapBasisVector1(ILinFloat64Angle rotationAngle);
 
-    public abstract LinFloat64Vector MapBasisVector2(LinFloat64Angle rotationAngle);
+    public abstract LinFloat64Vector MapBasisVector2(ILinFloat64Angle rotationAngle);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Pair<LinFloat64Vector> MapBasisVector1(LinFloat64Angle angle1, LinFloat64Angle angle2)
+    public Pair<LinFloat64Vector> MapBasisVector1(ILinFloat64Angle angle1, ILinFloat64Angle angle2)
     {
         return new Pair<LinFloat64Vector>(
             MapBasisVector1(angle1),
@@ -101,7 +101,7 @@ public abstract class LinFloat64PlanarRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Pair<LinFloat64Vector> MapBasisVector2(LinFloat64Angle angle1, LinFloat64Angle angle2)
+    public Pair<LinFloat64Vector> MapBasisVector2(ILinFloat64Angle angle1, ILinFloat64Angle angle2)
     {
         return new Pair<LinFloat64Vector>(
             MapBasisVector2(angle1),
@@ -110,7 +110,7 @@ public abstract class LinFloat64PlanarRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Pair<LinFloat64Vector> MapBasisVectors(LinFloat64Angle rotationAngle)
+    public Pair<LinFloat64Vector> MapBasisVectors(ILinFloat64Angle rotationAngle)
     {
         return new Pair<LinFloat64Vector>(
             MapBasisVector1(rotationAngle),
@@ -124,7 +124,7 @@ public abstract class LinFloat64PlanarRotation :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64PolarAngle GetVectorProjectionPolarAngle(LinFloat64Vector vector)
     {
-        return LinFloat64PolarAngle.CreateFromVector(BasisESp(vector));
+        return LinFloat64PolarAngle.FromVector(BasisESp(vector));
     }
 
     public abstract LinFloat64Vector GetVectorRejection(LinFloat64Vector vector);
@@ -161,12 +161,12 @@ public abstract class LinFloat64PlanarRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector MapVectorProjection(LinFloat64Vector vector, LinFloat64DirectedAngle rotationAngle)
+    public LinFloat64Vector MapVectorProjection(LinFloat64Vector vector, ILinFloat64Angle rotationAngle)
     {
         var (vpx, vpy) = BasisESp(vector);
 
-        var rotationAngleCos = rotationAngle.Cos();
-        var rotationAngleSin = rotationAngle.Sin();
+        var rotationAngleCos = rotationAngle.CosValue;
+        var rotationAngleSin = rotationAngle.SinValue;
 
         // Compute the scalar factors of u1, u2
         var u1Scalar = rotationAngleCos * vpx - rotationAngleSin * vpy;
@@ -336,7 +336,7 @@ public abstract class LinFloat64PlanarRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64PlanarRotation RotateBasisVectors(LinFloat64Angle rotationAngle)
+    public LinFloat64PlanarRotation RotateBasisVectors(ILinFloat64Angle rotationAngle)
     {
         var (basisVector1, basisVector2) =
             MapBasisVectors(rotationAngle);

@@ -1,4 +1,4 @@
-﻿// File: ParametricSurfaceSampler3D.cs
+// File: ParametricSurfaceSampler3D.cs
 
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
@@ -22,7 +22,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
         private readonly SamplingOptions _options;
 
         private readonly HashSet<SampledSurface3D.CornerPosition> _cornerPositionSet = [];
-        internal readonly ConcurrentDictionary<(SampledSurface3D.CornerPosition, SampledSurface3D.CornerPosition), int> CornerIndexMap = new();
+        internal readonly ConcurrentDictionary<(SampledSurface3D.CornerPosition, SampledSurface3D.CornerPosition), int> CornerIndexMap =
+            new ConcurrentDictionary<(SampledSurface3D.CornerPosition, SampledSurface3D.CornerPosition), int>();
         private readonly List<SampledSurface3D.Corner> _cornerList = [];
         private readonly List<(SampledSurface3D.CornerPosition, SampledSurface3D.CornerPosition)> _cornerPositionList = [];
         private readonly List<SampledSurface3D.LeafDescriptor> _leafDescriptors = [];
@@ -38,10 +39,11 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
         private readonly List<LinFloat64Vector3D> _frameNormals = [];
 
         // Map (corner pair) -> index in SoA arrays (thread-safe)
-        private readonly ConcurrentDictionary<(SampledSurface3D.CornerPosition, SampledSurface3D.CornerPosition), int> _frameIndexMap = new();
+        private readonly ConcurrentDictionary<(SampledSurface3D.CornerPosition, SampledSurface3D.CornerPosition), int> _frameIndexMap =
+            new ConcurrentDictionary<(SampledSurface3D.CornerPosition, SampledSurface3D.CornerPosition), int>();
 
         // lock for appending to SoA lists
-        private readonly object _frameLock = new();
+        private readonly object _frameLock = new object();
 
         public AdaptiveSurfaceSampler3D(IGraphicsParametricSurface3D surface, Float64BoundingBox2D parameterRange, SamplingOptions? options = null)
         {
@@ -49,7 +51,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
             ParameterRange = parameterRange;
             _options = options ?? new SamplingOptions();
 
-            _cosMaxEdgeAngle = Math.Cos(_options.FrameAngleDifference.Radians);
+            _cosMaxEdgeAngle = Math.Cos(_options.FrameAngleDifference.RadiansValue);
         }
 
         public IReadOnlyList<SampledSurface3D.Corner> CornerList

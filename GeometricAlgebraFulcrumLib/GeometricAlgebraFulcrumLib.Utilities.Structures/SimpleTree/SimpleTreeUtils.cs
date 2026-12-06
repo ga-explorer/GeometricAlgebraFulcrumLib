@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree;
 
 public static class SimpleTreeUtils
 {

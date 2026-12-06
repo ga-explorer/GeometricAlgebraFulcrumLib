@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
 
 /// <summary>
 /// Any class implementing this interface can be used to fill the values of parameters of a parametric

@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------------
 // Copyright © 2006 - 2024 Tangible Software Solutions, Inc.
 // This class can be used by anyone provided that the copyright notice remains intact.
 //

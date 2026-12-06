@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lights;
@@ -6,7 +6,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lights;
 /// <summary>
 /// 
 /// </summary>
-public abstract class GrPovRayLightSource :
+public abstract class GrPovRayLightSource(GrPovRayVector3Value location, GrPovRayColorValue color) :
     IGrPovRayLightSource
 {
     public static GrPovRayPointLight PointLight(GrPovRayVector3Value location, GrPovRayColorValue color, GrPovRayPointLightProperties? properties = null)
@@ -50,9 +50,9 @@ public abstract class GrPovRayLightSource :
     }
 
 
-    public GrPovRayVector3Value Location { get; }
+    public GrPovRayVector3Value Location { get; } = location;
 
-    public GrPovRayColorValue Color { get; }
+    public GrPovRayColorValue Color { get; } = color;
 
     public Float64RigidAffineMap3D RigidMap { get; } 
         = Float64RigidAffineMap3D.Create();
@@ -62,13 +62,6 @@ public abstract class GrPovRayLightSource :
 
     //public GrPovRayTransformList Transforms { get; }
     //    = new GrPovRayTransformList();
-
-
-    protected GrPovRayLightSource(GrPovRayVector3Value location, GrPovRayColorValue color)
-    {
-        Location = location;
-        Color = color;
-    }
 
 
     public virtual bool IsEmptyCodeElement()

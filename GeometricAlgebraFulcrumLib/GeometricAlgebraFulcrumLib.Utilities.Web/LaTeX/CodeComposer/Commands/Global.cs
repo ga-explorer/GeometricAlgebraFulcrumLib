@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Commands;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Commands;
 
 public static class Global
 {

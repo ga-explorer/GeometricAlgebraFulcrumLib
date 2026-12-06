@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Objects;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 

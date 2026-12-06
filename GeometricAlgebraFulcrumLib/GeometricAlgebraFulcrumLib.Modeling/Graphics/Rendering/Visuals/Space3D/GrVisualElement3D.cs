@@ -1,31 +1,24 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D;
 
-public abstract class GrVisualElement3D :
+public abstract class GrVisualElement3D(string name) :
     IGrVisualElement3D
 {
-    public string Name { get; }
+    public string Name { get; } = name;
 
-        
-    private double _visibility = 1d;
+
     public double Visibility
     {
-        get => _visibility;
+        get;
         set
         {
             if (!value.IsValid())
                 throw new ArgumentException(nameof(value));
 
-            _visibility = value.Clamp(0d, 1d);
+            field = value.Clamp(0d, 1d);
         }
-    }
-        
-
-    protected GrVisualElement3D(string name)
-    {
-        Name = name;
-    }
+    } = 1d;
 
 
     public abstract bool IsValid();

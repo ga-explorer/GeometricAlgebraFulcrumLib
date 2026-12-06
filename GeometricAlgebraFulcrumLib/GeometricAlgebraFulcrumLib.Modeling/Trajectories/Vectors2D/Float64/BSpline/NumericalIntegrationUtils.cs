@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSpline
 {
@@ -10,10 +10,10 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
         #region Gauss-Legendre Quadrature
 
         // Precomputed nodes & weights for various orders of Gauss-Legendre quadrature
-        private static readonly Dictionary<int, (double[] nodes, double[] weights)> GaussLegendreData = new()
+        private static readonly Dictionary<int, (double[] nodes, double[] weights)> GaussLegendreData = new Dictionary<int, (double[] nodes, double[] weights)>
         {
             [8] = (
-                new[] {
+                [
                     -0.960289856497536231683560868569,
                     -0.796666477413626739591553936476,
                     -0.525532409916328985817739049189,
@@ -22,8 +22,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                     0.525532409916328985817739049189,
                     0.796666477413626739591553936476,
                     0.960289856497536231683560868569
-                },
-                new[] {
+                ],
+                [
                     0.101228536290376259152531354310,
                     0.222381034453374470544355994426,
                     0.313706645877887287337962201987,
@@ -32,10 +32,10 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                     0.313706645877887287337962201987,
                     0.222381034453374470544355994426,
                     0.101228536290376259152531354310
-                }
+                ]
             ),
             [16] = (
-                new[] {
+                [
                     -0.989400934991649932596154173450,
                     -0.944575023073232576077988415535,
                     -0.865631202387831743880467897712,
@@ -52,8 +52,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                     0.865631202387831743880467897712,
                     0.944575023073232576077988415535,
                     0.989400934991649932596154173450
-                },
-                new[] {
+                ],
+                [
                     0.027152459411754094851780572456,
                     0.062253523938647892862843836994,
                     0.095158511682492784809925107602,
@@ -70,10 +70,10 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                     0.095158511682492784809925107602,
                     0.062253523938647892862843836994,
                     0.027152459411754094851780572456
-                }
+                ]
             ),
             [32] = (
-                new[] {
+                [
                     -0.997263861849481563544981128665,
                     -0.985611511545268335400175044631,
                     -0.964762255587506430773811928118,
@@ -106,8 +106,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                     0.964762255587506430773811928118,
                     0.985611511545268335400175044631,
                     0.997263861849481563544981128665
-                },
-                new[] {
+                ],
+                [
                     0.007018610009470096600407063739,
                     0.016274394730905670605170562206,
                     0.025392065309262059455752589789,
@@ -140,7 +140,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                     0.025392065309262059455752589789,
                     0.016274394730905670605170562206,
                     0.007018610009470096600407063739
-                }
+                ]
             )
         };
 

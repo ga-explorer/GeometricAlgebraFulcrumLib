@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Command;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Command;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Expression;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Scope;

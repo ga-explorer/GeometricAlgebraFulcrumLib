@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Matlab;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Matlab;
 
 public class CclMatlabSyntaxFactory : CclLanguageSyntaxFactory
 {

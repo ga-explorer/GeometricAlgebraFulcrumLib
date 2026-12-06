@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
 
@@ -142,7 +142,7 @@ public sealed partial record CGaFloat64Blade
         var kVector =
             cgaGeometricSpace.EoVector +
             p +
-            0.5d * p.NormSquared() * cgaGeometricSpace.EiVector;
+            0.5d * p.MagnitudeSquared() * cgaGeometricSpace.EiVector;
 
         return new CGaFloat64Blade(cgaGeometricSpace, kVector);
     }

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.TikZ;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.TikZ;
 
 public sealed class TikZLengthUnit
 {

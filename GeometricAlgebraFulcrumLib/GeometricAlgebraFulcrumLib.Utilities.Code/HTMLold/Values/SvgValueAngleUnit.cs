@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
 
 /// <summary>
 /// https://www.w3.org/TR/css-values-3/#angles

@@ -1,6 +1,5 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
-using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using MathNet.Numerics.LinearAlgebra;
@@ -8,6 +7,7 @@ using MathNet.Numerics.LinearAlgebra.Double;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Orthogonal;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
@@ -68,7 +68,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Numerical
         {
             // Check if rotor is approximately identity (scalar part ≈ 1, other parts ≈ 0)
             var scalarPart = versor.GetScalarPart().ScalarValue;
-            var nonScalarNorm = versor.Subtract(versor.GetScalarPart()).ENorm();
+            var nonScalarNorm = versor.Subtract(versor.GetScalarPart()).EMagnitude();
             
             if (Math.Abs(scalarPart - 1.0) < tolerance && nonScalarNorm < tolerance)
                 return DenseMatrix.CreateIdentity(dimensions);
@@ -285,7 +285,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Numerical
                         k,
                         vSpaceDimensions - 1
                     ).Select(
-                        i => IndexSet.CreatePair(i, i + 1)
+                        i => IndexSet.Pair(i, i + 1)
                     ).ToDictionary(
                         i => i, 
                         _ => randGen.GetFloat64(minValue, maxValue)
@@ -374,7 +374,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Numerical
                         k,
                         n + 1
                     ).Select(
-                        i => IndexSet.CreatePair(2 * i, 2 * i + 1)
+                        i => IndexSet.Pair(2 * i, 2 * i + 1)
                     ).ToDictionary(
                         i => i, 
                         _ => randGen.GetFloat64(minValue, maxValue)

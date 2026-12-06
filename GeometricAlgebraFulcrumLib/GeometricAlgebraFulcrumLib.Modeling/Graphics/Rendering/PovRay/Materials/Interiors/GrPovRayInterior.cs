@@ -1,30 +1,24 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Interiors
 {
-    public class GrPovRayInterior :
+    public class GrPovRayInterior(string identifier) :
         IGrPovRayInterior
     {
-        public string BaseElementIdentifier { get; }
+        public string BaseElementIdentifier { get; } = identifier;
 
         public bool IsEmptyCodeElement() => Media.IsNullOrEmpty() && Properties.IsNullOrEmpty();
 
         public GrPovRayMediaList Media { get; } 
-            = new GrPovRayMediaList();
+            = [];
 
         public GrPovRayInteriorProperties Properties { get; private set; }
             = new GrPovRayInteriorProperties();
 
 
-        public GrPovRayInterior()
+        public GrPovRayInterior() : this(string.Empty)
         {
-            BaseElementIdentifier = string.Empty;
-        }
-
-        public GrPovRayInterior(string identifier)
-        {
-            BaseElementIdentifier = identifier;
         }
 
 

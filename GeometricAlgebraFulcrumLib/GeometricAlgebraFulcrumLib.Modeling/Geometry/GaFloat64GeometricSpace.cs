@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -8,9 +8,10 @@ using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry;
 
-public abstract class GaFloat64GeometricSpace
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public abstract class GaFloat64GeometricSpace(GaFloat64GeometricSpaceBasisSpecs basisSpecs)
 {
-    public GaFloat64GeometricSpaceBasisSpecs BasisSpecs { get; }
+    public GaFloat64GeometricSpaceBasisSpecs BasisSpecs { get; } = basisSpecs;
 
     public XGaFloat64Processor Processor
         => BasisSpecs.Processor;
@@ -29,146 +30,13 @@ public abstract class GaFloat64GeometricSpace
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    protected GaFloat64GeometricSpace(GaFloat64GeometricSpaceBasisSpecs basisSpecs)
-    {
-        BasisSpecs = basisSpecs;
-    }
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsValidElement(XGaFloat64Multivector mv)
     {
         return mv.Metric.HasSameSignature(Processor) &&
                mv.VSpaceDimensions <= VSpaceDimensions;
     }
 
-
-    //protected string BasisBladeToLaTeX(ulong id)
-    //{
-    //    Debug.Assert(id > 0 && id < GaSpaceDimensions);
-
-    //    var subscriptText = 
-    //        id
-    //            .PatternToPositions()
-    //            .Select(i => BasisSpecs.LaTeXVectorSubscripts[i])
-    //            .ConcatenateText(",");
-
-    //    return @$"\boldsymbol{{e}}_{{{subscriptText}}}";
-    //}
-
-    //protected string ScalarToLaTeX(double scalar)
-    //{
-    //    Debug.Assert(scalar != 0);
-
-    //    if (scalar == 1)
-    //        return " +";
-
-    //    if (scalar == -1)
-    //        return " -";
-
-    //    var scalarText = 
-    //        Math.Abs(scalar).ToString("G8");
-
-    //    var eIndex = 
-    //        scalarText.IndexOf(
-    //            'E', 
-    //            StringComparison.InvariantCultureIgnoreCase
-    //        );
-
-    //    if (eIndex < 0)
-    //        return scalar > 0 
-    //            ? " + " + scalarText
-    //            : " - " + scalarText;
-
-    //    var scalarTextPart1 = 
-    //        scalarText[..eIndex];
-
-    //    var scalarTextPart2 = 
-    //        scalarText[(eIndex + 1)..];
-
-    //    scalarText = @$"{scalarTextPart1}\times10^{{{scalarTextPart2}}}";
-
-    //    return scalar > 0 
-    //        ? " + " + scalarText
-    //        : " - " + scalarText; 
-    //}
-
-    //protected string ScalarTermToLaTeX(double scalar)
-    //{
-    //    Debug.Assert(scalar != 0);
-
-    //    var scalarText = 
-    //        Math.Abs(scalar).ToString("G8");
-
-    //    var eIndex = 
-    //        scalarText.IndexOf(
-    //            'E', 
-    //            StringComparison.InvariantCultureIgnoreCase
-    //        );
-
-    //    if (eIndex < 0)
-    //        return scalar > 0 
-    //            ? " + " + scalarText
-    //            : " - " + scalarText;
-
-    //    var scalarTextPart1 = 
-    //        scalarText[..eIndex];
-
-    //    var scalarTextPart2 = 
-    //        scalarText[(eIndex + 1)..];
-
-    //    scalarText = @$"{scalarTextPart1}\times10^{{{scalarTextPart2}}}";
-
-    //    return scalar > 0 
-    //        ? " + " + scalarText
-    //        : " - " + scalarText;
-    //}
-
-    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //protected string TermToLaTeX(ulong id, double scalar)
-    //{
-    //    return id == 0 
-    //        ? ScalarTermToLaTeX(scalar) 
-    //        : $"{ScalarToLaTeX(scalar)} {BasisBladeToLaTeX(id)}";
-    //}
-
-    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public string ToLaTeX(double mv)
-    //{
-    //    return ToLaTeX(
-    //        (XGaFloat64Multivector) Processor.CreateScalar(mv)
-    //    );
-    //}
-
-    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public string ToLaTeX(XGaFloat64Scalar mv)
-    //{
-    //    return ToLaTeX(
-    //        (XGaFloat64Multivector) mv
-    //    );
-    //}
-
-    //public string ToLaTeX(XGaFloat64Multivector mv)
-    //{
-    //    if (mv.IsZero)
-    //        return "0";
-
-    //    var latexText =
-    //        BasisMap.OmMap(mv)
-    //            .IdScalarPairs
-    //            .OrderBy(p => p.Key.Grade())
-    //            .ThenBy(p => p.Key)
-    //            .Select(p => TermToLaTeX(p.Key, p.Value))
-    //            .ConcatenateText();
-
-    //    latexText = latexText[1] == '+'
-    //        ? latexText[2..] 
-    //        : "-" + latexText[2..];
-
-    //    return latexText.Trim();
-    //}
-
-
+    
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaFloat64Scalar ReflectOn(XGaFloat64Scalar mv, XGaFloat64KVector subspace)
     {

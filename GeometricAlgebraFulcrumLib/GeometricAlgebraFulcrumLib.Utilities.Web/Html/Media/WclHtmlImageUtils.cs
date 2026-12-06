@@ -1,4 +1,4 @@
-﻿using System.Drawing.Text;
+using System.Drawing.Text;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -16,6 +16,7 @@ using SixLabors.ImageSharp.Processing;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Content;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
 
@@ -299,7 +300,7 @@ public static class WclHtmlImageUtils
                 context.Crop(cropRectangle).Resize(
                     new ResizeOptions
                     {
-                        PadColor = whiteSpaceColor,
+                        PadColor = whiteSpaceColor.ToColor(),
                         Compand = false,
                         Mode = ResizeMode.BoxPad,
                         Size = new Size(cropRectangle.Width + 2 * marginSize, cropRectangle.Height + 2 * marginSize),

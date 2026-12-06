@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
@@ -6,7 +6,7 @@ using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 
-public sealed record LinTrivector3D<T> :
+public readonly record struct LinTrivector3D<T> :
     ILinKVector3D<T>
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

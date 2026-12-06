@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Core;
+namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Core;
 
 /// <summary>
 /// Use this enum to set the mode of execution

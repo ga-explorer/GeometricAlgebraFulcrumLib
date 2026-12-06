@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -100,7 +100,7 @@ public static class PolarGridGenerator
             );
     }
     
-    private static void AddGrid(LinFloat64Vector2D origin, int subDivisionLevel, LinFloat64Angle angle, Color color, GrPovRayFinish finish)
+    private static void AddGrid(LinFloat64Vector2D origin, int subDivisionLevel, LinFloat64PolarAngle angle, Color color, GrPovRayFinish finish)
     {
         Debug.Assert(subDivisionLevel >= 0);
 

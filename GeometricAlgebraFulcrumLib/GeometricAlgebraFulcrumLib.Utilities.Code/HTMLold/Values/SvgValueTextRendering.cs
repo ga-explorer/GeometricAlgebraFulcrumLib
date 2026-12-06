@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
 
 public sealed class HtmlValueTextRendering : HtmlStoredValue
 {

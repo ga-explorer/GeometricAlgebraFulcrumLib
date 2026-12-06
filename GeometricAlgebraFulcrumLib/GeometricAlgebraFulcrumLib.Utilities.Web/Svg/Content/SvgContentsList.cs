@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements.Descriptive;

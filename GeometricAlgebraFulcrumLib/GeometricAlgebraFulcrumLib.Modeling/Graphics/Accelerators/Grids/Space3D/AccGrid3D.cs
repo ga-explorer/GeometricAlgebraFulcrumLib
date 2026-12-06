@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
@@ -137,7 +137,7 @@ public class AccGrid3D<T> : IAccGrid3D<T>
             for (var iz = minCorner.ItemZ; iz <= maxCorner.ItemZ; iz++)
             {
                 if (_gridCells[ix, iy, iz] == null)
-                    _gridCells[ix, iy, iz] = new List<T>();
+                    _gridCells[ix, iy, iz] = [];
 
                 _gridCells[ix, iy, iz].Add(geometricObject);
             }

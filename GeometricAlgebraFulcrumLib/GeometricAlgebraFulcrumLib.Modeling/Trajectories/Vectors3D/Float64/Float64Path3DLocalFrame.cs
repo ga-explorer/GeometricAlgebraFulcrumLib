@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -536,7 +536,7 @@ public sealed record Float64Path3DLocalFrame :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64Path3DLocalFrame RotateNormalsBy(LinFloat64Angle angle)
+    public Float64Path3DLocalFrame RotateNormalsBy(ILinFloat64Angle angle)
     {
         Debug.Assert(angle.IsValid());
 
@@ -570,7 +570,7 @@ public sealed record Float64Path3DLocalFrame :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64Path3DLocalFrame TranslateRotateNormalsBy(ILinFloat64Vector3D translationVector, LinFloat64Angle angle)
+    public Float64Path3DLocalFrame TranslateRotateNormalsBy(ILinFloat64Vector3D translationVector, ILinFloat64Angle angle)
     {
         Debug.Assert(translationVector.IsValid());
 

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
@@ -22,7 +22,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Circle(IScalar<T> radiusSquared, IScalar<T> centerX, IScalar<T> centerY)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return HyperSphere(
             radiusSquared,
@@ -34,7 +34,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Circle(IScalar<T> radiusSquared, LinVector2D<T> center)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return HyperSphere(
             radiusSquared,
@@ -45,7 +45,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> RealCircle(IScalar<T> radius, IScalar<T> centerX, IScalar<T> centerY)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return RealHyperSphere(
             radius,
@@ -56,7 +56,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> RealCircle(IScalar<T> radius, LinVector2D<T> center)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return RealHyperSphere(
             radius,
@@ -67,7 +67,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> ImaginaryCircle(IScalar<T> radius, IScalar<T> centerX, IScalar<T> centerY)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return ImaginaryHyperSphere(
             radius,
@@ -78,7 +78,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> ImaginaryCircle(IScalar<T> radius, LinVector2D<T> center)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return ImaginaryHyperSphere(
             radius,
@@ -169,7 +169,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Sphere(IScalar<T> radiusSquared, LinVector3D<T> center)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return HyperSphere(
             radiusSquared,
@@ -180,7 +180,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> RealSphere(string radius, string centerX, string centerY, string centerZ)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var sp = ScalarProcessor;
 
@@ -197,7 +197,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> RealSphere(IScalar<T> radius, IScalar<T> centerX, IScalar<T> centerY, IScalar<T> centerZ)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return RealHyperSphere(
             radius,
@@ -208,7 +208,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> RealSphere(IScalar<T> radius, LinVector3D<T> center)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return RealHyperSphere(
             radius,
@@ -219,7 +219,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> ImaginarySphere(IScalar<T> radius, IScalar<T> centerX, IScalar<T> centerY, IScalar<T> centerZ)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return ImaginaryHyperSphere(
             radius,
@@ -230,7 +230,7 @@ public sealed class CGaIpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> ImaginarySphere(IScalar<T> radius, LinVector3D<T> center)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return ImaginaryHyperSphere(
             radius,

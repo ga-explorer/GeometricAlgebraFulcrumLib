@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Compositions.Grids;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Compositions.Grids;
 
 public sealed class SvgGcSquareGridIDs : ISvgGeometryComposerIDs
 {

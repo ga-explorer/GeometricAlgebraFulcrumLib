@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
@@ -8,7 +8,7 @@ public sealed class Float64ComposedAffineMap2D :
     IFloat64AffineMap2D
 {
     private readonly List<IFloat64AffineMap2D> _affineMapsList
-        = new List<IFloat64AffineMap2D>();
+        = [];
 
 
     public Float64ComposedAffineMap2D()

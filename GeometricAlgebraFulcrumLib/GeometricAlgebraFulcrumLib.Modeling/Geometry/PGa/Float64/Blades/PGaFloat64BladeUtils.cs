@@ -1,4 +1,4 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Core.Algebra.GeometricAlgebra.Basis;
 //using GeometricAlgebraFulcrumLib.Core.Algebra.GeometricAlgebra.Restricted.Float64.Multivectors;
 //using GeometricAlgebraFulcrumLib.Core.Algebra.GeometricAlgebra.Restricted.Float64.Multivectors.Composers;

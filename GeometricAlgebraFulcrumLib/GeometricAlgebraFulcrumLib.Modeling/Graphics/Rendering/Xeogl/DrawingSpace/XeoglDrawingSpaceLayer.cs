@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Geometry;
@@ -18,7 +18,7 @@ public sealed class XeoglDrawingSpaceLayer
     : IReadOnlyCollection<XeoglMesh>
 {
     private readonly List<XeoglMesh> _contentsList
-        = new List<XeoglMesh>();
+        = [];
 
 
     public XeoglDrawingSpace ParentDrawingSpace { get; }

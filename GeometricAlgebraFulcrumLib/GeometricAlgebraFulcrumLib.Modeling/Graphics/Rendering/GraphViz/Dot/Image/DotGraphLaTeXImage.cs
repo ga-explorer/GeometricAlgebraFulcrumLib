@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.ImageComposers;
+using GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.ImageComposers;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Image;
 

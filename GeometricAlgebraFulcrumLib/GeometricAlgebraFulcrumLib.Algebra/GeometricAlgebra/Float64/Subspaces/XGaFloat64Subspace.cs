@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -46,7 +46,7 @@ public sealed class XGaFloat64Subspace :
         _blade = blade;
         BladeSignature = blade.SpSquared();
         _bladeInverse = blade / BladeSignature;
-        _bladePseudoInverse = blade.VersorPseudoInverse();
+        _bladePseudoInverse = blade.VersorHermitianInverse();
     }
         
 

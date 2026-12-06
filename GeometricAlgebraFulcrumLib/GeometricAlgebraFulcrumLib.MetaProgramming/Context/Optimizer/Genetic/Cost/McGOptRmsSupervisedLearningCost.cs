@@ -1,4 +1,4 @@
-﻿//using System;
+//using System;
 //using GeometricAlgebraFulcrumLib.Core.Algebra.Scalars.Float64;
 
 //namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Fitness;

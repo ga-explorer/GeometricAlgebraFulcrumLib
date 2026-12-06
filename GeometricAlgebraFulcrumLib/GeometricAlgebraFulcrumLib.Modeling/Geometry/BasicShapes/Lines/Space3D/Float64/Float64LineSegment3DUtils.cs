@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Triangles.Space3D.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -318,11 +318,11 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D
             var d3 = p3.VectorSubtract(p1);  // Vector from p1 to p3
 
             // Dot products
-            double dot1 = LinFloat64Vector3DUtils.L2NormSquared(d1);  // |d1|²
-            double dot2 = LinFloat64Vector3DUtils.L2NormSquared(d2);  // |d2|²
-            double dot12 = d1.VectorDot(d2); // d1·d2
-            double dot13 = d1.VectorDot(d3); // d1·d3
-            double dot23 = d2.VectorDot(d3); // d2·d3
+            var dot1 = LinFloat64Vector3DUtils.L2NormSquared(d1);  // |d1|²
+            var dot2 = LinFloat64Vector3DUtils.L2NormSquared(d2);  // |d2|²
+            var dot12 = d1.VectorDot(d2); // d1·d2
+            var dot13 = d1.VectorDot(d3); // d1·d3
+            var dot23 = d2.VectorDot(d3); // d2·d3
 
             // Calculate parameters for closest points
             var denom = dot1 * dot2 - dot12 * dot12;
@@ -393,11 +393,11 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D
             var d3 = p3.VectorSubtract(p1);
 
             // Dot products
-            double dot1 = LinFloat64Vector3DUtils.L2NormSquared(d1);
-            double dot2 = LinFloat64Vector3DUtils.L2NormSquared(d2);
-            double dot12 = d1.VectorDot(d2);
-            double dot13 = d1.VectorDot(d3);
-            double dot23 = d2.VectorDot(d3);
+            var dot1 = LinFloat64Vector3DUtils.L2NormSquared(d1);
+            var dot2 = LinFloat64Vector3DUtils.L2NormSquared(d2);
+            var dot12 = d1.VectorDot(d2);
+            var dot13 = d1.VectorDot(d3);
+            var dot23 = d2.VectorDot(d3);
 
             var denom = dot1 * dot2 - dot12 * dot12;
             double s, t;
@@ -478,10 +478,10 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D
                 return segStart.ToLinVector3D();
 
             ITriplet<double> direction = segEnd.VectorSubtract(segStart);
-            double lengthSquared = direction.L2NormSquared();
+            var lengthSquared = direction.L2NormSquared();
 
             // Parameter of closest point on infinite line
-            double t = point.VectorSubtract(segStart).VectorDot(direction) / lengthSquared;
+            var t = point.VectorSubtract(segStart).VectorDot(direction) / lengthSquared;
 
             // Clamp to segment [0,1]
             t = Math.Max(0.0, Math.Min(1.0, t));

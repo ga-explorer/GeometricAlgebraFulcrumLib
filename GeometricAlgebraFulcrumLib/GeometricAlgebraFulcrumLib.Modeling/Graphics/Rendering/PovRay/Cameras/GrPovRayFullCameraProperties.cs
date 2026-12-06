@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -20,12 +20,12 @@ public sealed class GrPovRayFullCameraProperties :
         return new GrPovRayFullCameraProperties(properties);
     }
 
-    public static GrPovRayFullCameraProperties Create(LinFloat64Angle angle, Float64Scalar aspectRatio)
+    public static GrPovRayFullCameraProperties Create(ILinFloat64Angle angle, Float64Scalar aspectRatio)
     {
         var cameraProperties = 
             new GrPovRayFullCameraProperties
             {
-                Angle = angle,
+                Angle = angle.ToPolarAngle(),
                 Up = LinFloat64Vector3D.E1,
                 Right = LinFloat64Vector3D.E3 * aspectRatio,
                 Direction = LinFloat64Vector3D.NegativeE2

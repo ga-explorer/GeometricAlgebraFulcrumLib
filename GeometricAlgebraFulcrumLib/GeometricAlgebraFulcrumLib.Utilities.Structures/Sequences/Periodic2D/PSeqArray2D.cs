@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;

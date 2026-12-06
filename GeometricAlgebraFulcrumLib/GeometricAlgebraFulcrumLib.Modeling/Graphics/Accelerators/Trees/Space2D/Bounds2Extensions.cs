@@ -1,4 +1,4 @@
-﻿// BinaryTree2D.cs
+// BinaryTree2D.cs
 // Efficient, generic binary spatial tree for 2D problems
 // - Generic primitive type T constrained by ISpatialPrimitive2D
 // - Non-alloc query APIs with spans/visitors

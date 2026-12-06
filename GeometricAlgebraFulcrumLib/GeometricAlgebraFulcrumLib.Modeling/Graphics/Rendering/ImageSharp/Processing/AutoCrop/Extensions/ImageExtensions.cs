@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -29,6 +29,6 @@ internal static class ImageExtensions
         var imageType = image.GetType();
         var copyMethod = imageType.GetMethod("SwapOrCopyPixelsBuffersFrom", BindingFlags.NonPublic | BindingFlags.Instance);
 
-        copyMethod.Invoke(image, new[] { pixelSource });
+        copyMethod.Invoke(image, [pixelSource]);
     }
 }

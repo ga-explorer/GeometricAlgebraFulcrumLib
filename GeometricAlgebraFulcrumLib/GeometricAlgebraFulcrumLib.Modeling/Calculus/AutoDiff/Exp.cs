@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
 
 /// <summary>
 /// Represents the exponential function <c>e^x</c>

@@ -1,4 +1,4 @@
-﻿using TapeElement = GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled.TapeElement;
+using TapeElement = GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled.TapeElement;
 using InputEdge = GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled.InputEdge;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;

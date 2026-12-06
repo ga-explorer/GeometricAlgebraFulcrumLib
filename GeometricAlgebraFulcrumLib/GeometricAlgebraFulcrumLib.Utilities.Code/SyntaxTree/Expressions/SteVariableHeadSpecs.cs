@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 
 public class SteVariableHeadSpecs : ISteAtomicHeadSpecs
 {

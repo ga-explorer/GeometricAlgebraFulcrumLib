@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using AngouriMath;
 using GeometricAlgebraFulcrumLib.Utilities.Structures;
 

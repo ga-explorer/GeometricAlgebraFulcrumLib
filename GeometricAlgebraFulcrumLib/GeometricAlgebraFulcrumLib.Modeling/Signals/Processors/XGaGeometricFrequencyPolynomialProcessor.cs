@@ -1,22 +1,18 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Processors;
 
-public sealed class XGaGeometricFrequencyPolynomialProcessor :
-    XGaGeometricFrequencyProcessor
+public sealed class XGaGeometricFrequencyPolynomialProcessor(
+    int vSpaceDimensions,
+    int polynomialOrder,
+    int interpolationSamples)
+    :
+        XGaGeometricFrequencyProcessor(vSpaceDimensions)
 {
-    public int PolynomialOrder { get; }
+    public int PolynomialOrder { get; } = polynomialOrder;
 
-    public int InterpolationSamples { get; }
-
-
-    public XGaGeometricFrequencyPolynomialProcessor(int vSpaceDimensions, int polynomialOrder, int interpolationSamples) 
-        : base(vSpaceDimensions)
-    {
-        PolynomialOrder = polynomialOrder;
-        InterpolationSamples = interpolationSamples;
-    }
+    public int InterpolationSamples { get; } = interpolationSamples;
 
 
     protected override void ComputeVectorSignalTimeDerivatives()

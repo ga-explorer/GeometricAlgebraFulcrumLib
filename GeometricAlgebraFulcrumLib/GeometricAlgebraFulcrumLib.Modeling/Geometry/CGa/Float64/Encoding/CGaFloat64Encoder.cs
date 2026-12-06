@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -8,6 +8,8 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Versors;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
 
@@ -166,84 +168,85 @@ public sealed class CGaFloat64Encoder :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Versor Translation(double vectorX, double vectorY)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        Debug.Assert(GeometricSpace.VSpaceDimensions >= 4);
 
         var vector = LinFloat64Vector2D.Create(vectorX, vectorY);
 
         return Translation(
-            GeometricSpace.Encode.VGa.VectorAsXGaVector(vector)
+            GeometricSpace.Encode.VGa.XGaVector(vector)
         );
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Versor Translation(double vectorX, double vectorY, double vectorZ)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        Debug.Assert(GeometricSpace.VSpaceDimensions >= 5);
 
         var vector = LinFloat64Vector3D.Create(vectorX, vectorY, vectorZ);
 
         return Translation(
-            GeometricSpace.Encode.VGa.VectorAsXGaVector(vector)
+            GeometricSpace.Encode.VGa.XGaVector(vector)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Translation(params double[] egaVector)
+    public CGaFloat64Versor Translation(params double[] vector)
     {
-        return Translation(egaVector.ToXGaVector());
+        Debug.Assert(GeometricSpace.VSpaceDimensions >= vector.Length + 2);
+
+        return Translation(vector.ToXGaVector());
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Translation(Float64Scalar vectorX, Float64Scalar vectorY)
-    {
-        Debug.Assert(GeometricSpace.Is4D);
+    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
+    //public CGaFloat64Versor Translation(Float64Scalar vectorX, Float64Scalar vectorY)
+    //{
+    //    Debug.Assert(GeometricSpace.VSpaceDimensions >= 4);
 
-        var vector = LinFloat64Vector2D.Create(vectorX, vectorY);
+    //    var vector = LinFloat64Vector2D.Create(vectorX, vectorY);
 
-        return Translation(
-            GeometricSpace.Encode.VGa.VectorAsXGaVector(vector)
-        );
-    }
+    //    return Translation(
+    //        GeometricSpace.Encode.VGa.XGaVector(vector)
+    //    );
+    //}
     
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Translation(Float64Scalar vectorX, Float64Scalar vectorY, Float64Scalar vectorZ)
-    {
-        Debug.Assert(GeometricSpace.Is5D);
+    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
+    //public CGaFloat64Versor Translation(Float64Scalar vectorX, Float64Scalar vectorY, Float64Scalar vectorZ)
+    //{
+    //    Debug.Assert(GeometricSpace.VSpaceDimensions >= 5);
 
-        var vector = LinFloat64Vector3D.Create(vectorX, vectorY, vectorZ);
+    //    var vector = LinFloat64Vector3D.Create(vectorX, vectorY, vectorZ);
 
-        return Translation(
-            GeometricSpace.EncodeVGa.VectorAsXGaVector(vector)
-        );
-    }
+    //    return Translation(
+    //        GeometricSpace.EncodeVGa.XGaVector(vector)
+    //    );
+    //}
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Versor Translation(LinFloat64Vector2D vector)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        Debug.Assert(GeometricSpace.VSpaceDimensions >= 4);
 
         return Translation(
-            GeometricSpace.Encode.VGa.VectorAsXGaVector(vector)
+            GeometricSpace.Encode.VGa.XGaVector(vector)
         );
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Versor Translation(LinFloat64Vector3D vector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        Debug.Assert(GeometricSpace.VSpaceDimensions >= 5);
 
         return Translation(
-            GeometricSpace.Encode.VGa.VectorAsXGaVector(vector)
+            vector.ToXGaVector()
         );
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Translation(XGaFloat64Vector egaVector)
+    public CGaFloat64Versor Translation(XGaFloat64Vector vector)
     {
-        Debug.Assert(GeometricSpace.IsValidVGaElement(egaVector));
+        var vgaVector = GeometricSpace.Encode.VGa.XGaVector(vector);
 
-        return (1 + GeometricSpace.EiVector.Op(egaVector).Divide(2))
-            .ToConformalCGaVersor(GeometricSpace);
+        return (1 + GeometricSpace.EiVector.Op(vgaVector).Divide(2)).ToConformalCGaVersor(GeometricSpace);
     }
 
     
@@ -257,95 +260,95 @@ public sealed class CGaFloat64Encoder :
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation2D(double angleRadians, double egaAxisPointX, double egaAxisPointY)
+    public CGaFloat64Versor Rotation2D(double angleRadians, double axisPointX, double axisPointY)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var bivector =
             GeometricSpace.EncodeIpnsFlat.Point(
-                egaAxisPointX, 
-                egaAxisPointY
+                axisPointX, 
+                axisPointY
             ).InternalBivector;
+
         //GeometricSpace.EncodeOpnsFlatPoint(
-        //    egaAxisPoint
+        //    axisPoint
         //).InternalBivector;
 
         return Rotation(angleRadians.RadiansToDirectedAngle(), bivector);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation2D(double angleRadians, double[] egaAxisPoint)
+    public CGaFloat64Versor Rotation2D(double angleRadians, double[] axisPoint)
     {
-        Debug.Assert(GeometricSpace.Is4D);
-
-        if (egaAxisPoint.Length != 2)
-            throw new ArgumentException();
+        GeometricSpace.ValidateIs4D();
+        axisPoint.ValidateLength(2);
 
         var bivector =
             GeometricSpace.EncodeIpnsFlat.Point(
-                egaAxisPoint
+                axisPoint
             ).InternalBivector;
+
         //GeometricSpace.EncodeOpnsFlatPoint(
-        //    egaAxisPoint
+        //    axisPoint
         //).InternalBivector;
 
         return Rotation(angleRadians.RadiansToDirectedAngle(), bivector);
     }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Versor Rotation2D(ILinFloat64Angle angle, LinFloat64Vector2D axisPoint)
+    {
+        GeometricSpace.ValidateIs4D();
+
+        var bivector =
+            GeometricSpace.EncodeIpnsFlat.Point(
+                axisPoint
+            ).InternalBivector;
+
+        //GeometricSpace.EncodeOpnsFlatPoint(
+        //    axisPoint
+        //).InternalBivector;
+
+        return Rotation(angle, bivector);
+    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation3D(double angleRadians, double[] egaAxisPoint, double[] egaAxisVector)
+    public CGaFloat64Versor Rotation3D(double angleRadians, double[] axisPoint, double[] axisVector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
-
-        if (egaAxisPoint.Length != 3 || egaAxisVector.Length != 3)
-            throw new ArgumentException();
+        GeometricSpace.ValidateIs5D();
+        axisPoint.ValidateLength(3); 
+        axisVector.ValidateLength(3); 
 
         var bivector =
             GeometricSpace.EncodeIpnsFlat.Line(
-                egaAxisPoint,
-                egaAxisVector
+                axisPoint,
+                axisVector
             ).InternalBivector;
 
         return Rotation(angleRadians.RadiansToDirectedAngle(), bivector);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation2D(LinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
+    public CGaFloat64Versor Rotation3D(ILinFloat64Angle angle, LinFloat64Vector3D axisPoint, LinFloat64Vector3D axisVector)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs5D();
 
         var bivector =
-            GeometricSpace.EncodeIpnsFlat.Point(
-                egaAxisPoint
-            ).InternalBivector;
-        //GeometricSpace.EncodeOpnsFlatPoint(
-        //    egaAxisPoint
-        //).InternalBivector;
-
-        return Rotation(angle, bivector);
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation3D(LinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
-    {
-        Debug.Assert(GeometricSpace.Is5D);
-
-        var bivector =
-            GeometricSpace.EncodeIpnsFlat.Line3D(
-                egaAxisPoint,
-                egaAxisVector
+            GeometricSpace.EncodeIpnsFlat.Line(
+                axisPoint,
+                axisVector
             ).InternalBivector;
 
         return Rotation(angle, bivector);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation(LinFloat64Angle angle, XGaFloat64Bivector bivector)
+    public CGaFloat64Versor Rotation(ILinFloat64Angle angle, XGaFloat64Bivector bivector)
     {
         //var halfAngle = angle.HalfPolarAngle();
 
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
-        return (halfAngleCos + halfAngleSin / bivector.Norm() * bivector).ToConformalCGaVersor(GeometricSpace);
+        return (halfAngleCos + halfAngleSin / bivector.Magnitude() * bivector).ToConformalCGaVersor(GeometricSpace);
     }
 }

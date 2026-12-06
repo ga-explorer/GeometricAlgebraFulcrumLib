@@ -1,15 +1,9 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
 
-class ParametricCompiledTerm : IParametricCompiledTerm
+class ParametricCompiledTerm(Term term, IReadOnlyList<Variable> variables, IReadOnlyList<Variable> parameters)
+    : IParametricCompiledTerm
 {
-    private readonly ICompiledTerm _compiledTerm;
-
-    public ParametricCompiledTerm(Term term, IReadOnlyList<Variable> variables, IReadOnlyList<Variable> parameters)
-    {
-        _compiledTerm = term.Compile(variables.Concat(parameters).ToArray());
-        Variables = variables.AsReadOnly();
-        Parameters = parameters.AsReadOnly();
-    }
+    private readonly ICompiledTerm _compiledTerm = term.Compile(variables.Concat(parameters).ToArray());
 
     public double Evaluate(IReadOnlyList<double> arg, IReadOnlyList<double> parameters)
     {
@@ -40,7 +34,7 @@ class ParametricCompiledTerm : IParametricCompiledTerm
         return val;
     }
 
-    public IReadOnlyList<Variable> Variables { get; }
+    public IReadOnlyList<Variable> Variables { get; } = variables.AsReadOnly();
 
-    public IReadOnlyList<Variable> Parameters { get; }
+    public IReadOnlyList<Variable> Parameters { get; } = parameters.AsReadOnly();
 }

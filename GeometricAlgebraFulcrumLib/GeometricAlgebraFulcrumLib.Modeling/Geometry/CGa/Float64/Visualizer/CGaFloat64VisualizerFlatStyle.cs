@@ -1,20 +1,19 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Visualizer;
 
 public sealed record CGaFloat64VisualizerFlatStyle :
     CGaFloat64VisualizerElementStyle
 {
-    private double _radius;
     public double Radius
     {
-        get => _radius;
+        get;
         private set
         {
             if (!value.IsValid() || value < 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _radius = value;
+            field = value;
         }
     }
 

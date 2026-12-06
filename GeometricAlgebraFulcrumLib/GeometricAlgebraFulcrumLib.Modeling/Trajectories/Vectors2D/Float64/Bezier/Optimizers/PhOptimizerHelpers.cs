@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Bezier.Optimizers;
 
@@ -7,7 +7,7 @@ public static class PhOptimizerHelpers
     /// <summary>
     /// Compute squared distance sum from waypoints to curve (nearest point approx by sampling).
     /// </summary>
-    public static double WaypointProximityEnergy(PhBernsteinPolyCurve2D multi, List<LinFloat64Vector2D> waypoints, PhOptimizerOptions opts)
+    public static double WaypointProximityEnergy(PhBezierPolyCurve2D multi, List<LinFloat64Vector2D> waypoints, PhOptimizerOptions opts)
     {
         if (multi == null) throw new ArgumentNullException(nameof(multi));
         if (waypoints == null) throw new ArgumentNullException(nameof(waypoints));
@@ -45,7 +45,7 @@ public static class PhOptimizerHelpers
     /// Sample curvature (max abs) and integrated bending energy (integral kappa^2 * speed) using Gauss quadrature via provided RationalBernsteinPolynomial utilities.
     /// Returns (maxAbsKappa, integratedEnergy).
     /// </summary>
-    public static (double maxAbsKappa, double integratedEnergy) SampleCurvatureAndEnergy(PhBernsteinPolyCurve2D multi, PhOptimizerOptions opts)
+    public static (double maxAbsKappa, double integratedEnergy) SampleCurvatureAndEnergy(PhBezierPolyCurve2D multi, PhOptimizerOptions opts)
     {
         var maxK = 0.0;
         var energy = 0.0;

@@ -1,7 +1,7 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Pigments;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Pigments;
 
-public sealed class SdlPigmentListPigment : 
-    GrPovRayTransformablePigment
+public sealed class SdlPigmentListPigment(string identifier) :
+    GrPovRayTransformablePigment(identifier)
 {
     public GrPovRayColorListPigmentPattern Pattern { get; set; }
 
@@ -12,12 +12,6 @@ public sealed class SdlPigmentListPigment :
     public IGrPovRayPigment Pigment3 { get; set; }
 
 
-    public SdlPigmentListPigment(string identifier) : 
-        base(identifier)
-    {
-    }
-
-    
     public override bool IsEmptyCodeElement()
     {
         throw new NotImplementedException();

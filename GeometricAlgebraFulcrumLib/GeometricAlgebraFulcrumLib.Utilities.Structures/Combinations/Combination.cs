@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Combinations;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Combinations;
 
 /// <summary>
 /// https://www.developertyrone.com/blog/generating-the-mth-lexicographical-element-of-a-mathematical-combination/

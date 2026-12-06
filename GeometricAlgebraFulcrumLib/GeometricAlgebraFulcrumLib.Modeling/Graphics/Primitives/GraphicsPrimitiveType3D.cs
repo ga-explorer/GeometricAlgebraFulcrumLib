@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives;
 
 public enum GraphicsPrimitiveType3D
 {

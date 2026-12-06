@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -44,7 +44,7 @@ public class XGaFloat64OutermorphismSequence :
 
     private XGaFloat64OutermorphismSequence(XGaFloat64Processor metric)
     {
-        _outermorphismList = new List<IXGaFloat64Outermorphism>();
+        _outermorphismList = [];
 
         Processor = metric;
     }

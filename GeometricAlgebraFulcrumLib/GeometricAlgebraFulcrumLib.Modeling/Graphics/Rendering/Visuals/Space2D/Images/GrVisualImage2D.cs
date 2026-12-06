@@ -1,19 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space2D.Images;
 
-public abstract class GrVisualImage2D :
-    GrVisualElement2D, 
+public abstract class GrVisualImage2D(string name) :
+    GrVisualElement2D(name),
     IGrVisualImage2D
 {
-    protected GrVisualImage2D(string name) 
-        : base(name)
-    {
-    }
-
-
     public abstract Pair<int> GetSize();
 
     public abstract Image GetImage();

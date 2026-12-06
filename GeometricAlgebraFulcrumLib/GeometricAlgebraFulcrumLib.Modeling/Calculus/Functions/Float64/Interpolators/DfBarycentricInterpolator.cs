@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using MathNet.Numerics;
 using MathNet.Numerics.Interpolation;
 

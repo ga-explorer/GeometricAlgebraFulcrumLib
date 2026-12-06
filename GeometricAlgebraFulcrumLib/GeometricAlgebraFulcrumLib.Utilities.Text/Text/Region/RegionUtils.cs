@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.SubArray;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.SubArray;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
 

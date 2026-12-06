@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
@@ -11,16 +11,16 @@ public sealed class GrParametricVolumeTree3D :
     IGraphicsParametricVolume3D
 {
     private readonly HashSet<Float64SampledPath3D.CornerPosition> _cornerPositionSet
-        = new HashSet<Float64SampledPath3D.CornerPosition>();
+        = [];
 
     private readonly Dictionary<Triplet<Float64SampledPath3D.CornerPosition>, int> _cornerDictionary
         = new Dictionary<Triplet<Float64SampledPath3D.CornerPosition>, int>();
 
     private readonly List<GrParametricVolumeTreeCorner3D> _cornerList
-        = new List<GrParametricVolumeTreeCorner3D>();
+        = [];
 
     private readonly List<GrParametricVolumeTreeLeaf3D> _leafNodeList
-        = new List<GrParametricVolumeTreeLeaf3D>();
+        = [];
 
 
     public IGraphicsParametricVolume3D Volume { get; }

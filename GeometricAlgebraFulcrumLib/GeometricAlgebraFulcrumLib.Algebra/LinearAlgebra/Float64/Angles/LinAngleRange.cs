@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 
 public enum LinAngleRange
 {

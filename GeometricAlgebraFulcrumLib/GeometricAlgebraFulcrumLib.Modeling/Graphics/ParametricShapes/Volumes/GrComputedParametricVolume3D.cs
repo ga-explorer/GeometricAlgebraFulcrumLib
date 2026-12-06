@@ -1,28 +1,23 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.ParametricShapes.Volumes;
 
-public class GrComputedParametricVolume3D :
-    IGraphicsParametricVolume3D
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public class GrComputedParametricVolume3D(
+    Func<double, double, double, LinFloat64Vector3D> getPointFunc,
+    Func<double, double, double, double> getScalarDistanceFunc)
+    :
+        IGraphicsParametricVolume3D
 {
-    public Func<double, double, double, LinFloat64Vector3D> GetPointFunc { get; }
+    public Func<double, double, double, LinFloat64Vector3D> GetPointFunc { get; } = getPointFunc;
 
-    public Func<double, double, double, double> GetScalarDistanceFunc { get; }
+    public Func<double, double, double, double> GetScalarDistanceFunc { get; } = getScalarDistanceFunc;
 
-        
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrComputedParametricVolume3D(Func<double, double, double, double> getScalarDistanceFunc)
-    {
-        GetPointFunc = null;
-        GetScalarDistanceFunc = getScalarDistanceFunc;
-    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrComputedParametricVolume3D(Func<double, double, double, LinFloat64Vector3D> getPointFunc, Func<double, double, double, double> getScalarDistanceFunc)
+    public GrComputedParametricVolume3D(Func<double, double, double, double> getScalarDistanceFunc) : this(null, getScalarDistanceFunc)
     {
-        GetPointFunc = getPointFunc;
-        GetScalarDistanceFunc = getScalarDistanceFunc;
     }
 
 

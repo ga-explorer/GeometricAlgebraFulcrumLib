@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Polytopes.Space2D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.DrawingStyles;
@@ -15,7 +15,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Svg.DrawingBoar
         private readonly XElement _svgRoot;
         private readonly XNamespace _svgNs = "http://www.w3.org/2000/svg";
         private readonly XElement _defsElement;
-        private readonly Dictionary<string, string> _markerCache = new();
+        private readonly Dictionary<string, string> _markerCache = new Dictionary<string, string>();
         private int _markerCounter = 0;
 
         public WorldToScreenMap2D WorldToScreen { get; }

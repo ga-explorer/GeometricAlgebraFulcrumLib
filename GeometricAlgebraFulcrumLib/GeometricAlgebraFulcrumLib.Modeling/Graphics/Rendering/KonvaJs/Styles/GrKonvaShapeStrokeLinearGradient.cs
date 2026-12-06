@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Styles;
 
-public class GrKonvaShapeStrokeLinearGradient :
-    GrKonvaShapeStroke
+public class GrKonvaShapeStrokeLinearGradient(GrKonvaShapeStyle parentStyle) :
+    GrKonvaShapeStroke(parentStyle)
 {
     public GrKonvaJsColorLinearGradientListValue? ColorStops
     {
@@ -45,11 +45,5 @@ public class GrKonvaShapeStrokeLinearGradient :
     {
         get => ParentStyle.GetAttributeValueOrNull<GrKonvaJsFloat32Value>("StrokeLinearGradientEndPointY");
         set => ParentStyle.SetAttributeValue("StrokeLinearGradientEndPointY", value);
-    }
-
-
-    public GrKonvaShapeStrokeLinearGradient(GrKonvaShapeStyle parentStyle) 
-        : base(parentStyle)
-    {
     }
 }

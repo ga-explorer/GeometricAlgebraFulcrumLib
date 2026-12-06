@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Filters
+namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Filters
 {
     /// <summary>
     /// Implementation of the 1-Euro filter.

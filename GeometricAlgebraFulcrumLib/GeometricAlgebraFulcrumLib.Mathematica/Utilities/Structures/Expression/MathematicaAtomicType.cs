@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.Expression;
+namespace GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.Expression;
 
 public enum MathematicaAtomicType
 {

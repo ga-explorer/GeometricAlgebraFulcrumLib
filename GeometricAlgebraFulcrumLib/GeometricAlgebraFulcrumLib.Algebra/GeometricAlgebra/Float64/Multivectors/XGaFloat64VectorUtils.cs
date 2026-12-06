@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -384,6 +384,43 @@ public static class XGaFloat64VectorUtils
         );
     }
     
+    
+    public static double[,] ToRowsArray2D(this IReadOnlyList<XGaFloat64Vector> vectorList, int vSpaceDimensions)
+    {
+        var colArray = new double[vectorList.Count, vSpaceDimensions];
+
+        for (var row = 0; row < vectorList.Count; row++)
+        {
+            var v = vectorList[row];
+
+            foreach (var (id, scalar) in v)
+            {
+                var col = id.FirstIndex;
+                colArray[row, col] = scalar;
+            }
+        }
+
+        return colArray;
+    }
+
+    public static double[,] ToColumnsArray2D(this IReadOnlyList<XGaFloat64Vector> vectorList, int vSpaceDimensions)
+    {
+        var colArray = new double[vSpaceDimensions, vectorList.Count];
+
+        for (var col = 0; col < vectorList.Count; col++)
+        {
+            var v = vectorList[col];
+
+            foreach (var (id, scalar) in v)
+            {
+                var row = id.FirstIndex;
+                colArray[row, col] = scalar;
+            }
+        }
+
+        return colArray;
+    }
+
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
     //public static IEnumerable<Vector> OmMap(this IOutermorphism om, params Vector[] vectorsList)
@@ -431,7 +468,7 @@ public static class XGaFloat64VectorUtils
 
         var v1 = inputVectorsList[0];
 
-        outputVectorsList.Add(makeUnitVectors ? v1 / v1.Norm() : v1);
+        outputVectorsList.Add(makeUnitVectors ? v1 / v1.Magnitude() : v1);
 
         var mv1 = v1.AsKVector();
 
@@ -444,7 +481,7 @@ public static class XGaFloat64VectorUtils
 
             var v2 = mv1.Reverse().Gp(mv2).GetVectorPart();
 
-            outputVectorsList.Add(makeUnitVectors ? v2 / v2.Norm() : v2);
+            outputVectorsList.Add(makeUnitVectors ? v2 / v2.Magnitude() : v2);
 
             mv1 = mv2;
         }
@@ -487,7 +524,7 @@ public static class XGaFloat64VectorUtils
         }
 
         return makeUnitVectors
-            ? outputVectorsList.Select(v => v.DivideByNorm()).ToArray()
+            ? outputVectorsList.Select(v => v.DivideByMagnitude()).ToArray()
             : outputVectorsList;
     }
 

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 
 public interface IPeriodicSequencesAggregate1D<out T> 
     : IPeriodicSequence1D<T> 

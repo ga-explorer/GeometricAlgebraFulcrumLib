@@ -1,5 +1,24 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Graphs.Undirected
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Graphs.Undirected
 {
+    // =========================================================================================
+    // §D. UNDIRECTEDBIDIRECTIONALASTARPATHFINDER
+    //
+    //  Forward A* from start + backward A* from goal, alternating one expansion each;
+    //  best total df(x) + db(x) tracked whenever a relaxed node is known to the other
+    //  direction; reconstruction through the best meeting node. TERMINATION ANALYSIS
+    //  (identical to the directed sibling): Step ALWAYS returns false - the
+    //  "if (Step(...)) break" pattern never fires - so both searches run to FULL
+    //  EXHAUSTION. This is CORRECT (both distance maps end up exact; for any node on
+    //  an optimal path, whichever direction finalizes it second records OPT into
+    //  best; every recorded total is a real walk length >= OPT; hence best = OPT)
+    //  but forfeits the bidirectional speedup - the cost is that of TWO full
+    //  Dijkstras, i.e. WORSE than one plain Dijkstra. Distances remain true
+    //  g-values, so correctness holds for any heuristic (a poor h costs speed, not
+    //  optimality). Caveats: start == goal is not special-cased (returns +inf or a
+    //  suboptimal cycle); for value-type TNode, `meeting is null` is always false;
+    //  symmetric weight function required (§A10).
+    // =========================================================================================
+
     /// <summary>
     /// Computes the shortest path using Bidirectional A* search.
     /// 
@@ -11,12 +30,19 @@
     /// 
     /// Recommended for large spatial graphs when a good heuristic (e.g., Euclidean distance) is available.
     /// </summary>
+    /// <remarks>[ANALYSIS NOTE] The claimed pruning is not realized - Step always
+    /// returns false and both searches exhaust (see the section banner and reference
+    /// §6.4).</remarks>
     public class UndirectedBidirectionalAStarPathFinder<TNode>(UndirectedAdjacencyGraph<TNode> graph, Func<TNode, TNode, double> edgeWeightFunc, Func<TNode, TNode, double> heuristic) : 
         UndirectedPathFinder<TNode>(graph, edgeWeightFunc)
         where TNode : notnull
     {
         private readonly Func<TNode, TNode, double> _heuristic = heuristic ?? throw new ArgumentNullException(nameof(heuristic));
 
+        /// <summary>
+        /// Alternating bidirectional A* to full exhaustion; path via the best-meeting
+        /// node (see the class remarks).
+        /// </summary>
         public override (List<TNode> Path, double Cost) FindPath(TNode start, TNode goal)
         {
             var forwardPq = new PriorityQueue<TNode, double>();
@@ -26,6 +52,7 @@
             var forwardParent = new Dictionary<TNode, TNode>();
             var backwardParent = new Dictionary<TNode, TNode>();
 
+            // Seeds prioritized toward each search's own target.
             forwardPq.Enqueue(start, _heuristic(start, goal));
             backwardPq.Enqueue(goal, _heuristic(goal, start));
 
@@ -44,6 +71,11 @@
             return (path, best);
         }
 
+        /// <summary>
+        /// One expansion of one direction: dequeue, relax all edges, update the best
+        /// meeting total for neighbors known to the other direction. Always returns
+        /// false (dead early-stop - see the section banner).
+        /// </summary>
         private bool Step(
             PriorityQueue<TNode, double> pq,
             Dictionary<TNode, double> dist,
@@ -65,6 +97,7 @@
                 {
                     dist[neighbor] = nd;
                     parent[neighbor] = current;
+                    // Priority toward THIS direction's target.
                     pq.Enqueue(neighbor, nd + _heuristic(neighbor, goal));
                 }
                 if (otherDist.TryGetValue(neighbor, out var otherD))
@@ -81,6 +114,11 @@
             return false;
         }
 
+        /// <summary>
+        /// Reconstructs start -> meeting (forward parent chain, stack-reversed) then
+        /// meeting -> goal (backward parent chain, which follows edges toward the
+        /// goal).
+        /// </summary>
         private List<TNode> Reconstruct(
             Dictionary<TNode, TNode> parentF,
             Dictionary<TNode, TNode> parentB,

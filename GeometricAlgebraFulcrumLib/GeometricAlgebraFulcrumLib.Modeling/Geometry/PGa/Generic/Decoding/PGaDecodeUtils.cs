@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic.Blades;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic.Elements;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic.Decoding;
@@ -13,7 +13,7 @@ public static class PGaDecodeUtils
         );
     }
 
-    public static PGaElement<T> DecodeElement<T>(this PGaBlade<T> blade, PGaBlade<T> egaProbePoint, PGaElementSpecs<T> specs)
+    public static PGaElement<T> DecodeElement<T>(this PGaBlade<T> blade, PGaBlade<T> vgaProbePoint, PGaElementSpecs<T> specs)
     {
         if (specs.Encoding == PGaElementEncoding.VGa)
             return specs.Kind switch
@@ -28,10 +28,10 @@ public static class PGaDecodeUtils
             return specs.Kind switch
             {
                 PGaElementKind.Ideal =>
-                    blade.DecodeDirection(egaProbePoint),
+                    blade.DecodeDirection(vgaProbePoint),
 
                 PGaElementKind.Euclidean =>
-                    blade.DecodePGaElement(egaProbePoint),
+                    blade.DecodePGaElement(vgaProbePoint),
 
                 _ => throw new InvalidOperationException()
             };

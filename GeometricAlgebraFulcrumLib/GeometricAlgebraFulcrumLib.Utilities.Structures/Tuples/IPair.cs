@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 public interface IPair<out TValue>
 {

@@ -1,9 +1,60 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 
 public static class SequenceExtensions
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="valueList"></param>
+    /// <returns></returns>
+    public static (int MaxValueIndex, double MaxValue) GetMinValueIndex(this IEnumerable<double> valueList)
+    {
+        var maxValueIndex = -1;
+        var maxValue = double.PositiveInfinity;
+
+        var i = 0;
+        foreach (var value in valueList)
+        {
+            if (maxValue > value)
+            {
+                maxValueIndex = i;
+                maxValue = value;
+            }
+
+            i++;
+        }
+
+        return (maxValueIndex, maxValue);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="valueList"></param>
+    /// <returns></returns>
+    public static (int MaxValueIndex, double MaxValue) GetMaxValueIndex(this IEnumerable<double> valueList)
+    {
+        var maxValueIndex = -1;
+        var maxValue = double.NegativeInfinity;
+
+        var i = 0;
+        foreach (var value in valueList)
+        {
+            if (maxValue < value)
+            {
+                maxValueIndex = i;
+                maxValue = value;
+            }
+
+            i++;
+        }
+
+        return (maxValueIndex, maxValue);
+    }
+
+
     /// <summary>
     /// Gets the first item of the sequence.
     /// </summary>

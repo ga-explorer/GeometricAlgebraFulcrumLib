@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Selection
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Selection
 {
     public abstract class McGOptSelectionScheme
     {

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -245,7 +245,7 @@ public sealed class GrVisualBivector3D :
     }
 
 
-    public LinFloat64Vector3D GetDirection(LinFloat64DirectedAngle angle1, LinFloat64DirectedAngle angle2)
+    public LinFloat64Vector3D GetDirection(ILinFloat64Angle angle1, ILinFloat64Angle angle2)
     {
         var (e1, e2) =
             Normal.GetUnitNormalPair();
@@ -256,7 +256,7 @@ public sealed class GrVisualBivector3D :
         return v2 - v1;
     }
 
-    public LinFloat64Vector3D GetDirection(double time, LinFloat64DirectedAngle angle1, LinFloat64DirectedAngle angle2)
+    public LinFloat64Vector3D GetDirection(double time, ILinFloat64Angle angle1, ILinFloat64Angle angle2)
     {
         var radius = GetRadius(time);
 
@@ -269,7 +269,7 @@ public sealed class GrVisualBivector3D :
         return v2 - v1;
     }
 
-    public LinFloat64Vector3D GetPosition(LinFloat64DirectedAngle angle)
+    public LinFloat64Vector3D GetPosition(ILinFloat64Angle angle)
     {
         var (e1, e2) =
             Normal.GetUnitNormalPair();
@@ -280,7 +280,7 @@ public sealed class GrVisualBivector3D :
         );
     }
 
-    public LinFloat64Vector3D GetPosition(double time, LinFloat64DirectedAngle angle)
+    public LinFloat64Vector3D GetPosition(double time, ILinFloat64Angle angle)
     {
         var center = GetCenter(time);
         var radius = GetRadius(time);
@@ -296,10 +296,10 @@ public sealed class GrVisualBivector3D :
     public GrVisualVector3D GetVisualVector1()
     {
         var point1 =
-            GetPosition(LinFloat64DirectedAngle.Angle240);
+            GetPosition(LinFloat64PolarAngle.Angle240);
 
         var point2 =
-            GetPosition(LinFloat64DirectedAngle.Angle300);
+            GetPosition(LinFloat64PolarAngle.Angle300);
 
         var vector = GrVisualVector3D.Create(
             $"{Name}Vector1",
@@ -317,12 +317,12 @@ public sealed class GrVisualBivector3D :
 
         vector.AnimatedOrigin =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetPosition(t, LinFloat64DirectedAngle.Angle240)
+                t => GetPosition(t, LinFloat64PolarAngle.Angle240)
             );
 
         vector.AnimatedDirection =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetDirection(t, LinFloat64DirectedAngle.Angle240, LinFloat64DirectedAngle.Angle300)
+                t => GetDirection(t, LinFloat64PolarAngle.Angle240, LinFloat64PolarAngle.Angle300)
             );
         
         //vector.AddInvalidFrameIndices(
@@ -335,10 +335,10 @@ public sealed class GrVisualBivector3D :
     public GrVisualVector3D GetVisualVector2()
     {
         var point1 =
-            GetPosition(LinFloat64DirectedAngle.Angle0);
+            GetPosition(LinFloat64PolarAngle.Angle0);
 
         var point2 =
-            GetPosition(LinFloat64DirectedAngle.Angle60);
+            GetPosition(LinFloat64PolarAngle.Angle60);
 
         var vector = GrVisualVector3D.Create(
             $"{Name}Vector2",
@@ -356,12 +356,12 @@ public sealed class GrVisualBivector3D :
 
         vector.AnimatedOrigin =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetPosition(t, LinFloat64DirectedAngle.Angle0)
+                t => GetPosition(t, LinFloat64PolarAngle.Angle0)
             );
 
         vector.AnimatedDirection =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetDirection(t, LinFloat64DirectedAngle.Angle0, LinFloat64DirectedAngle.Angle60)
+                t => GetDirection(t, LinFloat64PolarAngle.Angle0, LinFloat64PolarAngle.Angle60)
             );
         
         //vector.AddInvalidFrameIndices(
@@ -374,10 +374,10 @@ public sealed class GrVisualBivector3D :
     public GrVisualVector3D GetVisualVector3()
     {
         var point1 =
-            GetPosition(LinFloat64DirectedAngle.Angle120);
+            GetPosition(LinFloat64PolarAngle.Angle120);
 
         var point2 =
-            GetPosition(LinFloat64DirectedAngle.Angle180);
+            GetPosition(LinFloat64PolarAngle.Angle180);
 
         var vector = GrVisualVector3D.Create(
             $"{Name}Vector3",
@@ -395,12 +395,12 @@ public sealed class GrVisualBivector3D :
 
         vector.AnimatedOrigin =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetPosition(t, LinFloat64DirectedAngle.Angle120)
+                t => GetPosition(t, LinFloat64PolarAngle.Angle120)
             );
 
         vector.AnimatedDirection =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetDirection(t, LinFloat64DirectedAngle.Angle120, LinFloat64DirectedAngle.Angle180)
+                t => GetDirection(t, LinFloat64PolarAngle.Angle120, LinFloat64PolarAngle.Angle180)
             );
         
         //vector.AddInvalidFrameIndices(
@@ -440,7 +440,7 @@ public sealed class GrVisualBivector3D :
     public GrVisualLineSegment3D GetVisualLineSegment1()
     {
         var point2 =
-            GetPosition(LinFloat64DirectedAngle.Angle0);
+            GetPosition(LinFloat64PolarAngle.Angle0);
 
         var lineSegment = GrVisualLineSegment3D.Create(
             $"{Name}LineSegment1",
@@ -460,7 +460,7 @@ public sealed class GrVisualBivector3D :
 
         lineSegment.AnimatedPosition2 =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetPosition(t, LinFloat64DirectedAngle.Angle240)
+                t => GetPosition(t, LinFloat64PolarAngle.Angle240)
             );
         
         //lineSegment.AddInvalidFrameIndices(
@@ -473,7 +473,7 @@ public sealed class GrVisualBivector3D :
     public GrVisualLineSegment3D GetVisualLineSegment2()
     {
         var point2 =
-            GetPosition(LinFloat64DirectedAngle.Angle0);
+            GetPosition(LinFloat64PolarAngle.Angle0);
 
         var lineSegment = GrVisualLineSegment3D.Create(
             $"{Name}LineSegment2",
@@ -494,7 +494,7 @@ public sealed class GrVisualBivector3D :
 
         lineSegment.AnimatedPosition2 =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetPosition(t, LinFloat64DirectedAngle.Angle0)
+                t => GetPosition(t, LinFloat64PolarAngle.Angle0)
             );
         
         //lineSegment.AddInvalidFrameIndices(
@@ -507,7 +507,7 @@ public sealed class GrVisualBivector3D :
     public GrVisualLineSegment3D GetVisualLineSegment3()
     {
         var point2 =
-            GetPosition(LinFloat64DirectedAngle.Angle240);
+            GetPosition(LinFloat64PolarAngle.Angle240);
 
         var lineSegment = GrVisualLineSegment3D.Create(
             $"{Name}LineSegment3",
@@ -528,7 +528,7 @@ public sealed class GrVisualBivector3D :
 
         lineSegment.AnimatedPosition2 =
             SamplingSpecs.CreateAnimatedVector3D(
-                t => GetPosition(t, LinFloat64DirectedAngle.Angle120)
+                t => GetPosition(t, LinFloat64PolarAngle.Angle120)
             );
         
         //lineSegment.AddInvalidFrameIndices(

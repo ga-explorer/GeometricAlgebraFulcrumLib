@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Lists;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using System.Runtime.CompilerServices;
@@ -8,18 +8,47 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 public static class ArrayExtensions
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void ValidateLength<T>(this T[] itemArray, int size)
+    {
+        if (itemArray.Length != size)
+            throw new ArgumentException("Invalid array length");
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void ValidateMinLength<T>(this T[] itemArray, int size)
+    {
+        if (itemArray.Length < size)
+            throw new ArgumentException("Invalid array length");
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void ValidateMaxLength<T>(this T[] itemArray, int size)
+    {
+        if (itemArray.Length > size)
+            throw new ArgumentException("Invalid array length");
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void ValidateLength<T>(this T[] itemArray, int minSize, int maxSize)
+    {
+        if (itemArray.Length < minSize || itemArray.Length > maxSize)
+            throw new ArgumentException("Invalid array length");
+    }
+
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsSquare<T>(this T[,] itemArray)
     {
         return itemArray.GetLength(0) == itemArray.GetLength(1);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static int Size<T>(this T[,] itemArray)
+    public static Pair<int> Size<T>(this T[,] itemArray)
     {
-        var n = itemArray.GetLength(0);
+        var m = itemArray.GetLength(0);
+        var n = itemArray.GetLength(1);
 
-        return n == itemArray.GetLength(1) 
-            ? n : throw new ArgumentException("Array must be square");
+        return new Pair<int>(m, n);
     }
 
 
@@ -560,7 +589,19 @@ public static class ArrayExtensions
                 }
     }
 
-    
+
+    public static T[] ArrayReverse<T>(this IReadOnlyList<T> array)
+    {
+        var n = array.Count;
+        var result = new T[n];
+
+        for (var i = 0; i < n; i++)
+            result[i] = array[n - i - 1];
+
+        return result;
+    }
+
+
     public static T[] MapItems<T>(this IReadOnlyList<T> array1, IReadOnlyList<T> array2, T initItem, Func<T, T, T> itemMapping)
     {
         var count1 = array1.Count;

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -12,7 +12,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 /// 3- 2D Normals
 /// 4- Complex numbers
 /// </summary>
-public sealed record IntTuple2D :
+public readonly record struct IntTuple2D :
     IPair<int>,
     IEnumerable<int>
 {

@@ -1,3 +1,3 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Styles;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Styles;
 
 public sealed record GrVisualDashedLineSpecs(int DashOn, int DashOff, int DashPerLine);

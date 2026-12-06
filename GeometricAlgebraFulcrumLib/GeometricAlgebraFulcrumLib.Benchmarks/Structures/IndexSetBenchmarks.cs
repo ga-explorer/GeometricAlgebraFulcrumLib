@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Immutable;
 using BenchmarkDotNet.Attributes;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
+using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Excel;
 

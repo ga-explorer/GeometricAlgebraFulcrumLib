@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using MathNet.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Applications.Robotics;

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Constants;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Constants;
 
 public enum GrPovRaySamplingMethod
 {

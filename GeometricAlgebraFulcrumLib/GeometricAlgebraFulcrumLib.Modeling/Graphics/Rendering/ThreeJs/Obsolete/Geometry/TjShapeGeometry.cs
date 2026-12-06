@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Geometry.Curves;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Geometry.Curves;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 
@@ -17,7 +17,7 @@ public class TjShapeGeometry :
     public int CurveSegments { get; set; } = 12;
 
     public List<TjShape> ShapesList { get; }
-        = new List<TjShape>();
+        = [];
 
         
     public override void UpdateConstructorAttributes(JavaScriptAttributesDictionary attributesDictionary)

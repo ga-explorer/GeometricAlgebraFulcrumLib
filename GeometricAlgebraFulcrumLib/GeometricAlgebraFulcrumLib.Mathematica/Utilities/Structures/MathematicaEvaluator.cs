@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.ExprFactory;
 using Wolfram.NETLink;
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
@@ -163,7 +163,7 @@ public sealed class MultivectorStoragesTests
         return funcName switch
         {
             "spSquared" => mv => mv.SpSquared(),
-            "spReverse" => mv => mv.NormSquared(),
+            "spReverse" => mv => mv.MagnitudeSquared(),
             _ => null
         };
     }
@@ -402,8 +402,8 @@ public sealed class MultivectorStoragesTests
             Assert.That(scalarDiff.IsNearZero());
                 
 
-            scalar1 = storage1.NormSquared();
-            scalar2 = termsStorage1.NormSquared();
+            scalar1 = storage1.MagnitudeSquared();
+            scalar2 = termsStorage1.MagnitudeSquared();
 
             scalarDiff = scalar1 - scalar2;
 

@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
@@ -16,16 +16,15 @@ public abstract class HtmlElementAttributeValue<TParentElement>
 
     protected abstract string ValueComputedText { get; }
 
-    private string _valueStoredText = string.Empty;
     protected string ValueStoredText
     {
-        get { return _valueStoredText; }
+        get { return field; }
         set
         {
-            _valueStoredText = value ?? string.Empty;
+            field = value ?? string.Empty;
             IsValueComputed = false;
         }
-    }
+    } = string.Empty;
 
     public bool IsValueComputed { get; protected set; }
 

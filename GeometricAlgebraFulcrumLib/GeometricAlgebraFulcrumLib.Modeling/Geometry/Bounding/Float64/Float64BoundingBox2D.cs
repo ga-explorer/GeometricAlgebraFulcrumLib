@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
@@ -23,10 +23,10 @@ public sealed record Float64BoundingBox2D :
 
     public static Float64BoundingBox2D Infinite { get; }
         = new Float64BoundingBox2D(
-            double.NegativeInfinity,
-            double.NegativeInfinity,
-            double.PositiveInfinity,
-            double.PositiveInfinity
+            double.MinValue / 2,
+            double.MinValue / 2,
+            double.MaxValue / 2,
+            double.MaxValue / 2
         );
 
 
@@ -1000,6 +1000,23 @@ public sealed record Float64BoundingBox2D :
             box.MinY >= MinY &&
             box.MaxY <= MaxY;
     }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool ContainsLineSegment(Float64LineSegment2D lineSegment, bool useMargins = false, double tolerance = Float64Utils.DefaultTolerance)
+    {
+        if (useMargins)
+            return
+                lineSegment.Point1X >= MinX - tolerance &&
+                lineSegment.Point2X <= MaxX + tolerance &&
+                lineSegment.Point1Y >= MinY - tolerance &&
+                lineSegment.Point2Y <= MaxY + tolerance;
+
+        return
+            lineSegment.Point1X >= MinX &&
+            lineSegment.Point2X <= MaxX &&
+            lineSegment.Point1Y >= MinY &&
+            lineSegment.Point2Y <= MaxY;
+    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1188,6 +1205,78 @@ public sealed record Float64BoundingBox2D :
             )
         );
     }
+    
+    public Tuple<bool, Float64LineSegment2D> ClipRay(Float64Ray2D ray)
+    {
+        var tMin = 0d;
+        var tMax = double.PositiveInfinity;
+
+        //Compute intersection parameters of ray with Y slaps
+        {
+            // Update interval for _i_th bounding box slab
+            var invRayDir = 1.0d / ray.Direction.X;
+            var tSlap1 = (MinX - ray.Origin.X) * invRayDir;
+            var tSlap2 = (MaxX - ray.Origin.X) * invRayDir;
+
+            // Update parametric interval from slab intersection t values
+            if (tSlap1 > tSlap2)
+            {
+                (tSlap1, tSlap2) = (tSlap2, tSlap1);
+            }
+
+            // Update tFar to ensure robust ray-bounds intersection
+            tSlap2 *= 1 + 2 * Float64Utils.Geomma3;
+            tMin = tSlap1 > tMin ? tSlap1 : tMin;
+            tMax = tSlap2 < tMax ? tSlap2 : tMax;
+
+            if (tMin > tMax)
+                return new Tuple<bool, Float64LineSegment2D>(
+                    false,
+                    Float64LineSegment2D.ZeroSegment
+                );
+        }
+
+        //Compute intersection parameters of ray with X slaps
+        {
+            // Update interval for _i_th bounding box slab
+            var invRayDir = 1.0d / ray.Direction.Y;
+            var tSlap1 = (MinY - ray.Origin.Y) * invRayDir;
+            var tSlap2 = (MaxY - ray.Origin.Y) * invRayDir;
+
+            // Update parametric interval from slab intersection t values
+            if (tSlap1 > tSlap2)
+            {
+                (tSlap1, tSlap2) = (tSlap2, tSlap1);
+            }
+
+            // Update tFar to ensure robust ray-bounds intersection
+            tSlap2 *= 1 + 2 * Float64Utils.Geomma3;
+            tMin = tSlap1 > tMin ? tSlap1 : tMin;
+            tMax = tSlap2 < tMax ? tSlap2 : tMax;
+
+            if (tMin > tMax)
+                return new Tuple<bool, Float64LineSegment2D>(
+                    false,
+                    Float64LineSegment2D.ZeroSegment
+                );
+        }
+
+        if (!tMin.IsFinite() || !tMax.IsFinite())
+            return new Tuple<bool, Float64LineSegment2D>(
+                false,
+                Float64LineSegment2D.ZeroSegment
+            );
+
+        return new Tuple<bool, Float64LineSegment2D>(
+            true,
+            new Float64LineSegment2D(
+                ray.Origin.X + tMin * ray.Direction.X,
+                ray.Origin.Y + tMin * ray.Direction.Y,
+                ray.Origin.X + tMax * ray.Direction.X,
+                ray.Origin.Y + tMax * ray.Direction.Y
+            )
+        );
+    }
 
 
     public bool TryIntersectRay(IFloat64Ray<LinFloat64Vector2D> ray, out double tMin, out double tMax, double tolerance = Float64Utils.DefaultTolerance, double geometricTolerance = 1e-9)
@@ -1267,6 +1356,72 @@ public sealed record Float64BoundingBox2D :
         }
     }
 
+    
+    public Float64BoundingBox2D ScaleBy(double s)
+    {
+        return new Float64BoundingBox2D(
+            MinX * s, 
+            MinY * s, 
+            MaxX * s, 
+            MaxY * s
+        );
+    }
+
+    public Float64BoundingBox2D TranslateMinTo(double x, double y)
+    {
+        return new Float64BoundingBox2D(
+            x, y, 
+            MaxX + (x - MinX), MaxY + (y - MinY)
+        );
+    }
+
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public (LinFloat64Vector2D Scaling, LinFloat64Vector2D Translation) GetMapTo(Float64BoundingBox2D box)
+    {
+        // Source sizes
+        var sx = SizeX;
+        var sy = SizeY;
+
+        // Target sizes
+        var tx = box.SizeX;
+        var ty = box.SizeY;
+
+        double scaleX, scaleY;
+        double transX, transY;
+
+        // X axis
+        if (Math.Abs(sx) > 0d)
+        {
+            scaleX = tx / sx;
+            transX = box.MinX - scaleX * MinX;
+        }
+        else
+        {
+            // Degenerate source: collapse to target MinX
+            scaleX = 0d;
+            transX = box.MinX;
+        }
+
+        // Y axis
+        if (Math.Abs(sy) > 0d)
+        {
+            scaleY = ty / sy;
+            transY = box.MinY - scaleY * MinY;
+        }
+        else
+        {
+            // Degenerate source: collapse to target MinY
+            scaleY = 0d;
+            transY = box.MinY;
+        }
+
+        return (
+            LinFloat64Vector2D.Create(scaleX, scaleY),
+            LinFloat64Vector2D.Create(transX, transY)
+        );
+    }
+    
 
     public override string ToString()
     {

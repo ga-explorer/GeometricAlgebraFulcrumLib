@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -331,11 +331,11 @@ public abstract class Float64SampledPath3D(Float64ScalarRange timeRange, bool is
 
     private IReadOnlyList<int>? _sortedCornerIndicesCache;
     
-    protected readonly Dictionary<ulong, int> CornerIndex = new();
+    protected readonly Dictionary<ulong, int> CornerIndex = new Dictionary<ulong, int>();
     
-    protected readonly List<Corner> CornerList = new();
+    protected readonly List<Corner> CornerList = [];
     
-    protected readonly List<Leaf> LeafList = new();
+    protected readonly List<Leaf> LeafList = [];
     
 
     public double TotalLength { get; protected set; } = 0.0;

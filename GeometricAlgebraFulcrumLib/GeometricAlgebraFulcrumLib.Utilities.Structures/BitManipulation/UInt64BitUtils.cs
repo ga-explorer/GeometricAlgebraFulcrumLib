@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -2400,6 +2400,33 @@ public static class UInt64BitUtils
         return b <= c
             ? new Triplet<ulong>(b, c, a)
             : new Triplet<ulong>(c, b, a);
+    }
+
+    
+    /// <summary>
+    /// Converts this standard binary pattern into its corresponding Gray code pattern.
+    /// </summary>
+    /// <returns>A new set representing the Gray code sequence pattern.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ulong BinaryToGrayCode(this ulong binary)
+    {
+        return binary ^ (binary >> 1);
+    }
+
+    /// <summary>
+    /// Performs an optimal logarithmic XOR cascade to convert a 64-bit Gray code to standard binary.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ulong GrayCodeToBinary(this ulong gray)
+    {
+        gray ^= gray >> 1;
+        gray ^= gray >> 2;
+        gray ^= gray >> 4;
+        gray ^= gray >> 8;
+        gray ^= gray >> 16;
+        gray ^= gray >> 32;
+        
+        return gray;
     }
 
     

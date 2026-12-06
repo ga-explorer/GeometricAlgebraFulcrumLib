@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -59,7 +59,7 @@ public sealed class LinFloat64RotationComposer3D :
 
 
     private readonly List<LinFloat64Rotation3D> _rotationList
-        = new List<LinFloat64Rotation3D>();
+        = [];
 
 
     public int Count

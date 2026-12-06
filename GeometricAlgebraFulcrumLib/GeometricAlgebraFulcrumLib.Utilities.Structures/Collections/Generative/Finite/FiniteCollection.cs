@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Iterators;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Natural;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;

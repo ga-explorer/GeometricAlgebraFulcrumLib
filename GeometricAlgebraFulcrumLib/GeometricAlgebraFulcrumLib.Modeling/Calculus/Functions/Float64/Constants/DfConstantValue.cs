@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Constants;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Constants;
 
 public abstract class DfConstantValue
 {

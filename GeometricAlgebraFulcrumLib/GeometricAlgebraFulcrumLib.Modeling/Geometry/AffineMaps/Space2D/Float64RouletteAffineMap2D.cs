@@ -1,30 +1,20 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space2D;
 
-public sealed record Float64RouletteAffineMap2D :
-    IFloat64AffineMap2D
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public sealed record Float64RouletteAffineMap2D(
+    LinFloat64Vector2D FixedFrameOrigin,
+    LinFloat64Vector2D MovingFrameOrigin,
+    LinFloat64DirectedAngle RotationAngle)
+    :
+        IFloat64AffineMap2D
 {
-    public LinFloat64Vector2D FixedFrameOrigin { get; }
-
-    public LinFloat64Vector2D MovingFrameOrigin { get; }
-
-    public LinFloat64DirectedAngle RotationAngle { get; }
-
     public bool SwapsHandedness
         => false;
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RouletteAffineMap2D(LinFloat64Vector2D fixedFrameOrigin, LinFloat64Vector2D movingFrameOrigin, LinFloat64DirectedAngle rotationAngle)
-    {
-        FixedFrameOrigin = fixedFrameOrigin;
-        MovingFrameOrigin = movingFrameOrigin;
-        RotationAngle = rotationAngle;
-    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

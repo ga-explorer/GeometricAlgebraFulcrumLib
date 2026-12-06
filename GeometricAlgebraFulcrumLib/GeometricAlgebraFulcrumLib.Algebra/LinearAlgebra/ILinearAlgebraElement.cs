@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra;
+namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra;
 
 public interface ILinearAlgebraElement :
     IAlgebraicElement

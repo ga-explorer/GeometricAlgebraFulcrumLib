@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
@@ -51,8 +51,8 @@ public sealed class Float64RigidAffineMap3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private Float64RigidAffineMap3D()
     {
-        _matrix = SquareMatrix4.CreateIdentityMatrix();
-        _matrixInv = SquareMatrix4.CreateIdentityMatrix();
+        _matrix = SquareMatrix4.Identity();
+        _matrixInv = SquareMatrix4.Identity();
         
         Debug.Assert(IsValid());
     }
@@ -144,8 +144,8 @@ public sealed class Float64RigidAffineMap3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64RigidAffineMap3D Reset()
     {
-        _matrix = SquareMatrix4.CreateIdentityMatrix();
-        _matrixInv = SquareMatrix4.CreateIdentityMatrix();
+        _matrix = SquareMatrix4.Identity();
+        _matrixInv = SquareMatrix4.Identity();
 
         Debug.Assert(IsValid());
 
@@ -194,8 +194,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D PreTranslateX(double d)
     {
         return PrependMap(
-            SquareMatrix4.CreateTranslationMatrix3D(d, 0, 0),
-            SquareMatrix4.CreateTranslationMatrix3D(-d, 0, 0)
+            SquareMatrix4.AffineTranslation3D(d, 0, 0),
+            SquareMatrix4.AffineTranslation3D(-d, 0, 0)
         );
     }
     
@@ -203,8 +203,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D PreTranslateY(double d)
     {
         return PrependMap(
-            SquareMatrix4.CreateTranslationMatrix3D(0, d, 0),
-            SquareMatrix4.CreateTranslationMatrix3D(0, -d, 0)
+            SquareMatrix4.AffineTranslation3D(0, d, 0),
+            SquareMatrix4.AffineTranslation3D(0, -d, 0)
         );
     }
     
@@ -212,8 +212,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D PreTranslateZ(double d)
     {
         return PrependMap(
-            SquareMatrix4.CreateTranslationMatrix3D(0, 0, d),
-            SquareMatrix4.CreateTranslationMatrix3D(0, 0, -d)
+            SquareMatrix4.AffineTranslation3D(0, 0, d),
+            SquareMatrix4.AffineTranslation3D(0, 0, -d)
         );
     }
 
@@ -221,8 +221,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D PreTranslate(double dx, double dy, double dz)
     {
         return PrependMap(
-            SquareMatrix4.CreateTranslationMatrix3D(dx, dy, dz),
-            SquareMatrix4.CreateTranslationMatrix3D(-dx, -dy, -dz)
+            SquareMatrix4.AffineTranslation3D(dx, dy, dz),
+            SquareMatrix4.AffineTranslation3D(-dx, -dy, -dz)
         );
     }
     
@@ -230,8 +230,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D PreTranslate(ITriplet<double> dv)
     {
         return PrependMap(
-            SquareMatrix4.CreateTranslationMatrix3D(dv),
-            SquareMatrix4.CreateTranslationMatrix3D(dv.VectorNegative())
+            SquareMatrix4.AffineTranslation3D(dv),
+            SquareMatrix4.AffineTranslation3D(dv.VectorNegative())
         );
     }
     
@@ -240,8 +240,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D TranslateX(double d)
     {
         return AppendMap(
-            SquareMatrix4.CreateTranslationMatrix3D(d, 0, 0),
-            SquareMatrix4.CreateTranslationMatrix3D(-d, 0, 0)
+            SquareMatrix4.AffineTranslation3D(d, 0, 0),
+            SquareMatrix4.AffineTranslation3D(-d, 0, 0)
         );
     }
     
@@ -249,8 +249,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D TranslateY(double d)
     {
         return AppendMap(
-            SquareMatrix4.CreateTranslationMatrix3D(0, d, 0),
-            SquareMatrix4.CreateTranslationMatrix3D(0, -d, 0)
+            SquareMatrix4.AffineTranslation3D(0, d, 0),
+            SquareMatrix4.AffineTranslation3D(0, -d, 0)
         );
     }
     
@@ -258,8 +258,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D TranslateZ(double d)
     {
         return AppendMap(
-            SquareMatrix4.CreateTranslationMatrix3D(0, 0, d),
-            SquareMatrix4.CreateTranslationMatrix3D(0, 0, -d)
+            SquareMatrix4.AffineTranslation3D(0, 0, d),
+            SquareMatrix4.AffineTranslation3D(0, 0, -d)
         );
     }
 
@@ -267,8 +267,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D Translate(double dx, double dy, double dz)
     {
         return AppendMap(
-            SquareMatrix4.CreateTranslationMatrix3D(dx, dy, dz),
-            SquareMatrix4.CreateTranslationMatrix3D(-dx, -dy, -dz)
+            SquareMatrix4.AffineTranslation3D(dx, dy, dz),
+            SquareMatrix4.AffineTranslation3D(-dx, -dy, -dz)
         );
     }
     
@@ -276,45 +276,48 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D Translate(ITriplet<double> dv)
     {
         return AppendMap(
-            SquareMatrix4.CreateTranslationMatrix3D(dv),
-            SquareMatrix4.CreateTranslationMatrix3D(dv.VectorNegative())
+            SquareMatrix4.AffineTranslation3D(dv),
+            SquareMatrix4.AffineTranslation3D(dv.VectorNegative())
         );
     }
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RigidAffineMap3D PreRotateX(LinFloat64Angle angle)
+    public Float64RigidAffineMap3D PreRotateX<T>(ILinFloat64Angle<T> angle)
+        where T : ILinFloat64Angle<T>
     {
         return PrependMap(
-            SquareMatrix4.CreateXRotationMatrix3D(angle),
-            SquareMatrix4.CreateXRotationMatrix3D(angle.NegativeAngle())
+            SquareMatrix4.AffineXRotation3D(angle),
+            SquareMatrix4.AffineXRotation3D(angle.NegativeAngle())
         );
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RigidAffineMap3D PreRotateY(LinFloat64Angle angle)
+    public Float64RigidAffineMap3D PreRotateY<T>(ILinFloat64Angle<T> angle)
+        where T : ILinFloat64Angle<T>
     {
         return PrependMap(
-            SquareMatrix4.CreateYRotationMatrix3D(angle),
-            SquareMatrix4.CreateYRotationMatrix3D(angle.NegativeAngle())
+            SquareMatrix4.AffineYRotation3D(angle),
+            SquareMatrix4.AffineYRotation3D(angle.NegativeAngle())
         );
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RigidAffineMap3D PreRotateZ(LinFloat64Angle angle)
+    public Float64RigidAffineMap3D PreRotateZ<T>(ILinFloat64Angle<T> angle)
+        where T : ILinFloat64Angle<T>
     {
         return PrependMap(
-            SquareMatrix4.CreateZRotationMatrix3D(angle),
-            SquareMatrix4.CreateZRotationMatrix3D(angle.NegativeAngle())
+            SquareMatrix4.AffineZRotation3D(angle),
+            SquareMatrix4.AffineZRotation3D(angle.NegativeAngle())
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RigidAffineMap3D PreRotate(ILinFloat64Vector3D unitAxis, LinFloat64Angle angle)
+    public Float64RigidAffineMap3D PreRotate(ILinFloat64Vector3D unitAxis, ILinFloat64Angle angle)
     {
         return PrependMap(
-            SquareMatrix4.CreateRotationMatrix3D(unitAxis, angle),
-            SquareMatrix4.CreateRotationMatrix3D(unitAxis.VectorNegative(), angle)
+            SquareMatrix4.AffineRotation3D(unitAxis, angle),
+            SquareMatrix4.AffineRotation3D(unitAxis.VectorNegative(), angle)
         );
     }
     
@@ -322,8 +325,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D PreRotate(LinFloat64Quaternion quaternion)
     {
         return PrependMap(
-            SquareMatrix4.CreateRotationMatrix3D(quaternion),
-            SquareMatrix4.CreateRotationMatrix3D(quaternion.Conjugate())
+            SquareMatrix4.AffineRotation3D(quaternion),
+            SquareMatrix4.AffineRotation3D(quaternion.Conjugate())
         );
     }
     
@@ -331,8 +334,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D PreRotate(ILinFloat64Vector3D srcUnitVector, ILinFloat64Vector3D dstUnitVector)
     {
         return PrependMap(
-            SquareMatrix4.CreateRotationMatrix3D(srcUnitVector, dstUnitVector),
-            SquareMatrix4.CreateRotationMatrix3D(dstUnitVector, srcUnitVector)
+            SquareMatrix4.AffineRotation3D(srcUnitVector, dstUnitVector),
+            SquareMatrix4.AffineRotation3D(dstUnitVector, srcUnitVector)
         );
     }
     
@@ -342,8 +345,8 @@ public sealed class Float64RigidAffineMap3D :
         var q = srcVectorPair.VectorPairToVectorPairRotationQuaternion(dstVectorPair);
 
         return PrependMap(
-            SquareMatrix4.CreateRotationMatrix3D(q),
-            SquareMatrix4.CreateRotationMatrix3D(q.Conjugate())
+            SquareMatrix4.AffineRotation3D(q),
+            SquareMatrix4.AffineRotation3D(q.Conjugate())
         );
     }
 
@@ -353,45 +356,48 @@ public sealed class Float64RigidAffineMap3D :
         var q = srcVectorPair.VectorPairToVectorPairRotationQuaternion(dstVector1, dstVector2);
 
         return PrependMap(
-            SquareMatrix4.CreateRotationMatrix3D(q),
-            SquareMatrix4.CreateRotationMatrix3D(q.Conjugate())
+            SquareMatrix4.AffineRotation3D(q),
+            SquareMatrix4.AffineRotation3D(q.Conjugate())
         );
     }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RigidAffineMap3D RotateX(LinFloat64Angle angle)
+    public Float64RigidAffineMap3D RotateX<T>(ILinFloat64Angle<T> angle)
+        where T : ILinFloat64Angle<T>
     {
         return AppendMap(
-            SquareMatrix4.CreateXRotationMatrix3D(angle),
-            SquareMatrix4.CreateXRotationMatrix3D(angle.NegativeAngle())
+            SquareMatrix4.AffineXRotation3D(angle),
+            SquareMatrix4.AffineXRotation3D(angle.NegativeAngle())
         );
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RigidAffineMap3D RotateY(LinFloat64Angle angle)
+    public Float64RigidAffineMap3D RotateY<T>(ILinFloat64Angle<T> angle)
+        where T : ILinFloat64Angle<T>
     {
         return AppendMap(
-            SquareMatrix4.CreateYRotationMatrix3D(angle),
-            SquareMatrix4.CreateYRotationMatrix3D(angle.NegativeAngle())
+            SquareMatrix4.AffineYRotation3D(angle),
+            SquareMatrix4.AffineYRotation3D(angle.NegativeAngle())
         );
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RigidAffineMap3D RotateZ(LinFloat64Angle angle)
+    public Float64RigidAffineMap3D RotateZ<T>(ILinFloat64Angle<T> angle)
+        where T : ILinFloat64Angle<T>
     {
         return AppendMap(
-            SquareMatrix4.CreateZRotationMatrix3D(angle),
-            SquareMatrix4.CreateZRotationMatrix3D(angle.NegativeAngle())
+            SquareMatrix4.AffineZRotation3D(angle),
+            SquareMatrix4.AffineZRotation3D(angle.NegativeAngle())
         );
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RigidAffineMap3D Rotate(ILinFloat64Vector3D unitAxis, LinFloat64Angle angle)
+    public Float64RigidAffineMap3D Rotate(ILinFloat64Vector3D unitAxis, ILinFloat64Angle angle)
     {
         return AppendMap(
-            SquareMatrix4.CreateRotationMatrix3D(unitAxis, angle),
-            SquareMatrix4.CreateRotationMatrix3D(unitAxis.VectorNegative(), angle)
+            SquareMatrix4.AffineRotation3D(unitAxis, angle),
+            SquareMatrix4.AffineRotation3D(unitAxis.VectorNegative(), angle)
         );
     }
     
@@ -399,8 +405,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D Rotate(LinFloat64Quaternion quaternion)
     {
         return AppendMap(
-            SquareMatrix4.CreateRotationMatrix3D(quaternion),
-            SquareMatrix4.CreateRotationMatrix3D(quaternion.Conjugate())
+            SquareMatrix4.AffineRotation3D(quaternion),
+            SquareMatrix4.AffineRotation3D(quaternion.Conjugate())
         );
     }
     
@@ -408,8 +414,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D Rotate(LinBasisVector srcUnitVector, LinBasisVector dstUnitVector)
     {
         return AppendMap(
-            SquareMatrix4.CreateRotationMatrix3D(srcUnitVector.ToLinVector3D(), dstUnitVector.ToLinVector3D()),
-            SquareMatrix4.CreateRotationMatrix3D(dstUnitVector.ToLinVector3D(), srcUnitVector.ToLinVector3D())
+            SquareMatrix4.AffineRotation3D(srcUnitVector.ToLinVector3D(), dstUnitVector.ToLinVector3D()),
+            SquareMatrix4.AffineRotation3D(dstUnitVector.ToLinVector3D(), srcUnitVector.ToLinVector3D())
         );
     }
 
@@ -417,8 +423,8 @@ public sealed class Float64RigidAffineMap3D :
     public Float64RigidAffineMap3D Rotate(ILinFloat64Vector3D srcUnitVector, ILinFloat64Vector3D dstUnitVector)
     {
         return AppendMap(
-            SquareMatrix4.CreateRotationMatrix3D(srcUnitVector, dstUnitVector),
-            SquareMatrix4.CreateRotationMatrix3D(dstUnitVector, srcUnitVector)
+            SquareMatrix4.AffineRotation3D(srcUnitVector, dstUnitVector),
+            SquareMatrix4.AffineRotation3D(dstUnitVector, srcUnitVector)
         );
     }
     
@@ -429,8 +435,8 @@ public sealed class Float64RigidAffineMap3D :
             srcVectorPair.VectorPairToVectorPairRotationQuaternion(dstVectorPair);
 
         return AppendMap(
-            SquareMatrix4.CreateRotationMatrix3D(q),
-            SquareMatrix4.CreateRotationMatrix3D(q.Conjugate())
+            SquareMatrix4.AffineRotation3D(q),
+            SquareMatrix4.AffineRotation3D(q.Conjugate())
         );
     }
 
@@ -441,8 +447,8 @@ public sealed class Float64RigidAffineMap3D :
             srcVectorPair.VectorPairToVectorPairRotationQuaternion(dstVector1, dstVector2);
 
         return AppendMap(
-            SquareMatrix4.CreateRotationMatrix3D(q),
-            SquareMatrix4.CreateRotationMatrix3D(q.Conjugate())
+            SquareMatrix4.AffineRotation3D(q),
+            SquareMatrix4.AffineRotation3D(q.Conjugate())
         );
     }
     

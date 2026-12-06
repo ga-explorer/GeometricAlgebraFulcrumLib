@@ -1,4 +1,4 @@
-﻿//namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay;
+//namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay;
 
 //public interface IGrPovRayNameableCodeElement : 
 //    IGrPovRayCodeElement

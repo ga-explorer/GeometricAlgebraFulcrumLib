@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 

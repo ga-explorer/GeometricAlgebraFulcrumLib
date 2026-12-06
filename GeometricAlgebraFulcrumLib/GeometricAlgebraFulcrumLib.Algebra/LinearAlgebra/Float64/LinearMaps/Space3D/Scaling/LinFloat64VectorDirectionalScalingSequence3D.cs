@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -56,7 +56,7 @@ public sealed class LinFloat64VectorDirectionalScalingSequence3D :
 
 
     private readonly List<LinFloat64VectorDirectionalScaling3D> _mapList
-        = new List<LinFloat64VectorDirectionalScaling3D>();
+        = [];
 
 
     public int Count

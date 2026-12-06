@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -10,6 +10,7 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 
@@ -232,7 +233,7 @@ public class CGaFloat64Round :
             -directionVectors.Aggregate(
                 GeometricSpace.EuclideanProcessor.VectorZero,
                 (a, b) => a + b
-            ).DivideByNorm()
+            ).DivideByMagnitude()
         );
 
         return [
@@ -302,7 +303,7 @@ public class CGaFloat64Round :
         var v = egaPoint - PositionToXGaVector();
 
         return IsDirectionParallelTo(v) &&
-               v.NormSquared() == RealRadiusSquared;
+               v.MagnitudeSquared() == RealRadiusSquared;
     }
 
 
@@ -330,7 +331,7 @@ public class CGaFloat64Round :
         var v = egaPoint - PositionToXGaVector();
 
         return IsDirectionNearParallelTo(v, tolerance) &&
-               (v.Norm() - RealRadius).IsNearZero(tolerance);
+               (v.Magnitude() - RealRadius).IsNearZero(tolerance);
     }
 
 
@@ -405,18 +406,18 @@ public class CGaFloat64Round :
     
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public new CGaFloat64Round RotateUsing(LinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
+    public new CGaFloat64Round RotateUsing(ILinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
     {
         return EncodeOpnsBlade()
-            .RotateUsing(angle, egaAxisPoint)
+            .Rotate2DUsing(angle, egaAxisPoint)
             .DecodeOpnsRound.Element();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public new CGaFloat64Round RotateUsing(LinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
+    public new CGaFloat64Round RotateUsing(ILinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
     {
         return EncodeOpnsBlade()
-            .RotateUsing(angle, egaAxisPoint, egaAxisVector)
+            .Rotate3DUsing(angle, egaAxisPoint, egaAxisVector)
             .DecodeOpnsRound.Element();
     }
 

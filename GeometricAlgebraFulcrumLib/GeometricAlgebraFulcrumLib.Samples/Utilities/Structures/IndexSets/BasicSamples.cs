@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Numerics;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
@@ -32,12 +32,12 @@ namespace GeometricAlgebraFulcrumLib.Samples.Utilities.Structures.IndexSets
 
         public static void CreationExample()
         {
-            Console.WriteLine(IndexSet.CreateUnit(3));
-            Console.WriteLine(IndexSet.CreateUnit(65));
-            Console.WriteLine(IndexSet.CreatePair(3, 29));
-            Console.WriteLine(IndexSet.CreatePair(9, 98));
-            Console.WriteLine(IndexSet.CreateTriplet(3, 5, 18));
-            Console.WriteLine(IndexSet.CreateTriplet(13, 22, 70));
+            Console.WriteLine(IndexSet.Unit(3));
+            Console.WriteLine(IndexSet.Unit(65));
+            Console.WriteLine(IndexSet.Pair(3, 29));
+            Console.WriteLine(IndexSet.Pair(9, 98));
+            Console.WriteLine(IndexSet.Triplet(3, 5, 18));
+            Console.WriteLine(IndexSet.Triplet(13, 22, 70));
             Console.WriteLine(IndexSet.CreateDense(13, 5));
             Console.WriteLine(IndexSet.CreateDense(58, 5));
         }
@@ -507,10 +507,10 @@ namespace GeometricAlgebraFulcrumLib.Samples.Utilities.Structures.IndexSets
         private static IndexSet GetNextRefImp(IndexSet indexSet)
         {
             if (indexSet.IsEmptySet)
-                return IndexSet.CreateUnit(0);
+                return IndexSet.Unit(0);
 
             if (indexSet.FirstIndex == 0 && indexSet.IsDenseSet)
-                return IndexSet.CreateUnit(indexSet.LastIndex + 1);
+                return IndexSet.Unit(indexSet.LastIndex + 1);
 
             return IndexSet.CreateFromUInt128Pattern(indexSet.ToUInt128() + 1);
         }

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Structures.Vertices;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Structures.Vertices;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Vertices;
 

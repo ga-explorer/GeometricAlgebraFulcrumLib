@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using MathNet.Numerics.LinearAlgebra;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.Utilities.MathNetNumerics;

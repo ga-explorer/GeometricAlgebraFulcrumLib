@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Fog;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Materials;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Math;
@@ -17,7 +17,7 @@ public class TjScene :
     IReadOnlyCollection<TjObject3D>
 {
     private readonly List<TjObject3D> _objectsList
-        = new List<TjObject3D>();
+        = [];
 
 
     public override string JavaScriptClassName 

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Constants;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Constants;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Cameras;

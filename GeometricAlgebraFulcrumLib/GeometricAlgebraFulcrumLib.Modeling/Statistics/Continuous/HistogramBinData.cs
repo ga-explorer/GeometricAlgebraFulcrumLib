@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous;
 
@@ -6,42 +6,39 @@ public sealed record HistogramBinData
 {
     public int Index { get; }
 
-    private readonly double _midValue;
     public double MidValue
     {
-        get => _midValue;
+        get;
         init
         {
             if (value.IsNaNOrInfinite())
                 throw new ArgumentException(nameof(value));
 
-            _midValue = value;
+            field = value;
         }
     }
 
-    private readonly double _width;
     public double Width
     {
-        get => _width;
+        get;
         init
         {
             if (value.IsNaNOrInfinite() || value < 0)
                 throw new ArgumentException(nameof(value));
 
-            _width = value;
+            field = value;
         }
     }
 
-    private readonly double _height;
     public double Height
     {
-        get => _height;
+        get;
         init
         {
             if (value.IsNaNOrInfinite() || value < 0)
                 throw new ArgumentException(nameof(value));
 
-            _height = value;
+            field = value;
         }
     }
 

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Visualizer;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Visualizer;
 
 public sealed record CGaFloat64VisualizerTangentStyle :
     CGaFloat64VisualizerElementStyle

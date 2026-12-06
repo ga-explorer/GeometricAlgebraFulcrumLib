@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
@@ -19,20 +19,20 @@ public static class CGaLerpIpnsRoundUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static CGaBlade<T> LerpIpnsRoundPoint2D<T>(this Scalar<T> t, CGaBlade<T> blade1, CGaBlade<T> blade2, LinVector2D<T> egaProbePoint)
+    public static CGaBlade<T> LerpIpnsRoundPoint2D<T>(this Scalar<T> t, CGaBlade<T> blade1, CGaBlade<T> blade2, LinVector2D<T> vgaProbePoint)
     {
         return t.LerpPoint2D(
-            blade1.Decode.IpnsRound.Element(egaProbePoint.EncodeVGaVector(blade1.GeometricSpace)),
-            blade2.Decode.IpnsRound.Element(egaProbePoint.EncodeVGaVector(blade1.GeometricSpace))
+            blade1.Decode.IpnsRound.Element(vgaProbePoint.EncodeVGaVector(blade1.GeometricSpace)),
+            blade2.Decode.IpnsRound.Element(vgaProbePoint.EncodeVGaVector(blade1.GeometricSpace))
         ).EncodeIpnsBlade();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static CGaBlade<T> LerpIpnsRoundPoint2D<T>(this Scalar<T> t, CGaBlade<T> blade1, CGaBlade<T> blade2, CGaBlade<T> egaProbePoint)
+    public static CGaBlade<T> LerpIpnsRoundPoint2D<T>(this Scalar<T> t, CGaBlade<T> blade1, CGaBlade<T> blade2, CGaBlade<T> vgaProbePoint)
     {
         return t.LerpPoint2D(
-            blade1.Decode.IpnsRound.Element(egaProbePoint),
-            blade2.Decode.IpnsRound.Element(egaProbePoint)
+            blade1.Decode.IpnsRound.Element(vgaProbePoint),
+            blade2.Decode.IpnsRound.Element(vgaProbePoint)
         ).EncodeIpnsBlade();
     }
 
@@ -46,20 +46,20 @@ public static class CGaLerpIpnsRoundUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static CGaBlade<T> LerpIpnsRoundPoint3D<T>(this Scalar<T> t, CGaBlade<T> blade1, CGaBlade<T> blade2, LinVector3D<T> egaProbePoint)
+    public static CGaBlade<T> LerpIpnsRoundPoint3D<T>(this Scalar<T> t, CGaBlade<T> blade1, CGaBlade<T> blade2, LinVector3D<T> vgaProbePoint)
     {
         return t.LerpPoint3D(
-            blade1.Decode.IpnsRound.Element(egaProbePoint.EncodeVGaVector(blade1.GeometricSpace)),
-            blade2.Decode.IpnsRound.Element(egaProbePoint.EncodeVGaVector(blade1.GeometricSpace))
+            blade1.Decode.IpnsRound.Element(vgaProbePoint.EncodeVGaVector(blade1.GeometricSpace)),
+            blade2.Decode.IpnsRound.Element(vgaProbePoint.EncodeVGaVector(blade1.GeometricSpace))
         ).EncodeIpnsBlade();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static CGaBlade<T> LerpIpnsRoundPoint3D<T>(this Scalar<T> t, CGaBlade<T> blade1, CGaBlade<T> blade2, CGaBlade<T> egaProbePoint)
+    public static CGaBlade<T> LerpIpnsRoundPoint3D<T>(this Scalar<T> t, CGaBlade<T> blade1, CGaBlade<T> blade2, CGaBlade<T> vgaProbePoint)
     {
         return t.LerpPoint3D(
-            blade1.Decode.IpnsRound.Element(egaProbePoint),
-            blade2.Decode.IpnsRound.Element(egaProbePoint)
+            blade1.Decode.IpnsRound.Element(vgaProbePoint),
+            blade2.Decode.IpnsRound.Element(vgaProbePoint)
         ).EncodeIpnsBlade();
     }
 

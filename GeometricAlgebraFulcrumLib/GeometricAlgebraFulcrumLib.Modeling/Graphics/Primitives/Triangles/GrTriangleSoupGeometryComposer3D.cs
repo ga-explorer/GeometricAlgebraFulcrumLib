@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -15,7 +15,7 @@ public class GrTriangleSoupGeometryComposer3D :
     IGraphicsTriangleGeometry3D
 {
     private readonly List<IGraphicsVertex3D> _verticesList 
-        = new List<IGraphicsVertex3D>();
+        = [];
 
         
     public GrVertexNormalComputationMethod NormalComputationMethod

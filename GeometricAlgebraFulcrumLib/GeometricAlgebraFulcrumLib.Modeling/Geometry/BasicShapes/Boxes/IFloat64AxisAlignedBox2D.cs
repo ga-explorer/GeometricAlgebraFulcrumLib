@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Boxes;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Boxes;
 
 public interface IFloat64AxisAlignedBox2D : 
     IFloat64BoundedShape2D

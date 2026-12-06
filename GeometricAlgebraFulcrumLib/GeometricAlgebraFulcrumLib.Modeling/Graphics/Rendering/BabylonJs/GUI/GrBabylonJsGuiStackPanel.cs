@@ -1,10 +1,11 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
 
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.GUI.StackPanel
 /// </summary>
-public sealed class GrBabylonJsGuiStackPanel : 
-    GrBabylonJsGuiContainer
+public sealed class GrBabylonJsGuiStackPanel(string constName, IGrBabylonJsGuiControlContainer parentContainer)
+    :
+        GrBabylonJsGuiContainer(constName, parentContainer)
 {
     protected override string ConstructorName
         => "new BABYLON.GUI.StackPanel";
@@ -13,12 +14,6 @@ public sealed class GrBabylonJsGuiStackPanel :
 
     public override GrBabylonJsObjectProperties ObjectProperties 
         => Properties;
-
-
-    public GrBabylonJsGuiStackPanel(string constName, IGrBabylonJsGuiControlContainer parentContainer) 
-        : base(constName, parentContainer)
-    {
-    }
 
 
     public GrBabylonJsGuiStackPanel SetProperties(GrBabylonJsGuiStackPanelProperties properties)

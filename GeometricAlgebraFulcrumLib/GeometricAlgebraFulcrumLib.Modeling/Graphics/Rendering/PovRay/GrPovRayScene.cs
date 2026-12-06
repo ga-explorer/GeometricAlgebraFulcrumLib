@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Cameras;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Cameras;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Finishes;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Pigments;
@@ -21,13 +21,13 @@ public class GrPovRayScene :
     public GrPovRayRenderingOptions RenderingOptions { get; }
 
     public HashSet<string> IncludeFileNames { get; } 
-        = new HashSet<string>();
+        = [];
 
     public GrPovRayFullCamera Camera { get; set; } 
         = GrPovRayCamera.Perspective();
 
     public GrPovRayStatementList Statements { get; } 
-        = new GrPovRayStatementList();
+        = [];
     
 
     public GrPovRayScene(string sceneName)

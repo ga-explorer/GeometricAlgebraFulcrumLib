@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Dictionary;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Dictionary;
 
 public class ASortedDictionary<TKey, TValue> : 
     SortedDictionary<TKey, TValue>, IADictionary<TKey, TValue>

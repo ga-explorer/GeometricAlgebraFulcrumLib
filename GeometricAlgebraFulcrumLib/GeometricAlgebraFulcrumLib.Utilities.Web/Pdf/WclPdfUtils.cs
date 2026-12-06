@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.Files;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Files;
 using ImageMagick;
 using SixLabors.ImageSharp;
 

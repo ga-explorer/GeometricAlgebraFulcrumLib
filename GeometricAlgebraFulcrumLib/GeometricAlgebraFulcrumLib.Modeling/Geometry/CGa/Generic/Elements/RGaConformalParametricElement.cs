@@ -1,4 +1,4 @@
-﻿//using System.Diagnostics;
+//using System.Diagnostics;
 //using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.Basic;
 //using GeometricAlgebraFulcrumLib.Core;
@@ -37,10 +37,10 @@
 //    }
 
 //    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-//    public static XGaConformalParametricElement<T> Create(XGaConformalElementSpecs<T> specs, ScalarRange<T> parameterRange, Func<Scalar<T>, XGaConformalBlade<T>> getBladeFunc, ILinVector2D<T> egaProbePoint)
+//    public static XGaConformalParametricElement<T> Create(XGaConformalElementSpecs<T> specs, ScalarRange<T> parameterRange, Func<Scalar<T>, XGaConformalBlade<T>> getBladeFunc, ILinVector2D<T> vgaProbePoint)
 //    {
 //        var egaProbePointBlade =
-//            egaProbePoint.EncodeEGaVectorBlade(specs.ConformalSpace);
+//            vgaProbePoint.EncodeEGaVectorBlade(specs.ConformalSpace);
 
 //        return new XGaConformalParametricElement<T>(
 //            specs.ConformalSpace,
@@ -54,10 +54,10 @@
 //    }
 
 //    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-//    public static XGaConformalParametricElement<T> Create(XGaConformalElementSpecs<T> specs, ScalarRange<T> parameterRange, Func<Scalar<T>, XGaConformalBlade<T>> getBladeFunc, ILinVector3D<T> egaProbePoint)
+//    public static XGaConformalParametricElement<T> Create(XGaConformalElementSpecs<T> specs, ScalarRange<T> parameterRange, Func<Scalar<T>, XGaConformalBlade<T>> getBladeFunc, ILinVector3D<T> vgaProbePoint)
 //    {
 //        var egaProbePointBlade =
-//            egaProbePoint.EncodeEGaVectorBlade(specs.ConformalSpace);
+//            vgaProbePoint.EncodeEGaVectorBlade(specs.ConformalSpace);
 
 //        return new XGaConformalParametricElement<T>(
 //            specs.ConformalSpace,

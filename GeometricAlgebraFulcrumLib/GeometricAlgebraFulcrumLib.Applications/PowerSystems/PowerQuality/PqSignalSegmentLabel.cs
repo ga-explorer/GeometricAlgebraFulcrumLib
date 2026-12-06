@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Applications.PowerSystems.PowerQuality;
+namespace GeometricAlgebraFulcrumLib.Applications.PowerSystems.PowerQuality;
 
 public enum PqSignalSegmentLabel
 {

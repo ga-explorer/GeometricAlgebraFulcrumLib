@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context;
 
 public abstract class MetaContextProcessorBase
 {

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Elements.Layout;
+using GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Elements.Layout;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML;
 

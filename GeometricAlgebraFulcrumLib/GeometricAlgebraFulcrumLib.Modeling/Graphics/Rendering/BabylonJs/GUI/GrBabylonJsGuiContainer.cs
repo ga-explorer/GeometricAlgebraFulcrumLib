@@ -1,22 +1,18 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
 
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.GUI.Container
 /// </summary>
-public abstract class GrBabylonJsGuiContainer :
-    GrBabylonJsGuiControl,
-    IGrBabylonJsGuiControlContainer
+public abstract class GrBabylonJsGuiContainer(string constName, IGrBabylonJsGuiControlContainer parentContainer)
+    :
+        GrBabylonJsGuiControl(constName, parentContainer),
+        IGrBabylonJsGuiControlContainer
 {
     public GrBabylonJsGuiControlList ControlList { get; } 
-        = new GrBabylonJsGuiControlList();
+        = [];
 
-
-    protected GrBabylonJsGuiContainer(string constName, IGrBabylonJsGuiControlContainer parentContainer) 
-        : base(constName, parentContainer)
-    {
-    }
 
     public override string GetBabylonJsCode()
     {

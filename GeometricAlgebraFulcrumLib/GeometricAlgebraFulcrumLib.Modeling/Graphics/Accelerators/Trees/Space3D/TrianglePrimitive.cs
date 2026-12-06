@@ -1,4 +1,4 @@
-﻿// HighPerformanceOctree.cs
+// HighPerformanceOctree.cs
 // Generic, high-performance octree for spatial queries in graphics and simulation.
 // Enhancements added:
 // - Span-based, zero-allocation query API: QueryRange into a Span<T> buffer + visitor-based traversal

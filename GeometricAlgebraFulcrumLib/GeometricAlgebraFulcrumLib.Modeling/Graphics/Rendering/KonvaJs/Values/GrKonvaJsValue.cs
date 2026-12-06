@@ -1,4 +1,4 @@
-﻿//using System.Diagnostics.CodeAnalysis;
+//using System.Diagnostics.CodeAnalysis;
 
 //namespace GraphicsComposerLib.Rendering.KonvaJs.Values;
 

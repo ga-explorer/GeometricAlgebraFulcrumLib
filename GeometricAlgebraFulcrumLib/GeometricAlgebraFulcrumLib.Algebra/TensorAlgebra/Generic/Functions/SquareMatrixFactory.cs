@@ -1,4 +1,4 @@
-﻿#region copyright
+#region copyright
 /*
  * MIT License
  * 
@@ -30,7 +30,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Functions
     internal static class SquareMatrixFactory<T, TWrapper> where TWrapper : struct, Core.IOperations<T>
     {
         // [0] is 1x1 matrix, [1] is 2x2 matrix, etc.
-        static readonly List<Core.GenTensor<T, TWrapper>> tensorTempFactorySquareMatrices = new List<Core.GenTensor<T, TWrapper>>();
+        static readonly List<Core.GenTensor<T, TWrapper>> tensorTempFactorySquareMatrices = [];
 
         internal static Core.GenTensor<T, TWrapper> GetMatrix(int diagLength)
         {

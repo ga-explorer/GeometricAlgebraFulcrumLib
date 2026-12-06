@@ -1,5 +1,5 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.PropagatorNetworks;
-using GeometricAlgebraFulcrumLib.Modeling.PropagatorNetworks.Float64;
+using GeometricAlgebraFulcrumLib.Modeling.Research.PropagatorNetworks;
+using GeometricAlgebraFulcrumLib.Modeling.Research.PropagatorNetworks.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Modeling.PropagatorNetworks
 {

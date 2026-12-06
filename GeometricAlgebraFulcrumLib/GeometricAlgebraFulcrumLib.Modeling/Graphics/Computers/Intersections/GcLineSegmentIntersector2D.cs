@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers.Intersections;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers.Intersections;
 
 ///// <summary>
 ///// This class can be used to efficiently compute the intersection of a single

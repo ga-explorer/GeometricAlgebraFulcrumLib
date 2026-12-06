@@ -1,8 +1,8 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Generators;
 
-public abstract class XeoglMeshGenerator
+public abstract class XeoglMeshGenerator(string material)
 {
     protected static readonly string[] PrimitiveTypeNames =
     [
@@ -16,21 +16,14 @@ public abstract class XeoglMeshGenerator
     ];
 
 
-    protected LinearTextComposer ScriptComposer { get; }
+    protected LinearTextComposer ScriptComposer { get; } = new LinearTextComposer();
 
 
     public string MeshVariableName { get; set; }
 
     public bool GenerateTextureUVs { get; set; }
 
-    public string Material { get; }
-
-
-    protected XeoglMeshGenerator(string material)
-    {
-        ScriptComposer = new LinearTextComposer();
-        Material = material;
-    }
+    public string Material { get; } = material;
 
 
     protected abstract void GenerateMeshGeometry();

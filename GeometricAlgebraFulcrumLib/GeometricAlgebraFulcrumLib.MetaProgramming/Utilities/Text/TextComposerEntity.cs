@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using AngouriMath;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Utilities.Text;
@@ -20,7 +20,7 @@ public sealed class TextComposerEntity
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override string GetAngleText(LinFloat64Angle angle)
+    public override string GetAngleText(ILinFloat64Angle angle)
     {
         return $"{angle.DegreesValue} degrees";
     }

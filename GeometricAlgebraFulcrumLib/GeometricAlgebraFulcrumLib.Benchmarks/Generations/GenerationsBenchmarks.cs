@@ -1,4 +1,4 @@
-﻿using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -288,7 +288,7 @@ public class GenerationsBenchmarks
         return composer;
     }
     
-    private XGaFloat64Multivector ToXGaFloat64Multivector(Ga31Multivector mv)
+    private XGaFloat64Multivector ToXGaMultivector(Ga31Multivector mv)
     {
         var scalarArray = mv.GetMultivectorArray();
 
@@ -300,7 +300,7 @@ public class GenerationsBenchmarks
         return composer.GetMultivector();
     }
 
-    private XGaFloat64Multivector ToXGaFloat64Multivector(Ga41Multivector mv)
+    private XGaFloat64Multivector ToXGaMultivector(Ga41Multivector mv)
     {
         var scalarArray = mv.GetMultivectorArray();
 
@@ -312,7 +312,7 @@ public class GenerationsBenchmarks
         return composer.GetMultivector();
     }
 
-    private XGaFloat64Multivector ToXGaFloat64Multivector(Ga51Multivector mv)
+    private XGaFloat64Multivector ToXGaMultivector(Ga51Multivector mv)
     {
         var scalarArray = mv.GetMultivectorArray();
 
@@ -339,7 +339,7 @@ public class GenerationsBenchmarks
         ).ToList();
 
         _multivectorList3 = _multivectorList1.Select(
-            ToXGaFloat64Multivector
+            ToXGaMultivector
         ).ToList();
     }
 

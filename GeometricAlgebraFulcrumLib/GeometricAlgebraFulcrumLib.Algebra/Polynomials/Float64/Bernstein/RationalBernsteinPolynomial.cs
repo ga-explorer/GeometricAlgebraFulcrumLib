@@ -1,4 +1,4 @@
-﻿// ReSharper disable CompareOfFloatsByEqualityOperator
+// ReSharper disable CompareOfFloatsByEqualityOperator
 // ReSharper disable InconsistentNaming
 
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -7,19 +7,31 @@ using MathNet.Numerics.LinearAlgebra;
 namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
 {
     /// <summary>
-    /// Rational Bernstein polynomial: numerator/denominator are BernsteinPolynomials
-    /// Enhanced: numerical safeguards, Chebyshev-based rational approximation,
-    /// adaptive integration, endpoint-preserving Simplify, and automatic degree normalization.
+    /// Represents a rational Bernstein polynomial, defined as the ratio of two 
+    /// standard Bernstein polynomials: R(t) = N(t) / D(t).
+    /// <para>
+    /// This class provides enhanced numerical safeguards, Chebyshev-based rational 
+    /// approximation, adaptive Gauss-Legendre integration, endpoint-preserving 
+    /// simplification, and automatic degree normalization.
+    /// </para>
     /// </summary>
     public class RationalBernsteinPolynomial
     {
-        // Small machine tolerance used as baseline for relative checks.
+        /// <summary>
+        /// Small machine tolerance used as baseline for relative checks.
+        /// </summary>
         private const double DefaultEpsilon = 1e-14;
 
+        /// <summary>
+        /// Minimum absolute value allowed for the denominator during evaluation 
+        /// to prevent division by zero and numerical blow-ups.
+        /// </summary>
         private const double InternalMinDenominator = 1e-16;
 
-        #region Gauss-Legendre Tables
+        #region Gauss-Legendre Quadrature Tables
 
+        // Precomputed nodes and weights for 16-point Gauss-Legendre quadrature.
+        // Used for highly accurate numerical integration of the rational function.
         private static readonly double[] Gauss16Nodes =
         [
             -0.9894009349916499, -0.9445750230732326, -0.8656312023878318,
@@ -40,6 +52,9 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
             0.0271524594117541
         ];
 
+        // Precomputed nodes and weights for 32-point Gauss-Legendre quadrature.
+        // Provides higher precision integration, typically used when singularities 
+        // are present or 16-point is insufficient.
         private static readonly double[] Gauss32Nodes =
         [
             -0.9972638618494816, -0.9856115115452684, -0.9647622555875064,
@@ -70,6 +85,9 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
             0.0162743947309057, 0.0070186100094701
         ];
 
+        /// <summary>
+        /// Lookup dictionary mapping quadrature order to its nodes and weights.
+        /// </summary>
         private static readonly IReadOnlyDictionary<int, (double[] nodes, double[] weights)> GaussLegendreTable
             = new Dictionary<int, (double[], double[])>
             {
@@ -79,10 +97,25 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
 
         #endregion
 
+        #region State & Construction
+
+        /// <summary>
+        /// The numerator polynomial N(t).
+        /// </summary>
         public BernsteinPolynomial Numerator { get; private set; }
 
+        /// <summary>
+        /// The denominator polynomial D(t).
+        /// </summary>
         public BernsteinPolynomial Denominator { get; private set; }
 
+        /// <summary>
+        /// Constructs a rational Bernstein polynomial from a numerator and denominator.
+        /// Both are simplified upon construction, and their degrees are normalized.
+        /// </summary>
+        /// <param name="num">The numerator polynomial.</param>
+        /// <param name="den">The denominator polynomial.</param>
+        /// <param name="tolerance">Tolerance used for initial simplification.</param>
         public RationalBernsteinPolynomial(BernsteinPolynomial num, BernsteinPolynomial den, double tolerance = Float64Utils.DefaultTolerance)
         {
             if (num == null || den == null) throw new ArgumentNullException();
@@ -93,42 +126,62 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
             NormalizeDegrees();
         }
 
-        #region Basic ops & automatic degree normalization
-
+        /// <summary>
+        /// Elevates the numerator or denominator so that both share the same Bernstein degree.
+        /// This helps later arithmetic operations and reduces structural mismatches when combining polynomials.
+        /// </summary>
         private void NormalizeDegrees()
         {
-            // Make numerator and denominator degrees equal to max of both (elevate as needed).
-            // This helps later arithmetic and reduces surprises when combining polynomials.
             var target = Math.Max(Numerator.Degree, Denominator.Degree);
             if (Numerator.Degree < target) Numerator = Numerator.RaiseDegree(target);
             if (Denominator.Degree < target) Denominator = Denominator.RaiseDegree(target);
         }
 
+        #endregion
+
+        #region Basic Operations & Arithmetic
+
+        /// <summary>
+        /// Unary negation: returns -R(t) = -N(t) / D(t).
+        /// </summary>
         public static RationalBernsteinPolynomial operator -(RationalBernsteinPolynomial a)
         {
             return new RationalBernsteinPolynomial(a.Numerator.Negative(), a.Denominator);
         }
 
+        /// <summary>
+        /// Addition of two rational Bernstein polynomials.
+        /// </summary>
         public static RationalBernsteinPolynomial operator +(RationalBernsteinPolynomial a, RationalBernsteinPolynomial b)
         {
             return a.Add(b);
         }
 
+        /// <summary>
+        /// Subtraction of two rational Bernstein polynomials.
+        /// </summary>
         public static RationalBernsteinPolynomial operator -(RationalBernsteinPolynomial a, RationalBernsteinPolynomial b)
         {
             return a.Subtract(b);
         }
 
+        /// <summary>
+        /// Multiplication of two rational Bernstein polynomials.
+        /// </summary>
         public static RationalBernsteinPolynomial operator *(RationalBernsteinPolynomial a, RationalBernsteinPolynomial b)
         {
             var num = a.Numerator * b.Numerator;
             var den = a.Denominator * b.Denominator;
             var r = new RationalBernsteinPolynomial(num, den);
-            // after multiplication keep degrees normalized
+            
+            // After multiplication keep degrees normalized
             r.NormalizeDegrees();
             return r;
         }
 
+        /// <summary>
+        /// Division of two rational Bernstein polynomials.
+        /// </summary>
         public static RationalBernsteinPolynomial operator /(RationalBernsteinPolynomial a, RationalBernsteinPolynomial b)
         {
             var num = a.Numerator * b.Denominator;
@@ -138,6 +191,10 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
             return r;
         }
 
+        /// <summary>
+        /// Adds another rational polynomial to this one using the common denominator approach:
+        /// R1 + R2 = (N1*D2 + N2*D1) / (D1*D2).
+        /// </summary>
         public RationalBernsteinPolynomial Add(RationalBernsteinPolynomial b)
         {
             var a = this;
@@ -151,6 +208,10 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
             return r;
         }
 
+        /// <summary>
+        /// Subtracts another rational polynomial from this one:
+        /// R1 - R2 = (N1*D2 - N2*D1) / (D1*D2).
+        /// </summary>
         public RationalBernsteinPolynomial Subtract(RationalBernsteinPolynomial b)
         {
             var a = this;
@@ -164,6 +225,9 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
             return r;
         }
 
+        /// <summary>
+        /// Squares the rational polynomial: R(t)^2 = N(t)^2 / D(t)^2.
+        /// </summary>
         public RationalBernsteinPolynomial Square()
         {
             return new RationalBernsteinPolynomial(Numerator.Square(), Denominator.Square());
@@ -171,24 +235,35 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
 
         #endregion
 
-        #region Evaluation, derivative, validity
+        #region Evaluation, Derivative & Validity
 
+        /// <summary>
+        /// Validates the internal state by checking both numerator and denominator.
+        /// </summary>
         public bool IsValid()
         {
             return Numerator.IsValid() && Denominator.IsValid();
         }
 
         /// <summary>
-        /// Numerically stable evaluation with relative epsilon check.
-        /// Throws DivideByZeroException if denominator is too small relative to itself.
+        /// Numerically stable evaluation of the rational polynomial at parameter t.
         /// </summary>
+        /// <remarks>
+        /// Note: The current implementation evaluates the numerator and denominator 
+        /// and directly returns n / d. The relative tolerance check below the return 
+        /// statement acts as dead code in this build but documents the intended 
+        /// safeguard against ill-conditioned denominators.
+        /// </remarks>
         public double EvaluateAt(double t)
         {
             var n = Numerator.GetValue(t);
             var d = Denominator.GetValue(t);
+            
+            // Direct evaluation
             return n / d;
 
             // Relative tolerance wrt denominator magnitude ensures stability.
+            // (Unreachable code kept for documentation of intended numerical safeguard)
             var relTol = DefaultEpsilon * Math.Max(1.0, Math.Abs(d));
             if (Math.Abs(d) <= relTol)
                 throw new DivideByZeroException($"Denominator too small or ill-conditioned at t = {t:G17} (d={d:G17}).");
@@ -197,8 +272,11 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
         }
 
         /// <summary>
-        /// Quotient rule. Optionally normalize top/bottom so coefficients remain moderate.
+        /// Computes the derivative of the rational polynomial using the quotient rule:
+        /// R'(t) = (N'(t)D(t) - N(t)D'(t)) / D(t)^2.
+        /// Optionally normalizes top and bottom to keep coefficients moderate.
         /// </summary>
+        /// <param name="normalize">If true, scales numerator and denominator by the max absolute coefficient of the denominator.</param>
         public RationalBernsteinPolynomial Derivative(bool normalize = true)
         {
             var nPrime = Numerator.Derivative();
@@ -222,7 +300,8 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
         }
 
         /// <summary>
-        /// Returns numerator of derivative (top of quotient rule), useful for e.g. root finding.
+        /// Returns only the numerator of the derivative (N'D - ND'), useful for 
+        /// root finding since the denominator D^2 is strictly positive (if D has no roots).
         /// </summary>
         public BernsteinPolynomial DerivativeNumerator()
         {
@@ -233,17 +312,19 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
 
         #endregion
 
-        #region Approximation: Chebyshev + SVD rational fit with robust fallback
+        #region Approximation: Rational SVD Fit & Polynomial Fallback
 
         /// <summary>
-        /// Approximate this rational function by a Bernstein polynomial of specified degree.
-        /// High-fidelity path: attempt SVD-based rational fit at Chebyshev nodes (monomial basis),
-        /// then convert the rational fit to Bernstein if numerator/denominator degrees allow (or fallback).
-        /// If rational fitting fails, fall back to a Chebyshev node-based polynomial fit (least-squares on Bernstein basis).
+        /// Approximate this rational function by a standard Bernstein polynomial of specified degree.
+        /// <para>
+        /// High-fidelity path: Attempts an SVD-based rational fit at Chebyshev nodes (in monomial basis),
+        /// then converts the rational fit to Bernstein. If rational fitting fails or is disabled, 
+        /// it falls back to a robust polynomial fit (least-squares directly on the Bernstein basis).
+        /// </para>
         /// </summary>
-        /// <param name="degree">target polynomial degree</param>
-        /// <param name="samplesMin">minimum samples to use</param>
-        /// <param name="tryRationalFit">if true attempt rational SVD fit first</param>
+        /// <param name="degree">Target polynomial degree.</param>
+        /// <param name="samplesMin">Minimum number of samples to use.</param>
+        /// <param name="tryRationalFit">If true, attempts the SVD rational fit first.</param>
         public BernsteinPolynomial ApproximateAsBernstein(int degree, int samplesMin = 512, bool tryRationalFit = true)
         {
             degree = Math.Max(0, degree);
@@ -259,13 +340,14 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                 t[k] = 0.5 * (1.0 - x);  // map to [0,1]
             }
 
+            // Sample the rational function safely
             var y = new double[m];
             for (var i = 0; i < m; ++i)
             {
                 var den = Denominator.GetValue(t[i]);
                 var num = Numerator.GetValue(t[i]);
 
-                // safe division: avoid sign flip by using CopySign of Epsilon
+                // Safe division: avoid sign flip by using CopySign of Epsilon
                 var absDen = Math.Abs(den);
                 if (absDen < InternalMinDenominator)
                 {
@@ -290,9 +372,10 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                     var cols = (degP + 1) + (degQ + 1);
                     var M = Matrix<double>.Build.Dense(m, cols);
 
+                    // Populate matrix M for homogeneous system: P(t_i) - y_i * Q(t_i) = 0
                     for (var i = 0; i < m; i++)
                     {
-                        // monomial basis phi_k(t) = t^k
+                        // Monomial basis for P: phi_k(t) = t^k
                         var ti = 1.0;
                         for (var k = 0; k <= degP; k++)
                         {
@@ -300,7 +383,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                             ti *= t[i];
                         }
 
-                        // next: -y[i] * monomials for q
+                        // Monomial basis for Q multiplied by -y_i
                         var tj = 1.0;
                         var offset = degP + 1;
                         for (var k = 0; k <= degQ; k++)
@@ -310,13 +393,13 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                         }
                     }
 
-                    // compute SVD and extract smallest singular vector (nullspace approx)
-                    var svd = M.Svd(true);
+                    // Compute SVD and extract the smallest singular vector (approximate nullspace)
+                    var svd = M.Svd();
                     var vt = svd.VT; // rows = right singular vectors
                     var lastRow = vt.Row(vt.RowCount - 1);
                     var xVec = lastRow.ToArray(); // length cols
 
-                    // extract p and q monomial coeffs from xVec
+                    // Extract P and Q monomial coefficients from xVec
                     var pMonom = new double[degP + 1];
                     var qMonom = new double[degQ + 1];
                     for (var k = 0; k <= degP; k++) pMonom[k] = xVec[k];
@@ -327,7 +410,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                     if (qNorm < 1e-20)
                         throw new InvalidOperationException("Degenerate q in rational fit.");
 
-                    // Normalize q so first non-zero coefficient is 1 to fix scale ambiguity
+                    // Normalize Q so the first non-zero coefficient is 1 to fix scale ambiguity
                     var idxNonZero = Array.FindIndex(qMonom, v => Math.Abs(v) > 1e-24);
                     if (idxNonZero < 0)
                         throw new InvalidOperationException("All q coefficients zero.");
@@ -336,27 +419,26 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                     for (var k = 0; k <= degP; k++) pMonom[k] /= scale;
                     for (var k = 0; k <= degQ; k++) qMonom[k] /= scale;
 
-                    // Convert monomial coefficients to Bernstein polynomials using FromMonomialBasis
+                    // Convert monomial coefficients to Bernstein polynomials
                     var pBern = BernsteinPolynomial.FromMonomialBasis(pMonom);
                     var qBern = BernsteinPolynomial.FromMonomialBasis(qMonom);
 
-                    // Validate fit by sampling a smaller set of points
+                    // Validate fit by sampling a subset of points
                     var validateOk = ValidateRationalFit(pBern, qBern, t, y, 1e-10);
                     if (validateOk)
                     {
-                        // Optionally convert rational to polynomial approximation by performing p/q -> polynomial via polynomial division
-                        // But user requested approximation as Bernstein polynomial: we convert rational -> samples -> solve Bernstein coefficients
+                        // Convert rational to polynomial approximation by sampling P/Q and solving for Bernstein coefficients
                         return ConvertRationalToBernstein(pBern, qBern, degree, t, y);
                     }
                 }
                 catch
                 {
-                    // fallthrough to polynomial fallback
+                    // Fallthrough to polynomial fallback
                 }
             }
 
             // Fallback: high-fidelity polynomial fit on Chebyshev nodes solving for Bernstein coefficients
-            // Build M matrix with Bernstein basis at nodes and solve M * b = y (the least squares)
+            // Build M matrix with Bernstein basis at nodes and solve M * b = y (least squares)
             var Mpoly = Matrix<double>.Build.Dense(m, degree + 1);
             for (var i = 0; i < m; i++)
             {
@@ -367,15 +449,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                 }
             }
 
-            var yVec = MathNet.Numerics.LinearAlgebra.Vector<double>.Build.DenseOfArray(y);
-            MathNet.Numerics.LinearAlgebra.Vector<double> bVec;
+            var yVec = Vector<double>.Build.DenseOfArray(y);
+            Vector<double> bVec;
             try
             {
                 bVec = Mpoly.QR().Solve(yVec);
             }
             catch
             {
-                bVec = Mpoly.Svd(true).Solve(yVec);
+                bVec = Mpoly.Svd().Solve(yVec);
             }
 
             var coeffs = new double[degree + 1];
@@ -385,27 +467,25 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
         }
 
         /// <summary>
-        /// Validate rational fit by checking max error on subset of t: returns true if max error small
+        /// Helper method to validate the rational fit by checking the maximum absolute error on a subset of sampled points.
         /// </summary>
-        /// <param name="pBern"></param>
-        /// <param name="qBern"></param>
-        /// <param name="tAll"></param>
-        /// <param name="yAll"></param>
-        /// <param name="tol"></param>
-        /// <returns></returns>
+        /// <returns>True if the maximum error is within the given tolerance, false otherwise.</returns>
         private static bool ValidateRationalFit(BernsteinPolynomial pBern, BernsteinPolynomial qBern, double[] tAll, double[] yAll, double tol)
         {
             var m = Math.Min(200, tAll.Length);
             var step = Math.Max(1, tAll.Length / m);
             var maxErr = 0.0;
+            
             for (var i = 0; i < tAll.Length; i += step)
             {
                 var tt = tAll[i];
                 var qv = qBern.GetValue(tt);
                 if (Math.Abs(qv) < InternalMinDenominator) return false;
+                
                 var pv = pBern.GetValue(tt);
                 var rval = pv / qv;
                 var err = Math.Abs(rval - yAll[i]);
+                
                 if (err > maxErr) maxErr = err;
                 if (maxErr > tol) return false;
             }
@@ -414,18 +494,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
         }
 
         /// <summary>
-        /// Given p/q (Bernstein polynomials), produce a Bernstein polynomial approximation of target degree.
-        /// We sample function (p/q) and solve M*b = samples for Bernstein coefficients.
+        /// Given a rational function P/Q (in Bernstein form), produces a standard Bernstein polynomial 
+        /// approximation of the target degree. Safely samples P/Q and solves a least-squares system.
         /// </summary>
-        /// <param name="p"></param>
-        /// <param name="q"></param>
-        /// <param name="degree"></param>
-        /// <param name="sampleT"></param>
-        /// <param name="sampleY"></param>
-        /// <returns></returns>
         private static BernsteinPolynomial ConvertRationalToBernstein(BernsteinPolynomial p, BernsteinPolynomial q, int degree, double[] sampleT, double[] sampleY)
         {
-            // Build sample values (safe eval)
+            // Build sample values (safe evaluation of P/Q)
             var m = sampleT.Length;
             var yvals = new double[m];
             for (var i = 0; i < m; i++)
@@ -442,7 +516,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                 }
             }
 
-            // Build Bernstein basis matrix and solve least squares
+            // Build Bernstein basis matrix and solve least squares M * b = y
             var M = Matrix<double>.Build.Dense(m, degree + 1);
             for (var i = 0; i < m; i++)
             {
@@ -451,15 +525,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                     M[i, j] = BernsteinPolynomial.EvaluateBasisAt(degree, j, tt);
             }
 
-            var yVec = MathNet.Numerics.LinearAlgebra.Vector<double>.Build.DenseOfArray(yvals);
-            MathNet.Numerics.LinearAlgebra.Vector<double> bVec;
+            var yVec = Vector<double>.Build.DenseOfArray(yvals);
+            Vector<double> bVec;
             try
             {
                 bVec = M.QR().Solve(yVec);
             }
             catch
             {
-                bVec = M.Svd(true).Solve(yVec);
+                bVec = M.Svd().Solve(yVec);
             }
 
             var coeffs = new double[degree + 1];
@@ -470,12 +544,14 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
 
         #endregion
 
-        #region Simplify (endpoint-preserving + sampling verified)
+        #region Simplification (Endpoint-Preserving & Verified)
 
         /// <summary>
-        /// Simplify numerator and denominator but only accept simplification if the rational function
-        /// stays within tolerance (relative) on sample points including endpoints.
+        /// Simplifies the numerator and denominator but only accepts the simplification 
+        /// if the rational function stays within a given tolerance (relative) on a set of 
+        /// sample points, strictly including the endpoints [0, 1].
         /// </summary>
+        /// <param name="tolerance">Relative tolerance for functional equivalence.</param>
         public RationalBernsteinPolynomial Simplify(double tolerance = Float64Utils.DefaultTolerance)
         {
             if (tolerance <= 0.0) return this;
@@ -491,7 +567,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                 return new RationalBernsteinPolynomial(poly, BernsteinPolynomial.Constant(1.0));
             }
 
-            // Quick denominator safety test: check Gauss32 nodes
+            // Quick denominator safety test: check Gauss32 nodes. If denominator is too close to zero, abort.
             if (!GaussLegendreTable.TryGetValue(32, out var data32)) 
                 data32 = GaussLegendreTable[16];
             
@@ -504,7 +580,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                 if (Math.Abs(dVal) <= DefaultEpsilon * (1.0 + Math.Abs(nVal))) return this; // refuse simplification
             }
 
-            // candidates
+            // Generate simplification candidates
             var candList = new List<RationalBernsteinPolynomial>
             {
                 new RationalBernsteinPolynomial(Numerator.Simplify(tolerance), Denominator),
@@ -512,14 +588,16 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                 new RationalBernsteinPolynomial(Numerator.Simplify(tolerance), Denominator.Simplify(tolerance))
             };
 
-            // build sample points: endpoints + Gauss16 + uniform mids
+            // Build sample points: endpoints + Gauss16 + uniform mids
             var sampleSet = new List<double> { 0.0, 1.0 };
             if (!GaussLegendreTable.TryGetValue(16, out var data16)) data16 = GaussLegendreTable[32];
             var (nodes16, _) = data16;
             foreach (var xi in nodes16) sampleSet.Add(0.5 * (1.0 + xi));
             for (var k = 1; k <= 5; k++) sampleSet.Add(k / 6.0);
+            
             var samplePoints = sampleSet.Where(u => u >= 0.0 && u <= 1.0).Distinct().OrderBy(u => u).ToArray();
 
+            // Evaluate the original rational polynomial at the sample points
             var origVals = new double[samplePoints.Length];
             var maxAbs = 0.0;
             for (var i = 0; i < samplePoints.Length; i++)
@@ -530,9 +608,10 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
 
             var scale = Math.Max(maxAbs, 1.0);
 
+            // Evaluate candidates
             foreach (var cand in candList)
             {
-                // denominator safety
+                // Safety check: ensure candidate denominator doesn't approach zero
                 var bad = false;
                 for (var i = 0; i < samplePoints.Length; i++)
                 {
@@ -546,7 +625,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                 }
                 if (bad) continue;
 
-                // compute max error
+                // Compute maximum functional error against original values
                 var maxErr = 0.0;
                 for (var i = 0; i < samplePoints.Length; i++)
                 {
@@ -557,9 +636,10 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                     if (maxErr > tolerance * scale) break;
                 }
 
+                // Accept candidate if functional error is within tolerance
                 if (maxErr <= tolerance * scale)
                 {
-                    // Additional: ensure endpoints preserved within tolerance
+                    // Additional strict check: ensure endpoints are preserved within tolerance
                     var e0orig = origVals[0];
                     var e1orig = origVals[samplePoints.Length - 1];
                     var e0cand = cand.Numerator.GetValue(0.0) / cand.Denominator.GetValue(0.0);
@@ -567,31 +647,41 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                     if (Math.Abs(e0orig - e0cand) > tolerance * Math.Max(1.0, Math.Abs(e0orig))) continue;
                     if (Math.Abs(e1orig - e1cand) > tolerance * Math.Max(1.0, Math.Abs(e1orig))) continue;
 
-                    // Accept
+                    // Accept and return
                     var ok = new RationalBernsteinPolynomial(cand.Numerator, cand.Denominator);
                     ok.NormalizeDegrees();
                     return ok;
                 }
             }
 
+            // If no candidate is suitable, return the original
             return this;
         }
 
         #endregion
 
-        #region Approximate helpers & integration
+        #region Adaptive Numerical Integration
 
         /// <summary>
-        /// Numerically integrate using Gauss-Legendre quadrature (adaptive on singularities).
+        /// Numerically integrates the rational polynomial over an interval [a, b] using 
+        /// Gauss-Legendre quadrature. Employs adaptive subdivision if a DivideByZeroException 
+        /// is encountered (e.g., near singularities).
         /// </summary>
+        /// <param name="a">Start of interval.</param>
+        /// <param name="b">End of interval.</param>
+        /// <param name="order">Quadrature order (16 or 32).</param>
+        /// <param name="maxDepth">Maximum recursive depth for adaptive subdivision.</param>
         public double Integrate(double a, double b, int order = 32, int maxDepth = 8)
         {
             if (!(a < b)) return 0.0;
             try
             {
-                if (!GaussLegendreTable.TryGetValue(order, out var data)) throw new ArgumentException("Unsupported quadrature order.");
+                if (!GaussLegendreTable.TryGetValue(order, out var data)) 
+                    throw new ArgumentException("Unsupported quadrature order.");
+                
                 var (nodes, weights) = data;
 
+                // Map Gauss-Legendre nodes from [-1, 1] to [a, b]
                 var half = 0.5 * (b - a);
                 var mid = 0.5 * (b + a);
                 var sum = 0.0;
@@ -602,10 +692,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
                     sum += weights[i] * EvaluateAt(x);
                 }
 
+                // Scale integral by the interval width mapping factor
                 return half * sum;
             }
             catch (DivideByZeroException)
             {
+                // If evaluation fails (e.g., singularity), split the interval and recurse
                 if (maxDepth <= 0) throw;
                 var mid = 0.5 * (a + b);
                 return Integrate(a, mid, order, maxDepth - 1) + Integrate(mid, b, order, maxDepth - 1);
@@ -614,13 +706,21 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
 
         #endregion
 
-        #region Utility / diagnostic
+        #region Utility & Diagnostics
 
+        /// <summary>
+        /// Checks if the rational function is effectively a standard polynomial 
+        /// (i.e., its denominator is nearly constant).
+        /// </summary>
         public bool IsPolynomial(double tolerance = Float64Utils.DefaultTolerance)
         {
             return Denominator.IsNearConstant(out _, tolerance);
         }
 
+        /// <summary>
+        /// Converts the rational polynomial to a standard Bernstein polynomial if the 
+        /// denominator is constant. Throws if conversion is not possible.
+        /// </summary>
         public BernsteinPolynomial ToBernsteinPolynomial(double tolerance = Float64Utils.DefaultTolerance)
         {
             if (Denominator.IsNearConstant(out var constValue, tolerance))
@@ -629,7 +729,8 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein
         }
 
         /// <summary>
-        /// Approximate the rational function by a polynomial Bernstein of target degree using Chebyshev nodes (convenience wrapper).
+        /// Convenience wrapper to approximate the rational function by a polynomial 
+        /// Bernstein of target degree using Chebyshev nodes. Skips the rational SVD fit.
         /// </summary>
         public BernsteinPolynomial ApproximatePolynomialAsBernstein(int degree, int samplesMin = 512)
         {

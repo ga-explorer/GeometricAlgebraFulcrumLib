@@ -1,12 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop.Extensions;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop.Extensions;
 using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Drawing.Processing;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 using SixLabors.ImageSharp.Processing.Processors.Transforms;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images
 {
+
     public static class GrVisualImageUtils
     {
         public static double WidthToHeight(this Image image)
@@ -22,7 +23,7 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images
 
         public static Image Create(int width, int height, Color baseColor)
         {
-            return new Image<Rgba32>(width, height, baseColor);
+            return new Image<Rgba32>(width, height, baseColor.ToPixel<Rgba32>());
         }
 
         public static Image Create(int width, int height, Func<int, int, Color> imageFunc)
@@ -32,7 +33,7 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images
             for (var i = 0; i < width; i++)
                 for (var j = 0; j < height; j++)
                 {
-                    bitmap[i, j] = imageFunc(i, j);
+                    bitmap[i, j] = imageFunc(i, j).ToPixel<Rgba32>();
                 }
 
             return bitmap;
@@ -58,7 +59,7 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images
 
                     for (var x = 0; x < squareSize; x++)
                         for (var y = 0; y < squareSize; y++)
-                            bitmap[x + i1, y + j1] = color;
+                            bitmap[x + i1, y + j1] = color.ToPixel<Rgba32>();
                 }
             }
 
@@ -75,7 +76,7 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images
             return new GrVisualStoredImage(composer.GetImage());
         }
 
-        
+
         ///// <summary>
         ///// imageToProcess.Mutate(i => i.Clear(Color.Transparent);
         ///// https://github.com/SixLabors/ImageSharp.Drawing/issues/26
@@ -105,7 +106,8 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images
 
         public static Image MutateClear(this Image baseImage, Color color)
         {
-            baseImage.Mutate(x => x.Clear(color));
+            // Mutate now applies our custom core-only processor
+            baseImage.Mutate(x => x.ApplyProcessor(new SolidClearImageProcessor(color)));
 
             return baseImage;
         }
@@ -250,7 +252,7 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images
             if (width == baseImage.Width && height == baseImage.Height)
                 return baseImage.Clone();
 
-            var image = new Image<Rgba32>(width, height, baseColor);
+            var image = new Image<Rgba32>(width, height, baseColor.ToPixel<Rgba32>());
 
             image.Mutate(x =>
                 x.DrawImage(

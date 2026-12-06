@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
 
 /// <summary>
 /// Visitor for terms that has no result from its computations.

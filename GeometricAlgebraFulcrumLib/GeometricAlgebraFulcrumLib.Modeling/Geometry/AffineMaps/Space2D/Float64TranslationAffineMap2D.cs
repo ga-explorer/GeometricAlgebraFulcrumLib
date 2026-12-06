@@ -1,15 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space2D;
 
-public sealed class Float64TranslationAffineMap2D :
+public sealed class Float64TranslationAffineMap2D(double directionX, double directionY) :
     IFloat64AffineMap2D
 {
-    public double DirectionX { get; private set; }
+    public double DirectionX { get; private set; } = directionX;
 
-    public double DirectionY { get; private set; }
+    public double DirectionY { get; private set; } = directionY;
 
     public LinFloat64Vector2D Direction
     {
@@ -17,16 +17,8 @@ public sealed class Float64TranslationAffineMap2D :
     }
 
 
-    public Float64TranslationAffineMap2D(double directionX, double directionY)
+    public Float64TranslationAffineMap2D(LinFloat64Vector2D direction) : this(direction.X, direction.Y)
     {
-        DirectionX = directionX;
-        DirectionY = directionY;
-    }
-
-    public Float64TranslationAffineMap2D(LinFloat64Vector2D direction)
-    {
-        DirectionX = direction.X;
-        DirectionY = direction.Y;
     }
 
 

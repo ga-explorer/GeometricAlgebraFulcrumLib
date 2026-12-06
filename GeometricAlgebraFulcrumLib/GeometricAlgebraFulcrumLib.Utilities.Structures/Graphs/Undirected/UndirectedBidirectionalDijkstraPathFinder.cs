@@ -1,5 +1,14 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Graphs.Undirected
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Graphs.Undirected
 {
+    // =========================================================================================
+    // §E. UNDIRECTEDBIDIRECTIONALDIJKSTRAPATHFINDER
+    //
+    //  Same architecture as §D without the heuristic term (priorities = g). Same
+    //  dead early-stop (Step always returns false -> full exhaustion, correct by the
+    //  §D argument, ~2x the cost of plain Dijkstra); same start == goal and
+    //  value-type-meeting caveats; symmetric weight function required (§A10).
+    // =========================================================================================
+
     /// <summary>
     /// Computes the shortest path between two nodes using Bidirectional Dijkstra's algorithm.
     /// 
@@ -11,10 +20,17 @@
     /// 
     /// Recommended when solving single-source single-target queries on large graphs.
     /// </summary>
+    /// <remarks>[ANALYSIS NOTE] The "until searches meet" early stop never fires -
+    /// both searches exhaust (correct results, no speedup; see §D and reference
+    /// §6.4).</remarks>
     public class UndirectedBidirectionalDijkstraPathFinder<TNode>(UndirectedAdjacencyGraph<TNode> graph, Func<TNode, TNode, double> edgeWeightFunc) : 
         UndirectedPathFinder<TNode>(graph, edgeWeightFunc)
         where TNode : notnull
     {
+        /// <summary>
+        /// Alternating bidirectional Dijkstra to full exhaustion; path via the
+        /// best-meeting node.
+        /// </summary>
         public override (List<TNode> Path, double Cost) FindPath(TNode start, TNode goal)
         {
             var forwardPq = new PriorityQueue<TNode, double>();
@@ -42,6 +58,10 @@
             return (path, best);
         }
 
+        /// <summary>
+        /// One expansion of one direction (relax all edges; meeting bookkeeping).
+        /// Always returns false.
+        /// </summary>
         private bool Step(
             PriorityQueue<TNode, double> pq,
             Dictionary<TNode, double> dist,
@@ -79,6 +99,10 @@
             return false;
         }
 
+        /// <summary>
+        /// Path reconstruction: forward parent chain (stack-reversed) then backward
+        /// parent chain (toward the goal) - identical to §D.
+        /// </summary>
         private List<TNode> Reconstruct(
             Dictionary<TNode, TNode> parentF,
             Dictionary<TNode, TNode> parentB,

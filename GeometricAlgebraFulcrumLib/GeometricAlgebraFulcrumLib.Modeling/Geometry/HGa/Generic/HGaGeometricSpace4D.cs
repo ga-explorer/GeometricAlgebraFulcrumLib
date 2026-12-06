@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
@@ -6,22 +6,16 @@ using GeometricAlgebraFulcrumLib.Modeling.Geometry.Euclidean.Space3D.Objects;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.HGa.Generic;
 
-public sealed class HGaGeometricSpace4D<T>
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public sealed class HGaGeometricSpace4D<T>(IScalarProcessor<T> scalarProcessor)
 {
     public IScalarProcessor<T> ScalarProcessor
         => GeometricProcessor.ScalarProcessor;
 
-    public XGaEuclideanProcessor<T> GeometricProcessor { get; }
+    public XGaEuclideanProcessor<T> GeometricProcessor { get; } = scalarProcessor.CreateEuclideanXGaProcessor();
 
     public int VSpaceDimensions
         => 4;
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public HGaGeometricSpace4D(IScalarProcessor<T> scalarProcessor)
-    {
-        GeometricProcessor = scalarProcessor.CreateEuclideanXGaProcessor();
-    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

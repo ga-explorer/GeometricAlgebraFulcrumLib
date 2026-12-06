@@ -1,9 +1,10 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64;
 
-public abstract class DifferentialUnaryFunction :
-    DifferentialCompositeFunction
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public abstract class DifferentialUnaryFunction(DifferentialFunction baseFunction, bool canBeSimplified) :
+    DifferentialCompositeFunction(canBeSimplified)
 {
     public override bool IsUnary
         => true;
@@ -14,19 +15,11 @@ public abstract class DifferentialUnaryFunction :
     public override bool IsNary
         => false;
 
-    public DifferentialFunction Argument { get; }
+    public DifferentialFunction Argument { get; } = baseFunction;
 
     public override int ArgumentCount
         => 1;
 
     public override IReadOnlyList<DifferentialFunction> Arguments
         => [Argument];
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    protected DifferentialUnaryFunction(DifferentialFunction baseFunction, bool canBeSimplified)
-        : base(canBeSimplified)
-    {
-        Argument = baseFunction;
-    }
 }

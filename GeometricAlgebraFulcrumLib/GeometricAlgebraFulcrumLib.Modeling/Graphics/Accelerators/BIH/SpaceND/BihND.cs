@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.BIH.SpaceND;
 
@@ -361,14 +361,12 @@ public sealed class BihND
         }
     }
     // ==================== Visitor definition ====================
-    public ref struct PrimitiveVisitorND
+    public ref struct PrimitiveVisitorND(PrimitiveVisitorND.VisitFn fn)
     {
         public delegate void VisitFn(int primIdx, ref bool stop);
-        private readonly VisitFn _fn;
-        public PrimitiveVisitorND(VisitFn fn) => _fn = fn;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void Invoke(int primIdx, ref bool stop) => _fn(primIdx, ref stop);
+        public void Invoke(int primIdx, ref bool stop) => fn(primIdx, ref stop);
     }
     public void TraverseAABB(AABBND q, PrimitiveVisitorND visitor, Span<int> stackBuffer)
     {

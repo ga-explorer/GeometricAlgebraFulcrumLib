@@ -1,5 +1,6 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -72,7 +73,7 @@ public static class XGaFloat64MultivectorUtils
 
             if(!scalar.IsZero())
                 basisScalarDictionary.Add(
-                    IndexSet.CreatePair(i1, i2), 
+                    IndexSet.Pair(i1, i2), 
                     scalar
                 );
 
@@ -152,6 +153,33 @@ public static class XGaFloat64MultivectorUtils
             1 => new SingleItemDictionary<IndexSet, double>(basisScalarDictionary.First()),
             _ => basisScalarDictionary
         };
+    }
+
+
+    public static IReadOnlyDictionary<IndexSet, double> AddTerms(this IReadOnlyDictionary<IndexSet, double> dict1, IReadOnlyDictionary<IndexSet, double> dict2)
+    {
+        var composer = XGaFloat64EuclideanProcessor.Instance.CreateUniformComposer();
+
+        foreach (var (id, scalar) in dict1)
+            composer.AddTerm(id, scalar);
+
+        foreach (var (id, scalar) in dict2)
+            composer.AddTerm(id, scalar);
+
+        return composer.GetUniformMultivector().GetIdScalarDictionary();
+    }
+
+    public static IReadOnlyDictionary<IndexSet, double> SubtractTerms(this IReadOnlyDictionary<IndexSet, double> dict1, IReadOnlyDictionary<IndexSet, double> dict2)
+    {
+        var composer = XGaFloat64EuclideanProcessor.Instance.CreateUniformComposer();
+
+        foreach (var (id, scalar) in dict1)
+            composer.AddTerm(id, scalar);
+
+        foreach (var (id, scalar) in dict2)
+            composer.AddTerm(id, -scalar);
+
+        return composer.GetUniformMultivector().GetIdScalarDictionary();
     }
 
 

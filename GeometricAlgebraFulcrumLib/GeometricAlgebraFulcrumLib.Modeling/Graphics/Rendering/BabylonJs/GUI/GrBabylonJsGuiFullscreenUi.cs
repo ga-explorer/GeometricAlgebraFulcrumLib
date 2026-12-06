@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Textures;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Textures;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
@@ -20,7 +20,7 @@ public class GrBabylonJsGuiFullScreenUi :
         => this;
 
     public GrBabylonJsGuiControlList ControlList { get; } 
-        = new GrBabylonJsGuiControlList();
+        = [];
 
 
     public GrBabylonJsGuiFullScreenUi(string constName) 

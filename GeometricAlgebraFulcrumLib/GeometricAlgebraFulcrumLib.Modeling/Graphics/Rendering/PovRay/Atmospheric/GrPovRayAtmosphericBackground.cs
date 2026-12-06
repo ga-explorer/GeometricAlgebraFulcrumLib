@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Atmospheric
 {

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -21,7 +21,7 @@ public sealed class GrVisualCircleArcSurface3D :
         LinFloat64Vector3D Center, 
         LinFloat64Vector3D Direction1,
         LinFloat64Vector3D Direction2,
-        LinFloat64Angle Angle,
+        ILinFloat64Angle Angle,
         double Radius
     ) : GrVisualAnimatedGeometryKeyFrameRecord(
         FrameIndex,
@@ -368,7 +368,7 @@ public sealed class GrVisualCircleArcSurface3D :
             : direction2;
     }
         
-    public LinFloat64Angle GetAngle(double time)
+    public ILinFloat64Angle GetAngle(double time)
     {
         return SamplingSpecs.IsStatic || AnimatedAngle is null
             ? Angle

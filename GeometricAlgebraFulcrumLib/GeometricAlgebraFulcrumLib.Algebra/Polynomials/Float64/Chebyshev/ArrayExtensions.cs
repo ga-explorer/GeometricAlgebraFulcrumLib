@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Chebyshev;
+namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Chebyshev;
 
 // Extension helper: extract row of 2D array
 public static class ArrayExtensions

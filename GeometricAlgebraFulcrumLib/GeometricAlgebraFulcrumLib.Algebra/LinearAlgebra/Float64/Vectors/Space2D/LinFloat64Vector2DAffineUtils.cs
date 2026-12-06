@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -209,7 +209,7 @@ public static class LinFloat64Vector2DAffineUtils
             p.Item2 + v.Item2
         );
     }
-
+    
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64Vector2D GetPointInDirection(this LinFloat64Vector2D p, LinFloat64Vector2D v, double t)
     {
@@ -217,6 +217,29 @@ public static class LinFloat64Vector2DAffineUtils
             p.Item1 + t * v.Item1,
             p.Item2 + t * v.Item2
         );
+    }
+    
+    /// <summary>
+    /// Get a point on the line segment pq at given distance from p
+    /// </summary>
+    /// <param name="p"></param>
+    /// <param name="q"></param>
+    /// <param name="distance"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Vector2D GetPointAtDistance(this LinFloat64Vector2D p, LinFloat64Vector2D q, double distance)
+    {
+        if (distance.IsZero()) 
+            return p;
+
+        var pqVector = q - p;
+
+        var length = pqVector.L2Norm();
+
+        if (length.IsZero()) 
+            return p + LinFloat64Vector2D.Create(distance, 0);
+
+        return p + distance / length * pqVector;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -291,12 +314,12 @@ public static class LinFloat64Vector2DAffineUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector2D RotateBy(this LinFloat64Vector2D vector, LinFloat64Angle angle)
+    public static LinFloat64Vector2D RotateBy(this LinFloat64Vector2D vector, ILinFloat64Angle angle)
     {
         return angle.Rotate(vector);
     }
 
-    public static LinFloat64Vector2D RotateToUnitVector(this LinFloat64Vector2D vector1, LinFloat64Vector2D unitVector, LinFloat64Angle angle)
+    public static LinFloat64Vector2D RotateToUnitVector(this LinFloat64Vector2D vector1, LinFloat64Vector2D unitVector, ILinFloat64Angle angle)
     {
         Debug.Assert(
             vector1.IsNearUnit() &&

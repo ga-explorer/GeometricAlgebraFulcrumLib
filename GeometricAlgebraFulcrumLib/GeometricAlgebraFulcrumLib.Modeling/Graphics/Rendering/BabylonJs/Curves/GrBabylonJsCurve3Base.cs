@@ -1,17 +1,11 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Curves;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Curves;
 
-public abstract class GrBabylonJsCurve3Base :
-    GrBabylonJsObject
+public abstract class GrBabylonJsCurve3Base(string constName) :
+    GrBabylonJsObject(constName)
 {
     public override GrBabylonJsObjectOptions? ObjectOptions 
         => null;
 
     public override GrBabylonJsObjectProperties? ObjectProperties 
         => null;
-
-
-    protected GrBabylonJsCurve3Base(string constName) 
-        : base(constName)
-    {
-    }
 }

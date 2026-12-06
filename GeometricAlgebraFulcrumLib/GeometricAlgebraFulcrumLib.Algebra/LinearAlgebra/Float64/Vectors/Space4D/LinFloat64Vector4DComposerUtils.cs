@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using System.Runtime.CompilerServices;

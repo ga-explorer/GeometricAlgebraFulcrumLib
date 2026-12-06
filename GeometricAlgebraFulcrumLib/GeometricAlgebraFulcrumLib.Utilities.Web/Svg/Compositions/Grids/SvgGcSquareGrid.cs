@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements.Containers;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements.Shape;
 
@@ -12,13 +12,12 @@ public class SvgGcSquareGrid : ISvgGeometryComposer
     public ISvgGeometryComposerIDs ElementsIDs 
         => GridElementsIDs;
 
-    private SvgGcSquareGridStyler _gridElementsStyler;
     public SvgGcSquareGridStyler GridElementsStyler
     {
         get =>
-            _gridElementsStyler 
-            ?? (_gridElementsStyler = new SvgGcSquareGridStyler());
-        set => _gridElementsStyler = value;
+            field
+            ?? (field = new SvgGcSquareGridStyler());
+        set;
     }
 
     public ISvgGeometryComposerStyler ElementsStyler 

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Core.Exceptions;
+namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Core.Exceptions;
 
 /// <summary>
 /// Occurs when an axis mismatch happens

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Vertices;
@@ -17,10 +17,10 @@ public class GrLineGeometryComposer3D :
         = new Dictionary<Triplet<double>, GrVertex3D>();
 
     private readonly List<GrVertex3D> _verticesList
-        = new List<GrVertex3D>();
+        = [];
 
     private readonly List<int> _indicesList =
-        new List<int>();
+        [];
 
 
     public double DistanceEpsilon { get; set; } 

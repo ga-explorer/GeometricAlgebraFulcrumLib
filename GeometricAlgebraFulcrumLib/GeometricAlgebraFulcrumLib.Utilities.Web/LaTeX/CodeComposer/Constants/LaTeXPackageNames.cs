@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Constants;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Constants;
 
 /// <summary>
 /// https://en.wikibooks.org/wiki/LaTeX/Package_Reference

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.SourceCode;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.SourceCode;
 
 /// <summary>
 /// This interface represents a single line of text within a code unit (file)

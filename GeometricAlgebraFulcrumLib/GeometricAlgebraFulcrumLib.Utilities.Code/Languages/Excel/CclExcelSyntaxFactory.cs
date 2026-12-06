@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Excel;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Excel;
 
 public class CclExcelSyntaxFactory : CclLanguageSyntaxFactory
 {

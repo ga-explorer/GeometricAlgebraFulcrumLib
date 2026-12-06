@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -154,7 +154,7 @@ public sealed class GrLatticeCurveList3D :
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrLatticeCurveList3D XRotatePointsBy(LinFloat64Angle angle)
+    public GrLatticeCurveList3D XRotatePointsBy(ILinFloat64Angle angle)
     {
         return MapPoints(p => 
             p.XRotateBy(angle)
@@ -162,7 +162,7 @@ public sealed class GrLatticeCurveList3D :
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrLatticeCurveList3D YRotatePointsBy(LinFloat64Angle angle)
+    public GrLatticeCurveList3D YRotatePointsBy(ILinFloat64Angle angle)
     {
         return MapPoints(p => 
             p.YRotateBy(angle)
@@ -170,7 +170,7 @@ public sealed class GrLatticeCurveList3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrLatticeCurveList3D ZRotatePointsBy(LinFloat64Angle angle)
+    public GrLatticeCurveList3D ZRotatePointsBy(ILinFloat64Angle angle)
     {
         return MapPoints(p => 
             p.ZRotateBy(angle)

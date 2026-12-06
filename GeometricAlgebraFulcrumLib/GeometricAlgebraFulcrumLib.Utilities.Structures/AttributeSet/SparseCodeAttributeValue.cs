@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
 
 public abstract class SparseCodeAttributeValue :
     ISparseCodeAttributeValue

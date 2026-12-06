@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Color;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label.Text;
@@ -15,7 +15,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.La
 /// </summary>
 public sealed class DotHtmlTable : DotHtmlTag, IDotHtmlLabel, IList<DotHtmlRow>
 {
-    private readonly List<DotHtmlRow> _rows = new List<DotHtmlRow>();
+    private readonly List<DotHtmlRow> _rows = [];
 
     internal readonly Dictionary<string, string> AttrValues = new Dictionary<string, string>();
 
@@ -630,7 +630,7 @@ public sealed class DotHtmlTable : DotHtmlTag, IDotHtmlLabel, IList<DotHtmlRow>
     public DotHtmlTable AddRows(int rowsCount)
     {
         for (var i = 0; i < rowsCount; i++)
-            Add(new DotHtmlRow());
+            Add([]);
 
         return this;
     }

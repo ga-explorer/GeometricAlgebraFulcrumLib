@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Structured;

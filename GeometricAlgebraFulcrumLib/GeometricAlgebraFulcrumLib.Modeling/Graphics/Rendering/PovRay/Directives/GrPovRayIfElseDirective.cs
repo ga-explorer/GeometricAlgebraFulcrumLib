@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Directives;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Directives;
 
 public sealed class GrPovRayIfElseDirective : 
     GrPovRayDirective
@@ -8,7 +8,7 @@ public sealed class GrPovRayIfElseDirective :
 
     internal GrPovRayIfElseDirective()
     {
-        Parts = new List<GrPovRayIfElseDirectivePart>();
+        Parts = [];
     }
 
     public override string GetPovRayCode()

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
@@ -399,7 +399,7 @@ public abstract class CGaElement<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinVector2D<T> NormalDirectionToVector2D()
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return NormalDirection.Decode.VGaDirection.Vector2D();
     }
@@ -407,7 +407,7 @@ public abstract class CGaElement<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinVector2D<T> NormalDirectionToVector2D(IScalar<T> length)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return NormalDirection.Decode.VGaDirection.Vector2D().SetLength(length);
     }

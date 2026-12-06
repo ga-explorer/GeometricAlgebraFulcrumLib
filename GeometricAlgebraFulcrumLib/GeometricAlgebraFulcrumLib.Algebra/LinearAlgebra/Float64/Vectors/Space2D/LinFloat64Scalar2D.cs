@@ -1,10 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
-public sealed record LinFloat64Scalar2D :
+public readonly record struct LinFloat64Scalar2D :
     ILinFloat64Multivector2D,
     IFloat64Scalar
 {

@@ -1,13 +1,7 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Styles;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Styles;
 
-public abstract class GrKonvaShapeFill :
-    GrKonvaShapeSubStyle
+public abstract class GrKonvaShapeFill(GrKonvaShapeStyle parentStyle) :
+    GrKonvaShapeSubStyle(parentStyle)
 {
     public abstract GrKonvaShapeFillKind Kind { get; }
-
-
-    protected GrKonvaShapeFill(GrKonvaShapeStyle parentStyle) 
-        : base(parentStyle)
-    {
-    }
 }

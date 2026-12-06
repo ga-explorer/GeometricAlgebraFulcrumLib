@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
@@ -17,16 +17,15 @@ public abstract class SvgElementAttributeValue<TParentElement> :
 
     protected abstract string ValueComputedText { get; }
 
-    private string _valueStoredText = string.Empty;
     protected string ValueStoredText
     {
-        get => _valueStoredText;
+        get;
         set
         {
-            _valueStoredText = value ?? string.Empty;
+            field = value ?? string.Empty;
             IsValueComputed = false;
         }
-    }
+    } = string.Empty;
 
     public bool IsValueComputed { get; protected set; }
 

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Files;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Loggers.Progress;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;

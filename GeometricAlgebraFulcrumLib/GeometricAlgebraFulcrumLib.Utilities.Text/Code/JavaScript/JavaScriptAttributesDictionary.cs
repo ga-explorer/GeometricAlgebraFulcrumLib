@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Attributes;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Attributes;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 

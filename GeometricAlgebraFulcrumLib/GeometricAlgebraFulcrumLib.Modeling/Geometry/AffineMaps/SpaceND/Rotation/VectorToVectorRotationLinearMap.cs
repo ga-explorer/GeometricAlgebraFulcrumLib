@@ -1,4 +1,4 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.Basic;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Arrays.Float64;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Maps.SpaceND.Reflection;

@@ -1,4 +1,4 @@
-﻿// File: GrParametricSurfaceTree3D.cs
+// File: GrParametricSurfaceTree3D.cs
 
 using System.Diagnostics;
 using System.Numerics;
@@ -16,7 +16,10 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
     /// and exposes public API + mesh generation.
     /// Uses linear search for (u,v) lookup (no grid for memory safety).
     /// </summary>
-    public sealed class SampledSurface3D
+    public sealed class SampledSurface3D(
+        IGraphicsParametricSurface3D surface,
+        Float64BoundingBox2D parameterRange,
+        AdaptiveSurfaceSampler3D.SamplingOptions? options = null)
     {
         #region Nested Types
          public readonly struct CornerPosition : IEquatable<CornerPosition>
@@ -77,41 +80,28 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
                 $"(Level={Level}, Seg={SegmentCount}, α={GetInterpolationValue():G4})";
         }
 
-        public readonly struct LeafDescriptor
+        public readonly struct LeafDescriptor(
+            int level,
+            int cellIndexU,
+            int cellIndexV,
+            (CornerPosition, CornerPosition) c00,
+            (CornerPosition, CornerPosition) c01,
+            (CornerPosition, CornerPosition) c10,
+            (CornerPosition, CornerPosition) c11)
         {
-            public int Level { get; }
+            public int Level { get; } = level;
 
-            public int CellIndexU { get; }
+            public int CellIndexU { get; } = cellIndexU;
 
-            public int CellIndexV { get; }
+            public int CellIndexV { get; } = cellIndexV;
 
-            public (CornerPosition, CornerPosition) Corner00 { get; }
+            public (CornerPosition, CornerPosition) Corner00 { get; } = c00;
 
-            public (CornerPosition, CornerPosition) Corner01 { get; }
+            public (CornerPosition, CornerPosition) Corner01 { get; } = c01;
 
-            public (CornerPosition, CornerPosition) Corner10 { get; }
+            public (CornerPosition, CornerPosition) Corner10 { get; } = c10;
 
-            public (CornerPosition, CornerPosition) Corner11 { get; }
-
-
-            public LeafDescriptor(
-                int level,
-                int cellIndexU,
-                int cellIndexV,
-                (CornerPosition, CornerPosition) c00,
-                (CornerPosition, CornerPosition) c01,
-                (CornerPosition, CornerPosition) c10,
-                (CornerPosition, CornerPosition) c11
-            )
-            {
-                Level = level;
-                CellIndexU = cellIndexU;
-                CellIndexV = cellIndexV;
-                Corner00 = c00;
-                Corner01 = c01;
-                Corner10 = c10;
-                Corner11 = c11;
-            }
+            public (CornerPosition, CornerPosition) Corner11 { get; } = c11;
         }
 
         public sealed class Corner
@@ -363,7 +353,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
 
         #endregion
         
-        private readonly AdaptiveSurfaceSampler3D _sampler;
+        private readonly AdaptiveSurfaceSampler3D _sampler =
+            new AdaptiveSurfaceSampler3D(surface, parameterRange, options);
         private readonly List<LeafNode> _leafNodes = [];
 
         /// <summary>
@@ -371,15 +362,6 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
         /// </summary>
         public int GridSegmentCount
             => 1 << TreeLevelCount;
-
-        public SampledSurface3D(
-            IGraphicsParametricSurface3D surface,
-            Float64BoundingBox2D parameterRange,
-            AdaptiveSurfaceSampler3D.SamplingOptions? options = null
-        )
-        {
-            _sampler = new AdaptiveSurfaceSampler3D(surface, parameterRange, options);
-        }
 
         public int TreeLevelCount
             => _sampler.TreeLevelCount;

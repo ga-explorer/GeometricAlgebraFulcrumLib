@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Euclidean.Space3D.Objects;
@@ -7,7 +7,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Euclidean.Space3D.Objects
 /// A plane segment is a triangle defined by 3 points
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public sealed class E3DPlaneSegment<T> :
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public sealed class E3DPlaneSegment<T>(E3DPoint<T> point1, E3DPoint<T> point2, E3DPoint<T> point3) :
     E3DPlane<T>
 {
     public override IScalarProcessor<T> ScalarProcessor
@@ -19,11 +20,11 @@ public sealed class E3DPlaneSegment<T> :
     public override bool IsTangent
         => false;
 
-    public override E3DPoint<T> Point1 { get; }
+    public override E3DPoint<T> Point1 { get; } = point1;
 
-    public override E3DPoint<T> Point2 { get; }
+    public override E3DPoint<T> Point2 { get; } = point2;
 
-    public override E3DPoint<T> Point3 { get; }
+    public override E3DPoint<T> Point3 { get; } = point3;
 
     public override E3DVector<T> Normal
         => Direction12.Cross(Direction23);
@@ -45,15 +46,6 @@ public sealed class E3DPlaneSegment<T> :
 
     public override E3DVector<T> Direction13
         => Point3 - Point1;
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public E3DPlaneSegment(E3DPoint<T> point1, E3DPoint<T> point2, E3DPoint<T> point3)
-    {
-        Point1 = point1;
-        Point2 = point2;
-        Point3 = point3;
-    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

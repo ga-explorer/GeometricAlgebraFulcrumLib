@@ -1,4 +1,4 @@
-﻿//using System.Collections.Immutable;
+//using System.Collections.Immutable;
 //using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Core.Algebra.GeometricAlgebra.Restricted.Float64.LinearMaps.Outermorphisms;
 //using GeometricAlgebraFulcrumLib.Core.Algebra.GeometricAlgebra.Restricted.Float64.Multivectors;
@@ -395,7 +395,7 @@
 //    public string ToLaTeX(LinFloat64Vector vector)
 //    {
 //        return BasisSpecs.ToLaTeX(
-//            vector.ToXGaFloat64Vector()
+//            vector.ToXGaVector()
 //        );
 //    }
     

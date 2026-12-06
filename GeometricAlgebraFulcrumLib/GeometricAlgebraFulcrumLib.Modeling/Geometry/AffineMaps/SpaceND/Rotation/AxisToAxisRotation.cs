@@ -1,4 +1,4 @@
-﻿//using System.Diagnostics;
+//using System.Diagnostics;
 //using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Tuples.Mutable;
 //using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;

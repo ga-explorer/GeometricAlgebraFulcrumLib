@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Visitors;

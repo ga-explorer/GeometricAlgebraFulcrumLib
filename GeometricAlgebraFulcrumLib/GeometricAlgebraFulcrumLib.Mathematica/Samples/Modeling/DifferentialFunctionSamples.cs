@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures;
 using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.ExprFactory;
 using GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64;

@@ -1,19 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Processors;
 
-public sealed class XGaGeometricFrequencyDifferentialProcessor :
-    XGaGeometricFrequencyProcessor
+public sealed class XGaGeometricFrequencyDifferentialProcessor(
+    int vSpaceDimensions,
+    Func<XGaVector<Float64SampledTimeSignal>, VectorDifferentialInterpolator> interpolatorFactory)
+    :
+        XGaGeometricFrequencyProcessor(vSpaceDimensions)
 {
-    public Func<XGaVector<Float64SampledTimeSignal>, VectorDifferentialInterpolator> InterpolatorFactory { get; }
-
-
-    public XGaGeometricFrequencyDifferentialProcessor(int vSpaceDimensions, Func<XGaVector<Float64SampledTimeSignal>, VectorDifferentialInterpolator> interpolatorFactory) 
-        : base(vSpaceDimensions)
-    {
-        InterpolatorFactory = interpolatorFactory;
-    }
+    public Func<XGaVector<Float64SampledTimeSignal>, VectorDifferentialInterpolator> InterpolatorFactory { get; } = interpolatorFactory;
 
 
     protected override void ComputeVectorSignalTimeDerivatives()

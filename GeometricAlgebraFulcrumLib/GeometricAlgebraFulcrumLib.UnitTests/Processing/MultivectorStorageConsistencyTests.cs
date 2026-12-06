@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -166,8 +166,8 @@ public sealed class MultivectorConsistencyTests
             Assert.That(TestDiffIsZero(i, mv => mv.Gp(mv)));
             Assert.That(TestDiffIsZero(i, mv => mv.Gp(mv.Reverse())));
             Assert.That(TestDiffIsZero(i, mv => mv.SpSquared()));
-            Assert.That(TestDiffIsZero(i, mv => mv.Norm()));
-            Assert.That(TestDiffIsZero(i, mv => mv.NormSquared()));
+            Assert.That(TestDiffIsZero(i, mv => mv.Magnitude()));
+            Assert.That(TestDiffIsZero(i, mv => mv.MagnitudeSquared()));
 
             for (var j = 0; j < _mvListTested.Count; j++)
             {

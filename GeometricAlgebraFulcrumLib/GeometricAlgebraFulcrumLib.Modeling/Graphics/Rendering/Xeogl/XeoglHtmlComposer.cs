@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Lines;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Triangles;
@@ -15,7 +15,7 @@ public sealed class XeoglHtmlComposer
         = new LinearTextComposer();
 
     private readonly List<XeoglMeshGenerator> _generatorsList
-        = new List<XeoglMeshGenerator>();
+        = [];
 
 
     public string PageTitle { get; set; } = "xeogl Script";
@@ -29,7 +29,7 @@ public sealed class XeoglHtmlComposer
         = LinFloat64Vector3DComposer.Create();
 
     public List<string> IncludesList { get; }
-        = new List<string>();
+        = [];
 
 
     private void GenerateInitializationCode()

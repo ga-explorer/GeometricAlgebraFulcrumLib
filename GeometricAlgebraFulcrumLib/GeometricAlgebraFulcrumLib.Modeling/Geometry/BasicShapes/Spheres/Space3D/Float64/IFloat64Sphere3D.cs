@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Spheres.Space3D.Float64;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Spheres.Space3D.Float64;
 
 public interface IFloat64Sphere3D :
     IFloat64BoundedShape3D

@@ -1,4 +1,4 @@
-﻿//using System.Collections.Immutable;
+//using System.Collections.Immutable;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.Basic;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.Files;

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -331,27 +331,27 @@ public sealed partial class XGaFloat64Vector
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Vector DivideByENorm()
+    public override XGaFloat64Vector DivideByEMagnitude()
     {
-        return Divide(ENorm());
+        return Divide(EMagnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Vector DivideByENormSquared()
+    public override XGaFloat64Vector DivideByEMagnitudeSquared()
     {
-        return Divide(ENormSquared());
+        return Divide(EMagnitudeSquared());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Vector DivideByNorm()
+    public override XGaFloat64Vector DivideByMagnitude()
     {
-        return Divide(Norm());
+        return Divide(Magnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Vector DivideByNormSquared()
+    public override XGaFloat64Vector DivideByMagnitudeSquared()
     {
-        return Divide(NormSquared());
+        return Divide(MagnitudeSquared());
     }
 
     
@@ -399,7 +399,7 @@ public sealed partial class XGaFloat64Vector
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Vector Conjugate()
+    public override XGaFloat64Vector HermitianConjugate()
     {
         return IsZero
             ? this
@@ -425,9 +425,9 @@ public sealed partial class XGaFloat64Vector
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Vector VersorPseudoInverse()
+    public override XGaFloat64Vector VersorHermitianInverse()
     {
-        var kVectorConjugate = Conjugate();
+        var kVectorConjugate = HermitianConjugate();
 
         return kVectorConjugate.Divide(
             kVectorConjugate.Sp(this)

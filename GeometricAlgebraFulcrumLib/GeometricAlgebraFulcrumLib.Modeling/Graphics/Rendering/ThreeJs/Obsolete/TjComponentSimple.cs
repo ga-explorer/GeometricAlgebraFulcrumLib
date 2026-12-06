@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript.Obsolete;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript.Obsolete;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete;
 

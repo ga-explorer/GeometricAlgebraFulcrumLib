@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Filters
+namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Filters
 {
     public interface IFloat64SignalFilter
     {

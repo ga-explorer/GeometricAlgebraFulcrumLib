@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 using GeometricAlgebraFulcrumLib.Utilities.Text.TextExpressions.Ast;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Text.TextExpressions;

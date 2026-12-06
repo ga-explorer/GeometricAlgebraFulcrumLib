@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Code.Arguments;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Code.Arguments;
 
 public interface ILaTeXArgumentsList : ILaTeXCodeElement, IEnumerable<LaTeXArgument>
 {

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
 
 public static class CclDeclarationKinds
 {

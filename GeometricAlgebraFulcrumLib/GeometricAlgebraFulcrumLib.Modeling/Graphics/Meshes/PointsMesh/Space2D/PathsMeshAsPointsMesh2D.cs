@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PathsMesh;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
@@ -7,10 +7,9 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsMesh.Space2D;
 
-public sealed class PathsMeshAsPointsMesh2D
-    : IPointsMesh2D
+public sealed class PathsMeshAsPointsMesh2D(IPathsMesh2D baseMesh) : IPointsMesh2D
 {
-    public IPathsMesh2D BaseMesh { get; }
+    public IPathsMesh2D BaseMesh { get; } = baseMesh;
 
     public int Count
         => BaseMesh.MeshPointsCount;
@@ -41,12 +40,6 @@ public sealed class PathsMeshAsPointsMesh2D
 
     public bool IsOperator
         => false;
-
-
-    public PathsMeshAsPointsMesh2D(IPathsMesh2D baseMesh)
-    {
-        BaseMesh = baseMesh;
-    }
 
 
     public PSeqSlice1D<LinFloat64Vector2D> GetSliceAt(int dimension, int index)

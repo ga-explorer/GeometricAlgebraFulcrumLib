@@ -1,4 +1,3 @@
-﻿using GeometricAlgebraFulcrumLib.Applications.Symbolic.EllipseFitting;
 using GeometricAlgebraFulcrumLib.Applications.Symbolic.Robotics;
 
 namespace GeometricAlgebraFulcrumLib.Applications.Symbolic;

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Euclidean.Space3D.Objects;
 
@@ -8,7 +8,7 @@ public sealed class E3DMapSequence<T> :
     E3DMap<T>
 {
     private readonly List<E3DMap<T>> _mapList
-        = new List<E3DMap<T>>();
+        = [];
 
 
     public override IScalarProcessor<T> ScalarProcessor { get; }

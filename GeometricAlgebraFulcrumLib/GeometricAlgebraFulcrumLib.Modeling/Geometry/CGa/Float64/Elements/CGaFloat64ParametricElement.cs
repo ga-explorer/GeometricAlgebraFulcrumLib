@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -24,6 +24,7 @@ using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors3D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors3D.Float64.Basic;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
+
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 
 public sealed class CGaFloat64ParametricElement :
@@ -40,10 +41,10 @@ public sealed class CGaFloat64ParametricElement :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static CGaFloat64ParametricElement Create(CGaFloat64ElementSpecs specs, Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, ILinFloat64Vector2D egaProbePoint)
+    public static CGaFloat64ParametricElement Create(CGaFloat64ElementSpecs specs, Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, ILinFloat64Vector2D vgaProbePoint)
     {
         var egaProbePointBlade =
-            egaProbePoint.EncodeVGaVector(specs.GeometricSpace);
+            vgaProbePoint.EncodeVGaVector(specs.GeometricSpace);
 
         return new CGaFloat64ParametricElement(
             specs.GeometricSpace,
@@ -57,10 +58,10 @@ public sealed class CGaFloat64ParametricElement :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static CGaFloat64ParametricElement Create(CGaFloat64ElementSpecs specs, Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, ILinFloat64Vector3D egaProbePoint)
+    public static CGaFloat64ParametricElement Create(CGaFloat64ElementSpecs specs, Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, ILinFloat64Vector3D vgaProbePoint)
     {
         var egaProbePointBlade =
-            egaProbePoint.EncodeVGaVector(specs.GeometricSpace);
+            vgaProbePoint.EncodeVGaVector(specs.GeometricSpace);
 
         return new CGaFloat64ParametricElement(
             specs.GeometricSpace,
@@ -742,7 +743,7 @@ public sealed class CGaFloat64ParametricElement :
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64ParametricElement RotateUsing(LinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
+    public CGaFloat64ParametricElement RotateUsing(ILinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
     {
         return Create(
             GeometricSpace,
@@ -756,7 +757,7 @@ public sealed class CGaFloat64ParametricElement :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64ParametricElement RotateUsing(LinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
+    public CGaFloat64ParametricElement RotateUsing(ILinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
     {
         return Create(
             GeometricSpace,

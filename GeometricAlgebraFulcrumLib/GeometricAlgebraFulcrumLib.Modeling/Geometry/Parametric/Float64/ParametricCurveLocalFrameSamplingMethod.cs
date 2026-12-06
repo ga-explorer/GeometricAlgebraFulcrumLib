@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64;
 
 public enum ParametricCurveLocalFrameSamplingMethod
 {

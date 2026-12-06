@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections;
 
 public interface IReadOnlyCollection2D<out T> 
     : IReadOnlyCollection<T>

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Signals;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64;
@@ -9,9 +9,9 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Animations;
 
-public sealed class GrVisualAnimatedCameraSpecs
+public sealed class GrVisualAnimatedCameraSpecs(Float64SamplingSpecs samplingSpecs)
 {
-    public Float64SamplingSpecs SamplingSpecs { get; }
+    public Float64SamplingSpecs SamplingSpecs { get; } = samplingSpecs;
 
     public Float64ScalarRange TimeRange 
         => SamplingSpecs.TimeRange;
@@ -49,21 +49,21 @@ public sealed class GrVisualAnimatedCameraSpecs
     public Pair<int> CanvasSize 
         => new Pair<int>(_canvasWidth, _canvasHeight);
 
-    private Float64ScalarSignal _cameraDistance;
+    private Float64ScalarSignal _cameraDistance = Float64ScalarSignal.FiniteConstant(samplingSpecs.TimeRange, 15);
     public Float64ScalarSignal CameraDistance
     {
         get => _cameraDistance;
         set => _cameraDistance = value.MapTimeRangeTo(0, SamplingSpecs.MaxTime);
     }
 
-    private Float64ScalarSignal _cameraAlpha;
+    private Float64ScalarSignal _cameraAlpha = Float64ScalarSignal.FiniteConstant(samplingSpecs.TimeRange, 135.DegreesToRadians());
     public Float64ScalarSignal CameraAlpha
     {
         get => _cameraAlpha;
         set => _cameraAlpha = value.MapTimeRangeTo(0, SamplingSpecs.MaxTime);
     }
 
-    private Float64ScalarSignal _cameraBeta;
+    private Float64ScalarSignal _cameraBeta = Float64ScalarSignal.FiniteConstant(samplingSpecs.TimeRange, 45.DegreesToRadians());
     public Float64ScalarSignal CameraBeta
     {
         get => _cameraBeta;
@@ -78,16 +78,6 @@ public sealed class GrVisualAnimatedCameraSpecs
 
     public bool IsAnimated
         => !IsStatic;
-
-
-    public GrVisualAnimatedCameraSpecs(Float64SamplingSpecs samplingSpecs)
-    {
-        SamplingSpecs = samplingSpecs;
-
-        _cameraDistance = Float64ScalarSignal.FiniteConstant(samplingSpecs.TimeRange, 15);
-        _cameraAlpha = Float64ScalarSignal.FiniteConstant(samplingSpecs.TimeRange, 135.DegreesToRadians());
-        _cameraBeta = Float64ScalarSignal.FiniteConstant(samplingSpecs.TimeRange, 45.DegreesToRadians());
-    }
 
 
     public GrVisualAnimatedCameraSpecs SetCanvas480p()

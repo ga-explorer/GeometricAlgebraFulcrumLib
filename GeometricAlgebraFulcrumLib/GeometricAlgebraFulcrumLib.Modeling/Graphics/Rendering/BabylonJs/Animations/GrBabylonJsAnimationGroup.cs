@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Immutable;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Integers;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
@@ -17,7 +17,7 @@ public sealed class GrBabylonJsAnimationGroup :
     IReadOnlyList<Tuple<string, GrBabylonJsAnimation>>
 {
     private readonly List<Tuple<string, GrBabylonJsAnimation>> _targetedAnimationList
-        = new List<Tuple<string, GrBabylonJsAnimation>>();
+        = [];
 
 
     protected override string ConstructorName

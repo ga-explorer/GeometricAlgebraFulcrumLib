@@ -1,4 +1,5 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.Images;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Images;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Bmp;
 
@@ -15,7 +16,7 @@ public static class GrVisualImage3DSamples
         GrVisualImageUtils.Create(
             256,
             1,
-            (i, j) => Color.FromRgba(
+            (i, j) => GrColorUtils.FromRgba(
                 (byte)(255 - i),
                 (byte)(255 - i),
                 (byte)(255 - i),
@@ -29,7 +30,7 @@ public static class GrVisualImage3DSamples
         GrVisualImageUtils.Create(
             1,
             256,
-            (i, j) => Color.FromRgba(
+            (i, j) => GrColorUtils.FromRgba(
                 (byte)(255 - j),
                 (byte)(255 - j),
                 (byte)(255 - j),
@@ -75,17 +76,17 @@ public static class GrVisualImage3DSamples
         const int v2 = 159;
         const int v3 = 255;
 
-        colorArray[0, 0] = Color.FromRgb(v1, 0, 0);
-        colorArray[1, 0] = Color.FromRgb(v2, 0, 0);
-        colorArray[2, 0] = Color.FromRgb(v3, 0, 0);
+        colorArray[0, 0] = GrColorUtils.FromRgb(v1, 0, 0);
+        colorArray[1, 0] = GrColorUtils.FromRgb(v2, 0, 0);
+        colorArray[2, 0] = GrColorUtils.FromRgb(v3, 0, 0);
 
-        colorArray[0, 1] = Color.FromRgb(0, v1, 0);
-        colorArray[1, 1] = Color.FromRgb(0, v2, 0);
-        colorArray[2, 1] = Color.FromRgb(0, v3, 0);
+        colorArray[0, 1] = GrColorUtils.FromRgb(0, v1, 0);
+        colorArray[1, 1] = GrColorUtils.FromRgb(0, v2, 0);
+        colorArray[2, 1] = GrColorUtils.FromRgb(0, v3, 0);
 
-        colorArray[0, 2] = Color.FromRgb(0, 0, v1);
-        colorArray[1, 2] = Color.FromRgb(0, 0, v2);
-        colorArray[2, 2] = Color.FromRgb(0, 0, v3);
+        colorArray[0, 2] = GrColorUtils.FromRgb(0, 0, v1);
+        colorArray[1, 2] = GrColorUtils.FromRgb(0, 0, v2);
+        colorArray[2, 2] = GrColorUtils.FromRgb(0, 0, v3);
 
         GrVisualImageUtils.CreateColorGrid(1, colorArray).Save(
             Path.Combine(WorkingPath, @"colorGridTexture1.bmp"),

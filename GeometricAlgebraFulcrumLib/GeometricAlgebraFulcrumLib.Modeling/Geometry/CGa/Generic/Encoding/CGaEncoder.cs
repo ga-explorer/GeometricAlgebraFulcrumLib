@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.SpaceND;
@@ -210,7 +210,7 @@ public sealed class CGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Translation(Scalar<T> vectorX, Scalar<T> vectorY)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var vector = LinVector2D<T>.Create(vectorX, vectorY);
 
@@ -222,7 +222,7 @@ public sealed class CGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Translation(LinVector2D<T> vector)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return Translation(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(vector)
@@ -232,7 +232,7 @@ public sealed class CGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Translation(Scalar<T> vectorX, Scalar<T> vectorY, Scalar<T> vectorZ)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var vector = LinVector3D<T>.Create(vectorX, vectorY, vectorZ);
 
@@ -244,7 +244,7 @@ public sealed class CGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Translation(LinVector3D<T> vector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return Translation(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(vector)
@@ -275,7 +275,7 @@ public sealed class CGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Rotation(LinAngle<T> angle, LinVector2D<T> egaAxisPoint)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var bivector =
             GeometricSpace.EncodeIpnsFlat.Point(
@@ -291,7 +291,7 @@ public sealed class CGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Rotation(LinAngle<T> angle, LinVector3D<T> egaAxisPoint, LinVector3D<T> egaAxisVector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var bivector =
             GeometricSpace.EncodeIpnsFlat.Line(

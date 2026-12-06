@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
 
@@ -18,16 +18,15 @@ public sealed class HtmlEavPreserveAspectRatio<TParentElement>
         }
     }
 
-    private HtmlConstants.Alignment _yAlignment = HtmlConstants.Alignment.Mid;
     public HtmlConstants.Alignment YAlignment
     {
-        get { return _yAlignment; }
+        get { return field; }
         set
         {
-            _yAlignment = value;
+            field = value;
             IsValueComputed = true;
         }
-    }
+    } = HtmlConstants.Alignment.Mid;
 
     private bool _slice;
     public bool Slice

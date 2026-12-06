@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.SdfGeometry;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.SdfGeometry;
 
 public abstract class SdfUnaryOperation : ScalarDistanceFunction
 {

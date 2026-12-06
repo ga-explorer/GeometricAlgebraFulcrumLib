@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.CurveBasis;
+namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.CurveBasis;
 
 /// <summary>
 /// This interface defines a set of basis polynomials of arbitrary scalar type double

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -40,7 +40,7 @@ public static class QuaternionSamples
         Console.WriteLine();
     }
 
-    public static void ValidateNearEqual(this string textDescription, LinFloat64Angle value1, LinFloat64Angle value2, double tolerance = 1e-12d)
+    public static void ValidateNearEqual(this string textDescription, ILinFloat64Angle value1, ILinFloat64Angle value2, double tolerance = 1e-12d)
     {
         if (value1.RadiansValue.IsNearEqual(value2.RadiansValue, tolerance))
             return;
@@ -219,9 +219,9 @@ public static class QuaternionSamples
             var (s1, b1) = q1.GetScalarAndBivector();
 
             "Quaternion Scalar".ValidateNearEqual(q1.Scalar, s1.Scalar);
-            "Quaternion Scalar i".ValidateNearEqual(q1.ScalarI, -b1.Scalar23);
-            "Quaternion Scalar j".ValidateNearEqual(q1.ScalarJ, b1.Scalar13);
-            "Quaternion Scalar k".ValidateNearEqual(q1.ScalarK, -b1.Scalar12);
+            "Quaternion Scalar i".ValidateNearEqual(q1.ScalarI, b1.Zy);
+            "Quaternion Scalar j".ValidateNearEqual(q1.ScalarJ, b1.Xz);
+            "Quaternion Scalar k".ValidateNearEqual(q1.ScalarK, b1.Yx);
 
             var s2 = randomGen.GetScalar3D();
             var b2 = randomGen.GetLinBivector3D();

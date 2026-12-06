@@ -1,14 +1,14 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Media
 {
-    public class GrPovRayMedia :
+    public class GrPovRayMedia(string finishIdentifier) :
         IGrPovRayMedia
     {
-        public string BaseElementIdentifier { get; }
-        
+        public string BaseElementIdentifier { get; } = finishIdentifier;
+
         public GrPovRayMediaProperties Properties { get; private set; }
             = new GrPovRayMediaProperties();
 
@@ -16,14 +16,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Material
             = new GrPovRayTransformList();
 
 
-        public GrPovRayMedia()
+        public GrPovRayMedia() : this(string.Empty)
         {
-            BaseElementIdentifier = string.Empty;
-        }
-
-        public GrPovRayMedia(string finishIdentifier)
-        {
-            BaseElementIdentifier = finishIdentifier;
         }
 
 

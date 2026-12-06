@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
@@ -23,7 +23,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaVector<T> VectorAsXGaVector(IScalar<T> x, IScalar<T> y)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var zero = GeometricSpace.ScalarProcessor.Zero;
 
@@ -33,7 +33,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaVector<T> VectorAsXGaVector(ILinVector2D<T> mv)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var zero = GeometricSpace.ScalarProcessor.Zero;
 
@@ -43,7 +43,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaVector<T> VectorAsXGaVector(T x, T y)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var zero = GeometricSpace.ScalarProcessor.ZeroValue;
 
@@ -53,7 +53,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaVector<T> VectorAsXGaVector(T x, T y, T z)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var zero = GeometricSpace.ScalarProcessor.ZeroValue;
 
@@ -63,7 +63,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaVector<T> VectorAsXGaVector(double x, double y, double z)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return GeometricSpace.ConformalProcessor.Vector(0, 0, x, y, z);
     }
@@ -71,7 +71,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaVector<T> VectorAsXGaVector(IScalar<T> x, IScalar<T> y, IScalar<T> z)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var zero = GeometricSpace.ScalarProcessor.Zero;
 
@@ -81,7 +81,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaVector<T> VectorAsXGaVector(ILinVector3D<T> mv)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var zero = GeometricSpace.ScalarProcessor.Zero;
 
@@ -116,7 +116,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaBivector<T> BivectorAsXGaBivector(int xy)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -127,7 +127,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaBivector<T> BivectorAsXGaBivector(float xy)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -138,7 +138,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaBivector<T> BivectorAsXGaBivector(double xy)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -149,7 +149,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaBivector<T> BivectorAsXGaBivector(T xy)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -160,7 +160,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaBivector<T> BivectorAsXGaBivector(IScalar<T> xy)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -171,7 +171,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaBivector<T> BivectorAsXGaBivector(LinBivector2D<T> bivector)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -182,7 +182,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaBivector<T> BivectorAsXGaBivector(IScalar<T> xy, IScalar<T> xz, IScalar<T> yz)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -195,7 +195,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaBivector<T> BivectorAsXGaBivector(LinBivector3D<T> bivector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -222,7 +222,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaKVector<T> TrivectorAsXGaKVector(int xyzScalar)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return xyzScalar * GeometricSpace.Ie.InternalKVector;
     }
@@ -230,7 +230,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaKVector<T> TrivectorAsXGaKVector(float xyzScalar)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return xyzScalar * GeometricSpace.Ie.InternalKVector;
     }
@@ -238,7 +238,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaKVector<T> TrivectorAsXGaKVector(double xyzScalar)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return xyzScalar * GeometricSpace.Ie.InternalKVector;
     }
@@ -246,7 +246,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaKVector<T> TrivectorAsXGaKVector(T xyzScalar)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
         Debug.Assert(xyzScalar is not null);
 
         return xyzScalar * GeometricSpace.Ie.InternalKVector;
@@ -255,7 +255,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaKVector<T> TrivectorAsXGaKVector(IScalar<T> xyzScalar)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return GeometricSpace.Ie.InternalKVector.Times(xyzScalar);
     }
@@ -263,7 +263,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public XGaKVector<T> TrivectorAsXGaKVector(LinTrivector3D<T> trivector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return trivector.Scalar123 * GeometricSpace.Ie.InternalKVector;
     }
@@ -441,7 +441,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Rotation(LinAngle<T> angle, Scalar<T> bivectorXy)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
@@ -460,7 +460,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Rotation(LinAngle<T> angle, LinBivector2D<T> bivector)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
@@ -497,7 +497,7 @@ public sealed class CGaVGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Rotation(LinAngle<T> angle, LinBivector3D<T> bivector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 

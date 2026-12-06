@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Constants;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Constants;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 

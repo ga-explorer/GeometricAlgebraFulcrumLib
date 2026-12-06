@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Tabular;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Tabular;
 
 public class ArrayPrinter
 {

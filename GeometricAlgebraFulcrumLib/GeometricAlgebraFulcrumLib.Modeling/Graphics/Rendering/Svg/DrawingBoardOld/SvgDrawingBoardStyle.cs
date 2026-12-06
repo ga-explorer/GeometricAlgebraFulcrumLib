@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 using SixLabors.ImageSharp;
 
@@ -7,7 +7,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Svg.DrawingBoar
 public sealed class SvgDrawingBoardStyle
 {
     private readonly List<int> _penDashArray
-        = new List<int>();
+        = [];
 
 
     public SvgDrawingBoard ParentDrawingBoard { get; }

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Evaluators.Classification.DataSet;
+namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Evaluators.Classification.DataSet;
 
 public class CGpClassificationDataSetGenerated :
     CGpClassificationDataSet

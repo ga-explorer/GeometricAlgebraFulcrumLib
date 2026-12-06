@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.Expression;
+using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.Expression;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.Test;

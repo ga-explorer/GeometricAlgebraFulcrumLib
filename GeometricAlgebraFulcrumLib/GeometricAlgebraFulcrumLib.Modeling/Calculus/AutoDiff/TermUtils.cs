@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
 
 /// <summary>
 /// Static methods that operate on terms.

@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
 
@@ -1895,4 +1895,31 @@ public static class UInt32BitUtils
             ? a >= c ? a : c
             : b >= c ? b : c;
     }
+    
+    
+    /// <summary>
+    /// Converts this standard binary pattern into its corresponding 32-bit Gray code pattern.
+    /// </summary>
+    /// <returns>A new set representing the Gray code sequence pattern.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static uint BinaryToGrayCode(this uint binary)
+    {
+        return binary ^ (binary >> 1);
+    }
+
+    /// <summary>
+    /// Performs an optimal logarithmic XOR cascade to convert a 32-bit Gray code to standard binary.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static uint GrayCodeToBinary(this uint gray)
+    {
+        gray ^= gray >> 1;
+        gray ^= gray >> 2;
+        gray ^= gray >> 4;
+        gray ^= gray >> 8;
+        gray ^= gray >> 16;
+        
+        return gray;
+    }
+
 }

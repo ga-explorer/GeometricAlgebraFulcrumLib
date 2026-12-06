@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -8,6 +8,7 @@ using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors3D.Float64;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 
@@ -803,10 +804,10 @@ public sealed class CGaFloat64ElementSpecs :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64ParametricElement CreateParametricElement(Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, ILinFloat64Vector2D egaProbePoint)
+    public CGaFloat64ParametricElement CreateParametricElement(Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, ILinFloat64Vector2D vgaProbePoint)
     {
         var egaProbePointBlade =
-            egaProbePoint.EncodeVGaVector(GeometricSpace);
+            vgaProbePoint.EncodeVGaVector(GeometricSpace);
 
         return CGaFloat64ParametricElement.Create(
             GeometricSpace,
@@ -820,10 +821,10 @@ public sealed class CGaFloat64ElementSpecs :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64ParametricElement CreateParametricElement(Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, ILinFloat64Vector3D egaProbePoint)
+    public CGaFloat64ParametricElement CreateParametricElement(Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, ILinFloat64Vector3D vgaProbePoint)
     {
         var egaProbePointBlade =
-            egaProbePoint.EncodeVGaVector(GeometricSpace);
+            vgaProbePoint.EncodeVGaVector(GeometricSpace);
 
         return CGaFloat64ParametricElement.Create(
             GeometricSpace,
@@ -837,10 +838,10 @@ public sealed class CGaFloat64ElementSpecs :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64ParametricElement CreateParametricElement(Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, LinFloat64Vector egaProbePoint)
+    public CGaFloat64ParametricElement CreateParametricElement(Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, LinFloat64Vector vgaProbePoint)
     {
         var egaProbePointBlade =
-            egaProbePoint.EncodeVGaVector(GeometricSpace);
+            vgaProbePoint.EncodeVGaVector(GeometricSpace);
 
         return CGaFloat64ParametricElement.Create(
             GeometricSpace,
@@ -854,10 +855,10 @@ public sealed class CGaFloat64ElementSpecs :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64ParametricElement CreateParametricElement(Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, XGaFloat64Vector egaProbePoint)
+    public CGaFloat64ParametricElement CreateParametricElement(Float64ScalarRange timeRange, Func<double, CGaFloat64Blade> getBladeFunc, XGaFloat64Vector vgaProbePoint)
     {
         var egaProbePointBlade =
-            egaProbePoint.EncodeVGaVector(GeometricSpace);
+            vgaProbePoint.EncodeVGaVector(GeometricSpace);
 
         return CGaFloat64ParametricElement.Create(
             GeometricSpace,

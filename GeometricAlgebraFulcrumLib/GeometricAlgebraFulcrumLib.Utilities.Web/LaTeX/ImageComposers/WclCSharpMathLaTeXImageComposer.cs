@@ -1,4 +1,4 @@
-﻿using CSharpMath.Rendering.FrontEnd;
+using CSharpMath.Rendering.FrontEnd;
 using CSharpMath.SkiaSharp;
 using SixLabors.ImageSharp;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Mutation
+namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Mutation
 {
     public abstract class CGpMutation
     {

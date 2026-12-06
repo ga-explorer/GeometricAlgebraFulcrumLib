@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Immutable;
+using System.Collections;
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -17,9 +16,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
 /// This class can represent a 3D quaternion
 /// https://en.wikipedia.org/wiki/Quaternion
 /// </summary>
-public sealed record LinFloat64Quaternion :
+public readonly record struct LinFloat64Quaternion :
     ILinFloat64Multivector3D
 {
+    public static LinFloat64Quaternion Zero { get; }
+        = new LinFloat64Quaternion(0, 0, 0, 0);
+
     public static LinFloat64Quaternion Identity { get; }
         = new LinFloat64Quaternion(1, 0, 0, 0);
     
@@ -44,37 +46,49 @@ public sealed record LinFloat64Quaternion :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Quaternion Create(Float64Scalar scalar, Float64Scalar iScalar, Float64Scalar jScalar, Float64Scalar kScalar)
+    public static LinFloat64Quaternion Create(double scalar, double iScalar, double jScalar, double kScalar)
     {
         return new LinFloat64Quaternion(scalar, iScalar, jScalar, kScalar);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Quaternion Create(Float64Scalar scalar, LinFloat64Bivector3D bivectorPart)
+    public static LinFloat64Quaternion Create(double scalar, in LinFloat64Bivector3D bivectorPart)
     {
         return new LinFloat64Quaternion(scalar, bivectorPart);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Quaternion Create(Float64Scalar scalar)
-    {
-        return new LinFloat64Quaternion(scalar, LinFloat64Bivector3D.Zero);
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Quaternion Create(LinFloat64Bivector3D bivectorPart)
-    {
-        return new LinFloat64Quaternion(Float64Scalar.Zero, bivectorPart);
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Quaternion Create(Quaternion v)
+    public static LinFloat64Quaternion Create(in Quaternion v)
     {
         return new LinFloat64Quaternion(v.W, -v.X, -v.Y, -v.Z);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Quaternion CreateFromPlaneAngle(LinFloat64Bivector3D bivector, LinFloat64Angle angle)
+    public static LinFloat64Quaternion FromScalar(double scalar)
+    {
+        return new LinFloat64Quaternion(scalar, LinFloat64Bivector3D.Zero);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Quaternion FromVector(double x, double y, double z)
+    {
+        return new LinFloat64Quaternion(0d, x, y, z);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Quaternion FromVector(in LinFloat64Vector3D vector)
+    {
+        return new LinFloat64Quaternion(0d, vector.X, vector.Y, vector.Z);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Quaternion FromBivector(in LinFloat64Bivector3D bivectorPart)
+    {
+        return new LinFloat64Quaternion(0d, bivectorPart);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Quaternion CreateFromPlaneAngle(in LinFloat64Bivector3D bivector, ILinFloat64Angle angle)
     {
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
@@ -84,7 +98,7 @@ public sealed record LinFloat64Quaternion :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Quaternion CreateFromAxisAngle(LinBasisVector axis, LinFloat64Angle angle)
+    public static LinFloat64Quaternion CreateFromAxisAngle(in LinBasisVector axis, ILinFloat64Angle angle)
     {
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
@@ -94,7 +108,7 @@ public sealed record LinFloat64Quaternion :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Quaternion CreateFromAxisAngle(ITriplet<double> axis, LinFloat64Angle angle)
+    public static LinFloat64Quaternion CreateFromAxisAngle(ITriplet<double> axis, ILinFloat64Angle angle)
     {
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
@@ -112,12 +126,12 @@ public sealed record LinFloat64Quaternion :
     {
         var trace = matrix.M11 + matrix.M22 + matrix.M33;
 
-        if (trace > 0.0f)
+        if (trace > 0.0)
         {
             var s = Math.Sqrt(trace + 1d);
             var invS = 0.5d / s;
 
-            return new LinFloat64Quaternion(s * 0.5f, (matrix.M23 - matrix.M32) * invS, (matrix.M31 - matrix.M13) * invS, (matrix.M12 - matrix.M21) * invS);
+            return new LinFloat64Quaternion(s * 0.5, (matrix.M23 - matrix.M32) * invS, (matrix.M31 - matrix.M13) * invS, (matrix.M12 - matrix.M21) * invS);
         }
 
         if (matrix.M11 >= matrix.M22 && matrix.M11 >= matrix.M33)
@@ -210,70 +224,16 @@ public sealed record LinFloat64Quaternion :
         return new LinFloat64Quaternion(v1.Scalar * s, v1.ScalarI * s, v1.ScalarJ * s, v1.ScalarK * s);
     }
 
-    /// <summary>
-    /// Quaternion product
-    /// </summary>
-    /// <param name="value1"></param>
-    /// <param name="q2"></param>
-    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64Quaternion operator *(LinFloat64Quaternion value1, LinFloat64Quaternion q2)
     {
-        var q1X = value1.ScalarI;
-        var q1Y = value1.ScalarJ;
-        var q1Z = value1.ScalarK;
-        var q1W = value1.Scalar;
-
-        var q2X = q2.ScalarI;
-        var q2Y = q2.ScalarJ;
-        var q2Z = q2.ScalarK;
-        var q2W = q2.Scalar;
-
-        // cross(av, bv)
-        var cx = q1Y * q2Z - q1Z * q2Y;
-        var cy = q1Z * q2X - q1X * q2Z;
-        var cz = q1X * q2Y - q1Y * q2X;
-
-        var dot = q1X * q2X + q1Y * q2Y + q1Z * q2Z;
-
-        return new LinFloat64Quaternion(q1W * q2W - dot, q1X * q2W + q2X * q1W + cx, q1Y * q2W + q2Y * q1W + cy, q1Z * q2W + q2Z * q1W + cz);
+        return value1.Times(q2);
     }
 
-    /// <summary>
-    /// Quaternion division
-    /// </summary>
-    /// <param name="value1"></param>
-    /// <param name="q2"></param>
-    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64Quaternion operator /(LinFloat64Quaternion value1, LinFloat64Quaternion q2)
     {
-        var q1X = value1.ScalarI;
-        var q1Y = value1.ScalarJ;
-        var q1Z = value1.ScalarK;
-        var q1W = value1.Scalar;
-
-        //-------------------------------------
-        // Inverse part.
-        var ls =
-            q2.ScalarI * q2.ScalarI + q2.ScalarJ * q2.ScalarJ +
-            q2.ScalarK * q2.ScalarK + q2.Scalar * q2.Scalar;
-        var invNorm = 1.0f / ls;
-
-        var q2X = -q2.ScalarI * invNorm;
-        var q2Y = -q2.ScalarJ * invNorm;
-        var q2Z = -q2.ScalarK * invNorm;
-        var q2W = q2.Scalar * invNorm;
-
-        //-------------------------------------
-        // Multiply part.
-
-        // cross(av, bv)
-        var cx = q1Y * q2Z - q1Z * q2Y;
-        var cy = q1Z * q2X - q1X * q2Z;
-        var cz = q1X * q2Y - q1Y * q2X;
-
-        var dot = q1X * q2X + q1Y * q2Y + q1Z * q2Z;
-
-        return new LinFloat64Quaternion(q1W * q2W - dot, q1X * q2W + q2X * q1W + cx, q1Y * q2W + q2Y * q1W + cy, q1Z * q2W + q2Z * q1W + cz);
+        return value1.Divide(q2);
     }
 
 
@@ -281,60 +241,60 @@ public sealed record LinFloat64Quaternion :
     /// The 1st component of this tuple. If this tuple holds a quaternion, this is the 1st component
     /// of its imaginary (i.e. vector) part
     /// </summary>
-    public Float64Scalar ScalarI { get; }
+    public double ScalarI { get; }
 
     /// <summary>
     /// The 2nd component of this tuple. If this tuple holds a quaternion, this is the 2nd component
     /// of its imaginary (i.e. vector) part
     /// </summary>
-    public Float64Scalar ScalarJ { get; }
+    public double ScalarJ { get; }
 
     /// <summary>
     /// The 3rd component of this tuple. If this tuple holds a quaternion, this is the 3rd component
     /// of its imaginary (i.e. vector) part
     /// </summary>
-    public Float64Scalar ScalarK { get; }
+    public double ScalarK { get; }
 
     /// <summary>
     /// The 4th component of this tuple. If this tuple holds a quaternion, this is its scalar part
     /// </summary>
-    public Float64Scalar Scalar { get; }
+    public double Scalar { get; }
 
-    public Float64Scalar Scalar1
-        => Float64Scalar.Zero;
+    public double Scalar1
+        => 0d;
 
-    public Float64Scalar Scalar2
-        => Float64Scalar.Zero;
+    public double Scalar2
+        => 0d;
 
-    public Float64Scalar Scalar3
-        => Float64Scalar.Zero;
+    public double Scalar3
+        => 0d;
 
-    public Float64Scalar Scalar12
+    public double Scalar12
         => -ScalarK;
 
-    public Float64Scalar Scalar13
+    public double Scalar13
         => ScalarJ;
 
-    public Float64Scalar Scalar23
+    public double Scalar23
         => -ScalarI;
 
-    public Float64Scalar Scalar123
-        => Float64Scalar.Zero;
+    public double Scalar123
+        => 0d;
 
     public int VSpaceDimensions
         => 4;
 
     public double Item1
-        => ScalarI.ScalarValue;
+        => ScalarI;
 
     public double Item2
-        => ScalarJ.ScalarValue;
+        => ScalarJ;
 
     public double Item3
-        => ScalarK.ScalarValue;
+        => ScalarK;
 
     public double Item4
-        => Scalar.ScalarValue;
+        => Scalar;
 
     public int Count
         => 8;
@@ -357,23 +317,14 @@ public sealed record LinFloat64Quaternion :
                 3 => -ScalarK,
                 5 => ScalarK,
                 6 => -ScalarI,
-                _ => Float64Scalar.Zero
+                _ => 0d
             };
         }
     }
 
 
-    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public Float64Quaternion(double iScalar, double jScalar, double kScalar, double scalar)
-    //{
-    //    ScalarI = iScalar;
-    //    ScalarJ = jScalar;
-    //    ScalarK = kScalar;
-    //    Scalar = scalar;
-    //}
-
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private LinFloat64Quaternion(Float64Scalar scalar, Float64Scalar iScalar, Float64Scalar jScalar, Float64Scalar kScalar)
+    private LinFloat64Quaternion(double scalar, double iScalar, double jScalar, double kScalar)
     {
         ScalarI = iScalar;
         ScalarJ = jScalar;
@@ -382,12 +333,23 @@ public sealed record LinFloat64Quaternion :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private LinFloat64Quaternion(Float64Scalar scalar, LinFloat64Bivector3D bivectorPart)
+    private LinFloat64Quaternion(double scalar, LinFloat64Bivector3D bivectorPart)
     {
-        ScalarI = -bivectorPart.Scalar23;
-        ScalarJ = bivectorPart.Scalar13;
-        ScalarK = -bivectorPart.Scalar12;
+        ScalarI = bivectorPart.Zy;
+        ScalarJ = bivectorPart.Xz;
+        ScalarK = bivectorPart.Yx;
         Scalar = scalar;
+
+        Debug.Assert(IsValid());
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void Deconstruct(out double scalar, out double iScalar, out double jScalar, out double kScalar)
+    {
+        scalar = Scalar;
+        iScalar = ScalarI;
+        jScalar = ScalarJ;
+        kScalar = ScalarK;
     }
 
 
@@ -455,7 +417,24 @@ public sealed record LinFloat64Quaternion :
             -ScalarK
         );
     }
+    
+    /// <summary>
+    /// Extracts the imaginary (vector) part of this quaternion as a 3D vector.
+    /// This is typically used when the quaternion represents a vector or 
+    /// the dual part of a dual quaternion point/translation.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public LinFloat64Vector3D VectorPart()
+    {
+        return LinFloat64Vector3D.Create(ScalarI, ScalarJ, ScalarK);
+    }
 
+    /// <summary>Decompose a quaternion into scalar and vector.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public (double scalar, LinFloat64Vector3D vector) GetScalarVector()
+    {
+        return (Scalar, LinFloat64Vector3D.Create(ScalarI, ScalarJ, ScalarK));
+    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double L2Norm()
@@ -464,7 +443,7 @@ public sealed record LinFloat64Quaternion :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64Scalar NormInverse()
+    public double NormInverse()
     {
         return L2NormSquared().Sqrt().Inverse();
     }
@@ -479,7 +458,7 @@ public sealed record LinFloat64Quaternion :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64Scalar NormSquaredInverse()
+    public double NormSquaredInverse()
     {
         return L2NormSquared().Inverse();
     }
@@ -491,9 +470,9 @@ public sealed record LinFloat64Quaternion :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Tuple<LinFloat64Scalar3D, LinFloat64Bivector3D> GetScalarAndBivector()
+    public (LinFloat64Scalar3D, LinFloat64Bivector3D) GetScalarAndBivector()
     {
-        return new Tuple<LinFloat64Scalar3D, LinFloat64Bivector3D>(
+        return (
             LinFloat64Scalar3D.Create(Scalar),
             LinFloat64Bivector3D.Create(Scalar12, Scalar13, Scalar23)
         );
@@ -511,7 +490,7 @@ public sealed record LinFloat64Quaternion :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64Scalar ESp(LinFloat64Quaternion q2)
+    public double ESp(LinFloat64Quaternion q2)
     {
         return ScalarI * q2.ScalarI +
                ScalarJ * q2.ScalarJ +
@@ -537,7 +516,12 @@ public sealed record LinFloat64Quaternion :
             ScalarJ * q2.ScalarJ +
             ScalarK * q2.ScalarK;
 
-        return new LinFloat64Quaternion(Scalar * q2.Scalar - dot, ScalarI * q2.Scalar + q2.ScalarI * Scalar + cx, ScalarJ * q2.Scalar + q2.ScalarJ * Scalar + cy, ScalarK * q2.Scalar + q2.ScalarK * Scalar + cz);
+        return new LinFloat64Quaternion(
+            Scalar * q2.Scalar - dot, 
+            ScalarI * q2.Scalar + q2.ScalarI * Scalar + cx, 
+            ScalarJ * q2.Scalar + q2.ScalarJ * Scalar + cy, 
+            ScalarK * q2.Scalar + q2.ScalarK * Scalar + cz
+        );
     }
 
     /// <summary>
@@ -566,7 +550,12 @@ public sealed record LinFloat64Quaternion :
 
         var dot = ScalarI * q2X + ScalarJ * q2Y + ScalarK * q2Z;
 
-        return new LinFloat64Quaternion(Scalar * q2W - dot, ScalarI * q2W + q2X * Scalar + cx, ScalarJ * q2W + q2Y * Scalar + cy, ScalarK * q2W + q2Z * Scalar + cz);
+        return new LinFloat64Quaternion(
+            Scalar * q2W - dot, 
+            ScalarI * q2W + q2X * Scalar + cx, 
+            ScalarJ * q2W + q2Y * Scalar + cy, 
+            ScalarK * q2W + q2Z * Scalar + cz
+        );
     }
 
 
@@ -590,7 +579,9 @@ public sealed record LinFloat64Quaternion :
         //       (  a^2 + |v|^2  ,  a^2 + |v|^2  )
         var invNormSquared = NormSquaredInverse();
 
-        return new LinFloat64Quaternion(Scalar * invNormSquared, -ScalarI * invNormSquared, -ScalarJ * invNormSquared, -ScalarK * invNormSquared);
+        return invNormSquared.IsZero() 
+            ? throw new DivideByZeroException() 
+            : new LinFloat64Quaternion(Scalar * invNormSquared, -ScalarI * invNormSquared, -ScalarJ * invNormSquared, -ScalarK * invNormSquared);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -620,82 +611,96 @@ public sealed record LinFloat64Quaternion :
         return r.Normalize();
     }
 
+    /// <summary>
+    /// Performs a Spherical Linear Interpolation between this quaternion and another.
+    /// Mathematically robust against division-by-zero on small angles and ensures the shortest rotation path.
+    /// </summary>
     public LinFloat64Quaternion Slerp(LinFloat64Quaternion q2, double t, double tolerance = Float64Utils.DefaultTolerance)
     {
-        var cosOmega =
+        // Compute the cosine of the angle between the two vectors (dot product).
+        var cosTheta =
             ScalarI * q2.ScalarI +
             ScalarJ * q2.ScalarJ +
             ScalarK * q2.ScalarK +
             Scalar * q2.Scalar;
 
-        var flip = false;
-
-        if (cosOmega < 0d)
+        // If the dot product is negative, the quaternions have opposite handedness.
+        // Slerp won't take the shorter path automatically. Fix by reversing q2.
+        var sign = 1.0d;
+        if (cosTheta < 0.0d)
         {
-            flip = true;
-            cosOmega = -cosOmega;
+            sign = -1.0d;
+            cosTheta = -cosTheta;
         }
 
-        double s1, s2;
-
-        if (cosOmega > 1d - tolerance)
+        // If the inputs are too close for comfort, linearly interpolate and normalize the result (NLerp).
+        // This avoids taking the ArcCos of a value extremely close to 1, which causes numerical instability.
+        if (cosTheta > 1.0d - tolerance)
         {
-            // Too close, do straight linear interpolation.
-            s1 = 1.0f - t;
-            s2 = flip ? -t : t;
+            var s = 1.0d - t;
+            var tSign = t * sign;
+
+            var w = s * Scalar + tSign * q2.Scalar;
+            var x = s * ScalarI + tSign * q2.ScalarI;
+            var y = s * ScalarJ + tSign * q2.ScalarJ;
+            var z = s * ScalarK + tSign * q2.ScalarK;
+
+            // Normalize
+            var invNorm = 1.0d / Math.Sqrt(x * x + y * y + z * z + w * w);
+
+            return new LinFloat64Quaternion(w * invNorm, x * invNorm, y * invNorm, z * invNorm);
         }
-        else
-        {
-            var omega = cosOmega.ArcCos().RadiansValue;
-            var invSinOmega = 1d / omega.Sin();
 
-            s1 = ((1.0 - t) * omega).Sin() * invSinOmega;
-            s2 = flip
-                ? -Math.Sin(t * omega) * invSinOmega
-                : Math.Sin(t * omega) * invSinOmega;
-        }
+        // Robustness: Clamp to stay strictly within the domain of Math.Acos()
+        cosTheta = Math.Clamp(cosTheta, -1.0d, 1.0d);
+        var theta = Math.Acos(cosTheta);
 
-        return new LinFloat64Quaternion(s1 * Scalar + s2 * q2.Scalar, s1 * ScalarI + s2 * q2.ScalarI, s1 * ScalarJ + s2 * q2.ScalarJ, s1 * ScalarK + s2 * q2.ScalarK);
-    }
+        // thetaP = angle between this quaternion and the resulting interpolated quaternion
+        var thetaP = theta * t;
+        var cosThetaP = Math.Cos(thetaP);
+        var sinThetaP = Math.Sin(thetaP);
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Quaternion Concatenate(LinFloat64Quaternion q2)
-    {
-        // Concatenate rotation is actually q2 * q1 instead of q1 * q2.
-        // So that's why q2 goes q1 and value1 goes q2.
+        // Make { this, qPerp } an orthogonal basis in the quaternion vector space
+        var qPerpW = sign * q2.Scalar - Scalar * cosTheta;
+        var qPerpX = sign * q2.ScalarI - ScalarI * cosTheta;
+        var qPerpY = sign * q2.ScalarJ - ScalarJ * cosTheta;
+        var qPerpZ = sign * q2.ScalarK - ScalarK * cosTheta;
 
-        // cross(av, bv)
-        var cx = q2.ScalarJ * ScalarK - q2.ScalarK * ScalarJ;
-        var cy = q2.ScalarK * ScalarI - q2.ScalarI * ScalarK;
-        var cz = q2.ScalarI * ScalarJ - q2.ScalarJ * ScalarI;
+        var qPerpInvLength = 1.0d / Math.Sqrt(qPerpX * qPerpX + qPerpY * qPerpY + qPerpZ * qPerpZ + qPerpW * qPerpW);
 
-        var dot =
-            q2.ScalarI * ScalarI +
-            q2.ScalarJ * ScalarJ +
-            q2.ScalarK * ScalarK;
-
+        // Final result: Combine the parallel and perpendicular components
         return new LinFloat64Quaternion(
-            q2.Scalar * Scalar - dot, 
-            q2.ScalarI * Scalar + ScalarI * q2.Scalar + cx, 
-            q2.ScalarJ * Scalar + ScalarJ * q2.Scalar + cy, 
-            q2.ScalarK * Scalar + ScalarK * q2.Scalar + cz
+            Scalar * cosThetaP + qPerpW * qPerpInvLength * sinThetaP,
+            ScalarI * cosThetaP + qPerpX * qPerpInvLength * sinThetaP,
+            ScalarJ * cosThetaP + qPerpY * qPerpInvLength * sinThetaP,
+            ScalarK * cosThetaP + qPerpZ * qPerpInvLength * sinThetaP
         );
     }
 
+
+    /// <summary>
+    /// Concatenates rotation. Mathematically, applying q1 then q2 is equivalent to q2 * q1.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public LinFloat64Quaternion Concatenate(LinFloat64Quaternion q2)
+        => q2 * this;
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Quaternion Concatenate(LinFloat64Quaternion q2, LinFloat64Quaternion quaternion3)
-    {
-        return Concatenate(q2).Concatenate(quaternion3);
-    }
+        => quaternion3 * (q2 * this);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Quaternion Concatenate(params LinFloat64Quaternion[] quaternionList)
     {
-        return quaternionList.Aggregate(
-            this,
-            Concatenate
-        );
+        var result = this;
+        // Iterate sequentially; standard arrays are fast, but avoids LINQ overhead
+        for (var i = 0; i < quaternionList.Length; i++)
+        {
+            result = quaternionList[i] * result;
+        }
+        return result;
     }
+
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64PolarAngle GetHalfAngleCosSin(bool assumeNormalized = false)
@@ -704,13 +709,13 @@ public sealed record LinFloat64Quaternion :
             ? Scalar
             : Scalar / L2Norm();
 
-        var cosHalfAngle = scalar.ScalarValue;
+        var cosHalfAngle = scalar;
         var sinHalfAngle = (1d - cosHalfAngle.Square()).Sqrt();
 
-        return LinFloat64PolarAngle.CreateFromCosSin(cosHalfAngle, sinHalfAngle);
+        return LinFloat64PolarAngle.FromCosSin(cosHalfAngle, sinHalfAngle);
     }
 
-    public Tuple<LinFloat64PolarAngle, LinFloat64Bivector3D> GetAngleAndBivector(bool assumeNormalized = false)
+    public (LinFloat64PolarAngle, LinFloat64Bivector3D) GetAngleAndBivector(bool assumeNormalized = false)
     {
         var quaternion = assumeNormalized
             ? this
@@ -720,17 +725,17 @@ public sealed record LinFloat64Quaternion :
             quaternion.GetScalarAndBivector();
 
         var cosHalfAngle = scalar.Scalar;
-        var sinHalfAngle = (1 - cosHalfAngle.Square()).Sqrt();
+        var sinHalfAngle = (1 - cosHalfAngle.Square()).Clamp(0, 1).Sqrt();
 
         var angle = scalar.Scalar.CosToDoublePolarAngle();
 
-        return new Tuple<LinFloat64PolarAngle, LinFloat64Bivector3D>(
+        return (
             angle,
             bivector / sinHalfAngle
         );
     }
 
-    public Tuple<LinFloat64PolarAngle, LinFloat64Vector3D> GetAngleAndNormal(bool assumeNormalized = false)
+    public (LinFloat64PolarAngle, LinFloat64Vector3D) GetAngleAndNormal(bool assumeNormalized = false)
     {
         var quaternion = assumeNormalized
             ? this
@@ -744,7 +749,7 @@ public sealed record LinFloat64Quaternion :
         var normal =
             bivector.DirectionToUnitNormal3D(LinFloat64Vector3D.UnitSymmetric);
 
-        return new Tuple<LinFloat64PolarAngle, LinFloat64Vector3D>(angle, normal);
+        return (angle, normal);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -808,7 +813,7 @@ public sealed record LinFloat64Quaternion :
             Scalar12 = s * (ScalarJ * ScalarK + Scalar * ScalarI),
             Scalar22 = 1d - s * (ScalarI * ScalarI + ScalarJ * ScalarJ),
 
-            Scalar33 = Float64Scalar.One
+            Scalar33 = 1d
         };
     }
 
@@ -915,24 +920,43 @@ public sealed record LinFloat64Quaternion :
         );
     }
 
+    /// <summary>
+    /// Transforms a span of vectors with zero heap allocation. 
+    /// Essential for particle systems and mesh deformations.
+    /// </summary>
+    public void RotateVectors(ReadOnlySpan<LinFloat64Vector3D> input, Span<LinFloat64Vector3D> output)
+    {
+        if (input.Length != output.Length)
+            throw new ArgumentException("Input and output spans must have the same length.");
+
+        var rotationMatrix = ToSquareMatrix3();
+
+        for (var i = 0; i < input.Length; i++)
+        {
+            output[i] = rotationMatrix * input[i];
+        }
+    }
+
+    /// <summary>
+    /// Rotates an array of vectors. Retained for API compatibility but internally optimized.
+    /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IReadOnlyList<LinFloat64Vector3D> RotateVectors(params LinFloat64Vector3D[] vectorArray)
     {
-        var rotationMatrix =
-            ToSquareMatrix3();
-
-        return vectorArray
-            .Select(vector => rotationMatrix * vector)
-            .ToImmutableArray();
+        var result = new LinFloat64Vector3D[vectorArray.Length];
+        RotateVectors(vectorArray.AsSpan(), result.AsSpan());
+        return result;
     }
 
+    /// <summary>
+    /// Rotates a batch of vectors. (Note: Allocates memory per yield/LINQ).
+    /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<LinFloat64Vector3D> RotateVectors(IEnumerable<LinFloat64Vector3D> vectorList)
     {
-        var rotationMatrix =
-            ToSquareMatrix3();
-
-        return vectorList.Select(vector => rotationMatrix * vector);
+        var rotationMatrix = ToSquareMatrix3();
+        foreach (var vector in vectorList)
+            yield return rotationMatrix * vector;
     }
 
 
@@ -940,9 +964,9 @@ public sealed record LinFloat64Quaternion :
     public Quaternion ToSystemNumericsQuaternion()
     {
         return new Quaternion(
-            (float)ScalarI,
-            (float)ScalarJ,
-            (float)ScalarK,
+            -(float)ScalarI,
+            -(float)ScalarJ,
+            -(float)ScalarK,
             (float)Scalar
         );
     }

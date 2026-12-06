@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SortingNetworks;
 
 public static class Int32ArraySortUtils
@@ -18584,4 +18586,53 @@ public static class Int32ArraySortUtils
         Branchless.SwapIfGreaterThan(ref i59, ref i60);
     }
     
+
+    /// <summary>
+    /// Sort 128 items in array in-place by merging two 64-item sorted blocks.
+    /// Requires Sort64Items to be defined (or generated similar to Sort58Items).
+    /// </summary>
+    public static void Sort128Items(this int[] itemArray, int index = 0)
+    {
+        // 1. Sort the two halves using the largest available network (assumed Sort64Items)
+        // If Sort64Items is missing, you can generate it or use Sort32Items x2 + Merge64.
+        itemArray.Sort64Items(index);
+        itemArray.Sort64Items(index + 64);
+
+        // 2. Merge the two sorted 64-item sequences using Batcher's Odd-Even Merge
+        itemArray.BatcherOddEvenMerge(index, 128, 1);
+    }
+
+    /// <summary>
+    /// Recursive implementation of Batcher's Odd-Even Merge.
+    /// This effectively generates the network comparisons at runtime using the stack.
+    /// </summary>
+    /// <param name="itemArray">The array to sort.</param>
+    /// <param name="index">The starting index of the block.</param>
+    /// <param name="n">The number of items to merge (must be power of 2).</param>
+    /// <param name="stride">The distance between items to be compared.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void BatcherOddEvenMerge(this int[] itemArray, int index, int n, int stride)
+    {
+        if (n <= 1) return;
+
+        var m = stride * 2;
+        var halfN = n / 2;
+
+        // Recursively merge the odd-indexed elements and the even-indexed elements
+        BatcherOddEvenMerge(itemArray, index, halfN, m);
+        BatcherOddEvenMerge(itemArray, index + stride, halfN, m);
+
+        // Perform the "compare-exchange" pass for the merged sequence
+        // This corresponds to the "cleanup" layer in the sorting network
+        for (var i = 1; i < halfN; i++)
+        {
+            var i1 = index + 2 * i * stride;
+            var i2 = i1 + stride;
+            
+            ref var val1 = ref itemArray[i1];
+            ref var val2 = ref itemArray[i2];
+
+            Branchless.SwapIfGreaterThan(ref val1, ref val2);
+        }
+    }
 }

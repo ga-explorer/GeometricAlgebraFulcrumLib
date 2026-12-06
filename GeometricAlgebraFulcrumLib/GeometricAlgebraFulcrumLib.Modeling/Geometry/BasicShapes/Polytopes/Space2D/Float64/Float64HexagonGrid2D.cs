@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -80,7 +80,7 @@ public sealed record Float64HexagonGrid2D :
                GridHeight > 0;
     }
 
-    public Float64HexagonGrid2D GetSubGrid(int subDivisionCount, int level, LinFloat64Vector2D origin, LinFloat64Angle angle)
+    public Float64HexagonGrid2D GetSubGrid(int subDivisionCount, int level, LinFloat64Vector2D origin, ILinFloat64Angle angle)
     {
         var scalingFactor = 
             Math.Pow(subDivisionCount, -level);
@@ -103,7 +103,7 @@ public sealed record Float64HexagonGrid2D :
         );
     }
 
-    public Float64HexagonGrid2D RotateBaseVectors(LinFloat64Angle angle)
+    public Float64HexagonGrid2D RotateBaseVectors(ILinFloat64Angle angle)
     {
         return new Float64HexagonGrid2D(
             Origin,
@@ -113,7 +113,7 @@ public sealed record Float64HexagonGrid2D :
         );
     }
 
-    public Float64HexagonGrid2D RotateScaleBaseVectors(LinFloat64Angle angle, double scalingFactor)
+    public Float64HexagonGrid2D RotateScaleBaseVectors(ILinFloat64Angle angle, double scalingFactor)
     {
         return new Float64HexagonGrid2D(
             Origin,
@@ -123,7 +123,7 @@ public sealed record Float64HexagonGrid2D :
         );
     }
 
-    public Float64HexagonGrid2D SetBaseVectorAngle(LinFloat64Angle angle)
+    public Float64HexagonGrid2D SetBaseVectorAngle(ILinFloat64Angle angle)
     {
         return new Float64HexagonGrid2D(
             Origin,

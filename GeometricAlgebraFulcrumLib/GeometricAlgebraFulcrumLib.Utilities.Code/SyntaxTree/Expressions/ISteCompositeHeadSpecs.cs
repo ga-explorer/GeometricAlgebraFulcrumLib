@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 
 /// <summary>
 /// Any composite expression header must be an immutable class that implements this interface

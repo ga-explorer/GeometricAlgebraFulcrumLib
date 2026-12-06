@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -200,8 +200,8 @@ public static class LinFloat64Vector2DComposerUtils
     public static LinFloat64Vector2D ToLinVector2D(this ILinFloat64PolarVector2D polarPosition)
     {
         return LinFloat64Vector2D.Create(
-            polarPosition.R * polarPosition.Theta.CosValue,
-            polarPosition.R * polarPosition.Theta.SinValue
+            polarPosition.R * polarPosition.PolarAngle.CosValue,
+            polarPosition.R * polarPosition.PolarAngle.SinValue
         );
     }
     
@@ -209,8 +209,8 @@ public static class LinFloat64Vector2DComposerUtils
     public static LinFloat64Vector2D ToLinVector2D(this ILinFloat64PolarVector2D polarPosition, Float64Scalar scalingFactor)
     {
         return LinFloat64Vector2D.Create(
-            scalingFactor * polarPosition.R * polarPosition.Theta.CosValue,
-            scalingFactor * polarPosition.R * polarPosition.Theta.SinValue
+            scalingFactor * polarPosition.R * polarPosition.PolarAngle.CosValue,
+            scalingFactor * polarPosition.R * polarPosition.PolarAngle.SinValue
         );
     }
 
@@ -228,7 +228,7 @@ public static class LinFloat64Vector2DComposerUtils
     {
         return new LinFloat64PolarVector2D(
             point.L2Norm(),
-            LinFloat64PolarAngle.CreateFromVector(point)
+            LinFloat64PolarAngle.FromVector(point)
         );
     }
 

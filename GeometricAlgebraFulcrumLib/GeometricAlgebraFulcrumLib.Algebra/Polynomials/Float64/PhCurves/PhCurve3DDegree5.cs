@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -19,7 +19,7 @@ public sealed class PhCurve3DDegree5
         );
     }
 
-    public static PhCurve3DDegree5 Create(LinFloat64Vector3D point0, LinFloat64Vector3D tangent0, LinFloat64Vector3D point1, LinFloat64Vector3D tangent1, LinFloat64Angle theta1, LinFloat64Angle theta2)
+    public static PhCurve3DDegree5 Create(LinFloat64Vector3D point0, LinFloat64Vector3D tangent0, LinFloat64Vector3D point1, LinFloat64Vector3D tangent1, ILinFloat64Angle theta1, ILinFloat64Angle theta2)
     {
         return new PhCurve3DDegree5(
             point0, tangent0, point1, tangent1, theta1, theta2
@@ -39,10 +39,10 @@ public sealed class PhCurve3DDegree5
 
     public double TangentLength0 { get; }
 
-    public LinFloat64Angle Theta1
+    public ILinFloat64Angle Theta1
         => CanonicalCurve.Theta1;
 
-    public LinFloat64Angle Theta2
+    public ILinFloat64Angle Theta2
         => CanonicalCurve.Theta2;
 
     public XGaFloat64PureScalingRotor ScalingRotor { get; }
@@ -50,7 +50,7 @@ public sealed class PhCurve3DDegree5
     public PhCurve3DDegree5Canonical CanonicalCurve { get; }
 
 
-    private PhCurve3DDegree5(LinFloat64Vector3D point0, LinFloat64Vector3D tangent0, LinFloat64Vector3D point1, LinFloat64Vector3D tangent1, LinFloat64Angle theta1, LinFloat64Angle theta2)
+    private PhCurve3DDegree5(LinFloat64Vector3D point0, LinFloat64Vector3D tangent0, LinFloat64Vector3D point1, LinFloat64Vector3D tangent1, ILinFloat64Angle theta1, ILinFloat64Angle theta2)
     {
         BasisBladeSet = XGaFloat64Processor.Euclidean;
         Point0 = point0.ToLinVector3D();

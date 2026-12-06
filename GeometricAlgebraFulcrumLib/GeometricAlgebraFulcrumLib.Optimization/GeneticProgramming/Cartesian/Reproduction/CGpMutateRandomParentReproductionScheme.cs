@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Reproduction;
+namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Reproduction;
 
 public class CGpMutateRandomParentReproductionScheme :
     CGpReproductionScheme

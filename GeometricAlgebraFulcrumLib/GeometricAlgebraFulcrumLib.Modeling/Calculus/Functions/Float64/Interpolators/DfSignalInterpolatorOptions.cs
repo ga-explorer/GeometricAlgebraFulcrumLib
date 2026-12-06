@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Interpolators;
 

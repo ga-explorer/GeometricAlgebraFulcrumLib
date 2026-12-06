@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Attributes;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Attributes;
 
 public interface IHtmlAttributeValue
 {

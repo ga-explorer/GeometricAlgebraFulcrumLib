@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Spaces;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 

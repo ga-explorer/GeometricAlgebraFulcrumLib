@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -23,7 +23,7 @@ public static class RotorFamilySamples
         const double thetaEpsilon = 5e-5d;
         var thetaValues =
             (-90d + thetaEpsilon).GetCosRange(90d - thetaEpsilon, frameCount, 1, false)
-            .Select(t => (LinFloat64Angle)t.DegreesToDirectedAngle())
+            .Select(t => (ILinFloat64Angle)t.DegreesToDirectedAngle())
             .ToImmutableArray();
 
         var visualizer = new GrBabylonJsRotorFamilyVisualizer(

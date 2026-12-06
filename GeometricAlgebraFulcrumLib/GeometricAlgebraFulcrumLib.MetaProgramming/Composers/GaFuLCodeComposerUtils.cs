@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.MetaProgramming.Context;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Composers;

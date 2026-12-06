@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using PeterO.Numbers;
@@ -19,7 +19,7 @@ public sealed class TextComposerERational
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override string GetAngleText(LinFloat64Angle angle)
+    public override string GetAngleText(ILinFloat64Angle angle)
     {
         return $"{GetScalarText(ERational.FromDouble(angle.DegreesValue))} degrees";
     }

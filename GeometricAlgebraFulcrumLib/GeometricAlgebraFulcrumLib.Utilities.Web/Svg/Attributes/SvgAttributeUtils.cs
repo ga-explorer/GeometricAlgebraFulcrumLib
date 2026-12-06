@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
 
 /// <summary>
 /// http://docs.w3cub.com/svg/attribute/

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
 
 /// <summary>
 /// Determine the action that should be taken when trying to bind a macro output parameter to a

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Utilities.Structures;
@@ -6,14 +6,14 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 
-public abstract class XGaFloat64MultivectorComposer :
+public abstract class XGaFloat64MultivectorComposer(XGaFloat64Processor processor) :
     IXGaFloat64Element
 {
     public XGaMetric Metric
         => Processor;
 
-    public XGaFloat64Processor Processor { get; }
-    
+    public XGaFloat64Processor Processor { get; } = processor;
+
     public abstract IEnumerable<IndexSet> Ids { get; }
     
     public abstract IEnumerable<double> Scalars { get; }
@@ -45,12 +45,6 @@ public abstract class XGaFloat64MultivectorComposer :
     }
 
 
-    protected XGaFloat64MultivectorComposer(XGaFloat64Processor processor)
-    {
-        Processor = processor;
-    }
-
-    
     public abstract bool IsValid();
 
     

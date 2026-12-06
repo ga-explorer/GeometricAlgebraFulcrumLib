@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -805,7 +805,7 @@ public abstract class GrPovRayObject :
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrPovRayObject RotateX(LinFloat64Angle angle)
+    public GrPovRayObject RotateX(LinFloat64PolarAngle angle)
     {
         AffineMap.RotateX(angle);
 
@@ -813,7 +813,7 @@ public abstract class GrPovRayObject :
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrPovRayObject RotateY(LinFloat64Angle angle)
+    public GrPovRayObject RotateY(LinFloat64PolarAngle angle)
     {
         AffineMap.RotateY(angle);
 
@@ -821,7 +821,7 @@ public abstract class GrPovRayObject :
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrPovRayObject RotateZ(LinFloat64Angle angle)
+    public GrPovRayObject RotateZ(LinFloat64PolarAngle angle)
     {
         AffineMap.RotateZ(angle);
 
@@ -829,7 +829,7 @@ public abstract class GrPovRayObject :
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrPovRayObject Rotate(ILinFloat64Vector3D unitAxis, LinFloat64Angle angle)
+    public GrPovRayObject Rotate(ILinFloat64Vector3D unitAxis, LinFloat64PolarAngle angle)
     {
         AffineMap.Rotate(unitAxis, angle);
 

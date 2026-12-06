@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives;
@@ -65,7 +65,7 @@ public class TriangleDataSet3D<T> :
 
     public TriangleDataSet3D()
     {
-        _triangleDataList = new List<TriangleData3D<T>>();
+        _triangleDataList = [];
     }
 
     public TriangleDataSet3D(int capacity)

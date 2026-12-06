@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Frames;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -28,8 +28,8 @@ public class XGaFloat64Rotor
 
     public static XGaFloat64Rotor CreateEuclideanPureRotor(XGaFloat64Vector sourceVector, XGaFloat64Vector targetVector)
     {
-        var norm1 = sourceVector.ENorm();
-        var norm2 = targetVector.ENorm();
+        var norm1 = sourceVector.EMagnitude();
+        var norm2 = targetVector.EMagnitude();
         var cosAngle = sourceVector.ESp(targetVector) / (norm1 * norm2);
 
         if (cosAngle.IsOne())
@@ -142,7 +142,7 @@ public class XGaFloat64Rotor
         var (cosHalfAngle, sinHalfAngle) = 
             rotationAngle.HalfPolarAngle();
 
-        var bladeId = IndexSet.CreatePair(i, j);
+        var bladeId = IndexSet.Pair(i, j);
 
         var composer = processor.CreateMultivectorComposer();
 

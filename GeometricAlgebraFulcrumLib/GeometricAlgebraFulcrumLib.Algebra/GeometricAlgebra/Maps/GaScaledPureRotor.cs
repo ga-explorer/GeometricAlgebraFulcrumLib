@@ -1,4 +1,4 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 //using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors.Composers;
 //using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -86,13 +86,13 @@
 //    [MethodImpl(MethodImplOptions.AggressiveInlining)]
 //    public LinFloat64Vector2D OmMap(ILinFloat64Vector2D vector)
 //    {
-//        return Multivector.Gp(vector.ToXGaFloat64Vector(Processor)).Gp(MultivectorReverse).VectorPartToVector2D();
+//        return Multivector.Gp(vector.ToXGaVector(Processor)).Gp(MultivectorReverse).VectorPartToVector2D();
 //    }
 
 //    [MethodImpl(MethodImplOptions.AggressiveInlining)]
 //    public LinFloat64Vector3D OmMap(ILinFloat64Vector3D vector)
 //    {
-//        return Multivector.Gp(vector.ToXGaFloat64Vector(Processor)).Gp(MultivectorReverse).VectorPartToVector3D();
+//        return Multivector.Gp(vector.ToXGaVector(Processor)).Gp(MultivectorReverse).VectorPartToVector3D();
 //    }
     
 //    [MethodImpl(MethodImplOptions.AggressiveInlining)]

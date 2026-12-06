@@ -1,4 +1,4 @@
-﻿//using System.Diagnostics;
+//using System.Diagnostics;
 //using System.Diagnostics.CodeAnalysis;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 //using NumericalGeometryLib.GeometricAlgebra.Maps;

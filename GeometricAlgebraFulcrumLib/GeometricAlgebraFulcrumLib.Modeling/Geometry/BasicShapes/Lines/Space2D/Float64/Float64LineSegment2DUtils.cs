@@ -1,11 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using CsvHelper;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Triangles.Space2D.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
+using Newtonsoft.Json;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO.Compression;
 using System.Runtime.CompilerServices;
-using Newtonsoft.Json;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space2D.Float64;
 
@@ -507,12 +509,12 @@ public static class Float64LineSegment2DUtils
     {
         var ab = b - a;
         var ap = point - a;
-        double ab2 = LinFloat64Vector2DUtils.L2NormSquared(ab);
+        var ab2 = LinFloat64Vector2DUtils.L2NormSquared(ab);
 
         if (ab2 == 0.0)
             return LinFloat64Vector2DUtils.L2NormSquared(ap);
 
-        double t = ap.VectorDot(ab) / ab2;
+        var t = ap.VectorDot(ab) / ab2;
         if (t <= 0.0)
             return LinFloat64Vector2DUtils.L2NormSquared(ap);
 
@@ -551,9 +553,9 @@ public static class Float64LineSegment2DUtils
         var d1 = p2 - p1; // direction vector of segment S1
         var d2 = q2 - q1; // direction vector of segment S2
         var r = p1 - q1;
-        double a = d1.VectorDot(d1); // squared length of S1
-        double e = d2.VectorDot(d2); // squared length of S2
-        double f = d2.VectorDot(r);
+        var a = d1.VectorDot(d1); // squared length of S1
+        var e = d2.VectorDot(d2); // squared length of S2
+        var f = d2.VectorDot(r);
 
         double s, t;
 
@@ -571,7 +573,7 @@ public static class Float64LineSegment2DUtils
         }
         else
         {
-            double c = d1.VectorDot(r);
+            var c = d1.VectorDot(r);
             if (e <= Float64Utils.DefaultTolerance)
             {
                 // Second segment is a point
@@ -580,7 +582,7 @@ public static class Float64LineSegment2DUtils
             }
             else
             {
-                double b = d1.VectorDot(d2);
+                var b = d1.VectorDot(d2);
                 var denom = a * e - b * b;
 
                 if (denom != 0.0)
@@ -640,7 +642,7 @@ public static class Float64LineSegment2DUtils
             return segStart.ToLinVector2D();
 
         var direction = segEnd.VectorSubtract(segStart);
-        double lengthSquared = LinFloat64Vector2DUtils.L2NormSquared(direction);
+        var lengthSquared = LinFloat64Vector2DUtils.L2NormSquared(direction);
 
         // Parameter of closest point on infinite line
         var t = point.VectorSubtract(segStart).VectorDot(direction) / lengthSquared;
@@ -731,9 +733,8 @@ public static class Float64LineSegment2DUtils
 
         return (false, s, t);
     }
-
-
     
+
     /// <summary>
     /// Serializes the line segment data into a JSON file using Newtonsoft.Json,
     /// with optional GZip compression.
@@ -743,8 +744,8 @@ public static class Float64LineSegment2DUtils
         var generatorData = segmentList.Select(segment =>
         {
             var (p, q) = segment;
-            
-            return new[]{ p.Item1, p.Item2, q.Item1, q.Item2 };
+
+            return new[] { p.Item1, p.Item2, q.Item1, q.Item2 };
         }).ToArray();
 
         var json = JsonConvert.SerializeObject(generatorData, Formatting.Indented);
@@ -754,6 +755,7 @@ public static class Float64LineSegment2DUtils
         {
             using var fileStream = File.Create(filePath);
             using var gzip = new GZipStream(fileStream, CompressionLevel.Optimal);
+
             gzip.Write(bytes, 0, bytes.Length);
         }
         else
@@ -761,5 +763,80 @@ public static class Float64LineSegment2DUtils
             File.WriteAllText(filePath, json);
         }
     }
+
+    /// <summary>
+    /// Serializes the line segment data into a CSV file using CsvHelper,
+    /// with optional GZip compression.
+    /// </summary>
+    public static void SaveSegmentsToCsv(this IEnumerable<Float64LineSegment2D> segmentList, string filePath, bool compress = false)
+    {
+        // Flatten each segment into an object record
+        var records = 
+            segmentList.Select(segment =>
+            {
+                var ((p1X, p1Y), (q1X, q1Y)) = segment;
+
+                return new Float64LineSegment2DCsvRecord
+                {
+                    P1X = p1X,
+                    P1Y = p1Y,
+                    P2X = q1X,
+                    P2Y = q1Y
+                };
+            });
+
+        if (compress)
+        {
+            // Write compressed CSV (GZip)
+            using var fileStream = File.Create(filePath);
+            using var gzip = new GZipStream(fileStream, CompressionLevel.Optimal);
+            using var writer = new StreamWriter(gzip);
+            using var csv = CsvWriter.Create(writer);
+
+            csv.WriteRecords(records);
+        }
+        else
+        {
+            // Write plain CSV
+            using var writer = new StreamWriter(filePath);
+            using var csv = CsvWriter.Create(writer);
+
+            csv.WriteRecords(records);
+        }
+    }
+
+    ///// <summary>
+    ///// Deserializes line segments from a CSV file created with CsvHelper,
+    ///// with optional GZip decompression.
+    ///// </summary>
+    //public static IEnumerable<Float64LineSegment2D> LoadSegmentsFromCsv(string filePath, bool compressed = false)
+    //{
+    //    IEnumerable<Float64LineSegment2DCsvRecord> records;
+
+    //    if (compressed)
+    //    {
+    //        using var fileStream = File.OpenRead(filePath);
+    //        using var gzip = new GZipStream(fileStream, CompressionMode.Decompress);
+    //        using var reader = new StreamReader(gzip);
+    //        using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
+            
+    //        records = csv.GetRecords<Float64LineSegment2DCsvRecord>().ToList();
+    //    }
+    //    else
+    //    {
+    //        using var reader = new StreamReader(filePath);
+    //        using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
+            
+    //        records = csv.GetRecords<Float64LineSegment2DCsvRecord>().ToList();
+    //    }
+
+    //    return records.Select(r => 
+    //        Float64LineSegment2D.Create(
+    //            LinFloat64Vector2D.Create(r.P1X, r.P1Y),
+    //            LinFloat64Vector2D.Create(r.P2X, r.P2Y)
+    //        )
+    //    );
+    //}
+
 
 }

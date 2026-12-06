@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz;
 
 /// <summary>
 /// Output formats for GraphViz renderings.

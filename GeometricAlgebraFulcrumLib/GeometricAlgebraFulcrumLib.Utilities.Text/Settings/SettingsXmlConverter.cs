@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -9,9 +9,6 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Text.Settings;
 /// </summary>
 public sealed class SettingsXmlConverter
 {
-    private Encoding _textEncoding = Encoding.Unicode;
-
-
     public string SettingsXElementName { get; set; }
 
     public string ItemXElementName { get; set; }
@@ -24,9 +21,9 @@ public sealed class SettingsXmlConverter
 
     public Encoding TextEncoding
     {
-        get => _textEncoding;
-        set => _textEncoding = value ?? Encoding.Unicode;
-    }
+        get;
+        set => field = value ?? Encoding.Unicode;
+    } = Encoding.Unicode;
 
 
     /// <summary>

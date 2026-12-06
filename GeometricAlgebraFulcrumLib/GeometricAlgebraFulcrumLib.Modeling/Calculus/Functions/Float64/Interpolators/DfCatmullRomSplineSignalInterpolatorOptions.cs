@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Interpolators;
 

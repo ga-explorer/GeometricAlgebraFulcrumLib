@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
@@ -259,14 +259,14 @@ public abstract partial class XGaFloat64KVector
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64KVector Conjugate()
+    public override XGaFloat64KVector HermitianConjugate()
     {
         return this switch
         {
             XGaFloat64Scalar => this,
-            XGaFloat64Vector mv1 => mv1.Conjugate(),
-            XGaFloat64Bivector mv1 => mv1.Conjugate(),
-            XGaFloat64HigherKVector mv1 => mv1.Conjugate(),
+            XGaFloat64Vector mv1 => mv1.HermitianConjugate(),
+            XGaFloat64Bivector mv1 => mv1.HermitianConjugate(),
+            XGaFloat64HigherKVector mv1 => mv1.HermitianConjugate(),
             _ => throw new InvalidOperationException()
         };
     }
@@ -315,53 +315,53 @@ public abstract partial class XGaFloat64KVector
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64KVector DivideByENorm()
+    public override XGaFloat64KVector DivideByEMagnitude()
     {
         return this switch
         {
-            XGaFloat64Scalar mv1 => mv1.DivideByENorm(),
-            XGaFloat64Vector mv1 => mv1.DivideByENorm(),
-            XGaFloat64Bivector mv1 => mv1.DivideByENorm(),
-            XGaFloat64HigherKVector mv1 => mv1.DivideByENorm(),
+            XGaFloat64Scalar mv1 => mv1.DivideByEMagnitude(),
+            XGaFloat64Vector mv1 => mv1.DivideByEMagnitude(),
+            XGaFloat64Bivector mv1 => mv1.DivideByEMagnitude(),
+            XGaFloat64HigherKVector mv1 => mv1.DivideByEMagnitude(),
             _ => throw new InvalidOperationException()
         };
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64KVector DivideByENormSquared()
+    public override XGaFloat64KVector DivideByEMagnitudeSquared()
     {
         return this switch
         {
-            XGaFloat64Scalar mv1 => mv1.DivideByENormSquared(),
-            XGaFloat64Vector mv1 => mv1.DivideByENormSquared(),
-            XGaFloat64Bivector mv1 => mv1.DivideByENormSquared(),
-            XGaFloat64HigherKVector mv1 => mv1.DivideByENormSquared(),
+            XGaFloat64Scalar mv1 => mv1.DivideByEMagnitudeSquared(),
+            XGaFloat64Vector mv1 => mv1.DivideByEMagnitudeSquared(),
+            XGaFloat64Bivector mv1 => mv1.DivideByEMagnitudeSquared(),
+            XGaFloat64HigherKVector mv1 => mv1.DivideByEMagnitudeSquared(),
             _ => throw new InvalidOperationException()
         };
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64KVector DivideByNorm()
+    public override XGaFloat64KVector DivideByMagnitude()
     {
         return this switch
         {
-            XGaFloat64Scalar mv1 => mv1.DivideByNorm(),
-            XGaFloat64Vector mv1 => mv1.DivideByNorm(),
-            XGaFloat64Bivector mv1 => mv1.DivideByNorm(),
-            XGaFloat64HigherKVector mv1 => mv1.DivideByNorm(),
+            XGaFloat64Scalar mv1 => mv1.DivideByMagnitude(),
+            XGaFloat64Vector mv1 => mv1.DivideByMagnitude(),
+            XGaFloat64Bivector mv1 => mv1.DivideByMagnitude(),
+            XGaFloat64HigherKVector mv1 => mv1.DivideByMagnitude(),
             _ => throw new InvalidOperationException()
         };
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64KVector DivideByNormSquared()
+    public override XGaFloat64KVector DivideByMagnitudeSquared()
     {
         return this switch
         {
-            XGaFloat64Scalar mv1 => mv1.DivideByNormSquared(),
-            XGaFloat64Vector mv1 => mv1.DivideByNormSquared(),
-            XGaFloat64Bivector mv1 => mv1.DivideByNormSquared(),
-            XGaFloat64HigherKVector mv1 => mv1.DivideByNormSquared(),
+            XGaFloat64Scalar mv1 => mv1.DivideByMagnitudeSquared(),
+            XGaFloat64Vector mv1 => mv1.DivideByMagnitudeSquared(),
+            XGaFloat64Bivector mv1 => mv1.DivideByMagnitudeSquared(),
+            XGaFloat64HigherKVector mv1 => mv1.DivideByMagnitudeSquared(),
             _ => throw new InvalidOperationException()
         };
     }
@@ -394,14 +394,14 @@ public abstract partial class XGaFloat64KVector
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64KVector VersorPseudoInverse()
+    public override XGaFloat64KVector VersorHermitianInverse()
     {
         return this switch
         {
-            XGaFloat64Scalar s => s.VersorPseudoInverse(),
-            XGaFloat64Vector v => v.VersorPseudoInverse(),
-            XGaFloat64Bivector bv => bv.VersorPseudoInverse(),
-            XGaFloat64HigherKVector kv => kv.VersorPseudoInverse(),
+            XGaFloat64Scalar s => s.VersorHermitianInverse(),
+            XGaFloat64Vector v => v.VersorHermitianInverse(),
+            XGaFloat64Bivector bv => bv.VersorHermitianInverse(),
+            XGaFloat64HigherKVector kv => kv.VersorHermitianInverse(),
             _ => throw new InvalidOperationException()
         };
     }

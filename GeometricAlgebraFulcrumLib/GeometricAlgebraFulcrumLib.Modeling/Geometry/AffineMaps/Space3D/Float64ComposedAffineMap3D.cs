@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Numerics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
@@ -14,7 +14,7 @@ public class Float64ComposedAffineMap3D :
     IReadOnlyList<IFloat64AffineMap3D>
 {
     private readonly List<IFloat64AffineMap3D> _affineMapsList
-        = new List<IFloat64AffineMap3D>();
+        = [];
 
 
     public int Count

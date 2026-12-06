@@ -1,48 +1,45 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.ParametricShapes.Volumes.Sampled;
 
 public sealed class GrParametricVolumeTreeOptions3D
 {
-    private double _maxEdgeFrameDistance = 1e-5d;
     public double MaxEdgeFrameDistance
     {
-        get => _maxEdgeFrameDistance;
+        get;
         set
         {
             if (value <= 0)
                 throw new ArgumentOutOfRangeException(nameof(value), "Value must be > 0");
 
-            _maxEdgeFrameDistance = value;
+            field = value;
         }
-    }
-        
-    private int _maxLevelCount = 10;
+    } = 1e-5d;
+
     public int MaxLevelCount
     {
-        get => _maxLevelCount;
+        get;
         set
         {
             if (value is < 2 or > 30)
                 throw new ArgumentOutOfRangeException(nameof(value), "Value must be >= 2 and <= 30");
 
-            _maxLevelCount = value;
+            field = value;
         }
-    }
+    } = 10;
 
-    private int _minLevelCount = 3;
     public int MinLevelCount
     {
-        get => _minLevelCount;
+        get;
         set
         {
             if (value < 0)
                 throw new ArgumentOutOfRangeException(nameof(value), "Value must be >= 0");
 
-            _minLevelCount = value;
+            field = value;
         }
-    }
-        
+    } = 3;
+
     public bool ForceBalancedTree { get; set; } = true;
 
 

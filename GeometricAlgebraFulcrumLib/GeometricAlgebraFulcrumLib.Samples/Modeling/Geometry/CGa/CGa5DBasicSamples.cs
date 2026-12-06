@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
 
@@ -159,7 +159,7 @@ public static class CGa5DBasicSamples
         Console.WriteLine($"Decoded Weighted Plane: Weight: {plane.Weight:G10}, Distance: {plane.OriginToHyperPlaneDistance:G10}, Normal: {plane.NormalDirectionToVector3D()}");
         Console.WriteLine();
 
-        var cgaLine = ga.Encode.IpnsFlat.Line3D(
+        var cgaLine = ga.Encode.IpnsFlat.Line(
             LinFloat64Vector3D.Create(-1.2, -3.4, 1.4),
             LinFloat64Vector3D.Create(-1, 1, 1)
         );

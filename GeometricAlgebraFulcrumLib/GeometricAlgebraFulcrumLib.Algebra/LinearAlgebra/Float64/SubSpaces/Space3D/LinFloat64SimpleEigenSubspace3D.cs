@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -39,7 +39,7 @@ public sealed class LinFloat64SimpleEigenSubspace3D :
         if (eigenValue.IsNearOne())
         {
             var u =
-                eigenVector.Imaginary().ToLinVector3D();
+                eigenVector.Imaginary().ToVector3D();
 
             // Eigen value is real one
             Subspace = LinFloat64LineSubspace3D.CreateFromVector(u);
@@ -65,7 +65,7 @@ public sealed class LinFloat64SimpleEigenSubspace3D :
             else
             {
                 var u =
-                    eigenVector.Real().ToLinVector3D();
+                    eigenVector.Real().ToVector3D();
 
                 // Eigen value is real
                 Subspace = LinFloat64LineSubspace3D.CreateFromVector(u);
@@ -78,8 +78,8 @@ public sealed class LinFloat64SimpleEigenSubspace3D :
         else
         {
             // Eigen value is complex
-            var u = eigenVector.Imaginary().ToLinVector3D();
-            var v = eigenVector.Real().ToLinVector3D();
+            var u = eigenVector.Imaginary().ToVector3D();
+            var v = eigenVector.Real().ToVector3D();
 
             Subspace = LinFloat64PlaneSubspace3D.CreateFromVectors(u, v);
         }

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.ImageComposers;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX;

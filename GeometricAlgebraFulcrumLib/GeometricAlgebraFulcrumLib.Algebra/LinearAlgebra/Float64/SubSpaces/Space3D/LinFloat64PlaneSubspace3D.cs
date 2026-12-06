@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -128,7 +128,7 @@ public sealed class LinFloat64PlaneSubspace3D :
         var (u1Dot, u2Dot) =
             vector.VectorDot(BasisVector1, BasisVector2);
 
-        return LinFloat64PolarAngle.CreateFromVector(u1Dot, u2Dot);
+        return LinFloat64PolarAngle.FromVector(u1Dot, u2Dot);
     }
 
     public LinFloat64Vector3D GetVectorRejection(LinFloat64Vector3D vector)

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space3D;
@@ -62,7 +62,7 @@ public static class Float64ArcLengthPath3DUtils
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64RotatedNormalsArcLengthPath3D GetRotatedNormalsCurve(this Float64ArcLengthPath3D baseCurve, Func<double, LinFloat64Angle> angleFunction)
+    public static Float64RotatedNormalsArcLengthPath3D GetRotatedNormalsCurve(this Float64ArcLengthPath3D baseCurve, Func<double, ILinFloat64Angle> angleFunction)
     {
         return new Float64RotatedNormalsArcLengthPath3D(
             baseCurve,
@@ -264,7 +264,7 @@ public static class Float64ArcLengthPath3DUtils
             return Float64Path3DLocalFrame.Create(
                 t,
                 origin,
-                sDt1.ScalarValue,
+                sDt1,
                 vDs1,
                 vDs1.GetUnitNormalPair()
             );
@@ -276,7 +276,7 @@ public static class Float64ArcLengthPath3DUtils
         return Float64Path3DLocalFrame.Create(
             t,
             origin,
-            sDt1.ScalarValue,
+            sDt1,
             e1,
             e2,
             e3

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Expression;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Expression;
 
 public interface ILanguageExpressionAtomic : ILanguageExpression
 {

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -59,7 +59,7 @@ public sealed class LinFloat64VectorReflection4D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Vector4D MapVector(ILinFloat64Vector4D vector)
     {
-        var s = 2d * vector.VectorESp(ReflectionVector);
+        var s = 2d * vector.VectorDot(ReflectionVector);
 
         return LinFloat64Vector4DComposer
             .Create()

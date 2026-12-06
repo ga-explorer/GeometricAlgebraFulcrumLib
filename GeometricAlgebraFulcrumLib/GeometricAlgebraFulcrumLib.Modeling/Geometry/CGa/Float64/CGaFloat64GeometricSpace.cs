@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND;
@@ -14,6 +14,7 @@ using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Markdown.Tables;
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
 
@@ -375,6 +376,35 @@ public partial class CGaFloat64GeometricSpace :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void ValidateIs4D()
+    {
+        if (VSpaceDimensions != 4) 
+            throw new InvalidOperationException("Conformal space must be 5-dimensional");
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void ValidateIs5D()
+    {
+        if (VSpaceDimensions != 5) 
+            throw new InvalidOperationException("Conformal space must be 5-dimensional");
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void ValidateIs4DOrMore()
+    {
+        if (VSpaceDimensions < 4) 
+            throw new InvalidOperationException("Conformal space must be 5-dimensional");
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void ValidateIs5DOrMore()
+    {
+        if (VSpaceDimensions < 5) 
+            throw new InvalidOperationException("Conformal space must be 5-dimensional");
+    }
+
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsValidVGaElement(XGaFloat64Multivector mv)
     {
         if (!IsValidElement(mv)) return false;
@@ -551,7 +581,7 @@ public partial class CGaFloat64GeometricSpace :
     public string ToLaTeX(LinFloat64Vector vector)
     {
         return BasisSpecs.ToLaTeX(
-            vector.ToXGaFloat64Vector()
+            vector.ToXGaVector()
         );
     }
 

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 
@@ -9,7 +9,7 @@ public static class BasisVectorUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IEnumerable<IndexSet> GetBasisVectorIDs(this int vSpaceDimensions)
     {
-        return vSpaceDimensions.GetRange(IndexSet.CreateUnit);
+        return vSpaceDimensions.GetRange(IndexSet.Unit);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -32,7 +32,7 @@ public static class BasisVectorUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IndexSet BasisVectorIndexToId(this int index)
     {
-        return IndexSet.CreateUnit(index);
+        return IndexSet.Unit(index);
     }
 
     /// <summary>
@@ -43,7 +43,7 @@ public static class BasisVectorUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IndexSet BasisVectorIndexToId(this uint index)
     {
-        return IndexSet.CreateUnit((int) index);
+        return IndexSet.Unit((int) index);
     }
 
     /// <summary>
@@ -54,7 +54,7 @@ public static class BasisVectorUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IndexSet BasisVectorIndexToId(this ulong index)
     {
-        return IndexSet.CreateUnit((int) index);
+        return IndexSet.Unit((int) index);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

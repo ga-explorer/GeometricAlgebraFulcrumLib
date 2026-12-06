@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Dictionary;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Dictionary;
 
 public class ADictionary<TKey, TValue> : 
     Dictionary<TKey, TValue>, 

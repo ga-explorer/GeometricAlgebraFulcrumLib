@@ -1,4 +1,5 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSpline
 {
@@ -38,7 +39,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                 dataPoints,
                 parameters,
                 degree,
-                p => new[] { p.X, p.Y },
+                p => [p.X, p.Y],
                 comp => LinFloat64Vector2D.Create(comp[0], comp[1]));
 
             return new BSplineCurve2D(basisSet, controlPoints);
@@ -72,7 +73,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                 parameters,
                 degree,
                 actualControlPointCount,
-                p => new[] { p.X, p.Y },
+                p => [p.X, p.Y],
                 comp => LinFloat64Vector2D.Create(comp[0], comp[1]),
                 clampEndpoints);
 
@@ -102,8 +103,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
 
         protected override LinFloat64Vector2D CreateFromComponents(double[] components)
         {
-            if (components.Length != 2)
-                throw new ArgumentException("2D vector requires exactly 2 components");
+            components.ValidateLength(2);
+
             return LinFloat64Vector2D.Create(components[0], components[1]);
         }
 
@@ -114,7 +115,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
             => LinFloat64Vector2D.Create(vector.X * scalar, vector.Y * scalar);
 
         protected override double[] GetVectorComponents(LinFloat64Vector2D vector)
-            => new[] { vector.X, vector.Y };
+            => [vector.X, vector.Y];
 
         #endregion
 

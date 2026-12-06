@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space2D;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space2D;
 
 public interface IFloat64RotateAffineMap2D :
     IFloat64AffineMap2D

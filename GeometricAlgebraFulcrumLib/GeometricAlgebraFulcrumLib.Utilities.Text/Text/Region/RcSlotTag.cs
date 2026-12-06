@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
 
 /// <summary>
 /// This class is a slot text tag inside a slot text region

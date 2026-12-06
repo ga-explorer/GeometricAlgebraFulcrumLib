@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Lists;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.PeriodicLists2D;

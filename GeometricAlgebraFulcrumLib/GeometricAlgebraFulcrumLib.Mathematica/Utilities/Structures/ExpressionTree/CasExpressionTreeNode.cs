@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.Expression;
 
 namespace GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.ExpressionTree;

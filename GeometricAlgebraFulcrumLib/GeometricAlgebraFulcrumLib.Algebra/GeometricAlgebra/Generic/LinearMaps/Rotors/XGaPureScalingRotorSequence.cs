@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Immutable;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Frames;
@@ -32,7 +31,7 @@ public sealed class XGaPureScalingRotorSequence<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static XGaPureScalingRotorSequence<T> Create(IScalarProcessor<T> processor, IEnumerable<XGaPureScalingRotor<T>> rotorsList)
     {
-        return new XGaPureScalingRotorSequence<T>(rotorsList.ToImmutableArray());
+        return new XGaPureScalingRotorSequence<T>([..rotorsList]);
     }
 
     public static XGaPureScalingRotorSequence<T> CreateFromOrthonormalEuclideanFrames(XGaVectorFrame<T> sourceFrame, XGaVectorFrame<T> targetFrame, bool fullScalingRotorsFlag = false)
@@ -244,7 +243,7 @@ public sealed class XGaPureScalingRotorSequence<T> :
     public XGaPureScalingRotorSequence<T> GetSubSequence(int startIndex, int count)
     {
         return new XGaPureScalingRotorSequence<T>(
-            _rotorsList.Skip(startIndex).Take(count).ToImmutableArray()
+            [.._rotorsList.Skip(startIndex).Take(count)]
         );
     }
 
@@ -300,10 +299,11 @@ public sealed class XGaPureScalingRotorSequence<T> :
     public override IXGaScalingRotor<T> GetScalingRotorInverse()
     {
         return new XGaPureScalingRotorSequence<T>(
-            _rotorsList
-                .Select(r => r.GetPureScalingRotorInverse())
-                .Reverse()
-                .ToImmutableArray()
+            [
+                .._rotorsList
+                    .Select(r => r.GetPureScalingRotorInverse())
+                    .Reverse()
+            ]
         );
     }
         

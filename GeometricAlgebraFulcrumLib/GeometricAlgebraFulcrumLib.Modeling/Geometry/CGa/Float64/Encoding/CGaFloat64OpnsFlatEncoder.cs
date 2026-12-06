@@ -1,10 +1,13 @@
-﻿using System.Diagnostics;
-using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
 
@@ -20,7 +23,6 @@ public class CGaFloat64OpnsFlatEncoder :
     /// <summary>
     /// Convert a 2D Euclidean point into a CGA OPNS flat point
     /// </summary>
-    
     /// <param name="pointX"></param>
     /// <param name="pointY"></param>
     /// <returns></returns>
@@ -33,23 +35,8 @@ public class CGaFloat64OpnsFlatEncoder :
     }
 
     /// <summary>
-    /// Convert a 2D Euclidean point into a CGA OPNS flat point
-    /// </summary>
-    
-    /// <param name="egaPoint"></param>
-    /// <returns></returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Point(LinFloat64Vector2D egaPoint)
-    {
-        return Point(
-            egaPoint.ToXGaVector()
-        );
-    }
-
-    /// <summary>
     /// Convert a 3D Euclidean point into a CGA OPNS flat point
     /// </summary>
-    
     /// <param name="pointX"></param>
     /// <param name="pointY"></param>
     /// <param name="pointZ"></param>
@@ -61,97 +48,153 @@ public class CGaFloat64OpnsFlatEncoder :
             LinFloat64Vector3D.Create(pointX, pointY, pointZ).ToXGaVector()
         );
     }
+    
+    /// <summary>
+    /// Convert a Euclidean point a CGA OPNS flat point
+    /// </summary>
+    /// <param name="point"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Point(params double[] point)
+    {
+        return Point(
+            point.ToXGaVector()
+        );
+    }
+
+    /// <summary>
+    /// Convert a 2D Euclidean point into a CGA OPNS flat point
+    /// </summary>
+    /// <param name="point"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Point(LinFloat64Vector2D point)
+    {
+        return Point(
+            point.ToXGaVector()
+        );
+    }
 
     /// <summary>
     /// Convert a 3D Euclidean point into a CGA OPNS flat point
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
+    /// <param name="point"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Point(LinFloat64Vector3D egaPoint)
+    public CGaFloat64Blade Point(LinFloat64Vector3D point)
     {
         return Point(
-            egaPoint.ToXGaVector()
+            point.ToXGaVector()
         );
     }
 
     /// <summary>
     /// Convert a Euclidean point a CGA OPNS flat point
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
+    /// <param name="point"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Point(LinFloat64Vector egaPoint)
+    public CGaFloat64Blade Point(LinFloat64Vector point)
     {
         return Point(
-            egaPoint.ToXGaFloat64Vector()
+            point.ToXGaVector()
         );
     }
 
     /// <summary>
     /// Convert a Euclidean point a CGA OPNS flat point
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
+    /// <param name="point"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Point(XGaFloat64Vector egaPoint)
+    public CGaFloat64Blade Point(XGaFloat64Vector point)
     {
-        return GeometricSpace.Eoi.TranslateBy(egaPoint);
+        return GeometricSpace.Eoi.TranslateBy(point);
     }
 
     /// <summary>
     /// Convert a Euclidean point a CGA OPNS flat point
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
+    /// <param name="point"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Point(CGaFloat64Blade egaPoint)
+    public CGaFloat64Blade Point(CGaFloat64Blade point)
     {
-        return GeometricSpace.Eoi.TranslateBy(egaPoint);
+        return GeometricSpace.Eoi.TranslateBy(point);
     }
 
-
-    /// <summary>
-    /// Convert a 2D egaNormalVector vector and distance to origin into a CGA OPNS flat line
-    /// </summary>
     
+    /// <summary>
+    /// Convert a 2D normal vector and distance to origin into a CGA OPNS flat line
+    /// </summary>
     /// <param name="distance"></param>
     /// <param name="normalX"></param>
     /// <param name="normalY"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Line(double distance, double normalX, double normalY)
+    public CGaFloat64Blade Line2D(double distance, double normalX, double normalY)
     {
+        GeometricSpace.ValidateIs4D();
+
         return HyperPlane(
             distance,
-            LinFloat64Vector2D.Create(normalX, normalY).ToXGaVector()
+            GeometricSpace.EuclideanProcessor.Vector(normalX, normalY)
         );
     }
-
-    /// <summary>
-    /// Convert a 2D egaNormalVector vector and distance to origin into a CGA OPNS flat line
-    /// </summary>
     
+    /// <summary>
+    /// Convert a 2D normal vector and distance to origin into a CGA OPNS flat line
+    /// </summary>
     /// <param name="distance"></param>
-    /// <param name="egaNormalVector"></param>
+    /// <param name="normal"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Line(double distance, LinFloat64Vector2D egaNormalVector)
+    public CGaFloat64Blade Line2D(double distance, double[] normal)
     {
+        GeometricSpace.ValidateIs4D();
+        normal.ValidateLength(2);
+
         return HyperPlane(
             distance,
-            egaNormalVector.ToXGaVector()
+            GeometricSpace.EuclideanProcessor.Vector(normal[0], normal[1])
         );
     }
 
     /// <summary>
-    /// Convert a 2D Euclidean point and vector into a CGA OPNS flat line
+    /// Convert a 2D normal vector and distance to origin into a CGA OPNS flat line
     /// </summary>
+    /// <param name="distance"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Line2D(double distance, LinFloat64Vector2D normal)
+    {
+        GeometricSpace.ValidateIs4D();
+
+        return HyperPlane(
+            distance,
+            normal.ToXGaVector()
+        );
+    }
     
+    /// <summary>
+    /// Convert a Euclidean point and a direction vector into a CGA OPNS flat line
+    /// </summary>
+    /// <param name="point"></param>
+    /// <param name="vector"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Line(double[] point, double[] vector)
+    {
+        return Line(
+            point.ToXGaVector(),
+            vector.ToXGaVector()
+        );
+    }
+
+    /// <summary>
+    /// Convert a Euclidean point and a direction vector into a CGA OPNS flat line
+    /// </summary>
     /// <param name="point"></param>
     /// <param name="vector"></param>
     /// <returns></returns>
@@ -165,276 +208,550 @@ public class CGaFloat64OpnsFlatEncoder :
     }
 
     /// <summary>
-    /// Convert a 3D Euclidean point and a direction vector into a CGA OPNS flat line
+    /// Convert a Euclidean point and a direction vector into a CGA OPNS flat line
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
-    /// <param name="egaVector"></param>
+    /// <param name="point"></param>
+    /// <param name="vector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Line(LinFloat64Vector3D egaPoint, LinFloat64Vector3D egaVector)
+    public CGaFloat64Blade Line(LinFloat64Vector3D point, LinFloat64Vector3D vector)
     {
         return Line(
-            egaPoint.ToXGaVector(),
-            egaVector.ToXGaVector()
+            point.ToXGaVector(),
+            vector.ToXGaVector()
+        );
+    }
+    
+    /// <summary>
+    /// Convert a Euclidean point and a direction vector into a CGA OPNS flat line
+    /// </summary>
+    /// <param name="point"></param>
+    /// <param name="vector"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Line(LinFloat64Vector point, LinFloat64Vector vector)
+    {
+        return Line(
+            point.ToXGaVector(),
+            vector.ToXGaVector()
         );
     }
 
     /// <summary>
     /// Convert a Euclidean point and direction vector into a CGA OPNS flat line
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
-    /// <param name="egaDirection"></param>
+    /// <param name="point"></param>
+    /// <param name="direction"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Line(XGaFloat64Vector egaPoint, XGaFloat64Vector egaDirection)
+    public CGaFloat64Blade Line(XGaFloat64Vector point, XGaFloat64Vector direction)
     {
         var directionOpEi =
-            egaDirection
-                .EncodeVGaBlade(GeometricSpace)
+            direction
+                .EncodeVGaVector(GeometricSpace)
                 .DivideByNorm()
                 .Op(GeometricSpace.Ei);
 
-        return GeometricSpace.Eo.Op(directionOpEi).TranslateBy(egaPoint);
+        return GeometricSpace.Eo.Op(directionOpEi).TranslateBy(point);
     }
 
     /// <summary>
     /// Convert a Euclidean point and direction vector into a CGA OPNS flat line
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
-    /// <param name="egaDirection"></param>
+    /// <param name="point"></param>
+    /// <param name="direction"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Line(CGaFloat64Blade egaPoint, CGaFloat64Blade egaDirection)
+    public CGaFloat64Blade Line(CGaFloat64Blade point, CGaFloat64Blade direction)
     {
         Debug.Assert(
-            egaPoint.IsVGaVector() &&
-            egaDirection.IsVGaVector()
+            point.IsVGaVector() &&
+            direction.IsVGaVector()
         );
 
         var directionOpEi =
-            egaDirection
+            direction
                 .DivideByNorm()
                 .Op(GeometricSpace.Ei);
 
-        return GeometricSpace.Eo.Op(directionOpEi).TranslateBy(egaPoint);
+        return GeometricSpace.Eo.Op(directionOpEi).TranslateBy(point);
+    }
+
+    
+    /// <summary>
+    /// Convert two Euclidean points into a CGA OPNS flat line
+    /// </summary>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade LineFromPoints(double[] point1, double[] point2)
+    {
+        return LineFromPoints(
+            point1.ToXGaVector(),
+            point2.ToXGaVector()
+        );
     }
 
     /// <summary>
-    /// Convert two 2D Euclidean points into a CGA OPNS flat line
+    /// Convert two Euclidean points into a CGA OPNS flat line
     /// </summary>
-    
     /// <param name="point1"></param>
     /// <param name="point2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Blade LineFromPoints(LinFloat64Vector2D point1, LinFloat64Vector2D point2)
     {
-        return Line(
+        return LineFromPoints(
             point1.ToXGaVector(),
-            (point2 - point1).ToXGaVector()
+            point2.ToXGaVector()
         );
     }
 
     /// <summary>
-    /// Convert a set of 2 Euclidean points in 3D into a CGA OPNS flat line
+    /// Convert two Euclidean points into a CGA OPNS flat line
     /// </summary>
-    
-    /// <param name="egaPoint1"></param>
-    /// <param name="egaPoint2"></param>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade LineFromPoints(LinFloat64Vector3D egaPoint1, LinFloat64Vector3D egaPoint2)
+    public CGaFloat64Blade LineFromPoints(LinFloat64Vector3D point1, LinFloat64Vector3D point2)
     {
         return LineFromPoints(
-            egaPoint1.ToXGaVector(),
-            egaPoint2.ToXGaVector()
+            point1.ToXGaVector(),
+            point2.ToXGaVector()
+        );
+    }
+    
+    /// <summary>
+    /// Convert two Euclidean points into a CGA OPNS flat line
+    /// </summary>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade LineFromPoints(LinFloat64Vector point1, LinFloat64Vector point2)
+    {
+        return LineFromPoints(
+            point1.ToXGaVector(),
+            point2.ToXGaVector()
         );
     }
 
     /// <summary>
     /// Convert a set of 2 Euclidean points into a CGA OPNS flat line
     /// </summary>
-    
-    /// <param name="egaPoint1"></param>
-    /// <param name="egaPoint2"></param>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade LineFromPoints(XGaFloat64Vector egaPoint1, XGaFloat64Vector egaPoint2)
+    public CGaFloat64Blade LineFromPoints(XGaFloat64Vector point1, XGaFloat64Vector point2)
     {
-        var egaDirection =
-            egaPoint2 - egaPoint1;
-
         return Line(
-            egaPoint1,
-            egaDirection
+            point1,
+            point2 - point1
         );
     }
 
+    
+    /// <summary>
+    /// Convert a 3D Euclidean point and normal vector into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Plane3D(double[] point, double[] normal)
+    {
+        GeometricSpace.ValidateIs5D();
+
+        return Plane3D(
+            LinFloat64Vector3D.Create(point),
+            LinFloat64Vector3D.Create(normal)
+        );
+    }
 
     /// <summary>
-    /// Convert a 3D egaNormalVector vector and distance to origin into a CGA OPNS flat plane
+    /// Convert a 3D Euclidean point and normal vector into a CGA OPNS flat plane
     /// </summary>
-    
+    /// <param name="point"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Plane3D(LinFloat64Vector3D point, LinFloat64Vector3D normal)
+    {
+        GeometricSpace.ValidateIs5D();
+
+        var directionBivector =
+            normal.NormalToDirection3D();
+
+        return Plane(
+            point,
+            directionBivector
+        );
+    }
+
+    /// <summary>
+    /// Convert a 3D normal vector and distance to origin into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="distance"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Plane3D(double distance, double[] normal)
+    {
+        GeometricSpace.ValidateIs5D();
+        normal.ValidateLength(3); 
+
+        return HyperPlane(
+            distance,
+            GeometricSpace.EuclideanProcessor.Vector(normal)
+        );
+    }
+
+    /// <summary>
+    /// Convert a 3D normal vector and distance to origin into a CGA OPNS flat plane
+    /// </summary>
     /// <param name="distance"></param>
     /// <param name="normalX"></param>
     /// <param name="normalY"></param>
     /// <param name="normalZ"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Plane(double distance, double normalX, double normalY, double normalZ)
+    public CGaFloat64Blade Plane3D(double distance, double normalX, double normalY, double normalZ)
     {
+        GeometricSpace.ValidateIs5D();
+
         return HyperPlane(
             distance,
-            LinFloat64Vector3D.Create(normalX, normalY, normalZ).ToXGaVector()
+            GeometricSpace.EuclideanProcessor.Vector(normalX, normalY, normalZ)
         );
     }
 
     /// <summary>
-    /// Convert a 3D egaNormalVector vector and distance to origin into a CGA OPNS flat plane
+    /// Convert a 3D normal vector and distance to origin into a CGA OPNS flat plane
     /// </summary>
-    
     /// <param name="distance"></param>
-    /// <param name="egaNormalVector"></param>
+    /// <param name="normal"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Plane(double distance, LinFloat64Vector3D egaNormalVector)
+    public CGaFloat64Blade Plane3D(double distance, LinFloat64Vector3D normal)
     {
+        GeometricSpace.ValidateIs5D();
+
         return HyperPlane(
             distance,
-            egaNormalVector.EncodeVGaVector(GeometricSpace)
+            normal.ToXGaVector()
         );
     }
+    
 
     /// <summary>
-    /// Convert a 3D Euclidean point and two direction vectors into a CGA OPNS flat plane
+    /// Convert a Euclidean point and two direction vectors into a CGA OPNS flat plane
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
-    /// <param name="egaVector1"></param>
-    /// <param name="egaVector2"></param>
+    /// <param name="point"></param>
+    /// <param name="vector1"></param>
+    /// <param name="vector2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Plane(LinFloat64Vector3D egaPoint, LinFloat64Vector3D egaVector1, LinFloat64Vector3D egaVector2)
+    public CGaFloat64Blade Plane(double[] point, double[] vector1, double[] vector2)
     {
-        var egaDirectionBivector =
-            egaVector1.Op(egaVector2);
-
         return Plane(
-            egaPoint,
-            egaDirectionBivector
+            point.ToXGaVector(),
+            vector1.ToXGaVector(),
+            vector2.ToXGaVector()
         );
     }
-
-    /// <summary>
-    /// Convert a 3D Euclidean point and egaNormalVector direction vector into a CGA OPNS flat plane
-    /// </summary>
     
-    /// <param name="egaPoint"></param>
-    /// <param name="egaNormalVector"></param>
+    /// <summary>
+    /// Convert a Euclidean point and two direction vectors into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point"></param>
+    /// <param name="vector1"></param>
+    /// <param name="vector2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Plane(LinFloat64Vector3D egaPoint, LinFloat64Vector3D egaNormalVector)
+    public CGaFloat64Blade Plane(LinFloat64Vector2D point, LinFloat64Vector2D vector1, LinFloat64Vector2D vector2)
     {
-        var egaDirectionBivector =
-            egaNormalVector.NormalToUnitDirection3D();
-
         return Plane(
-            egaPoint,
-            egaDirectionBivector
+            point.ToXGaVector(),
+            vector1.ToXGaVector(),
+            vector2.ToXGaVector()
         );
     }
 
     /// <summary>
-    /// Convert a 3D Euclidean point and direction 2-blade into a CGA OPNS flat plane
+    /// Convert a Euclidean point and two direction vectors into a CGA OPNS flat plane
     /// </summary>
+    /// <param name="point"></param>
+    /// <param name="vector1"></param>
+    /// <param name="vector2"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Plane(LinFloat64Vector3D point, LinFloat64Vector3D vector1, LinFloat64Vector3D vector2)
+    {
+        return Plane(
+            point.ToXGaVector(),
+            vector1.ToXGaVector(),
+            vector2.ToXGaVector()
+        );
+    }
     
-    /// <param name="egaPoint"></param>
+    /// <summary>
+    /// Convert a Euclidean point and two direction vectors into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point"></param>
+    /// <param name="vector1"></param>
+    /// <param name="vector2"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Plane(LinFloat64Vector point, LinFloat64Vector vector1, LinFloat64Vector vector2)
+    {
+        return Plane(
+            point.ToXGaVector(),
+            vector1.ToXGaVector(),
+            vector2.ToXGaVector()
+        );
+    }
+
+    /// <summary>
+    /// Convert a Euclidean point and two direction vectors into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point"></param>
+    /// <param name="vector1"></param>
+    /// <param name="vector2"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Plane(XGaFloat64Vector point, XGaFloat64Vector vector1, XGaFloat64Vector vector2)
+    {
+        return Plane(
+            point,
+            vector1.Op(vector2)
+        );
+    }
+    
+    /// <summary>
+    /// Convert a Euclidean point and direction 2-blade into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point"></param>
     /// <param name="egaBivector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Plane(LinFloat64Vector3D egaPoint, LinFloat64Bivector3D egaBivector)
+    public CGaFloat64Blade Plane(LinFloat64Vector2D point, LinFloat64Bivector2D egaBivector)
     {
         return Plane(
-            egaPoint.ToXGaVector(),
+            point.ToXGaVector(),
             egaBivector.ToXGaBivector()
-        );
-    }
-
-    /// <summary>
-    /// Convert a set of 3 Euclidean points in 3D into a CGA OPNS flat plane
-    /// </summary>
-    
-    /// <param name="egaPoint1"></param>
-    /// <param name="egaPoint2"></param>
-    /// <param name="egaPoint3"></param>
-    /// <returns></returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade PlaneFromPoints(LinFloat64Vector3D egaPoint1, LinFloat64Vector3D egaPoint2, LinFloat64Vector3D egaPoint3)
-    {
-        return Plane(
-            egaPoint1,
-            egaPoint2 - egaPoint1,
-            egaPoint3 - egaPoint1
         );
     }
 
     /// <summary>
     /// Convert a Euclidean point and direction 2-blade into a CGA OPNS flat plane
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
-    /// <param name="egaDirection"></param>
+    /// <param name="point"></param>
+    /// <param name="egaBivector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Plane(XGaFloat64Vector egaPoint, XGaFloat64Bivector egaDirection)
+    public CGaFloat64Blade Plane(LinFloat64Vector3D point, LinFloat64Bivector3D egaBivector)
+    {
+        return Plane(
+            point.ToXGaVector(),
+            egaBivector.ToXGaBivector()
+        );
+    }
+    
+    /// <summary>
+    /// Convert a Euclidean point and direction 2-blade into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point"></param>
+    /// <param name="direction"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Plane(XGaFloat64Vector point, XGaFloat64Bivector direction)
     {
         var directionOpEi =
-            egaDirection
-                .EncodeVGaBlade(GeometricSpace)
+            direction
+                .EncodeVGaBivector(GeometricSpace)
                 .DivideByNorm()
                 .Op(GeometricSpace.Ei);
 
-        return GeometricSpace.Eo.Op(directionOpEi).TranslateBy(egaPoint);
+        return GeometricSpace.Eo.Op(directionOpEi).TranslateBy(point);
+    }
+
+    
+    /// <summary>
+    /// Convert a set of 3 Euclidean points into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
+    /// <param name="point3"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade PlaneFromPoints(double[] point1, double[] point2, double[] point3)
+    {
+        return Plane(
+            point1,
+            point2.VectorSubtract(point1),
+            point3.VectorSubtract(point1)
+        );
+    }
+
+    /// <summary>
+    /// Convert a set of 3 Euclidean points into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
+    /// <param name="point3"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade PlaneFromPoints(LinFloat64Vector2D point1, LinFloat64Vector2D point2, LinFloat64Vector2D point3)
+    {
+        return Plane(
+            point1,
+            point2 - point1,
+            point3 - point1
+        );
+    }
+
+    /// <summary>
+    /// Convert a set of 3 Euclidean points into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
+    /// <param name="point3"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade PlaneFromPoints(LinFloat64Vector3D point1, LinFloat64Vector3D point2, LinFloat64Vector3D point3)
+    {
+        return Plane(
+            point1,
+            point2 - point1,
+            point3 - point1
+        );
+    }
+    
+    /// <summary>
+    /// Convert a set of 3 Euclidean points into a CGA OPNS flat plane
+    /// </summary>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
+    /// <param name="point3"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade PlaneFromPoints(LinFloat64Vector point1, LinFloat64Vector point2, LinFloat64Vector point3)
+    {
+        return Plane(
+            point1,
+            point2 - point1,
+            point3 - point1
+        );
     }
 
     /// <summary>
     /// Convert a set of 3 Euclidean points into a CGA OPNS flat
     /// </summary>
-    
-    /// <param name="egaPoint1"></param>
-    /// <param name="egaPoint2"></param>
-    /// <param name="egaPoint3"></param>
+    /// <param name="point1"></param>
+    /// <param name="point2"></param>
+    /// <param name="point3"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade PlaneFromPoints(XGaFloat64Vector egaPoint1, XGaFloat64Vector egaPoint2, XGaFloat64Vector egaPoint3)
+    public CGaFloat64Blade PlaneFromPoints(XGaFloat64Vector point1, XGaFloat64Vector point2, XGaFloat64Vector point3)
     {
-        var egaDirection =
-            (egaPoint2 - egaPoint1).Op(egaPoint3 - egaPoint1);
+        var direction =
+            (point2 - point1).Op(point3 - point1);
 
         return Plane(
-            egaPoint1,
-            egaDirection
+            point1,
+            direction
         );
     }
 
+    
+    /// <summary>
+    /// Convert a normal vector and distance to origin into a CGA OPNS flat hyper-plane
+    /// </summary>
+    /// <param name="distance"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade HyperPlane(double distance, double[] normal)
+    {
+        return HyperPlane(
+            distance, 
+            normal.ToXGaVector()
+        );
+    }
 
     /// <summary>
     /// Convert a normal vector and distance to origin into a CGA OPNS flat hyper-plane
     /// </summary>
-    
     /// <param name="distance"></param>
-    /// <param name="egaNormalVector"></param>
+    /// <param name="normal"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade HyperPlane(double distance, XGaFloat64Vector egaNormalVector)
+    public CGaFloat64Blade HyperPlane(double distance, LinFloat64Vector2D normal)
     {
-        Debug.Assert(GeometricSpace.IsValidVGaElement(egaNormalVector));
+        return HyperPlane(
+            distance, 
+            normal.ToXGaVector()
+        );
+    }
 
-        var normal =
-            egaNormalVector.EncodeVGaBlade(GeometricSpace);
+    /// <summary>
+    /// Convert a normal vector and distance to origin into a CGA OPNS flat hyper-plane
+    /// </summary>
+    /// <param name="distance"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade HyperPlane(double distance, LinFloat64Vector3D normal)
+    {
+        return HyperPlane(
+            distance, 
+            normal.ToXGaVector()
+        );
+    }
+
+    /// <summary>
+    /// Convert a normal vector and distance to origin into a CGA OPNS flat hyper-plane
+    /// </summary>
+    /// <param name="distance"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade HyperPlane(double distance, LinFloat64Vector normal)
+    {
+        return HyperPlane(
+            distance, 
+            normal.ToXGaVector()
+        );
+    }
+
+    /// <summary>
+    /// Convert a normal vector and distance to origin into a CGA OPNS flat hyper-plane
+    /// </summary>
+    /// <param name="distance"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade HyperPlane(double distance, XGaFloat64Vector normal)
+    {
+        return HyperPlane(
+            distance, 
+            normal.EncodeVGaVector(GeometricSpace)
+        );
+    }
+
+    /// <summary>
+    /// Convert a normal vector and distance to origin into a CGA OPNS flat hyper-plane
+    /// </summary>
+    /// <param name="distance"></param>
+    /// <param name="normal"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade HyperPlane(double distance, CGaFloat64Blade normal)
+    {
+        Debug.Assert(normal.IsVGaVector());
 
         return normal
             .DivideByNorm()
@@ -443,90 +760,94 @@ public class CGaFloat64OpnsFlatEncoder :
             .IpnsToOpns();
     }
 
-    /// <summary>
-    /// Convert a normal vector and distance to origin into a CGA OPNS flat hyper-plane
-    /// </summary>
-    
-    /// <param name="distance"></param>
-    /// <param name="egaNormalVector"></param>
-    /// <returns></returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade HyperPlane(double distance, CGaFloat64Blade egaNormalVector)
-    {
-        Debug.Assert(egaNormalVector.IsVGaVector());
-
-        return egaNormalVector
-            .DivideByNorm()
-            .TranslateBy(egaNormalVector.SetNorm(distance))
-            .Negative()
-            .IpnsToOpns();
-    }
-
 
     /// <summary>
     /// Convert a Euclidean point and direction blade into a CGA OPNS flat
     /// </summary>
-    
-    /// <param name="egaPoint"></param>
-    /// <param name="egaDirection"></param>
+    /// <param name="point"></param>
+    /// <param name="direction"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Blade(XGaFloat64Vector egaPoint, XGaFloat64KVector egaDirection)
+    public CGaFloat64Blade Flat(XGaFloat64Vector point, XGaFloat64KVector direction)
     {
         var directionOpEi =
-            egaDirection
+            direction
                 .EncodeVGaBlade(GeometricSpace)
                 .DivideByNorm()
                 .Op(GeometricSpace.Ei);
 
-        return GeometricSpace.Eo.Op(directionOpEi).TranslateBy(egaPoint);
+        return GeometricSpace.Eo.Op(directionOpEi).TranslateBy(point);
     }
-
+    
     /// <summary>
     /// Convert a set of Euclidean points into a CGA OPNS flat
     /// </summary>
-    
-    /// <param name="egaPointArray"></param>
+    /// <param name="pointArray"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade BladeFromPoints(params XGaFloat64Vector[] egaPointArray)
+    public CGaFloat64Blade FlatFromRowPoints(double[,] pointArray)
     {
-        var egaPoint1 =
-            egaPointArray[0];
-
-        var egaDirection =
-            egaPointArray
-                .Skip(1)
-                .Select(egaPoint2 => egaPoint2 - egaPoint1)
-                .Op(GeometricSpace.Processor);
-
-        return Blade(
-            egaPoint1,
-            egaDirection
+        return FlatFromPoints(
+            pointArray.RowsToXGaVectors().ToArray()
+        );
+    }
+    
+    /// <summary>
+    /// Convert a set of Euclidean points into a CGA OPNS flat
+    /// </summary>
+    /// <param name="pointArray"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade FlatFromColumnPoints(double[,] pointArray)
+    {
+        return FlatFromPoints(
+            pointArray.ColumnsToXGaVectors().ToArray()
         );
     }
 
     /// <summary>
     /// Convert a set of Euclidean points into a CGA OPNS flat
     /// </summary>
-    
-    /// <param name="egaPointList"></param>
+    /// <param name="pointArray"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade BladeFromPoints(IReadOnlyList<XGaFloat64Vector> egaPointList)
+    public CGaFloat64Blade FlatFromPoints(params XGaFloat64Vector[] pointArray)
     {
-        var egaPoint1 =
-            egaPointList[0];
+        var point1 =
+            pointArray[0];
 
-        var egaDirection =
-            egaPointList
+        var direction =
+            pointArray
                 .Skip(1)
-                .Select(egaPoint2 => egaPoint2 - egaPoint1)
+                .Select(point2 => point2 - point1)
                 .Op(GeometricSpace.Processor);
 
-        return Blade(
-            egaPoint1,
-            egaDirection
+        return Flat(
+            point1,
+            direction
+        );
+    }
+
+    /// <summary>
+    /// Convert a set of Euclidean points into a CGA OPNS flat
+    /// </summary>
+    /// <param name="pointList"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade FlatFromPoints(IReadOnlyList<XGaFloat64Vector> pointList)
+    {
+        var point1 =
+            pointList[0];
+
+        var direction =
+            pointList
+                .Skip(1)
+                .Select(point2 => point2 - point1)
+                .Op(GeometricSpace.Processor);
+
+        return Flat(
+            point1,
+            direction
         );
     }
 

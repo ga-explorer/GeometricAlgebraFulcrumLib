@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
@@ -205,11 +205,11 @@ public sealed class LinFloat64HyperPlaneNormalReflectionSequence4D :
         var rotationSequence = new LinFloat64HyperPlaneNormalReflectionSequence4D();
 
         var vectorList =
-            random.GetOrthonormalVectors(dimensions, count);
+            random.GetMathNetOrthonormalVectors(dimensions, count);
 
         for (var i = 0; i < count; i++)
         {
-            var u = vectorList[i].ToLinVector4D();
+            var u = vectorList[i].ToVector4D();
 
             rotationSequence.AppendMap(
                 LinFloat64HyperPlaneNormalReflection4D.Create(u)
@@ -221,7 +221,7 @@ public sealed class LinFloat64HyperPlaneNormalReflectionSequence4D :
 
 
     private readonly List<LinFloat64HyperPlaneNormalReflection4D> _mapList
-        = new List<LinFloat64HyperPlaneNormalReflection4D>();
+        = [];
 
 
     public int Count
@@ -442,7 +442,7 @@ public sealed class LinFloat64HyperPlaneNormalReflectionSequence4D :
         foreach (var reflection in _mapList)
         {
             var u = reflection.ReflectionNormal;
-            var s = -2d * composer.VectorESp(u);
+            var s = -2d * composer.VectorDot(u);
 
             composer.AddVector(u, s);
         }
@@ -463,7 +463,7 @@ public sealed class LinFloat64HyperPlaneNormalReflectionSequence4D :
         foreach (var reflection in _mapList)
         {
             var u = reflection.ReflectionNormal;
-            var s = -2d * composer.VectorESp(u);
+            var s = -2d * composer.VectorDot(u);
 
             composer.AddVector(u, s);
         }

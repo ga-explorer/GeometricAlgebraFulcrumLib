@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -14,21 +14,9 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 public static class Float64Utils
 {
     public const double DefaultTolerance = 1e-12;
-
-    //public static double MachineEpsilon { get; }
-    //    = Precision.PositiveMachineEpsilon;
-
-    //public static double NormalizedPositiveMin { get; }
-    //    = 2.22507385850720138e-308d;
-
-    ///// <summary>
-    ///// Tolerance value for distances in double precision
-    ///// </summary>
-    //public static double DefaultAccuracyPositive { get; }
-    //    = 10.0d * Precision.DoublePrecision;
-
-    //public static double DefaultAccuracyNegative { get; }
-    //    = -10.0d * Precision.DoublePrecision;
+    
+    /// <summary>Double-precision machine epsilon 2⁻⁵². It scales the rounding-based tolerances of the space.</summary>
+    public const double MachineEpsilon = 2.220446049250313e-16;
 
 
     /// <summary>
@@ -312,6 +300,32 @@ public static class Float64Utils
         return x == -2d;
     }
 
+    /// <summary>
+    /// True if x is -1 or 1
+    /// </summary>
+    /// <param name="x"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool IsUnit(this double x)
+    {
+        Debug.Assert(!double.IsNaN(x));
+
+        return x == -1d || x == 1d;
+    }
+
+    /// <summary>
+    /// True if x is -1, 1, or 0
+    /// </summary>
+    /// <param name="x"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool IsUnitOrZero(this double x)
+    {
+        Debug.Assert(!double.IsNaN(x));
+
+        return x == -1d || x == 0d || x == 1d;
+    }
+
     ///// <summary>
     ///// True if the given value is near zero relative to the default accuracy
     ///// </summary>
@@ -330,7 +344,7 @@ public static class Float64Utils
     //}
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool IsNearZero(this double x, double tolerance = DefaultTolerance)
+    public static bool IsNearInteger(this double x, double tolerance = DefaultTolerance)
     {
         Debug.Assert(
             !double.IsNaN(x) && 
@@ -339,7 +353,19 @@ public static class Float64Utils
             tolerance >= 0
         );
 
-        return !(double.IsInfinity(x) || x < -tolerance || x > tolerance);
+        return !double.IsInfinity(x) && x.Round().IsNearEqual(x, tolerance);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool IsNearZero(this double x, double tolerance = DefaultTolerance)
+    {
+        Debug.Assert(
+            !double.IsNaN(tolerance) && 
+            double.IsFinite(tolerance) && 
+            tolerance >= 0
+        );
+
+        return !(double.IsNaN(x) || double.IsInfinity(x) || x < -tolerance || x > tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -732,7 +758,13 @@ public static class Float64Utils
     {
         return Math.Exp(number);
     }
-
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static double LogOfAbs(this double number)
+    {
+        return Math.Log(Math.Abs(number));
+    }
+    
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double Log(this double number)
     {
@@ -767,6 +799,37 @@ public static class Float64Utils
     public static double LogE(this double number)
     {
         return Math.Log(number, Math.E);
+    }
+    
+    /// <summary>
+    /// Computes the hypotenuse length sqrt(x^2 + y^2) without overflow or underflow.
+    /// </summary>
+    public static double Hypot(this double x, double y)
+    {
+        var absX = Math.Abs(x);
+        var absY = Math.Abs(y);
+
+        if (absX > absY)
+        {
+            // Handle positive infinity gracefully
+            if (absX == double.PositiveInfinity) 
+                return double.PositiveInfinity;
+
+            var ratio = absY / absX;
+            return absX * Math.Sqrt(1.0 + ratio * ratio);
+        }
+
+        if (absY > 0.0)
+        {
+            if (absY == double.PositiveInfinity) 
+                return double.PositiveInfinity;
+
+            var ratio = absX / absY;
+            return absY * Math.Sqrt(1.0 + ratio * ratio);
+        }
+
+        // Both are zero or NaN
+        return absX + absY;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1245,4 +1308,42 @@ public static class Float64Utils
 
         return e1 / (e1 + e2);
     }
+    
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void AddTerm<TKey>(this IDictionary<TKey, double> keyValueDictionary, TKey key, double value, double tolerance = DefaultTolerance)
+    {
+        if (Math.Abs(value) < tolerance) return;
+
+        if (!keyValueDictionary.TryGetValue(key, out var existing))
+        {
+            keyValueDictionary[key] = value;
+            return;
+        }
+
+        var sum = existing + value;
+        if (Math.Abs(sum) < tolerance)
+            keyValueDictionary.Remove(key);
+        else
+            keyValueDictionary[key] = sum;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void SubtractTerm<TKey>(this IDictionary<TKey, double> keyValueDictionary, TKey key, double value, double tolerance = DefaultTolerance)
+    {
+        if (Math.Abs(value) < tolerance) return;
+
+        if (!keyValueDictionary.TryGetValue(key, out var existing))
+        {
+            keyValueDictionary[key] = -value;
+            return;
+        }
+
+        var sum = existing - value;
+        if (Math.Abs(sum) < tolerance)
+            keyValueDictionary.Remove(key);
+        else
+            keyValueDictionary[key] = sum;
+    }
+
 }

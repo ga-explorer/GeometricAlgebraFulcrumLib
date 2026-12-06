@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
@@ -6,18 +6,23 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsMesh.Space3D;
 
-public class PlanarPointsMesh3D
+public class PlanarPointsMesh3D(
+    IPeriodicSequence1D<double> parameters1,
+    IPeriodicSequence1D<double> parameters2,
+    LinFloat64Vector3D origin,
+    LinFloat64Vector3D direction1,
+    LinFloat64Vector3D direction2)
     : IPointsMesh3D
 {
-    public LinFloat64Vector3D Origin { get; set; }
+    public LinFloat64Vector3D Origin { get; set; } = origin;
 
-    public LinFloat64Vector3D Direction1 { get; set; }
+    public LinFloat64Vector3D Direction1 { get; set; } = direction1;
 
-    public LinFloat64Vector3D Direction2 { get; set; }
+    public LinFloat64Vector3D Direction2 { get; set; } = direction2;
 
-    public IPeriodicSequence1D<double> Parameters1 { get; }
+    public IPeriodicSequence1D<double> Parameters1 { get; } = parameters1;
 
-    public IPeriodicSequence1D<double> Parameters2 { get; }
+    public IPeriodicSequence1D<double> Parameters2 { get; } = parameters2;
 
     public int Count 
         => Parameters1.Count * Parameters2.Count;
@@ -60,24 +65,8 @@ public class PlanarPointsMesh3D
         => false;
 
 
-    public PlanarPointsMesh3D(IPeriodicSequence1D<double> parameters1, IPeriodicSequence1D<double> parameters2)
+    public PlanarPointsMesh3D(IPeriodicSequence1D<double> parameters1, IPeriodicSequence1D<double> parameters2) : this(parameters1, parameters2, LinFloat64Vector3D.Create(0, 0, 0), LinFloat64Vector3D.Create(1, 0, 0), LinFloat64Vector3D.Create(0, 1, 0))
     {
-        Parameters1 = parameters1;
-        Parameters2 = parameters2;
-
-        Origin = LinFloat64Vector3D.Create(0, 0, 0);
-        Direction1 = LinFloat64Vector3D.Create(1, 0, 0);
-        Direction2 = LinFloat64Vector3D.Create(0, 1, 0);
-    }
-        
-    public PlanarPointsMesh3D(IPeriodicSequence1D<double> parameters1, IPeriodicSequence1D<double> parameters2, LinFloat64Vector3D origin, LinFloat64Vector3D direction1, LinFloat64Vector3D direction2)
-    {
-        Parameters1 = parameters1;
-        Parameters2 = parameters2;
-
-        Origin = origin;
-        Direction1 = direction1;
-        Direction2 = direction2;
     }
 
 

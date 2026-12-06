@@ -1,12 +1,10 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.SourceCode;
 
 public sealed class LanguageCodeText : ISourceCodeUnitsContainer, ISourceCodeUnit
 {
-    private Encoding _textEncoding = Encoding.Unicode;
-
     private readonly List<LanguageCodeTextLine> _sourceCodeLines = new List<LanguageCodeTextLine>();
 
 
@@ -20,9 +18,9 @@ public sealed class LanguageCodeText : ISourceCodeUnitsContainer, ISourceCodeUni
 
     public Encoding TextEncoding
     {
-        get { return _textEncoding; }
-        private set { _textEncoding = value ?? Encoding.Unicode; }
-    }
+        get { return field; }
+        private set { field = value ?? Encoding.Unicode; }
+    } = Encoding.Unicode;
 
     public List<string> SourceCodeUnitsText => ContainsSourceCodeUnits 
         ? new List<string> { CodeText } 

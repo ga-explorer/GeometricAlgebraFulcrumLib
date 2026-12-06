@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
@@ -7,18 +7,18 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsMesh.Space2D;
 
-public class PlanarPointsMesh2D
+public class PlanarPointsMesh2D(IPeriodicSequence1D<double> parameters1, IPeriodicSequence1D<double> parameters2)
     : IPointsMesh2D
 {
-    public LinFloat64Vector2D Origin { get; set; }
+    public LinFloat64Vector2D Origin { get; set; } = LinFloat64Vector2D.Create((Float64Scalar)0, 0);
 
-    public LinFloat64Vector2D Direction1 { get; set; }
+    public LinFloat64Vector2D Direction1 { get; set; } = LinFloat64Vector2D.Create((Float64Scalar)1, 0);
 
-    public LinFloat64Vector2D Direction2 { get; set; }
+    public LinFloat64Vector2D Direction2 { get; set; } = LinFloat64Vector2D.Create((Float64Scalar)0, 1);
 
-    public IPeriodicSequence1D<double> Parameters1 { get; }
+    public IPeriodicSequence1D<double> Parameters1 { get; } = parameters1;
 
-    public IPeriodicSequence1D<double> Parameters2 { get; }
+    public IPeriodicSequence1D<double> Parameters2 { get; } = parameters2;
 
     public int Count
         => Parameters1.Count * Parameters2.Count;
@@ -58,17 +58,6 @@ public class PlanarPointsMesh2D
 
     public bool IsOperator
         => false;
-
-
-    public PlanarPointsMesh2D(IPeriodicSequence1D<double> parameters1, IPeriodicSequence1D<double> parameters2)
-    {
-        Parameters1 = parameters1;
-        Parameters2 = parameters2;
-
-        Origin = LinFloat64Vector2D.Create((Float64Scalar)0, 0);
-        Direction1 = LinFloat64Vector2D.Create((Float64Scalar)1, 0);
-        Direction2 = LinFloat64Vector2D.Create((Float64Scalar)0, 1);
-    }
 
 
     public PSeqSlice1D<LinFloat64Vector2D> GetSliceAt(int dimension, int index)

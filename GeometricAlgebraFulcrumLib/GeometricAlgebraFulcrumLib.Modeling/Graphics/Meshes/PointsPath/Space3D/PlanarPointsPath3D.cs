@@ -1,27 +1,18 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space3D;
 
-public sealed class PlanarPointsPath3D : 
-    PSeqMapped1D<LinFloat64Vector2D, LinFloat64Vector3D>, 
+public sealed class PlanarPointsPath3D(IPointsPath2D basePath) :
+    PSeqMapped1D<LinFloat64Vector2D, LinFloat64Vector3D>(basePath),
     IPointsPath3D
 {
-    public LinFloat64Vector3D Origin { get; set; }
+    public LinFloat64Vector3D Origin { get; set; } = LinFloat64Vector3D.Create(0, 0, 0);
 
-    public LinFloat64Vector3D Direction1 { get; set; }
+    public LinFloat64Vector3D Direction1 { get; set; } = LinFloat64Vector3D.Create(1, 0, 0);
 
-    public LinFloat64Vector3D Direction2 { get; set; }
-
-
-    public PlanarPointsPath3D(IPointsPath2D basePath) 
-        : base(basePath)
-    {
-        Origin = LinFloat64Vector3D.Create(0, 0, 0);
-        Direction1 = LinFloat64Vector3D.Create(1, 0, 0);
-        Direction2 = LinFloat64Vector3D.Create(0, 1, 0);
-    }
+    public LinFloat64Vector3D Direction2 { get; set; } = LinFloat64Vector3D.Create(0, 1, 0);
 
 
     protected override LinFloat64Vector3D MappingFunction(LinFloat64Vector2D pointUv)

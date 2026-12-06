@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Permutations;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Triangles.Space2D.Float64;
@@ -199,7 +199,7 @@ public sealed class GrTriangleGeometry3D
     private GrTriangleGeometry3D(IReadOnlyList<LinFloat64Vector3D> pointsList)
         : base(pointsList)
     {
-        _vertexIndicesList = new List<int>();
+        _vertexIndicesList = [];
     }
         
     private GrTriangleGeometry3D(IReadOnlyList<LinFloat64Vector3D> pointsList, List<int> vertexIndicesList)

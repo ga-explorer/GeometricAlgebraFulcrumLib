@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 /// <summary>
 /// This structure represents an immutable triplet of items of the same type

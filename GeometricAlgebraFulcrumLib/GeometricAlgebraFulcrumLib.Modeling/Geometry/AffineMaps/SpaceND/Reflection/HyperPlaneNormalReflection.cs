@@ -1,4 +1,4 @@
-﻿//using System.Diagnostics;
+//using System.Diagnostics;
 //using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Arrays.Float64;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Maps.SpaceND.Scaling;

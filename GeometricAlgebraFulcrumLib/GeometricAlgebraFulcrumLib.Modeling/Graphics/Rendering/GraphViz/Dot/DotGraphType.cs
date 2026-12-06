@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot;
 
 /// <summary>
 /// Types of graphs in GraphViz

@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using AngouriMath;
 using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;

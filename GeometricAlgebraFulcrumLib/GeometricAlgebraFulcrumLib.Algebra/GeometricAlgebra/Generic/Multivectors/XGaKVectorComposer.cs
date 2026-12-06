@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
@@ -144,7 +144,7 @@ public sealed partial class XGaKVectorComposer<T> :
     public XGaKVectorComposer<T> ClearBivectorTerm(int index1, int index2)
     {
         _idScalarDictionary.Remove(
-            IndexSet.CreatePair(index1, index2)
+            IndexSet.Pair(index1, index2)
         );
 
         return this;
@@ -154,7 +154,7 @@ public sealed partial class XGaKVectorComposer<T> :
     public XGaKVectorComposer<T> ClearBivectorTerm(IPair<int> indexPair)
     {
         _idScalarDictionary.Remove(
-            IndexSet.CreatePair(indexPair.Item1, indexPair.Item2)
+            IndexSet.Pair(indexPair.Item1, indexPair.Item2)
         );
 
         return this;

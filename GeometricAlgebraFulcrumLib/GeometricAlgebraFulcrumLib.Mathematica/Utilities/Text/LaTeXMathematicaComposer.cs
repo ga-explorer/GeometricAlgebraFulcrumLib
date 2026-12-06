@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Mathematica.Algebra;
@@ -25,7 +25,7 @@ public sealed class LaTeXMathematicaComposer
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override string GetAngleText(LinFloat64Angle angle)
+    public override string GetAngleText(ILinFloat64Angle angle)
     {
         return $@"{GetScalarText(angle.DegreesValue.ToExpr())} \degree";
     }

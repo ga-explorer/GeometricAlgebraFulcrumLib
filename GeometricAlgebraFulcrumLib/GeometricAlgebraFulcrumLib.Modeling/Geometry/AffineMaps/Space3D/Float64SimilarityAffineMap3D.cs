@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -661,7 +661,7 @@ public sealed record Float64SimilarityAffineMap3D :
     {
         return !SwapsHandedness &&
                ScalingFactor.IsNearOne(tolerance) &&
-               RotationAngle.IsNearZero(tolerance) &&
+               RotationAngle.IsZero(tolerance) &&
                Translate.IsNearZero(tolerance);
     }
 

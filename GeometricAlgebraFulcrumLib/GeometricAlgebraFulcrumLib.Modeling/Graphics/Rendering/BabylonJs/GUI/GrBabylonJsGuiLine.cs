@@ -1,12 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text;
+using GeometricAlgebraFulcrumLib.Utilities.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
 
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.GUI.Line
 /// </summary>
-public sealed class GrBabylonJsGuiLine :
-    GrBabylonJsGuiControl
+public sealed class GrBabylonJsGuiLine(string constName, IGrBabylonJsGuiControlContainer parentContainer)
+    :
+        GrBabylonJsGuiControl(constName, parentContainer)
 {
     protected override string ConstructorName 
         => "new BABYLON.GUI.Line";
@@ -16,12 +17,6 @@ public sealed class GrBabylonJsGuiLine :
 
     public override GrBabylonJsObjectProperties ObjectProperties 
         => Properties;
-    
-
-    public GrBabylonJsGuiLine(string constName, IGrBabylonJsGuiControlContainer parentContainer) 
-        : base(constName, parentContainer)
-    {
-    }
 
 
     protected override IEnumerable<string> GetConstructorArguments()

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Reflection;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.SubSpaces.SpaceND;
@@ -31,13 +31,13 @@ public interface ILinFloat64PlanarRotation :
 
     LinFloat64Vector MapBasisVector2();
 
-    LinFloat64Vector MapBasisVector1(LinFloat64Angle angle1);
+    LinFloat64Vector MapBasisVector1(ILinFloat64Angle angle1);
 
-    LinFloat64Vector MapBasisVector2(LinFloat64Angle angle1);
+    LinFloat64Vector MapBasisVector2(ILinFloat64Angle angle1);
 
-    Pair<LinFloat64Vector> MapBasisVector1(LinFloat64Angle angle1, LinFloat64Angle angle2);
+    Pair<LinFloat64Vector> MapBasisVector1(ILinFloat64Angle angle1, ILinFloat64Angle angle2);
 
-    Pair<LinFloat64Vector> MapBasisVector2(LinFloat64Angle angle1, LinFloat64Angle angle2);
+    Pair<LinFloat64Vector> MapBasisVector2(ILinFloat64Angle angle1, ILinFloat64Angle angle2);
 
     LinFloat64Vector GetMiddleUnitVector1();
 
@@ -84,7 +84,7 @@ public interface ILinFloat64PlanarRotation :
     /// </summary>
     /// <param name="rotationAngle"></param>
     /// <returns></returns>
-    LinFloat64PlanarRotation RotateBasisVectors(LinFloat64Angle rotationAngle);
+    LinFloat64PlanarRotation RotateBasisVectors(ILinFloat64Angle rotationAngle);
 
     /// <summary>
     /// Create the same planar rotation by rotating both basis vectors so

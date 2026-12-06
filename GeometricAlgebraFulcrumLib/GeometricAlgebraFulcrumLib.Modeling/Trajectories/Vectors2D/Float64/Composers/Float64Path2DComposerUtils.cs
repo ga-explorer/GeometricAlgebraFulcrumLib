@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -32,7 +32,7 @@ public static class Float64Path2DComposerUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64ComputedPath2D ToParametricCurve2D(this LinFloat64PolarAngleTimeSignal curve, Func<LinFloat64Angle, LinFloat64Vector2D> vectorMapping)
+    public static Float64ComputedPath2D ToParametricCurve2D(this LinFloat64PolarAngleTimeSignal curve, Func<ILinFloat64Angle, LinFloat64Vector2D> vectorMapping)
     {
         return Float64ComputedPath2D.Finite(
             curve.TimeRange,

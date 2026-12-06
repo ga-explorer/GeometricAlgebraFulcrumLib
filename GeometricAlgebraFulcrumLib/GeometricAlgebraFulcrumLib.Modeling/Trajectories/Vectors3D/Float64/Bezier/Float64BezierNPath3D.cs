@@ -1,25 +1,20 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors3D.Float64.Bezier;
 
-public sealed class Float64BezierNPath3D :
-    Float64Path3D
+public sealed class Float64BezierNPath3D(bool isPeriodic) :
+    Float64Path3D(Float64ScalarRange.ZeroToOne, isPeriodic)
 {
     
 
     public List<LinFloat64Vector3D> ControlPoints { get; }
-        = new List<LinFloat64Vector3D>();
+        = [];
 
     public int Degree
         => ControlPoints.Count - 1;
 
-
-    public Float64BezierNPath3D(bool isPeriodic) 
-        : base(Float64ScalarRange.ZeroToOne, isPeriodic)
-    {
-    }
 
     public Float64BezierNPath3D GetDerivativeCurve()
     {

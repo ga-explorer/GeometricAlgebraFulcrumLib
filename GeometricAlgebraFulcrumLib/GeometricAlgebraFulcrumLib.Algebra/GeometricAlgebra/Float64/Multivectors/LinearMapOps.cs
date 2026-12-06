@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
@@ -589,7 +589,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var vNorm =
                 assumeUnitVector
                     ? 1d
-                    : ENorm();
+                    : EMagnitude();
 
             var v =
                 assumeUnitVector
@@ -662,7 +662,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// <param name="rotationAngle"></param>
         /// <returns></returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public XGaFloat64PureRotor ToEuclideanPureRotor(LinFloat64Angle rotationAngle)
+        public XGaFloat64PureRotor ToEuclideanPureRotor(LinFloat64PolarAngle rotationAngle)
         {
             var (cosHalfAngle, sinHalfAngle) = 
                 rotationAngle.HalfPolarAngle();
@@ -682,7 +682,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// <param name="rotationAngle"></param>
         /// <returns></returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public XGaFloat64PureScalingRotor ToEuclideanPureScalingRotor(LinFloat64Angle rotationAngle)
+        public XGaFloat64PureScalingRotor ToEuclideanPureScalingRotor(ILinFloat64Angle rotationAngle)
         {
             var (sinHalfAngle, cosHalfAngle) =
                 (0.5d * rotationAngle.RadiansValue).SinCos();

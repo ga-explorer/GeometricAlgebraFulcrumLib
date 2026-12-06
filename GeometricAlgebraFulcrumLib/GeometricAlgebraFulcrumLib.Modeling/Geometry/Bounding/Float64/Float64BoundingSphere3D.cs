@@ -1,18 +1,19 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 
-public sealed class Float64BoundingSphere3D :
-    IFloat64BoundingSurface3D
+public sealed class Float64BoundingSphere3D(double centerX, double centerY, double centerZ, double radius)
+    :
+        IFloat64BoundingSurface3D
 {
-    public double Radius { get; }
+    public double Radius { get; } = radius;
 
-    public double CenterX { get; }
+    public double CenterX { get; } = centerX;
 
-    public double CenterY { get; }
+    public double CenterY { get; } = centerY;
 
-    public double CenterZ { get; }
+    public double CenterZ { get; } = centerZ;
 
     public bool IsValid()
     {
@@ -26,15 +27,6 @@ public sealed class Float64BoundingSphere3D :
     public LinFloat64Vector3D Center
     {
         get { return LinFloat64Vector3D.Create(CenterX, CenterY, CenterZ); }
-    }
-
-
-    public Float64BoundingSphere3D(double centerX, double centerY, double centerZ, double radius)
-    {
-        CenterX = centerX;
-        CenterY = centerY;
-        CenterZ = centerZ;
-        Radius = radius;
     }
 
 

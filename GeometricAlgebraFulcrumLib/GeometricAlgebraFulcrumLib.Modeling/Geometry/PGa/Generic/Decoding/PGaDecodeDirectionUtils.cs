@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
@@ -40,37 +40,37 @@ public static class PGaDecodeDirectionUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PGaElement<T> DecodeDirection<T>(this PGaBlade<T> pgaDirection, LinVector2D<T> egaProbePoint)
+    public static PGaElement<T> DecodeDirection<T>(this PGaBlade<T> pgaDirection, LinVector2D<T> vgaProbePoint)
     {
         return pgaDirection.DecodeDirection(
-            pgaDirection.GeometricSpace.EncodeVGaVector(egaProbePoint)
+            pgaDirection.GeometricSpace.EncodeVGaVector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PGaElement<T> DecodeDirection<T>(this PGaBlade<T> pgaDirection, LinVector3D<T> egaProbePoint)
+    public static PGaElement<T> DecodeDirection<T>(this PGaBlade<T> pgaDirection, LinVector3D<T> vgaProbePoint)
     {
         return pgaDirection.DecodeDirection(
-            pgaDirection.GeometricSpace.EncodeVGaVector(egaProbePoint)
+            pgaDirection.GeometricSpace.EncodeVGaVector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PGaElement<T> DecodeDirection<T>(this PGaBlade<T> pgaDirection, LinVector<T> egaProbePoint)
+    public static PGaElement<T> DecodeDirection<T>(this PGaBlade<T> pgaDirection, LinVector<T> vgaProbePoint)
     {
         return pgaDirection.DecodeDirection(
-            pgaDirection.GeometricSpace.EncodeVGaVector(egaProbePoint)
+            pgaDirection.GeometricSpace.EncodeVGaVector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static PGaElement<T> DecodeDirection<T>(this PGaBlade<T> pgaDirection, PGaBlade<T> egaProbePoint)
+    public static PGaElement<T> DecodeDirection<T>(this PGaBlade<T> pgaDirection, PGaBlade<T> vgaProbePoint)
     {
         throw new NotImplementedException();
 
         //Debug.Assert(
         //    pgaDirection.IsIdealFlat() &&
-        //    egaProbePoint.IsVGaVector()
+        //    vgaProbePoint.IsVGaVector()
         //);
 
         //var directionOpEi =
@@ -113,7 +113,7 @@ public static class PGaDecodeDirectionUtils
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public static XGaProjectiveParametricElement<T> DecodeOpnsDirection<T>(this XGaProjectiveParametricBlade2D blade, IParametricCurve2D egaProbePoint)
+    //public static XGaProjectiveParametricElement<T> DecodeOpnsDirection<T>(this XGaProjectiveParametricBlade2D blade, IParametricCurve2D vgaProbePoint)
     //{
     //    if (!blade.Specs.IsOpnsDirection)
     //        throw new InvalidOperationException();
@@ -122,13 +122,13 @@ public static class PGaDecodeDirectionUtils
     //        blade.Specs,
     //        blade.ParameterRange,
     //        t => blade.GetBlade(t).DecodeOpnsDirection.Element(
-    //            egaProbePoint.GetPoint(t).EncodeVGaVectorBlade(blade.ProjectiveSpace)
+    //            vgaProbePoint.GetPoint(t).EncodeVGaVectorBlade(blade.ProjectiveSpace)
     //        )
     //    );
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public static XGaProjectiveParametricElement<T> DecodeOpnsDirection<T>(this XGaProjectiveParametricBlade3D blade, IParametricCurve3D egaProbePoint)
+    //public static XGaProjectiveParametricElement<T> DecodeOpnsDirection<T>(this XGaProjectiveParametricBlade3D blade, IParametricCurve3D vgaProbePoint)
     //{
     //    if (!blade.Specs.IsOpnsDirection)
     //        throw new InvalidOperationException();
@@ -137,7 +137,7 @@ public static class PGaDecodeDirectionUtils
     //        blade.Specs,
     //        blade.ParameterRange,
     //        t => blade.GetBlade(t).DecodeOpnsDirection.Element(
-    //            egaProbePoint.GetPoint(t).EncodeVGaVectorBlade(blade.ProjectiveSpace)
+    //            vgaProbePoint.GetPoint(t).EncodeVGaVectorBlade(blade.ProjectiveSpace)
     //        )
     //    );
     //}

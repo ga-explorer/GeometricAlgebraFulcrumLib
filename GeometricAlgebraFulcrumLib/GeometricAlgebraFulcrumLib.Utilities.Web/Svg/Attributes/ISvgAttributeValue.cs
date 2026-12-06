@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
 
 public interface ISvgAttributeValue
 {

@@ -1,4 +1,4 @@
-﻿// File: Program.cs
+// File: Program.cs
 // Purpose: Compute the nearest lower/higher virtual bit-pattern (same popcount) using only array operations.
 // Notes:
 //  - Inputs are strictly increasing, non-negative integer indices (positions of set bits) in ascending order.

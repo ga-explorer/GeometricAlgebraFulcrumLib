@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein;
 using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Chebyshev;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;

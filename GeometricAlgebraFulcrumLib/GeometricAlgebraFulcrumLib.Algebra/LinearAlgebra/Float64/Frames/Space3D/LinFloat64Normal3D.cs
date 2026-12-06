@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -9,27 +9,24 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3
 public sealed record LinFloat64Normal3D :
     ILinFloat64Vector3D
 {
-    private double _x;
-    public double X 
-    { 
-        get => _x;
-        private set => _x = value.IsValid() ? value : throw new InvalidOperationException();
+    public double X
+    {
+        get;
+        private set => field = value.IsValid() ? value : throw new InvalidOperationException();
     }
 
-    private double _y;
     public double Y
     {
-        get => _y; 
-        private set => _y = value.IsValid() ? value : throw new InvalidOperationException();
+        get;
+        private set => field = value.IsValid() ? value : throw new InvalidOperationException();
     }
 
-    private double _z;
     public double Z
     {
-        get => _z; 
-        private set => _z = value.IsValid() ? value : throw new InvalidOperationException();
+        get;
+        private set => field = value.IsValid() ? value : throw new InvalidOperationException();
     }
-    
+
     public double this[int index] 
         => index switch
         {

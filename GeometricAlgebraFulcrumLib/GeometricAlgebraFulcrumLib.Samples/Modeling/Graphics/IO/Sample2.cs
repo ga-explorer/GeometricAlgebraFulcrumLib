@@ -1,4 +1,4 @@
-﻿//using System;
+//using System;
 //using Aspose.ThreeD;
 //using Aspose.ThreeD.Shading;
 //using Aspose.ThreeD.Utilities;

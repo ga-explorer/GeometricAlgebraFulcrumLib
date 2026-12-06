@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Elements;
+using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Elements;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Attributes;
 
@@ -16,13 +16,12 @@ public sealed class HtmlEavNumber<TParentElement>
         }
     }
 
-    private bool _isPercent;
     public bool IsPercent
     {
-        get { return _isPercent; }
+        get { return field; }
         set
         {
-            _isPercent = value;
+            field = value;
             IsValueComputed = true;
         }
     }

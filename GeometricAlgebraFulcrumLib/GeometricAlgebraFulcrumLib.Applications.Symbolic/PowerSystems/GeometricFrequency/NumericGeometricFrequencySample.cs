@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Drawing;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -1543,27 +1543,27 @@ public static class NumericGeometricFrequencySample
             tSignal.Select(curve.GetDarbouxBivector).ToImmutableArray();
 
         var omega1 = GeometricSignalProcessor.Bivector3D(
-            darbouxBladesList.Select(db => db.Item1.Scalar12).CreateSignal(tSignal.SamplingRate),
-            darbouxBladesList.Select(db => db.Item1.Scalar13).CreateSignal(tSignal.SamplingRate),
-            darbouxBladesList.Select(db => db.Item1.Scalar23).CreateSignal(tSignal.SamplingRate)
+            darbouxBladesList.Select(db => db.Item1.Xy).CreateSignal(tSignal.SamplingRate),
+            darbouxBladesList.Select(db => db.Item1.Xz).CreateSignal(tSignal.SamplingRate),
+            darbouxBladesList.Select(db => db.Item1.Yz).CreateSignal(tSignal.SamplingRate)
         );
 
         var omega2 = GeometricSignalProcessor.Bivector3D(
-            darbouxBladesList.Select(db => db.Item2.Scalar12).CreateSignal(tSignal.SamplingRate),
-            darbouxBladesList.Select(db => db.Item2.Scalar13).CreateSignal(tSignal.SamplingRate),
-            darbouxBladesList.Select(db => db.Item2.Scalar23).CreateSignal(tSignal.SamplingRate)
+            darbouxBladesList.Select(db => db.Item2.Xy).CreateSignal(tSignal.SamplingRate),
+            darbouxBladesList.Select(db => db.Item2.Xz).CreateSignal(tSignal.SamplingRate),
+            darbouxBladesList.Select(db => db.Item2.Yz).CreateSignal(tSignal.SamplingRate)
         );
 
         var omega3 = GeometricSignalProcessor.Bivector3D(
-            darbouxBladesList.Select(db => db.Item3.Scalar12).CreateSignal(tSignal.SamplingRate),
-            darbouxBladesList.Select(db => db.Item3.Scalar13).CreateSignal(tSignal.SamplingRate),
-            darbouxBladesList.Select(db => db.Item3.Scalar23).CreateSignal(tSignal.SamplingRate)
+            darbouxBladesList.Select(db => db.Item3.Xy).CreateSignal(tSignal.SamplingRate),
+            darbouxBladesList.Select(db => db.Item3.Xz).CreateSignal(tSignal.SamplingRate),
+            darbouxBladesList.Select(db => db.Item3.Yz).CreateSignal(tSignal.SamplingRate)
         );
 
         var omegaBivector = GeometricSignalProcessor.Bivector3D(
-            darbouxBivectorList.Select(db => db.Scalar12).CreateSignal(tSignal.SamplingRate),
-            darbouxBivectorList.Select(db => db.Scalar13).CreateSignal(tSignal.SamplingRate),
-            darbouxBivectorList.Select(db => db.Scalar23).CreateSignal(tSignal.SamplingRate)
+            darbouxBivectorList.Select(db => db.Xy).CreateSignal(tSignal.SamplingRate),
+            darbouxBivectorList.Select(db => db.Xz).CreateSignal(tSignal.SamplingRate),
+            darbouxBivectorList.Select(db => db.Yz).CreateSignal(tSignal.SamplingRate)
         );
 
         var omegaList = new[]
@@ -1582,7 +1582,7 @@ public static class NumericGeometricFrequencySample
         foreach (var omega in omegaList)
         {
             var omegaMean = omega.Mean();
-            var omegaMeanNorm = omegaMean.Norm();
+            var omegaMeanNorm = omegaMean.Magnitude();
             var omegaMeanNormHz = omegaMeanNorm / (Math.Tau);
 
             Console.WriteLine($"Omega {omegaIndex}");
@@ -1964,7 +1964,7 @@ public static class NumericGeometricFrequencySample
         foreach (var omega in omegaList)
         {
             var omegaMean = omega.Mean();
-            var omegaMeanNorm = omegaMean.Norm();
+            var omegaMeanNorm = omegaMean.Magnitude();
             var omegaMeanNormHz = omegaMeanNorm / (Math.Tau);
 
             Console.WriteLine($"Omega {omegaIndex}");
@@ -1976,7 +1976,7 @@ public static class NumericGeometricFrequencySample
         }
 
         var dbSignalsMean = db.Mean();
-        var dbSignalsMeanNorm = dbSignalsMean.Norm();
+        var dbSignalsMeanNorm = dbSignalsMean.Magnitude();
         var dbSignalsMeanNormHz = dbSignalsMeanNorm / (Math.Tau);
 
         Console.WriteLine($"Darboux Bivector");
@@ -2309,7 +2309,7 @@ public static class NumericGeometricFrequencySample
         foreach (var omega in omegaList)
         {
             var omegaMean = omega.Mean();
-            var omegaMeanNorm = omegaMean.Norm();
+            var omegaMeanNorm = omegaMean.Magnitude();
             var omegaMeanNormHz = omegaMeanNorm / (Math.Tau);
 
             Console.WriteLine($"Omega {omegaIndex}");
@@ -2321,7 +2321,7 @@ public static class NumericGeometricFrequencySample
         }
 
         var dbSignalsMean = db.Mean();
-        var dbSignalsMeanNorm = dbSignalsMean.Norm();
+        var dbSignalsMeanNorm = dbSignalsMean.Magnitude();
         var dbSignalsMeanNormHz = dbSignalsMeanNorm / (Math.Tau);
 
         Console.WriteLine($"Darboux Bivector");
@@ -2737,7 +2737,7 @@ public static class NumericGeometricFrequencySample
         foreach (var omega in omegaList)
         {
             var omegaMean = omega.Mean();
-            var omegaMeanNorm = omegaMean.Norm();
+            var omegaMeanNorm = omegaMean.Magnitude();
             var omegaMeanNormHz = omegaMeanNorm / (Math.Tau);
 
             Console.WriteLine($"Omega {omegaIndex}");
@@ -3207,10 +3207,10 @@ public static class NumericGeometricFrequencySample
         //    omegaBarNormScaledSignal.GetDominantFrequencyDataRecords(0.998d).ToArray();
 
         var omegaScaledMeanNorm =
-            (omega * sDt1).Mean().Norm();
+            (omega * sDt1).Mean().Magnitude();
 
         var omegaBarScaledMeanNorm =
-            (omegaBar * sDt1).Mean().Norm();
+            (omegaBar * sDt1).Mean().Magnitude();
 
         Console.WriteLine($"Norm of Scaled OmegaBar Signal Mean: {omegaBarScaledMeanNorm:G}");
         Console.WriteLine($"Norm of Scaled Omega Signal Mean: {omegaScaledMeanNorm:G}");
@@ -3721,7 +3721,7 @@ public static class NumericGeometricFrequencySample
                 // Angular velocity blade
                 var omega = vectorSignalProcessor.AngularVelocityBlades;
                 var omegaMean = omega.Mean();
-                var omegaMeanNorm = omegaMean.Norm();
+                var omegaMeanNorm = omegaMean.Magnitude();
                 var omegaMeanNormHz = (omegaMeanNorm / (Math.Tau)).Round(4);
                 var omegaMeanNormRatioHz = (omegaMeanNormHz / 50).Round(4);
 
@@ -3917,7 +3917,7 @@ public static class NumericGeometricFrequencySample
                 {
                     var omega = vectorSignalProcessor.AngularVelocityBlades[omegaIndex];
                     var omegaMean = omega.Mean();
-                    var omegaMeanNorm = omegaMean.Norm();
+                    var omegaMeanNorm = omegaMean.Magnitude();
                     var omegaMeanNormHz = (omegaMeanNorm / (Math.Tau)).Round(4);
                     var omegaMeanNormRatioHz = (omegaMeanNormHz / w).Round(4);
 
@@ -4253,11 +4253,11 @@ public static class NumericGeometricFrequencySample
         var omega1MeanSym1 = omega1Sym.Sum() * samplingSpecs.TimeResolution;
 
         var omega1MeanNormSym = omega1MeanSym.Norm();
-        var omega1MeanNormSym1 = omega1MeanSym1.Norm();
+        var omega1MeanNormSym1 = omega1MeanSym1.Magnitude();
 
         var omega1MeanNum = omega1Num.Sum() * samplingSpecs.TimeResolution;
 
-        var omega1MeanNormNum = omega1MeanNum.Norm();
+        var omega1MeanNormNum = omega1MeanNum.Magnitude();
 
         Console.WriteLine($"Symbolic Omega1 Mean: {latexComposer.GetMultivectorText(omega1MeanSym)}");
         Console.WriteLine($"Symbolic Omega1 Mean: {LaTeXComposer.GetMultivectorText(omega1MeanSym1)}");

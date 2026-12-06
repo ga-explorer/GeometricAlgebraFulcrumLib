@@ -1,4 +1,4 @@
-﻿using Esprima;
+using Esprima;
 using Esprima.Utils;
 using Humanizer;
 using Newtonsoft.Json.Linq;

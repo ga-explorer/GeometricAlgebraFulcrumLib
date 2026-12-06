@@ -1,16 +1,12 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.Space2D;
 
-public sealed class BinaryTree2D<T> where T : class, ISpatialPrimitive2D
+public sealed class BinaryTree2D<T>(Bounds2 worldBounds, int maxDepth = 16)
+    where T : class, ISpatialPrimitive2D
 {
-    readonly Node _root;
+    readonly Node _root = new Node(worldBounds, 0, maxDepth);
     public int Count { get; private set; }
-
-    public BinaryTree2D(Bounds2 worldBounds, int maxDepth = 16)
-    {
-        _root = new Node(worldBounds, 0, maxDepth);
-    }
 
     public bool Insert(T item)
     {
@@ -72,27 +68,17 @@ public sealed class BinaryTree2D<T> where T : class, ISpatialPrimitive2D
         return best;
     }
 
-    sealed class Node
+    sealed class Node(Bounds2 bounds, int depth, int maxDepth)
     {
-        public Bounds2 Bounds { get; }
-        public readonly List<T> Items;
+        public Bounds2 Bounds { get; } = bounds;
+        public readonly List<T> Items = [];
         public Node Left;
         public Node Right;
         public bool HasChildren => Left != null;
-        readonly int _depth;
-        readonly int _maxDepth;
-
-        public Node(Bounds2 bounds, int depth, int maxDepth)
-        {
-            Bounds = bounds;
-            Items = new List<T>();
-            _depth = depth;
-            _maxDepth = maxDepth;
-        }
 
         public bool Insert(T item)
         {
-            if (_depth >= _maxDepth)
+            if (depth >= maxDepth)
             {
                 Items.Add(item);
                 return true;
@@ -162,15 +148,15 @@ public sealed class BinaryTree2D<T> where T : class, ISpatialPrimitive2D
             {
                 var leftB = new Bounds2(Bounds.Min, new Vector2(c.X, Bounds.Max.Y));
                 var rightB = new Bounds2(new Vector2(c.X, Bounds.Min.Y), Bounds.Max);
-                Left = new Node(leftB, _depth + 1, _maxDepth);
-                Right = new Node(rightB, _depth + 1, _maxDepth);
+                Left = new Node(leftB, depth + 1, maxDepth);
+                Right = new Node(rightB, depth + 1, maxDepth);
             }
             else
             {
                 var bottomB = new Bounds2(Bounds.Min, new Vector2(Bounds.Max.X, c.Y));
                 var topB = new Bounds2(new Vector2(Bounds.Min.X, c.Y), Bounds.Max);
-                Left = new Node(bottomB, _depth + 1, _maxDepth);
-                Right = new Node(topB, _depth + 1, _maxDepth);
+                Left = new Node(bottomB, depth + 1, maxDepth);
+                Right = new Node(topB, depth + 1, maxDepth);
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
@@ -45,10 +45,11 @@ public class XGaFloat64RandomComposer :
         VSpaceDimensions = vSpaceDimensions;
 
         _kVectorSpaceDimensions =
-            GradeCount
-                .GetRange()
-                .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
-                .ToImmutableArray();
+            [
+                ..GradeCount
+                    .GetRange()
+                    .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
+            ];
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -62,10 +63,11 @@ public class XGaFloat64RandomComposer :
         VSpaceDimensions = vSpaceDimensions;
 
         _kVectorSpaceDimensions =
-            GradeCount
-                .GetRange()
-                .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
-                .ToImmutableArray();
+            [
+                ..GradeCount
+                    .GetRange()
+                    .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
+            ];
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -79,10 +81,11 @@ public class XGaFloat64RandomComposer :
         VSpaceDimensions = vSpaceDimensions;
 
         _kVectorSpaceDimensions =
-            GradeCount
-                .GetRange()
-                .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
-                .ToImmutableArray();
+            [
+                ..GradeCount
+                    .GetRange()
+                    .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
+            ];
     }
 
 

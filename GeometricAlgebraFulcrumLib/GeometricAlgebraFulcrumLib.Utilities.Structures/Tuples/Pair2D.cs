@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 public sealed record Pair2D<T> : 
     IPair2D<T>

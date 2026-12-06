@@ -1,4 +1,4 @@
-﻿
+
 
 using GeometricAlgebraFulcrumLib.Utilities.Structures;
 

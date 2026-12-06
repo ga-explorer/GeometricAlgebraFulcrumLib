@@ -1,16 +1,20 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Textures;
 
-public sealed class GrBabylonJsHtmlElementTexture :
-    GrBabylonJsBaseTexture
+public sealed class GrBabylonJsHtmlElementTexture(
+    string constName,
+    GrBabylonJsSceneValue scene,
+    GrBabylonJsCodeValue element)
+    :
+        GrBabylonJsBaseTexture(constName, scene)
 {
     protected override string ConstructorName
         => "new BABYLON.HtmlElementTexture";
 
-    public GrBabylonJsCodeValue Element { get; }
-    
+    public GrBabylonJsCodeValue Element { get; } = element;
+
     public GrBabylonJsHtmlElementTextureOptions Options { get; private set; }
         = new GrBabylonJsHtmlElementTextureOptions();
 
@@ -23,14 +27,7 @@ public sealed class GrBabylonJsHtmlElementTexture :
     public override GrBabylonJsObjectProperties ObjectProperties 
         => Properties;
 
-    
-    public GrBabylonJsHtmlElementTexture(string constName, GrBabylonJsSceneValue scene, GrBabylonJsCodeValue element) 
-        : base(constName, scene)
-    {
-        Element = element;
-    }
 
-    
     public GrBabylonJsHtmlElementTexture SetOptions(GrBabylonJsHtmlElementTextureOptions options)
     {
         Options = new GrBabylonJsHtmlElementTextureOptions(options);

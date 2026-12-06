@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 
 public sealed class GrPovRayAngleValue :
-    GrPovRayValue<LinFloat64Angle>,
+    GrPovRayValue<ILinFloat64Angle>,
     IGrPovRayRValue
 {
     public static GrPovRayAngleValue Angle0 { get; } 
@@ -63,7 +63,14 @@ public sealed class GrPovRayAngleValue :
         return new GrPovRayAngleValue(valueText);
     }
 
-    public static implicit operator GrPovRayAngleValue(LinFloat64Angle value)
+
+    public static implicit operator GrPovRayAngleValue(LinFloat64PolarAngle value)
+    {
+        return new GrPovRayAngleValue(value);
+    }
+
+
+    public static implicit operator GrPovRayAngleValue(LinFloat64TurnAngle value)
     {
         return new GrPovRayAngleValue(value);
     }
@@ -79,7 +86,7 @@ public sealed class GrPovRayAngleValue :
     {
     }
 
-    private GrPovRayAngleValue(LinFloat64Angle value)
+    private GrPovRayAngleValue(ILinFloat64Angle value)
         : base(value)
     {
     }

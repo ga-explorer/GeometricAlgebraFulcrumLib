@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using Wolfram.NETLink;
 using GeometricAlgebraFulcrumLib.Algebra.Utilities.Text;
@@ -19,7 +19,7 @@ public sealed class TextComposerExpr
     }
 
 
-    public override string GetAngleText(LinFloat64Angle angle)
+    public override string GetAngleText(ILinFloat64Angle angle)
     {
         return $"{angle.DegreesValue} Degree";
     }

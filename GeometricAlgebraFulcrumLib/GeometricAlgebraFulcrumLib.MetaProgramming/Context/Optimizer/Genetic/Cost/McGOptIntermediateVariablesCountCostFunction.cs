@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Cost;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Cost;
 
 public class McGOptIntermediateVariablesCountCostFunction :
     McGOptCostFunction

@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Selection;
 

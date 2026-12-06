@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Color;
 
@@ -9,9 +9,9 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Co
 /// </summary>
 public sealed class DotColorList : DotValue
 {
-    internal List<DotColor> ColorsList = new List<DotColor>();
+    internal List<DotColor> ColorsList = [];
 
-    internal List<float> WeightsList = new List<float>();
+    internal List<float> WeightsList = [];
 
     /// <summary>
     /// The colors of this color list

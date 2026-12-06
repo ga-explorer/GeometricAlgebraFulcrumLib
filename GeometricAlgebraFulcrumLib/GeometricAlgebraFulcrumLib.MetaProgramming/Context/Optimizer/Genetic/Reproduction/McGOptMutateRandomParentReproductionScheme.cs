@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Reproduction;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Reproduction;
 
 public class McGOptMutateRandomParentReproductionScheme :
     McGOptReproductionScheme

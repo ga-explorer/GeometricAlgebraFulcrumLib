@@ -1,6 +1,6 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 using System.Runtime.CompilerServices;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using MathNet.Numerics.LinearAlgebra.Double;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -86,13 +86,13 @@ public class Float64RandomComposer
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public DenseMatrix GetDenseMatrix(int rowsCount, int columnsCount)
     {
-        return RandomGenerator.GetRealDenseMatrix(rowsCount, columnsCount, MinScalarValue, MaxScalarValue);
+        return RandomGenerator.GetMathNetRealDenseMatrix(rowsCount, columnsCount, MinScalarValue, MaxScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public MathNet.Numerics.Permutation GetPermutation(int size)
     {
-        return RandomGenerator.GetPermutation(size);
+        return RandomGenerator.GetMathNetPermutation(size);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -104,6 +104,6 @@ public class Float64RandomComposer
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public SparseMatrix GetPermutationMatrix(int size)
     {
-        return RandomGenerator.GetPermutationMatrix(size);
+        return RandomGenerator.GetMathNetPermutationMatrix(size);
     }
 }

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -10,6 +10,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 
@@ -333,18 +334,18 @@ public class CGaFloat64Flat :
     
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public new CGaFloat64Flat RotateUsing(LinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
+    public new CGaFloat64Flat RotateUsing(ILinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
     {
         return EncodeOpnsBlade()
-            .RotateUsing(angle, egaAxisPoint)
+            .Rotate2DUsing(angle, egaAxisPoint)
             .DecodeOpnsFlat.Element();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public new CGaFloat64Flat RotateUsing(LinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
+    public new CGaFloat64Flat RotateUsing(ILinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
     {
         return EncodeOpnsBlade()
-            .RotateUsing(angle, egaAxisPoint, egaAxisVector)
+            .Rotate3DUsing(angle, egaAxisPoint, egaAxisVector)
             .DecodeOpnsFlat.Element();
     }
 

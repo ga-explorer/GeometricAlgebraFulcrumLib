@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -180,7 +180,7 @@ public sealed partial class XGaFloat64GradedMultivectorComposer :
     public XGaFloat64GradedMultivectorComposer SetBivectorTerm(IPair<int> indexPair, double scalar)
     {
         SetTerm(
-            IndexSet.CreatePair(indexPair.Item1, indexPair.Item2),
+            IndexSet.Pair(indexPair.Item1, indexPair.Item2),
             scalar
         );
 
@@ -191,7 +191,7 @@ public sealed partial class XGaFloat64GradedMultivectorComposer :
     public XGaFloat64GradedMultivectorComposer SetTrivectorTerm(int index1, int index2, int index3, double scalar)
     {
         SetTerm(
-            IndexSet.CreateTriplet(index1, index2, index3),
+            IndexSet.Triplet(index1, index2, index3),
             scalar
         );
 

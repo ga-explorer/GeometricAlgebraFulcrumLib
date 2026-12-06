@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space2D.Float64;
@@ -65,6 +65,7 @@ public struct SimpleAabb2D
 
         return dx * dx + dy * dy;
     }
+
     /// <summary>
     /// squared distance between two AABBs (0 if they overlap)
     /// </summary>

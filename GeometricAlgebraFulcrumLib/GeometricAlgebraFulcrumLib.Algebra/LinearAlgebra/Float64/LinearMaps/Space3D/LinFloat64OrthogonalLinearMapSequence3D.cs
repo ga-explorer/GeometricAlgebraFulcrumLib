@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space3D.Composers;
@@ -46,7 +46,7 @@ public sealed class LinFloat64OrthogonalLinearMapSequence3D :
             {
                 var angle = subspace.EigenValue.GetPhaseAsPolarAngle();
 
-                if (angle.IsNearZero())
+                if (angle.IsZero())
                     continue;
 
                 var planeSubspace =
@@ -95,12 +95,12 @@ public sealed class LinFloat64OrthogonalLinearMapSequence3D :
         var mapSequence = Create();
 
         var vectorList =
-            random.GetOrthonormalVectors(3, count);
+            random.GetMathNetOrthonormalVectors(3, count);
 
         for (var i = 0; i < count / 2; i++)
         {
-            var u = vectorList[2 * i].ToLinVector3D();
-            var v = vectorList[2 * i + 1].ToLinVector3D();
+            var u = vectorList[2 * i].ToVector3D();
+            var v = vectorList[2 * i + 1].ToVector3D();
             var angle = random.GetPolarAngle();
 
             mapSequence.RotationSequence.AppendRotation(u, v, angle);
@@ -108,7 +108,7 @@ public sealed class LinFloat64OrthogonalLinearMapSequence3D :
 
         if (count.IsOdd())
         {
-            var u = vectorList[^1].ToLinVector3D();
+            var u = vectorList[^1].ToVector3D();
 
             mapSequence.ReflectionSequence.AppendMap(u);
         }

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
@@ -43,7 +43,7 @@ namespace GeometricAlgebraFulcrumLib.Applications.PowerSystems.PowerQuality
         public double FaultDuration 
             => SegmentDuration - TransitionDuration;
 
-        public LinFloat64Angle PhaseAngleJump { get; }
+        public ILinFloat64Angle PhaseAngleJump { get; }
 
         public double NoisePercentage { get; }
     }

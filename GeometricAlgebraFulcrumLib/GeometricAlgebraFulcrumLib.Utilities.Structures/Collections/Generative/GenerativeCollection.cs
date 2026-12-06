@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Iterators;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Natural;
 

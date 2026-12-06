@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Styles;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Styles;
 
 public sealed class SvgStyleSheetComposer
 {

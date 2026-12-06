@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -53,7 +53,7 @@ public sealed class SvgDrawingBoard : IReadOnlyList<SvgDrawingBoardLayer>
 
 
     private readonly List<SvgDrawingBoardLayer> _layersList
-        = new List<SvgDrawingBoardLayer>();
+        = [];
 
 
     public SvgDrawingBoardLayer ActiveLayer { get; private set; }

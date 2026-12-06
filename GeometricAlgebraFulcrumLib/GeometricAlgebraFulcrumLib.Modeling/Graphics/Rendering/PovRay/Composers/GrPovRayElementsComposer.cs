@@ -1,15 +1,6 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Composers;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Composers;
 
-public abstract class GrPovRayElementsComposer
+public abstract class GrPovRayElementsComposer(GrPovRayScene sceneObject)
 {
-    public GrPovRayScene SceneObject { get; }
-
-
-    public GrPovRayElementsComposer(GrPovRayScene sceneObject)
-    {
-        SceneObject = sceneObject;
-    }
-
-
-
+    public GrPovRayScene SceneObject { get; } = sceneObject;
 }

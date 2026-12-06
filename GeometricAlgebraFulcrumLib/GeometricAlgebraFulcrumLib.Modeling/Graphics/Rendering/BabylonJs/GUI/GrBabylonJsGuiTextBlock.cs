@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
@@ -6,8 +6,9 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.GUI.TextBlock
 /// </summary>
-public sealed class GrBabylonJsGuiTextBlock :
-    GrBabylonJsGuiControl
+public sealed class GrBabylonJsGuiTextBlock(string constName, IGrBabylonJsGuiControlContainer parentContainer)
+    :
+        GrBabylonJsGuiControl(constName, parentContainer)
 {
     protected override string ConstructorName
         => "new BABYLON.GUI.TextBlock";
@@ -19,12 +20,6 @@ public sealed class GrBabylonJsGuiTextBlock :
         => Properties;
 
     public GrBabylonJsStringValue? Text { get; set; }
-
-
-    public GrBabylonJsGuiTextBlock(string constName, IGrBabylonJsGuiControlContainer parentContainer)
-        : base(constName, parentContainer)
-    {
-    }
 
 
     protected override IEnumerable<string> GetConstructorArguments()

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -185,9 +185,9 @@ public class TriangleDataSetComposer3D
             // See here for more information:
             // http://www.bytehazard.com/articles/vertnorm.html
             // normal.MakeUnitVector();
-            vertex1.DataValue.Normal.Update(angle1 * normal);
-            vertex2.DataValue.Normal.Update(angle2 * normal);
-            vertex3.DataValue.Normal.Update(angle3 * normal);
+            vertex1.DataValue.Normal.Update(angle1.RadiansValue * normal);
+            vertex2.DataValue.Normal.Update(angle2.RadiansValue * normal);
+            vertex3.DataValue.Normal.Update(angle3.RadiansValue * normal);
 
             return;
         }

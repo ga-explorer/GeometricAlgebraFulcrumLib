@@ -1,19 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Points;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Points;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Generators;
 
-public sealed class XeoglPointsMeshGenerator : XeoglMeshGenerator
+public sealed class XeoglPointsMeshGenerator(IGraphicsPointGeometry3D baseGeometry, string material)
+    : XeoglMeshGenerator(material)
 {
-    public IGraphicsPointGeometry3D BaseGeometry { get; }
+    public IGraphicsPointGeometry3D BaseGeometry { get; } = baseGeometry;
 
 
-    public XeoglPointsMeshGenerator(IGraphicsPointGeometry3D baseGeometry, string material)
-        : base(material)
-    {
-        BaseGeometry = baseGeometry;
-    }
-
-        
     private void GeneratePositions()
     {
         ScriptComposer

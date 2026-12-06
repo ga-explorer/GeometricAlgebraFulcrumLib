@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text;
+using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Finishes;
@@ -6,7 +6,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Material
 /// <summary>
 /// 
 /// </summary>
-public class GrPovRayFinish :
+public class GrPovRayFinish(string finishIdentifier) :
     IGrPovRayFinish
 {
     public static GrPovRayFinish Dull { get; }
@@ -34,20 +34,14 @@ public class GrPovRayFinish :
         = new GrPovRayFinish("Phong_Glossy");
 
 
-    public string BaseFinishIdentifier { get; }
+    public string BaseFinishIdentifier { get; } = finishIdentifier;
 
     public GrPovRayFinishProperties Properties { get; private set; }
         = new GrPovRayFinishProperties();
 
 
-    public GrPovRayFinish()
+    public GrPovRayFinish() : this(string.Empty)
     {
-        BaseFinishIdentifier = string.Empty;
-    }
-
-    public GrPovRayFinish(string finishIdentifier)
-    {
-        BaseFinishIdentifier = finishIdentifier;
     }
 
 

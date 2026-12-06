@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.LibraryGenerators.CSharp.DenseKVectorsLib.KVector;

@@ -1,7 +1,7 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Materials;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Materials;
 
-public sealed class GrBabylonJsFresnelParameters :
-    GrBabylonJsObject
+public sealed class GrBabylonJsFresnelParameters(string constName) :
+    GrBabylonJsObject(constName)
 {
     protected override string ConstructorName
         => "new BABYLON.FresnelParameters";
@@ -17,12 +17,6 @@ public sealed class GrBabylonJsFresnelParameters :
 
     public override GrBabylonJsObjectProperties ObjectProperties 
         => Properties;
-    
-    
-    public GrBabylonJsFresnelParameters(string constName) 
-        : base(constName)
-    {
-    }
 
 
     public GrBabylonJsFresnelParameters SetOptions(GrBabylonJsFresnelParametersOptions options)

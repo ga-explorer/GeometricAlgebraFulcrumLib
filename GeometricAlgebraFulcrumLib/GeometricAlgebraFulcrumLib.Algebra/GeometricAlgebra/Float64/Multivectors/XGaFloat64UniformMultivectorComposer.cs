@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -89,7 +89,7 @@ public sealed partial class XGaFloat64UniformMultivectorComposer :
     public XGaFloat64UniformMultivectorComposer ClearBivectorTerm(int index1, int index2)
     {
         _idScalarDictionary.Remove(
-            IndexSet.CreatePair(index1, index2)
+            IndexSet.Pair(index1, index2)
         );
 
         return this;
@@ -99,7 +99,7 @@ public sealed partial class XGaFloat64UniformMultivectorComposer :
     public XGaFloat64UniformMultivectorComposer ClearTerm(IPair<int> indexPair)
     {
         _idScalarDictionary.Remove(
-            IndexSet.CreatePair(indexPair.Item1, indexPair.Item2)
+            IndexSet.Pair(indexPair.Item1, indexPair.Item2)
         );
 
         return this;
@@ -125,7 +125,7 @@ public sealed partial class XGaFloat64UniformMultivectorComposer :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double GetTermScalarValue(IPair<int> indexPair)
     {
-        var key = IndexSet.CreatePair(indexPair.Item1, indexPair.Item2);
+        var key = IndexSet.Pair(indexPair.Item1, indexPair.Item2);
 
         return _idScalarDictionary.GetValueOrDefault(key, 0d);
     }
@@ -185,7 +185,7 @@ public sealed partial class XGaFloat64UniformMultivectorComposer :
     public XGaFloat64UniformMultivectorComposer SetBivectorTerm(IPair<int> indexPair, double scalar)
     {
         SetTerm(
-            IndexSet.CreatePair(indexPair.Item1, indexPair.Item2),
+            IndexSet.Pair(indexPair.Item1, indexPair.Item2),
             scalar
         );
 
@@ -196,7 +196,7 @@ public sealed partial class XGaFloat64UniformMultivectorComposer :
     public XGaFloat64UniformMultivectorComposer SetTrivectorTerm(int index1, int index2, int index3, double scalar)
     {
         SetTerm(
-            IndexSet.CreateTriplet(index1, index2, index3),
+            IndexSet.Triplet(index1, index2, index3),
             scalar
         );
 
@@ -337,7 +337,7 @@ public sealed partial class XGaFloat64UniformMultivectorComposer :
     public XGaFloat64UniformMultivectorComposer AddTerm(IPair<int> indexPair, double scalar)
     {
         AddTerm(
-            IndexSet.CreatePair(indexPair.Item1, indexPair.Item2),
+            IndexSet.Pair(indexPair.Item1, indexPair.Item2),
             scalar
         );
 
@@ -485,7 +485,7 @@ public sealed partial class XGaFloat64UniformMultivectorComposer :
     public XGaFloat64UniformMultivectorComposer SubtractTerm(IPair<int> indexPair, double scalar)
     {
         SubtractTerm(
-            IndexSet.CreatePair(indexPair.Item1, indexPair.Item2),
+            IndexSet.Pair(indexPair.Item1, indexPair.Item2),
             scalar
         );
 

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -79,7 +79,7 @@ public sealed record Float64TriangleGrid2D :
     }
 
     
-    public Float64TriangleGrid2D GetSubGrid(int subDivisionCount, int level, LinFloat64Vector2D origin, LinFloat64Angle angle)
+    public Float64TriangleGrid2D GetSubGrid(int subDivisionCount, int level, LinFloat64Vector2D origin, ILinFloat64Angle angle)
     {
         var scalingFactor = 
             Math.Pow(subDivisionCount, -level);
@@ -102,7 +102,7 @@ public sealed record Float64TriangleGrid2D :
         );
     }
 
-    public Float64TriangleGrid2D RotateBaseVectors(LinFloat64Angle angle)
+    public Float64TriangleGrid2D RotateBaseVectors(ILinFloat64Angle angle)
     {
         return new Float64TriangleGrid2D(
             Origin,
@@ -112,7 +112,7 @@ public sealed record Float64TriangleGrid2D :
         );
     }
 
-    public Float64TriangleGrid2D RotateScaleBaseVectors(LinFloat64Angle angle, double scalingFactor)
+    public Float64TriangleGrid2D RotateScaleBaseVectors(ILinFloat64Angle angle, double scalingFactor)
     {
         return new Float64TriangleGrid2D(
             Origin,
@@ -122,7 +122,7 @@ public sealed record Float64TriangleGrid2D :
         );
     }
 
-    public Float64TriangleGrid2D SetBaseVectorAngle(LinFloat64Angle angle)
+    public Float64TriangleGrid2D SetBaseVectorAngle(ILinFloat64Angle angle)
     {
         return new Float64TriangleGrid2D(
             Origin,

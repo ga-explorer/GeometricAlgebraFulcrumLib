@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures
 {
@@ -20,13 +20,13 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Structures
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int Sign(int value)
         {
-            return unchecked(value >> 31 | -value >>> 31);
+            return unchecked((value >> 31) | (-value >>> 31));
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static int Sign(long value)
         {
-            return unchecked((int)(value >> 63 | -value >>> 63));
+            return unchecked((int)((value >> 63) | (-value >>> 63)));
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -35,7 +35,7 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Structures
 #if TARGET_64BIT
             return (int)unchecked((int)(value >> 63 | -value >>> 63));
 #else
-            return (int)unchecked((int)(value >> 31) | -value >>> 31);
+            return (int)unchecked((int)(value >> 31) | (-value >>> 31));
 #endif
         }
         

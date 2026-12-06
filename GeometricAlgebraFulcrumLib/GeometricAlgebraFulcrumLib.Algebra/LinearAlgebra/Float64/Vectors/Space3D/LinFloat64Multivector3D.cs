@@ -1,10 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
-public sealed record LinFloat64Multivector3D :
+public readonly record struct LinFloat64Multivector3D :
     ILinFloat64Multivector3D
 {
     public static LinFloat64Multivector3D Zero { get; }
@@ -352,28 +352,28 @@ public sealed record LinFloat64Multivector3D :
 
     public LinFloat64Trivector3D KVector3 { get; }
 
-    public Float64Scalar Scalar
+    public double Scalar
         => KVector0.Scalar;
 
-    public Float64Scalar Scalar1
+    public double Scalar1
         => KVector1.Scalar1;
 
-    public Float64Scalar Scalar2
+    public double Scalar2
         => KVector1.Scalar2;
 
-    public Float64Scalar Scalar3
+    public double Scalar3
         => KVector1.Scalar3;
 
-    public Float64Scalar Scalar12
+    public double Scalar12
         => KVector2.Scalar12;
 
-    public Float64Scalar Scalar13
+    public double Scalar13
         => KVector2.Scalar13;
 
-    public Float64Scalar Scalar23
+    public double Scalar23
         => KVector2.Scalar23;
 
-    public Float64Scalar Scalar123
+    public double Scalar123
         => KVector3.Scalar123;
 
     public int Count
@@ -439,7 +439,7 @@ public sealed record LinFloat64Multivector3D :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private LinFloat64Multivector3D()
+    public LinFloat64Multivector3D()
     {
         KVector0 = LinFloat64Scalar3D.Zero;
         KVector1 = LinFloat64Vector3D.Zero;
@@ -596,7 +596,7 @@ public sealed record LinFloat64Multivector3D :
         var mv = 0d;
 
         if (!KVector0.IsZero() && !mv2.IsZero())
-            mv += KVector0.Sp(mv2);
+            mv += KVector0.Sp(mv2).ScalarValue;
 
         return mv;
     }
@@ -607,7 +607,7 @@ public sealed record LinFloat64Multivector3D :
         var mv = 0d;
 
         if (!KVector1.IsZero() && !mv2.IsZero())
-            mv += KVector1.Sp(mv2);
+            mv += KVector1.Sp(mv2).ScalarValue;
 
         return mv;
     }
@@ -618,7 +618,7 @@ public sealed record LinFloat64Multivector3D :
         var mv = 0d;
 
         if (!KVector2.IsZero() && !mv2.IsZero())
-            mv += KVector2.Sp(mv2);
+            mv += KVector2.Sp(mv2).ScalarValue;
 
         return mv;
     }
@@ -640,16 +640,16 @@ public sealed record LinFloat64Multivector3D :
         var mv = 0d;
 
         if (!KVector0.IsZero() && !mv2.KVector0.IsZero())
-            mv += KVector0.Sp(mv2.KVector0);
+            mv += KVector0.Sp(mv2.KVector0).ScalarValue;
 
         if (!KVector1.IsZero() && !mv2.KVector1.IsZero())
-            mv += KVector1.Sp(mv2.KVector1);
+            mv += KVector1.Sp(mv2.KVector1).ScalarValue;
 
         if (!KVector2.IsZero() && !mv2.KVector2.IsZero())
-            mv += KVector2.Sp(mv2.KVector2);
+            mv += KVector2.Sp(mv2.KVector2).ScalarValue;
 
         if (!KVector3.IsZero() && !mv2.KVector3.IsZero())
-            mv += KVector3.Sp(mv2.KVector3);
+            mv += KVector3.Sp(mv2.KVector3).ScalarValue;
 
         return mv;
     }

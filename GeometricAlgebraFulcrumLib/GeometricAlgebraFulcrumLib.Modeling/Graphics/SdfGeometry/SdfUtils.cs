@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.SdfGeometry.Operations;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.SdfGeometry.Operations;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.SdfGeometry.Primitives;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.SdfGeometry.Transforms;
 

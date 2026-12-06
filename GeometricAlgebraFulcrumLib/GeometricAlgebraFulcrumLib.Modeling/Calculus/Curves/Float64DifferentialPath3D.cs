@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3D;
@@ -598,7 +598,7 @@ public class Float64DifferentialPath3D :
 
         var u2 = vDs2 - vDs2.ProjectOnUnitVector(vDs1);
         
-        return (sDt1 * LinFloat64Vector3DUtils.L2Norm(u2)).ScalarValue.NaNInfinityToZero();
+        return (sDt1 * LinFloat64Vector3DUtils.L2Norm(u2)).NaNInfinityToZero();
     }
     
     public double GetCurvature2(double t)
@@ -645,7 +645,7 @@ public class Float64DifferentialPath3D :
         var u3 = vDs3 - vDs3.ProjectOnUnitVector(e2) - vDs3.ProjectOnUnitVector(e1);
         //var e3 = u3.ToUnitVector();
 
-        var kappa1 = (sDt1 * LinFloat64Vector3DUtils.L2Norm(u2)).ScalarValue.NaNInfinityToZero();
+        var kappa1 = (sDt1 * LinFloat64Vector3DUtils.L2Norm(u2)).NaNInfinityToZero();
         var kappa2 = (sDt1 * LinFloat64Vector3DUtils.L2Norm(u3) / LinFloat64Vector3DUtils.L2Norm(u2)).NaNInfinityToZero();
         
         Debug.Assert(e1.IsNearUnitVector());

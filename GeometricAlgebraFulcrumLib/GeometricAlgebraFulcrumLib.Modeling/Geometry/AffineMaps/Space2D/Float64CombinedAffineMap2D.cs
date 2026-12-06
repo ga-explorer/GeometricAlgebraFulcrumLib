@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space2D;
@@ -7,7 +7,7 @@ public sealed class Float64CombinedAffineMap2D :
     IFloat64AffineMap2D
 {
     private readonly List<Tuple<double, IFloat64AffineMap2D>> _affineMapsList
-        = new List<Tuple<double, IFloat64AffineMap2D>>();
+        = [];
 
     
     public bool SwapsHandedness { get; }

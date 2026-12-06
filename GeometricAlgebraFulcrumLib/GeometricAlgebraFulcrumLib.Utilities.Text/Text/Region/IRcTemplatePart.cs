@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
 
 public interface IRcTemplatePart
 {

@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -24,7 +24,7 @@ public class GrBabylonJsRotorFamilyVisualizer :
 
     public LinFloat64Vector3D TargetVector { get; }
 
-    public IReadOnlyList<LinFloat64Angle> ThetaValues { get; }
+    public IReadOnlyList<ILinFloat64Angle> ThetaValues { get; }
     
     public bool DrawRotorTrace { get; set; }
 
@@ -33,7 +33,7 @@ public class GrBabylonJsRotorFamilyVisualizer :
     public int DataTextImageMaxHeight { get; private set; }
 
 
-    public GrBabylonJsRotorFamilyVisualizer(string workingFolder, Float64SamplingSpecs samplingSpecs, ILinFloat64Vector3D sourceVector, ILinFloat64Vector3D targetVector, IReadOnlyList<LinFloat64Angle> thetaValues) 
+    public GrBabylonJsRotorFamilyVisualizer(string workingFolder, Float64SamplingSpecs samplingSpecs, ILinFloat64Vector3D sourceVector, ILinFloat64Vector3D targetVector, IReadOnlyList<ILinFloat64Angle> thetaValues) 
         : base(workingFolder, samplingSpecs)
     {
         SourceVector = sourceVector.ToUnitLinVector3D();
@@ -42,7 +42,7 @@ public class GrBabylonJsRotorFamilyVisualizer :
     }
 
 
-    public LinFloat64Angle GetPhiMin()
+    public ILinFloat64Angle GetPhiMin()
     {
         return GetPhiMinCos().CosToPolarAngle();
     }
@@ -52,12 +52,12 @@ public class GrBabylonJsRotorFamilyVisualizer :
         return SourceVector.GetUnitVectorsAngleCos(TargetVector);
     }
 
-    public LinFloat64Angle ThetaToPhi(LinFloat64Angle theta)
+    public ILinFloat64Angle ThetaToPhi(ILinFloat64Angle theta)
     {
         return ThetaToPhiCos(theta).CosToPolarAngle();
     }
 
-    public LinFloat64Vector3D ThetaToUnitNormal(LinFloat64Angle theta)
+    public LinFloat64Vector3D ThetaToUnitNormal(ILinFloat64Angle theta)
     {
         var n = 
             SourceVector.VectorUnitCross(TargetVector);
@@ -68,7 +68,7 @@ public class GrBabylonJsRotorFamilyVisualizer :
         );
     }
 
-    public double ThetaToPhiCos(LinFloat64Angle theta)
+    public double ThetaToPhiCos(ILinFloat64Angle theta)
     {
         if (!theta.DegreesValue.IsNearInRange(-90, 90))
             throw new ArgumentOutOfRangeException(nameof(theta));
@@ -78,7 +78,7 @@ public class GrBabylonJsRotorFamilyVisualizer :
         return 1d + (2d * (1 - phiMinCos)) / (theta.Sin().Square() * (1 + phiMinCos) - 2d);
     }
 
-    public LinFloat64Quaternion ThetaToQuaternion(LinFloat64Angle theta)
+    public LinFloat64Quaternion ThetaToQuaternion(ILinFloat64Angle theta)
     {
         var phi = ThetaToPhi(theta);
         var normal = ThetaToUnitNormal(theta);
@@ -86,12 +86,12 @@ public class GrBabylonJsRotorFamilyVisualizer :
         return normal.RotationAxisAngleToQuaternion(phi);
     }
 
-    public LinFloat64Angle PhiToTheta(LinFloat64Angle phi)
+    public ILinFloat64Angle PhiToTheta(ILinFloat64Angle phi)
     {
         return PhiToThetaSin(phi).SinToPolarAngle();
     }
 
-    public double PhiToThetaSin(LinFloat64Angle phi)
+    public double PhiToThetaSin(ILinFloat64Angle phi)
     {
         var phiMinCos = GetPhiMinCos();
 
@@ -103,19 +103,19 @@ public class GrBabylonJsRotorFamilyVisualizer :
         return (2d * (phiCos - phiMinCos) / ((1 + phiMinCos) * (phiCos - 1))).Sqrt();
     }
     
-    public LinFloat64Vector3D PhiToUnitNormal(LinFloat64Angle phi)
+    public LinFloat64Vector3D PhiToUnitNormal(ILinFloat64Angle phi)
     {
         return ThetaToUnitNormal(PhiToTheta(phi));
     }
     
-    public LinFloat64Quaternion PhiToQuaternion(LinFloat64Angle phi)
+    public LinFloat64Quaternion PhiToQuaternion(ILinFloat64Angle phi)
     {
         var normal = PhiToUnitNormal(phi);
 
         return normal.RotationAxisAngleToQuaternion(phi);
     }
 
-    public LinFloat64Angle GetTheta(int frameIndex)
+    public ILinFloat64Angle GetTheta(int frameIndex)
     {
         return ThetaValues[frameIndex];
 
@@ -374,7 +374,7 @@ public class GrBabylonJsRotorFamilyVisualizer :
                 IsVertical = true,
                 Spacing = 10,
                 //Color = Color.Blue,
-                BackgroundColor = Color.FromRgba(208, 206, 226, 24),
+                BackgroundColor = GrColorUtils.FromRgba(208, 206, 226, 24),
                 PaddingLeftInPixels = 10,
                 PaddingTopInPixels = 10,
                 PaddingBottomInPixels = 10,
@@ -447,7 +447,7 @@ public class GrBabylonJsRotorFamilyVisualizer :
                 IsVertical = true,
                 Spacing = 10,
                 //Color = Color.Blue,
-                BackgroundColor = Color.FromRgba(208, 206, 226, 24),
+                BackgroundColor = GrColorUtils.FromRgba(208, 206, 226, 24),
                 PaddingLeftInPixels = 10,
                 PaddingTopInPixels = 10,
                 PaddingBottomInPixels = 10,

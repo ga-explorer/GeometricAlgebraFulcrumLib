@@ -1,26 +1,17 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled;
 
-internal sealed class NaryFunc : TapeElement
+internal sealed class NaryFunc(Func<double[], double> eval, Func<double[], double[]> diff) : TapeElement
 {
-    private readonly Func<double[], double> _eval;
-    private readonly Func<double[], double[]> _diff;
-
-    public NaryFunc(Func<double[], double> eval, Func<double[], double[]> diff)
-    {
-        _eval = eval;
-        _diff = diff;
-    }
-
     public override void Eval()
     {
-        Value = _eval(GetArg());
+        Value = eval(GetArg());
     }
 
     public override void Diff()
     {
         var arg = GetArg();
-        Value = _eval(arg);
-        var grad = _diff(arg);
+        Value = eval(arg);
+        var grad = diff(arg);
         for (var i = 0; i < grad.Length; ++i)
             Inputs.SetWeight(i, grad[i]);
     }

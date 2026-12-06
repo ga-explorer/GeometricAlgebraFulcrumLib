@@ -1,9 +1,10 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Numerical;
-using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Numerical.BivectorSchurDecomposer;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.MatrixFunctions;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Orthogonal;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
@@ -153,7 +154,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra.Numerical
 
             // Create random vector
             var a0 = 
-                ga.Vector(random.GetFloat64Array1D(n)).DivideByENorm();
+                ga.Vector(random.GetFloat64Array1D(n)).DivideByEMagnitude();
 
             var qPrev = ga.VectorZero;
             var qCurr = a0;
@@ -177,7 +178,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra.Numerical
                 if (j > 1) w -= betaPrev * qPrev;
 
                 // Step 4: beta = ||w||
-                var beta = w.ENorm();
+                var beta = w.EMagnitude();
 
                 // Step 5: Store alpha, beta
                 alphaList.Add(alpha);
@@ -242,7 +243,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra.Numerical
 
                 var v = eigenVectors1.Column(i);
                 eigenVectors.SetColumn(i1, v);
-                eigenVectors.SetColumn(i2, bTri.ERcp(v.ToXGaVector(ga)).DivideByENorm().VectorToDenseMathNetVector(n));
+                eigenVectors.SetColumn(i2, bTri.ERcp(v.ToXGaVector(ga)).DivideByEMagnitude().VectorToDenseMathNetVector(n));
             }
 
             Console.WriteLine("Eigen values = " + eigenValues);
@@ -251,7 +252,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra.Numerical
             Console.WriteLine("Eigen vectors = " + eigenVectors);
             Console.WriteLine();
             
-            Debug.Assert(eigenVectors.IsOrthogonal());
+            Debug.Assert(eigenVectors.IsSquareOrthogonal());
 
             var evdTri2 = mTri2.Evd(Symmetricity.Symmetric);
             
@@ -261,7 +262,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra.Numerical
             Console.WriteLine("Eigen vectors = " + evdTri2.EigenVectors);
             Console.WriteLine();
 
-            Debug.Assert(evdTri2.EigenVectors.IsOrthogonal());
+            Debug.Assert(evdTri2.EigenVectors.IsSquareOrthogonal());
 
             var e = (mTri2 - eigenVectors * DenseMatrix.OfDiagonalVector(eigenValues) * eigenVectors.Transpose()).FrobeniusNorm();
 
@@ -446,12 +447,12 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra.Numerical
             {
                 // Run basic BivectorSchur tests
                 Console.WriteLine("Running BivectorSchur Decomposition Tests...\n");
-                var tests = new BivectorSchurTests();
-                tests.RunAllTests();
+                var tests = new SparseSkewSymmetricMatrixSchurReductionValidations2();
+                tests.ValidateAll();
                 
                 Console.WriteLine("\n" + new string('=', 60));
                 Console.WriteLine("Running BivectorSchur Decomposition Examples...\n");
-                var examples = new SchurDecompositionExample();
+                var examples = new SparseSkewSymmetricMatrixSchurReductionExamples();
                 examples.RunAllExamples();
                 
                 Console.WriteLine("\n" + new string('=', 80));
@@ -460,8 +461,8 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra.Numerical
                 // Run comprehensive high-dimensional validation tests
                 try
                 {
-                    var validation = new HighDimensionalValidation();
-                    validation.RunAllValidationTests();
+                    var validation = new SparseSkewSymmetricMatrixSchurReductionValidations();
+                    validation.ValidateAll();
                 }
                 catch (Exception ex)
                 {

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators.SavitzkyGolay;
+namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators.SavitzkyGolay;
 
 /**
  * Linearizes data by seeking points with relative difference greater than

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -12,7 +12,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.PhCurves;
 /// </summary>
 public sealed class PhCurve3DDegree5Canonical
 {
-    public static PhCurve3DDegree5Canonical Create(ILinFloat64Vector3D p, ILinFloat64Vector3D d, LinFloat64Angle theta1, LinFloat64Angle theta2)
+    public static PhCurve3DDegree5Canonical Create(ILinFloat64Vector3D p, ILinFloat64Vector3D d, ILinFloat64Angle theta1, ILinFloat64Angle theta2)
     {
         return new PhCurve3DDegree5Canonical(p, d, theta1, theta2);
     }
@@ -66,12 +66,12 @@ public sealed class PhCurve3DDegree5Canonical
 
     public XGaFloat64PureScalingRotor ScalingRotor2 { get; }
 
-    public LinFloat64Angle Theta1 { get; }
+    public ILinFloat64Angle Theta1 { get; }
 
-    public LinFloat64Angle Theta2 { get; }
+    public ILinFloat64Angle Theta2 { get; }
 
 
-    private PhCurve3DDegree5Canonical(ILinFloat64Vector3D p, ILinFloat64Vector3D d, LinFloat64Angle theta1, LinFloat64Angle theta2)
+    private PhCurve3DDegree5Canonical(ILinFloat64Vector3D p, ILinFloat64Vector3D d, ILinFloat64Angle theta1, ILinFloat64Angle theta2)
     {
         BasisBladeSet = XGaFloat64Processor.Euclidean;
 

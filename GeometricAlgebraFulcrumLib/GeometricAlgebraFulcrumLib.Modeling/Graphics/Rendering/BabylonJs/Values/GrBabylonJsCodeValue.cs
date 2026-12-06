@@ -1,19 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
-public class GrBabylonJsCodeValue :
-    SparseCodeAttributeValue
+public class GrBabylonJsCodeValue(string valueText) :
+    SparseCodeAttributeValue(valueText)
 {
     public static implicit operator GrBabylonJsCodeValue(string valueText)
     {
         return new GrBabylonJsCodeValue(valueText);
-    }
-
-    
-    public GrBabylonJsCodeValue(string valueText) 
-        : base(valueText)
-    {
     }
 
 

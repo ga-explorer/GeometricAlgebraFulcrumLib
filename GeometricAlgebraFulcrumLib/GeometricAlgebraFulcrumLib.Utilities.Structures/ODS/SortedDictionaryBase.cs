@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
 
 public abstract class SortedDictionaryBase<T> : ISortedDictionary<uint, T>
 {

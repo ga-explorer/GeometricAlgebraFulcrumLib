@@ -1,4 +1,4 @@
-﻿// File: SampledVolume3D.cs
+// File: SampledVolume3D.cs
 
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
@@ -6,7 +6,7 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3D.Volumes.Sampled
 {
-    public sealed class SampledVolume3D
+    public sealed class SampledVolume3D(AdaptiveVolumeSampler3D sampler)
     {
         #region Nested Types
 
@@ -101,14 +101,26 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
             public override string ToString() => $"Corner[{Index}] (u={Frame.ParamU:F4}, v={Frame.ParamV:F4}, w={Frame.ParamW:F4})";
         }
 
-        public sealed class LeafDescriptor
+        public sealed class LeafDescriptor(
+            int level,
+            int u,
+            int v,
+            int w,
+            CornerPosition3D c000,
+            CornerPosition3D c001,
+            CornerPosition3D c010,
+            CornerPosition3D c011,
+            CornerPosition3D c100,
+            CornerPosition3D c101,
+            CornerPosition3D c110,
+            CornerPosition3D c111)
         {
-            public int Level { get; }
-            public int CellU { get; }
-            public int CellV { get; }
-            public int CellW { get; }
+            public int Level { get; } = level;
+            public int CellU { get; } = u;
+            public int CellV { get; } = v;
+            public int CellW { get; } = w;
 
-            public (CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D) C000to111 { get; }
+            public (CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D, CornerPosition3D) C000to111 { get; } = (c000, c001, c010, c011, c100, c101, c110, c111);
 
             public CornerPosition3D C000 => C000to111.Item1;
             public CornerPosition3D C001 => C000to111.Item2;
@@ -118,14 +130,6 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
             public CornerPosition3D C101 => C000to111.Item6;
             public CornerPosition3D C110 => C000to111.Item7;
             public CornerPosition3D C111 => C000to111.Item8;
-
-            public LeafDescriptor(int level, int u, int v, int w,
-                CornerPosition3D c000, CornerPosition3D c001, CornerPosition3D c010, CornerPosition3D c011,
-                CornerPosition3D c100, CornerPosition3D c101, CornerPosition3D c110, CornerPosition3D c111)
-            {
-                Level = level; CellU = u; CellV = v; CellW = w;
-                C000to111 = (c000, c001, c010, c011, c100, c101, c110, c111);
-            }
         }
 
         public sealed class Sample
@@ -229,13 +233,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
 
         #endregion
 
-        private readonly AdaptiveVolumeSampler3D _sampler;
-        private readonly List<LeafNode> _leafNodes = new List<LeafNode>();
-
-        public SampledVolume3D(AdaptiveVolumeSampler3D sampler)
-        {
-            _sampler = sampler ?? throw new ArgumentNullException(nameof(sampler));
-        }
+        private readonly AdaptiveVolumeSampler3D _sampler = sampler ?? throw new ArgumentNullException(nameof(sampler));
+        private readonly List<LeafNode> _leafNodes = [];
 
         public IReadOnlyList<LeafDescriptor> LeafDescriptors => _sampler.LeafDescriptors;
 

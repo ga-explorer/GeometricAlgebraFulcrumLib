@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.PeriodicLists;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.PeriodicLists;
 
 /// <summary>
 /// A periodic list is like an array that can be indexed using any integer,

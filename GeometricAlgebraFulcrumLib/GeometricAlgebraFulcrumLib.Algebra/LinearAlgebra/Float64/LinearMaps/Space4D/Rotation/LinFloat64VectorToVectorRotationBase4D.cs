@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space4D.Reflection;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
@@ -89,10 +89,10 @@ public abstract class LinFloat64VectorToVectorRotationBase4D :
     /// </summary>
     /// <param name="angle1"></param>
     /// <returns></returns>
-    public LinFloat64Vector4D GetRotatedSourceVector(LinFloat64DirectedAngle angle1)
+    public LinFloat64Vector4D GetRotatedSourceVector(ILinFloat64Angle angle1)
     {
-        var scalar1 = angle1.Cos();
-        var scalar2 = angle1.Sin() / LinFloat64Vector4DUtils.L2Norm(TargetOrthogonalVector);
+        var scalar1 = angle1.CosValue;
+        var scalar2 = angle1.SinValue / LinFloat64Vector4DUtils.L2Norm(TargetOrthogonalVector);
 
         return LinFloat64Vector4DComposer
             .Create()
@@ -101,12 +101,12 @@ public abstract class LinFloat64VectorToVectorRotationBase4D :
             .GetVector();
     }
 
-    public Pair<LinFloat64Vector4D> GetRotatedSourceVectorPair(LinFloat64DirectedAngle angle1, LinFloat64DirectedAngle angle2)
+    public Pair<LinFloat64Vector4D> GetRotatedSourceVectorPair(ILinFloat64Angle angle1, ILinFloat64Angle angle2)
     {
         var norm = LinFloat64Vector4DUtils.L2Norm(TargetOrthogonalVector);
 
-        var scalar1 = angle1.Cos();
-        var scalar2 = angle1.Sin() / norm;
+        var scalar1 = angle1.CosValue;
+        var scalar2 = angle1.SinValue / norm;
 
         var v1 =
             LinFloat64Vector4DComposer
@@ -115,8 +115,8 @@ public abstract class LinFloat64VectorToVectorRotationBase4D :
                 .AddVector(TargetOrthogonalVector, scalar2)
                 .GetVector();
 
-        scalar1 = angle2.Cos();
-        scalar2 = angle2.Sin() / norm;
+        scalar1 = angle2.CosValue;
+        scalar2 = angle2.SinValue / norm;
 
         var v2 =
             LinFloat64Vector4DComposer

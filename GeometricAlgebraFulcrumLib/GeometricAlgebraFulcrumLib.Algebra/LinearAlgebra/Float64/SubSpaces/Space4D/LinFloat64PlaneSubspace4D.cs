@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -15,7 +15,6 @@ public sealed class LinFloat64PlaneSubspace4D :
         var v = vector2.RejectOnUnitVector(u).ToUnitLinVector4D();
 
         return new LinFloat64PlaneSubspace4D(u, v);
-
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -85,7 +84,7 @@ public sealed class LinFloat64PlaneSubspace4D :
 
         // Project vector on subspace plane and compare with original vector
 
-        var (xuDot, xvDot) = vector.VectorESp(BasisVector1, BasisVector2);
+        var (xuDot, xvDot) = vector.VectorDot(BasisVector1, BasisVector2);
 
         var diffNorm = LinFloat64Vector4DUtils.L2NormSquared((vector - (xuDot * BasisVector1 + xvDot * BasisVector2)));
 

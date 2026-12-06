@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.ComplexAlgebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra;
@@ -49,7 +49,7 @@ public class LaTeXComposer<T>
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public virtual string GetAngleText(LinFloat64Angle angle)
+    public virtual string GetAngleText(ILinFloat64Angle angle)
     {
         var angleText = GetScalarText(angle.DegreesValue);
 

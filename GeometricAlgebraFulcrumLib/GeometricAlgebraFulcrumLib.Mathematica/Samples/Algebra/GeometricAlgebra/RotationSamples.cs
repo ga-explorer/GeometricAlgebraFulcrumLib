@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.ComplexAlgebra;
+using GeometricAlgebraFulcrumLib.Algebra.ComplexAlgebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -32,6 +32,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using Wolfram.NETLink;
 
 namespace GeometricAlgebraFulcrumLib.Mathematica.Samples.Algebra.GeometricAlgebra;
@@ -68,7 +69,7 @@ public static class RotationSamples
             );
 
         var matrix =
-            NumericalLinearAlgebraUtils.ClarkeRotationMatrix(n);
+            MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(n);
         //rotationSequence.GetRotationMatrix();
 
         var eigenValueArray =
@@ -162,7 +163,7 @@ public static class RotationSamples
 
         for (var i = 0; i < eigenPairsCount; i++)
         {
-            var angle = LinFloat64PolarAngle.CreateFromVector(realPairs[i].Item1, imagPairs[i].Item1);
+            var angle = LinFloat64PolarAngle.FromVector(realPairs[i].Item1, imagPairs[i].Item1);
 
             Console.WriteLine($"Eigen Value {i + 1}");
             Console.WriteLine($"Real part: {textComposer.GetScalarText(realPairs[i].Item1)}");
@@ -269,7 +270,7 @@ public static class RotationSamples
 
             var angle1 = vectorRotation.RotationAngle;
             var bivector1 = v2.Op(u2);
-            bivector1 /= bivector1.ENorm();
+            bivector1 /= bivector1.EMagnitude();
 
             Console.WriteLine($"Simple Vector Rotation {i + 1}:");
             Console.WriteLine($"      Angle: {angle1}");
@@ -684,7 +685,7 @@ public static class RotationSamples
         var random = new Random(10);
 
         var matrix =
-            random.GetOrthogonalMatrix(n);
+            random.GetMathNetOrthogonalMatrix(n);
 
         var rotationSequence =
             matrix.GetVectorToVectorRotationSequence();
@@ -1038,10 +1039,10 @@ public static class RotationSamples
         for (var j = 0; j < 10; j++)
         {
             var u =
-                random.GetVector(-1, 1).DivideByNorm();
+                random.GetVector(-1, 1).DivideByMagnitude();
 
             var v =
-                random.GetVector(-1, 1).DivideByNorm();
+                random.GetVector(-1, 1).DivideByMagnitude();
 
             var uvRotor =
                 u.GetEuclideanRotorTo(v);
@@ -1127,7 +1128,7 @@ public static class RotationSamples
                 u = -u;
 
             var v =
-                random.GetVector(-1, 1).DivideByNorm();
+                random.GetVector(-1, 1).DivideByMagnitude();
 
             var uvRotor =
                 u.GetEuclideanRotorTo(v);
@@ -1199,7 +1200,7 @@ public static class RotationSamples
                 random.GetBasisVectorIndex();
 
             var u =
-                random.GetVector(-1, 1).DivideByNorm();
+                random.GetVector(-1, 1).DivideByMagnitude();
 
             var v =
                 geometricProcessor.VectorTerm(vAxisIndex);
@@ -1368,10 +1369,10 @@ public static class RotationSamples
         for (var j = 0; j < 10; j++)
         {
             var u =
-                random.GetVector(-1, 1).DivideByNorm();
+                random.GetVector(-1, 1).DivideByMagnitude();
 
             var v =
-                random.GetVector(-1, 1).DivideByNorm();
+                random.GetVector(-1, 1).DivideByMagnitude();
 
             var uvRotor =
                 u.GetEuclideanRotorTo(v);
@@ -1469,7 +1470,7 @@ public static class RotationSamples
                 u = -u;
 
             var v =
-                random.GetVector(-1, 1).DivideByNorm();
+                random.GetVector(-1, 1).DivideByMagnitude();
 
             var uvRotor =
                 u.GetEuclideanRotorTo(v);
@@ -1550,7 +1551,7 @@ public static class RotationSamples
         for (var j = 0; j < 10; j++)
         {
             var u =
-                random.GetVector(-1, 1).DivideByNorm();
+                random.GetVector(-1, 1).DivideByMagnitude();
 
             var vAxisIndex =
                 random.GetBasisVectorIndex();
@@ -1748,10 +1749,10 @@ public static class RotationSamples
             geometricProcessor.CreateXGaRandomComposer(n);
 
         var u =
-            random.GetVector(-1, 1).DivideByNorm();
+            random.GetVector(-1, 1).DivideByMagnitude();
 
         var v =
-            random.GetVector(-1, 1).DivideByNorm();
+            random.GetVector(-1, 1).DivideByMagnitude();
 
         var uvRotation =
             LinFloat64VectorToVectorRotation.CreateFromRotatedVector(

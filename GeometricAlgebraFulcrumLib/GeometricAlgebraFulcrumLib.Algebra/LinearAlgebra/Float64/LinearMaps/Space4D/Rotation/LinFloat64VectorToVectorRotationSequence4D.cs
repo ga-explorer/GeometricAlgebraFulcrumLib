@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -131,12 +131,12 @@ public sealed class LinFloat64VectorToVectorRotationSequence4D :
         var rotationSequence = new LinFloat64VectorToVectorRotationSequence4D();
 
         var vectorList =
-            random.GetOrthonormalVectors(dimensions, 2 * count);
+            random.GetMathNetOrthonormalVectors(dimensions, 2 * count);
 
         for (var i = 0; i < count; i++)
         {
-            var u = vectorList[2 * i].ToLinVector4D();
-            var v = vectorList[2 * i + 1].ToLinVector4D();
+            var u = vectorList[2 * i].ToVector4D();
+            var v = vectorList[2 * i + 1].ToVector4D();
             var angle = random.GetPolarAngle();
 
             rotationSequence.AppendMap(
@@ -149,7 +149,7 @@ public sealed class LinFloat64VectorToVectorRotationSequence4D :
 
 
     private readonly List<LinFloat64VectorToVectorRotation4D> _mapList
-        = new List<LinFloat64VectorToVectorRotation4D>();
+        = [];
 
 
     public int Count
@@ -208,7 +208,7 @@ public sealed class LinFloat64VectorToVectorRotationSequence4D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64VectorToVectorRotationSequence4D AppendMap(LinFloat64Vector4D sourceVector, LinFloat64Vector4D targetVector, LinFloat64Angle angle)
+    public LinFloat64VectorToVectorRotationSequence4D AppendMap(LinFloat64Vector4D sourceVector, LinFloat64Vector4D targetVector, ILinFloat64Angle angle)
     {
         _mapList.Add(
             LinFloat64VectorToVectorRotation4D.Create(sourceVector, targetVector, angle)
@@ -421,8 +421,8 @@ public sealed class LinFloat64VectorToVectorRotationSequence4D :
 
             //return vector - (r + s) * SourceVector - (r - s) * TargetVector;
 
-            var r = composer.VectorESp(t);
-            var s = composer.VectorESp(u);
+            var r = composer.VectorDot(t);
+            var s = composer.VectorDot(u);
             var rsPlus = r + s;
             var rsMinus = r - s;
 
@@ -455,8 +455,8 @@ public sealed class LinFloat64VectorToVectorRotationSequence4D :
 
             //return vector - (r + s) * SourceVector - (r - s) * TargetVector;
 
-            var r = composer.VectorESp(t);
-            var s = composer.VectorESp(u);
+            var r = composer.VectorDot(t);
+            var s = composer.VectorDot(u);
             var rsPlus = r + s;
             var rsMinus = r - s;
 

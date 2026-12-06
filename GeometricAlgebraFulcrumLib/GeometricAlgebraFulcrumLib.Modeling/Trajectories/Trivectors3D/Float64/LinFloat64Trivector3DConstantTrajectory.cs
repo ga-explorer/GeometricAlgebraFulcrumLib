@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -78,7 +78,7 @@ public sealed class LinFloat64Trivector3DConstantTrajectory :
     {
         return Float64ScalarSignal.FiniteConstant(
             TimeRange, 
-            Point.Dual3D().Scalar.ScalarValue
+            Point.Dual3D().Scalar
         );
     }
 }

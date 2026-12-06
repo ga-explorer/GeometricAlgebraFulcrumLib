@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 

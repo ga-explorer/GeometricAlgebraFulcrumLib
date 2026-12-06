@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SparseTable;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SparseTable;
 
 public static class SparseTableUtils
 {

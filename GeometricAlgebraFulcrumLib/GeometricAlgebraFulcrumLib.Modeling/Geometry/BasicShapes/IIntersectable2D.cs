@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
 
 public interface IIntersectable
 {

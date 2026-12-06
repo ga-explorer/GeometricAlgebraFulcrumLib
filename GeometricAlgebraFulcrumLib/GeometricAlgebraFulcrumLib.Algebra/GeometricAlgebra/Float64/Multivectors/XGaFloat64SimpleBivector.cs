@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -10,7 +10,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
     public sealed record XGaFloat64SimpleBivector :
         IXGaFloat64Element
     {
-        private static XGaFloat64Vector RotateEuclidean(XGaFloat64Vector x, LinFloat64Angle angle, XGaFloat64Vector e1, XGaFloat64Vector e2)
+        private static XGaFloat64Vector RotateEuclidean(XGaFloat64Vector x, ILinFloat64Angle angle, XGaFloat64Vector e1, XGaFloat64Vector e2)
         {
             var a1 = x.ESp(e1);
             var a2 = x.ESp(e2);
@@ -550,7 +550,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// </summary>
         public Pair<XGaFloat64Vector> GetOrthonormalBasisEuclidean()
         {
-            var n1 = Vector1.ENorm();
+            var n1 = Vector1.EMagnitude();
 
             if (n1.IsZero())
                 throw new InvalidOperationException("Vector1 is zero; 2-blade is degenerate");
@@ -565,7 +565,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var s12 = e1.ESp(Vector2); // scalar
             var v2Perp = Vector2 - e1.Times(s12);
 
-            var n2 = v2Perp.ENorm();
+            var n2 = v2Perp.EMagnitude();
             if (n2.IsZero())
                 throw new InvalidOperationException("Vector1 and Vector2 are linearly dependent; 2-blade is degenerate");
 
@@ -582,7 +582,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// </summary>
         public Pair<XGaFloat64Vector> GetOrthonormalBasis()
         {
-            var n1 = Vector1.Norm();
+            var n1 = Vector1.Magnitude();
 
             if (n1.IsZero())
                 throw new InvalidOperationException("Vector1 is zero; 2-blade is degenerate");
@@ -597,7 +597,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var s12 = e1.Sp(Vector2); // scalar
             var v2Perp = Vector2 - e1.Times(s12);
 
-            var n2 = v2Perp.Norm();
+            var n2 = v2Perp.Magnitude();
             if (n2.IsZero())
                 throw new InvalidOperationException("Vector1 and Vector2 are linearly dependent; 2-blade is degenerate");
 
@@ -677,7 +677,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// Non-Euclidean signatures are not supported here; caller must ensure Processor.IsEuclidean.
         /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public XGaFloat64Vector RotateEuclidean(XGaFloat64Vector x, LinFloat64Angle angle)
+        public XGaFloat64Vector RotateEuclidean(XGaFloat64Vector x, ILinFloat64Angle angle)
         {
             var (e1, e2) =
                 GetOrthonormalBasisEuclidean();
@@ -690,7 +690,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// Defined by linearity: R_t(C) = R_t(a) ∧ R_t(b).
         /// Non-Euclidean signatures are not supported here; caller must ensure Processor.IsEuclidean.
         /// </summary>
-        public XGaFloat64SimpleBivector RotateEuclidean(XGaFloat64SimpleBivector blade, LinFloat64Angle angle)
+        public XGaFloat64SimpleBivector RotateEuclidean(XGaFloat64SimpleBivector blade, ILinFloat64Angle angle)
         {
             var (e1, e2) =
                 GetOrthonormalBasisEuclidean();

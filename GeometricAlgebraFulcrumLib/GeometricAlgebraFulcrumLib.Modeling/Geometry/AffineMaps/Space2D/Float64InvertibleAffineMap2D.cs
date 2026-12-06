@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -270,7 +270,8 @@ public sealed class Float64InvertibleAffineMap2D :
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64InvertibleAffineMap2D PreRotate(LinFloat64Angle angle)
+    public Float64InvertibleAffineMap2D PreRotate<T>(ILinFloat64Angle<T> angle)
+        where T : ILinFloat64Angle<T>
     {
         return PrependMap(
             SquareMatrix3.CreateRotationMatrix2D(angle),
@@ -280,7 +281,8 @@ public sealed class Float64InvertibleAffineMap2D :
     
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64InvertibleAffineMap2D Rotate(LinFloat64Angle angle)
+    public Float64InvertibleAffineMap2D Rotate<T>(ILinFloat64Angle<T> angle)
+        where T : ILinFloat64Angle<T>
     {
         return AppendMap(
             SquareMatrix3.CreateRotationMatrix2D(angle),

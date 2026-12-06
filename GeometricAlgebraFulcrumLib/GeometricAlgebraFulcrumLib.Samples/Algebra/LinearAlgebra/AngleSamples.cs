@@ -1,5 +1,6 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Algebra.LinearAlgebra
 {
@@ -9,7 +10,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.LinearAlgebra
         {
             for (var angleValue = -1000d; angleValue <= 1000d; angleValue += 10d)
             {
-                var angle = LinFloat64DirectedAngle.CreateFromDegrees(angleValue);
+                var angle = LinFloat64DirectedAngle.FromDegrees(angleValue);
 
                 Console.WriteLine($"{angleValue:G} => {angle}");
             }
@@ -19,10 +20,10 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.LinearAlgebra
         {
             for (var angleInDegrees = 0d; angleInDegrees <= 360; angleInDegrees += 1)
             {
-                var angle = LinFloat64PolarAngle.CreateFromDegrees(angleInDegrees);
-                var halfAngle = LinFloat64PolarAngle.CreateFromDegrees(angleInDegrees / 2d);
-                var doubleAngle = LinFloat64PolarAngle.CreateFromDegrees(angleInDegrees * 2d);
-                var tripleAngle = LinFloat64PolarAngle.CreateFromDegrees(angleInDegrees * 3d);
+                var angle = LinFloat64PolarAngle.FromDegrees(angleInDegrees);
+                var halfAngle = LinFloat64PolarAngle.FromDegrees(angleInDegrees / 2d);
+                var doubleAngle = LinFloat64PolarAngle.FromDegrees(angleInDegrees * 2d);
+                var tripleAngle = LinFloat64PolarAngle.FromDegrees(angleInDegrees * 3d);
 
                 var (angleCos, angleSin) = angle;
                 var (halfAngleCos, halfAngleSin) = halfAngle;

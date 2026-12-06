@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Graphics.SkiaSharp;
+namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Graphics.SkiaSharp;
 
 public static class LaTeXSamples
 {

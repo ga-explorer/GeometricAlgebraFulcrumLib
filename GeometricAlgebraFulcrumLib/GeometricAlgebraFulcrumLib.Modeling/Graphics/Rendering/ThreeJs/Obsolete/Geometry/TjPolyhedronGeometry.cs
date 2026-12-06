@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Geometry;
@@ -11,22 +11,16 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolet
 /// and TetrahedronGeometry to generate their respective geometries.
 /// https://threejs.org/docs/#api/en/geometries/PolyhedronGeometry
 /// </summary>
-public class TjPolyhedronGeometry :
-    TjPolyhedronGeometryBase
+public class TjPolyhedronGeometry(IReadOnlyList<LinFloat64Vector3D> vertexPositions, IReadOnlyList<int> faceIndices)
+    :
+        TjPolyhedronGeometryBase
 {
     public override string JavaScriptClassName 
         => "PolyhedronGeometry";
 
-    public IReadOnlyList<LinFloat64Vector3D> VertexPositions { get; }
+    public IReadOnlyList<LinFloat64Vector3D> VertexPositions { get; } = vertexPositions;
 
-    public IReadOnlyList<int> FaceIndices { get; }
-
-
-    public TjPolyhedronGeometry(IReadOnlyList<LinFloat64Vector3D> vertexPositions, IReadOnlyList<int> faceIndices)
-    {
-        VertexPositions = vertexPositions;
-        FaceIndices = faceIndices;
-    }
+    public IReadOnlyList<int> FaceIndices { get; } = faceIndices;
 
 
     public override void UpdateConstructorAttributes(JavaScriptAttributesDictionary attributesDictionary)

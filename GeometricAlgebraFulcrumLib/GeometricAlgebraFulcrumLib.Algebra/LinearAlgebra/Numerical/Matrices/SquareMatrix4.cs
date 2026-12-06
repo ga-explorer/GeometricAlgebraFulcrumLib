@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
@@ -16,25 +16,25 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 public sealed class SquareMatrix4 //: IAffineMap3D
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateZeroMatrix()
+    public static SquareMatrix4 Zero()
     {
         return new SquareMatrix4();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateIdentityMatrix()
+    public static SquareMatrix4 Identity()
     {
         return new SquareMatrix4
         {
-            Scalar00 = Float64Scalar.One,
-            Scalar11 = Float64Scalar.One,
-            Scalar22 = Float64Scalar.One,
-            Scalar33 = Float64Scalar.One
+            Scalar00 = 1d,
+            Scalar11 = 1d,
+            Scalar22 = 1d,
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateAffineMatrix3D(SquareMatrix3 m)
+    public static SquareMatrix4 Affine3D(SquareMatrix3 m)
     {
         return new SquareMatrix4
         {
@@ -47,19 +47,19 @@ public sealed class SquareMatrix4 //: IAffineMap3D
             Scalar02 = m.Scalar02,
             Scalar12 = m.Scalar12,
             Scalar22 = m.Scalar22,
-            Scalar33 = Float64Scalar.One
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateTranslationMatrix3D(double dx, double dy, double dz)
+    public static SquareMatrix4 AffineTranslation3D(double dx, double dy, double dz)
     {
         return new SquareMatrix4
         {
-            Scalar00 = Float64Scalar.One,
-            Scalar11 = Float64Scalar.One,
-            Scalar22 = Float64Scalar.One,
-            Scalar33 = Float64Scalar.One,
+            Scalar00 = 1d,
+            Scalar11 = 1d,
+            Scalar22 = 1d,
+            Scalar33 = 1d,
             Scalar03 = dx,
             Scalar13 = dy,
             Scalar23 = dz
@@ -67,14 +67,14 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateTranslationMatrix3D(ITriplet<double> translationVector)
+    public static SquareMatrix4 AffineTranslation3D(ITriplet<double> translationVector)
     {
         return new SquareMatrix4
         {
-            Scalar00 = Float64Scalar.One,
-            Scalar11 = Float64Scalar.One,
-            Scalar22 = Float64Scalar.One,
-            Scalar33 = Float64Scalar.One,
+            Scalar00 = 1d,
+            Scalar11 = 1d,
+            Scalar22 = 1d,
+            Scalar33 = 1d,
             Scalar03 = translationVector.Item1,
             Scalar13 = translationVector.Item2,
             Scalar23 = translationVector.Item3
@@ -82,62 +82,77 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateScalingMatrix3D(double sx, double sy, double sz)
+    public static SquareMatrix4 AffineTranslation3D(Vector3 translationVector)
+    {
+        return new SquareMatrix4
+        {
+            Scalar00 = 1d,
+            Scalar11 = 1d,
+            Scalar22 = 1d,
+            Scalar33 = 1d,
+            Scalar03 = translationVector.X,
+            Scalar13 = translationVector.Y,
+            Scalar23 = translationVector.Z
+        };
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static SquareMatrix4 AffineScaling3D(double sx, double sy, double sz)
     {
         return new SquareMatrix4
         {
             Scalar00 = sx,
             Scalar11 = sy,
             Scalar22 = sz,
-            Scalar33 = Float64Scalar.One
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateScalingMatrix3D(double s)
+    public static SquareMatrix4 AffineScaling3D(double s)
     {
         return new SquareMatrix4
         {
             Scalar00 = s,
             Scalar11 = s,
             Scalar22 = s,
-            Scalar33 = Float64Scalar.One
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateXyReflectionMatrix3D()
+    public static SquareMatrix4 AffineXyReflection3D()
     {
         return new SquareMatrix4
         {
-            Scalar00 = Float64Scalar.One,
-            Scalar11 = Float64Scalar.One,
-            Scalar22 = -Float64Scalar.One,
-            Scalar33 = Float64Scalar.One
+            Scalar00 = 1d,
+            Scalar11 = 1d,
+            Scalar22 = -1d,
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateYzReflectionMatrix3D()
+    public static SquareMatrix4 AffineYzReflection3D()
     {
         return new SquareMatrix4
         {
-            Scalar00 = -Float64Scalar.One,
-            Scalar11 = Float64Scalar.One,
-            Scalar22 = Float64Scalar.One,
-            Scalar33 = Float64Scalar.One
+            Scalar00 = -1d,
+            Scalar11 = 1d,
+            Scalar22 = 1d,
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateZxReflectionMatrix3D()
+    public static SquareMatrix4 AffineZxReflection3D()
     {
         return new SquareMatrix4
         {
-            Scalar00 = Float64Scalar.One,
-            Scalar11 = -Float64Scalar.One,
-            Scalar22 = Float64Scalar.One,
-            Scalar33 = Float64Scalar.One
+            Scalar00 = 1d,
+            Scalar11 = -1d,
+            Scalar22 = 1d,
+            Scalar33 = 1d
         };
     }
 
@@ -146,62 +161,62 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     {
         return new SquareMatrix4
         {
-            Scalar00 = Float64Scalar.One,
-            Scalar11 = -Float64Scalar.One,
-            Scalar22 = -Float64Scalar.One,
-            Scalar33 = Float64Scalar.One
+            Scalar00 = 1d,
+            Scalar11 = -1d,
+            Scalar22 = -1d,
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateYReflectionMatrix3D()
+    public static SquareMatrix4 AffineYReflection3D()
     {
         return new SquareMatrix4
         {
-            Scalar00 = -Float64Scalar.One,
-            Scalar11 = Float64Scalar.One,
-            Scalar22 = -Float64Scalar.One,
-            Scalar33 = Float64Scalar.One
+            Scalar00 = -1d,
+            Scalar11 = 1d,
+            Scalar22 = -1d,
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateZReflectionMatrix3D()
+    public static SquareMatrix4 AffineZReflection3D()
     {
         return new SquareMatrix4
         {
-            Scalar00 = -Float64Scalar.One,
-            Scalar11 = -Float64Scalar.One,
-            Scalar22 = Float64Scalar.One,
-            Scalar33 = Float64Scalar.One
+            Scalar00 = -1d,
+            Scalar11 = -1d,
+            Scalar22 = 1d,
+            Scalar33 = 1d
         };
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix4 CreateOriginReflectionMatrix3D()
+    public static SquareMatrix4 AffineOriginReflection3D()
     {
         return new SquareMatrix4
         {
-            Scalar00 = -Float64Scalar.One,
-            Scalar11 = -Float64Scalar.One,
-            Scalar22 = -Float64Scalar.One,
-            Scalar33 = Float64Scalar.One
+            Scalar00 = -1d,
+            Scalar11 = -1d,
+            Scalar22 = -1d,
+            Scalar33 = 1d
         };
     }
 
-    public static SquareMatrix4 CreateXRotationMatrix3D(LinFloat64Angle angle)
+    public static SquareMatrix4 AffineXRotation3D(ILinFloat64Angle angle)
     {
         Debug.Assert(angle.IsValid());
 
         if (angle.IsZero())
-            return CreateIdentityMatrix();
+            return Identity();
 
         var m = new SquareMatrix4();
 
         var cosAngle = angle.CosValue;
         var sinAngle = angle.SinValue;
 
-        m.Scalar00 = Float64Scalar.One;
+        m.Scalar00 = 1d;
 
         m.Scalar11 = cosAngle;
         m.Scalar21 = sinAngle;
@@ -209,17 +224,17 @@ public sealed class SquareMatrix4 //: IAffineMap3D
         m.Scalar12 = -sinAngle;
         m.Scalar22 = cosAngle;
 
-        m.Scalar33 = Float64Scalar.One;
+        m.Scalar33 = 1d;
 
         return m;
     }
 
-    public static SquareMatrix4 CreateYRotationMatrix3D(LinFloat64Angle angle)
+    public static SquareMatrix4 AffineYRotation3D(ILinFloat64Angle angle)
     {
         Debug.Assert(angle.IsValid());
 
         if (angle.IsZero())
-            return CreateIdentityMatrix();
+            return Identity();
 
         var m = new SquareMatrix4();
 
@@ -229,22 +244,22 @@ public sealed class SquareMatrix4 //: IAffineMap3D
         m.Scalar00 = cosAngle;
         m.Scalar20 = -sinAngle;
 
-        m.Scalar11 = Float64Scalar.One;
+        m.Scalar11 = 1d;
 
         m.Scalar02 = sinAngle;
         m.Scalar22 = cosAngle;
 
-        m.Scalar33 = Float64Scalar.One;
+        m.Scalar33 = 1d;
 
         return m;
     }
 
-    public static SquareMatrix4 CreateZRotationMatrix3D(LinFloat64Angle angle)
+    public static SquareMatrix4 AffineZRotation3D(ILinFloat64Angle angle)
     {
         Debug.Assert(angle.IsValid());
 
         if (angle.IsZero())
-            return CreateIdentityMatrix();
+            return Identity();
 
         var m = new SquareMatrix4();
 
@@ -257,22 +272,22 @@ public sealed class SquareMatrix4 //: IAffineMap3D
         m.Scalar01 = -sinAngle;
         m.Scalar11 = cosAngle;
 
-        m.Scalar22 = Float64Scalar.One;
+        m.Scalar22 = 1d;
 
-        m.Scalar33 = Float64Scalar.One;
+        m.Scalar33 = 1d;
 
         return m;
     }
 
-    public static SquareMatrix4 CreateRotationMatrix3D(LinFloat64Quaternion quaternion)
+    public static SquareMatrix4 AffineRotation3D(LinFloat64Quaternion quaternion)
     {
         return quaternion.ToSquareMatrix4();
     }
 
-    public static SquareMatrix4 CreateRotationMatrix3D(ILinFloat64Vector3D unitAxis, LinFloat64Angle angle)
+    public static SquareMatrix4 AffineRotation3D(ILinFloat64Vector3D unitAxis, ILinFloat64Angle angle)
     {
         if (angle.IsZero())
-            return CreateIdentityMatrix();
+            return Identity();
 
         Debug.Assert(unitAxis.IsUnitVector());
 
@@ -283,7 +298,7 @@ public sealed class SquareMatrix4 //: IAffineMap3D
         var z = unitAxis.Z;
         var cosAngle = angle.Cos();
         var sinAngle = angle.Sin();
-        var oneMinusCosAngle = Float64Scalar.One - cosAngle;
+        var oneMinusCosAngle = 1d - cosAngle;
         var xx = x * x;
         var yy = y * y;
         var zz = z * z;
@@ -291,19 +306,19 @@ public sealed class SquareMatrix4 //: IAffineMap3D
         var xz = x * z;
         var yz = y * z;
 
-        m.Scalar00 = xx + (Float64Scalar.One - xx) * cosAngle;
+        m.Scalar00 = xx + (1d - xx) * cosAngle;
         m.Scalar10 = xy * oneMinusCosAngle + z * sinAngle;
         m.Scalar20 = xz * oneMinusCosAngle - y * sinAngle;
 
         m.Scalar01 = xy * oneMinusCosAngle - z * sinAngle;
-        m.Scalar11 = yy + (Float64Scalar.One - yy) * cosAngle;
+        m.Scalar11 = yy + (1d - yy) * cosAngle;
         m.Scalar21 = yz * oneMinusCosAngle + x * sinAngle;
 
         m.Scalar02 = xz * oneMinusCosAngle + y * sinAngle;
         m.Scalar12 = yz * oneMinusCosAngle - x * sinAngle;
-        m.Scalar22 = zz + (Float64Scalar.One - zz) * cosAngle;
+        m.Scalar22 = zz + (1d - zz) * cosAngle;
 
-        m.Scalar33 = Float64Scalar.One;
+        m.Scalar33 = 1d;
 
         //m.Scalar00 = cosAngle + unitAxis.X * unitAxis.X * oneMinusCosAngle;
         //m.Scalar10 = unitAxis.Y * unitAxis.X * oneMinusCosAngle + unitAxis.Z * sinAngle;
@@ -327,7 +342,7 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     /// <param name="srcUnitVector"></param>
     /// <param name="dstUnitVector"></param>
     /// <returns></returns>
-    public static SquareMatrix4 CreateRotationMatrix3D(ILinFloat64Vector3D srcUnitVector, ILinFloat64Vector3D dstUnitVector)
+    public static SquareMatrix4 AffineRotation3D(ILinFloat64Vector3D srcUnitVector, ILinFloat64Vector3D dstUnitVector)
     {
         var angle =
             srcUnitVector.GetAngle(dstUnitVector);
@@ -336,11 +351,11 @@ public sealed class SquareMatrix4 //: IAffineMap3D
             srcUnitVector.VectorCross(dstUnitVector);
 
         if (!axis.IsZeroVector())
-            return CreateRotationMatrix3D(axis.ToUnitLinVector3D(), angle);
+            return AffineRotation3D(axis.ToUnitLinVector3D(), angle);
 
         return angle.RadiansValue.IsZero()
-            ? CreateIdentityMatrix()
-            : CreateRotationMatrix3D(
+            ? Identity()
+            : AffineRotation3D(
                 srcUnitVector.GetUnitNormal(),
                 angle
             );
@@ -354,7 +369,7 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     /// <param name="unitVector1"></param>
     /// <param name="unitVector2"></param>
     /// <returns></returns>
-    public static SquareMatrix4 CreateRotationMatrix3D(LinBasisVectorPair3D basisVectors, ILinFloat64Vector3D unitVector1, ILinFloat64Vector3D unitVector2)
+    public static SquareMatrix4 AffineRotation3D(LinBasisVectorPair3D basisVectors, ILinFloat64Vector3D unitVector1, ILinFloat64Vector3D unitVector2)
     {
         var q = 
             basisVectors.VectorPairToVectorPairRotationQuaternion(
@@ -372,29 +387,29 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     /// <param name="c2"></param>
     /// <param name="c3"></param>
     /// <returns></returns>
-    public static SquareMatrix4 CreateAffineFromColumns(ITriplet<double> c1, ITriplet<double> c2, ITriplet<double> c3)
+    public static SquareMatrix4 AffineFromColumns3D(ITriplet<double> c1, ITriplet<double> c2, ITriplet<double> c3)
     {
         return new SquareMatrix4()
         {
             Scalar00 = c1.Item1,
             Scalar10 = c1.Item2,
             Scalar20 = c1.Item3,
-            Scalar30 = Float64Scalar.Zero,
+            Scalar30 = 0d,
 
             Scalar01 = c2.Item1,
             Scalar11 = c2.Item2,
             Scalar21 = c2.Item3,
-            Scalar31 = Float64Scalar.Zero,
+            Scalar31 = 0d,
 
             Scalar02 = c3.Item1,
             Scalar12 = c3.Item2,
             Scalar22 = c3.Item3,
-            Scalar32 = Float64Scalar.Zero,
+            Scalar32 = 0d,
 
-            Scalar03 = Float64Scalar.Zero,
-            Scalar13 = Float64Scalar.Zero,
-            Scalar23 = Float64Scalar.Zero,
-            Scalar33 = Float64Scalar.One
+            Scalar03 = 0d,
+            Scalar13 = 0d,
+            Scalar23 = 0d,
+            Scalar33 = 1d
         };
     }
 
@@ -406,29 +421,29 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     /// <param name="c3"></param>
     /// <param name="c4"></param>
     /// <returns></returns>
-    public static SquareMatrix4 CreateAffineFromColumns(ITriplet<double> c1, ITriplet<double> c2, ITriplet<double> c3, ITriplet<double> c4)
+    public static SquareMatrix4 AffineFromColumns3D(ITriplet<double> c1, ITriplet<double> c2, ITriplet<double> c3, ITriplet<double> c4)
     {
         return new SquareMatrix4()
         {
             Scalar00 = c1.Item1,
             Scalar10 = c1.Item2,
             Scalar20 = c1.Item3,
-            Scalar30 = Float64Scalar.Zero,
+            Scalar30 = 0d,
 
             Scalar01 = c2.Item1,
             Scalar11 = c2.Item2,
             Scalar21 = c2.Item3,
-            Scalar31 = Float64Scalar.Zero,
+            Scalar31 = 0d,
 
             Scalar02 = c3.Item1,
             Scalar12 = c3.Item2,
             Scalar22 = c3.Item3,
-            Scalar32 = Float64Scalar.Zero,
+            Scalar32 = 0d,
 
             Scalar03 = c4.Item1,
             Scalar13 = c4.Item2,
             Scalar23 = c4.Item3,
-            Scalar33 = Float64Scalar.One
+            Scalar33 = 1d
         };
     }
 
@@ -703,39 +718,42 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     }
 
 
-    public Float64Scalar Scalar00 { get; set; }
+    public static implicit operator Matrix4x4(SquareMatrix4 m) => m.ToSystemNumericsMatrix4x4(); 
+    
 
-    public Float64Scalar Scalar01 { get; set; }
+    public double Scalar00 { get; set; }
 
-    public Float64Scalar Scalar02 { get; set; }
+    public double Scalar01 { get; set; }
 
-    public Float64Scalar Scalar03 { get; set; }
+    public double Scalar02 { get; set; }
 
-    public Float64Scalar Scalar10 { get; set; }
+    public double Scalar03 { get; set; }
 
-    public Float64Scalar Scalar11 { get; set; }
+    public double Scalar10 { get; set; }
 
-    public Float64Scalar Scalar12 { get; set; }
+    public double Scalar11 { get; set; }
 
-    public Float64Scalar Scalar13 { get; set; }
+    public double Scalar12 { get; set; }
 
-    public Float64Scalar Scalar20 { get; set; }
+    public double Scalar13 { get; set; }
 
-    public Float64Scalar Scalar21 { get; set; }
+    public double Scalar20 { get; set; }
 
-    public Float64Scalar Scalar22 { get; set; }
+    public double Scalar21 { get; set; }
 
-    public Float64Scalar Scalar23 { get; set; }
+    public double Scalar22 { get; set; }
 
-    public Float64Scalar Scalar30 { get; set; }
+    public double Scalar23 { get; set; }
 
-    public Float64Scalar Scalar31 { get; set; }
+    public double Scalar30 { get; set; }
 
-    public Float64Scalar Scalar32 { get; set; }
+    public double Scalar31 { get; set; }
 
-    public Float64Scalar Scalar33 { get; set; }
+    public double Scalar32 { get; set; }
 
-    public Float64Scalar this[int i, int j]
+    public double Scalar33 { get; set; }
+
+    public double this[int i, int j]
     {
         get
         {
@@ -783,7 +801,7 @@ public sealed class SquareMatrix4 //: IAffineMap3D
         }
         set
         {
-            Debug.Assert(!Float64Scalar.IsNaN(value));
+            Debug.Assert(!double.IsNaN(value));
 
             switch (i)
             {
@@ -848,7 +866,7 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     /// <summary>
     /// The squared Frobenius norm of this matrix
     /// </summary>
-    public Float64Scalar FNormSquared
+    public double FNormSquared
         => Scalar00 * Scalar00 +
            Scalar01 * Scalar01 +
            Scalar02 * Scalar02 +
@@ -872,7 +890,7 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     /// <summary>
     /// The Frobenius norm of this matrix
     /// </summary>
-    public Float64Scalar FNorm
+    public double FNorm
         => Math.Sqrt(FNormSquared);
 
     public bool IsIdentity()
@@ -945,7 +963,7 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     /// <summary>
     /// http://www.euclideanspace.com/maths/algebra/matrix/functions/determinant/fourD/index.htm
     /// </summary>
-    public Float64Scalar Determinant
+    public double Determinant
     {
         get
         {
@@ -1022,25 +1040,25 @@ public sealed class SquareMatrix4 //: IAffineMap3D
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public SquareMatrix4()
     {
-        Scalar00 = Float64Scalar.Zero;
-        Scalar10 = Float64Scalar.Zero;
-        Scalar20 = Float64Scalar.Zero;
-        Scalar30 = Float64Scalar.Zero;
+        Scalar00 = 0d;
+        Scalar10 = 0d;
+        Scalar20 = 0d;
+        Scalar30 = 0d;
 
-        Scalar01 = Float64Scalar.Zero;
-        Scalar11 = Float64Scalar.Zero;
-        Scalar21 = Float64Scalar.Zero;
-        Scalar31 = Float64Scalar.Zero;
+        Scalar01 = 0d;
+        Scalar11 = 0d;
+        Scalar21 = 0d;
+        Scalar31 = 0d;
 
-        Scalar02 = Float64Scalar.Zero;
-        Scalar12 = Float64Scalar.Zero;
-        Scalar22 = Float64Scalar.Zero;
-        Scalar32 = Float64Scalar.Zero;
+        Scalar02 = 0d;
+        Scalar12 = 0d;
+        Scalar22 = 0d;
+        Scalar32 = 0d;
 
-        Scalar03 = Float64Scalar.Zero;
-        Scalar13 = Float64Scalar.Zero;
-        Scalar23 = Float64Scalar.Zero;
-        Scalar33 = Float64Scalar.Zero;
+        Scalar03 = 0d;
+        Scalar13 = 0d;
+        Scalar23 = 0d;
+        Scalar33 = 0d;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1716,7 +1734,7 @@ public sealed class SquareMatrix4 //: IAffineMap3D
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public IEnumerable<Float64Scalar> GetComponents(bool columnMajorOrder = true)
+    public IEnumerable<double> GetComponents(bool columnMajorOrder = true)
     {
         if (columnMajorOrder)
         {

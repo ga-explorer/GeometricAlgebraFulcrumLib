@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Constants;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Constants;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Math;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
@@ -31,7 +31,7 @@ public abstract class TjMaterialBase :
     public bool ClipIntersection { get; set; } = false;
 
     public List<TjPlane> ClippingPlanesList { get; }
-        = new List<TjPlane>();
+        = [];
 
     public bool ClipShadows { get; set; } = false;
 

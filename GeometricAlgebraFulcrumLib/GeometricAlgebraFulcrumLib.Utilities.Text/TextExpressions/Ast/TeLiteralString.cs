@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.TextExpressions.Ast;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.TextExpressions.Ast;
 
 public sealed class TeLiteralString : ISimpleTextExpression
 {

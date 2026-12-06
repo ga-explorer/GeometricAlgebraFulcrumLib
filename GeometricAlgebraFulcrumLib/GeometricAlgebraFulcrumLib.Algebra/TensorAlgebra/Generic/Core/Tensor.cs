@@ -1,4 +1,4 @@
-﻿#region copyright
+#region copyright
 /*
  * MIT License
  * 
@@ -1614,7 +1614,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Core
         internal int CachedBlocks0;
         internal int CachedBlocks1;
         internal int CachedBlocks2;
-        private int _volume = -1;
+
         /// <summary>
         /// Number of elements in tensor overall
         /// </summary>
@@ -1622,15 +1622,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Core
         {
             get
             {
-                if (_volume == -1)
+                if (field == -1)
                 {
-                    _volume = 1;
+                    field = 1;
                     for (var i = 0; i < Shape.Length; i++)
-                        _volume *= Shape[i];
+                        field *= Shape[i];
                 }
-                return _volume;
+                return field;
             }
-        }
+        } = -1;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void UpdateBlockCache()

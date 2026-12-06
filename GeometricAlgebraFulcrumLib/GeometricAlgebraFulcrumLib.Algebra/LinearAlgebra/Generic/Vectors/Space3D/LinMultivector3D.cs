@@ -1,10 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 
-public sealed record LinMultivector3D<T> :
+public readonly record struct LinMultivector3D<T> :
     ILinMultivector3D<T>
 {
     public static LinMultivector3D<T> Zero(IScalarProcessor<T> scalarProcessor)

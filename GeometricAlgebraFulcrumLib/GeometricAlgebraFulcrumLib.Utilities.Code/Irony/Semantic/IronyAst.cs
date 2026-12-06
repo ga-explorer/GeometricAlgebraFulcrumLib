@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLDebug;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLDebug;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Expression.Value;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Operator;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Scope;
@@ -63,8 +63,6 @@ public abstract class IronyAst : IIronyAstObject
     public bool EnableBreakpoints = false;
 
 
-    private TypePrimitive _unitType;
-
     /// <summary>
     /// A reference to the 'unit' primitive type for this language (like 'void' in C++ and 'unit' in F#)
     /// </summary>
@@ -72,17 +70,15 @@ public abstract class IronyAst : IIronyAstObject
     {
         get
         {
-            return _unitType;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_unitType, null) && ReferenceEquals(value, null) == false)
-                _unitType = value;
+            if (ReferenceEquals(field, null) && ReferenceEquals(value, null) == false)
+                field = value;
         }
     }
 
-
-    private string _typePrimitiveRoleName;
 
     /// <summary>
     /// The name of the role assigned to any primitive type symbol in this language
@@ -91,16 +87,14 @@ public abstract class IronyAst : IIronyAstObject
     {
         get
         {
-            return _typePrimitiveRoleName;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_typePrimitiveRoleName, null))
-                _typePrimitiveRoleName = value;
+            if (ReferenceEquals(field, null))
+                field = value;
         }
     }
-
-    private string _namespaceRoleName;
 
     /// <summary>
     /// The name of the role assigned to any namespace symbol in this language
@@ -109,16 +103,14 @@ public abstract class IronyAst : IIronyAstObject
     {
         get
         {
-            return _namespaceRoleName;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_namespaceRoleName, null))
-                _namespaceRoleName = value;
+            if (ReferenceEquals(field, null))
+                field = value;
         }
     }
-
-    private string _procedureRoleName;
 
     /// <summary>
     /// The name of the role assigned to any procedure symbol in this language
@@ -127,16 +119,14 @@ public abstract class IronyAst : IIronyAstObject
     {
         get
         {
-            return _procedureRoleName;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_procedureRoleName, null))
-                _procedureRoleName = value;
+            if (ReferenceEquals(field, null))
+                field = value;
         }
     }
-
-    private string _procedureParameterRoleName;
 
     /// <summary>
     /// The name of the role assigned to any procedure parameter symbol in this language
@@ -145,16 +135,14 @@ public abstract class IronyAst : IIronyAstObject
     {
         get
         {
-            return _procedureParameterRoleName;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_procedureParameterRoleName, null))
-                _procedureParameterRoleName = value;
+            if (ReferenceEquals(field, null))
+                field = value;
         }
     }
-
-    private string _localVariableRoleName;
 
     /// <summary>
     /// The name of the role assigned to any local variable symbol in this language
@@ -163,16 +151,14 @@ public abstract class IronyAst : IIronyAstObject
     {
         get
         {
-            return _localVariableRoleName;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_localVariableRoleName, null))
-                _localVariableRoleName = value;
+            if (ReferenceEquals(field, null))
+                field = value;
         }
     }
-
-    private string _structureRoleName;
 
     /// <summary>
     /// The name of the role assigned to any structure symbol in this language
@@ -181,16 +167,14 @@ public abstract class IronyAst : IIronyAstObject
     {
         get
         {
-            return _structureRoleName;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_structureRoleName, null))
-                _structureRoleName = value;
+            if (ReferenceEquals(field, null))
+                field = value;
         }
     }
-
-    private string _structureDataMemberRoleName;
 
     /// <summary>
     /// The name of the role assigned to any structure data member symbol in this language
@@ -199,12 +183,12 @@ public abstract class IronyAst : IIronyAstObject
     {
         get
         {
-            return _structureDataMemberRoleName;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_structureDataMemberRoleName, null))
-                _structureDataMemberRoleName = value;
+            if (ReferenceEquals(field, null))
+                field = value;
         }
     }
 

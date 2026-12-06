@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Cameras;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Geometry;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Lights;

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Detection;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Detection;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Models;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
@@ -8,12 +8,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Proc
 
 public sealed class RgbaThresholdAnalyzer : CropAnalyzer<Rgba32>
 {
-    private readonly IBorderAnalyzer<Rgba32> _inspector;
-
-    public RgbaThresholdAnalyzer()
-    {
-        _inspector = new RgbaBorderAnalyzer();
-    }
+    private readonly IBorderAnalyzer<Rgba32> _inspector = new RgbaBorderAnalyzer();
 
     protected override IBorderAnalysis GetBorderAnalysis(Image<Rgba32> image, Rectangle rectangle, int? colorThreshold, float? bucketTreshold)
     {

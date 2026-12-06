@@ -1,7 +1,6 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
-using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.VGa.Float64;
@@ -27,13 +26,13 @@ public static class EuclideanGeometryUtils
         var point2 = LinFloat64Vector3D.Create(
             LinFloat64PolarAngle.Angle120.Cos(),
             LinFloat64PolarAngle.Angle120.Sin(),
-            Float64Scalar.Zero
+            0
         );
 
         var point3 = LinFloat64Vector3D.Create(
             LinFloat64PolarAngle.Angle240.Cos(),
             LinFloat64PolarAngle.Angle240.Sin(),
-            Float64Scalar.Zero
+            0
         );
 
         return new Triplet<LinFloat64Vector3D>(point1, point2, point3);
@@ -46,13 +45,13 @@ public static class EuclideanGeometryUtils
         var point2 = LinFloat64Vector3D.Create(
             radius * LinFloat64PolarAngle.Angle120.Cos(),
             radius * LinFloat64PolarAngle.Angle120.Sin(),
-            Float64Scalar.Zero
+            0
         );
 
         var point3 = LinFloat64Vector3D.Create(
             radius * LinFloat64PolarAngle.Angle240.Cos(),
             radius * LinFloat64PolarAngle.Angle240.Sin(),
-            Float64Scalar.Zero
+            0
         );
 
         return new Triplet<LinFloat64Vector3D>(point1, point2, point3);

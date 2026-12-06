@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Color;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Color;
 
 public abstract class MathMlColorValue : MathMlValue
 {

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64;
@@ -84,7 +84,7 @@ public static class Sample1
         var parameterValueRange = Float64ScalarRange.Create(0, 1);
 
         var options = new SampledCurve3D.SamplingOptions{
-            FrameAngleDifference = LinFloat64PolarAngle.CreateFromDegrees(3),
+            FrameAngleDifference = LinFloat64PolarAngle.FromDegrees(3),
             MinDepth = 3,
             MaxDepth = 30,
             FrameSamplingMethod = ParametricCurveLocalFrameSamplingMethod.SimpleRotation,

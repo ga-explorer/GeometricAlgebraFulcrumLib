@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Statistics;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Statistics;
 
 public interface IEventSummary : IReadOnlyCollection<EventOutcomeSummary>
 {

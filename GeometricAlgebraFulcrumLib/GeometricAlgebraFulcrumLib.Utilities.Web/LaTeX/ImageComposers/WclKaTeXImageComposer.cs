@@ -1,4 +1,4 @@
-﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.ImageComposers;
 

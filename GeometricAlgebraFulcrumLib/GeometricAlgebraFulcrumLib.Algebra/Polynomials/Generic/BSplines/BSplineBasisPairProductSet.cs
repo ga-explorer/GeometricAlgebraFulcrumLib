@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Generic.BSplines;
+namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Generic.BSplines;
 
 //public sealed class BSplineBasisPairProductSet<T> :
 //    IPolynomialPairProductSet<T>

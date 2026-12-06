@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Files;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
@@ -99,9 +99,7 @@ public sealed class GvRenderer
     }
 
 
-    private readonly List<string> _errorsList = new List<string>();
-
-    private string _graphVizBinFolder = @"C:\Program Files (x86)\Graphviz2.38\bin\";
+    private readonly List<string> _errorsList = [];
 
 
     /// <summary>
@@ -129,16 +127,16 @@ public sealed class GvRenderer
     /// </summary>
     public string GraphVizBinFolder
     {
-        get => _graphVizBinFolder;
+        get;
         set
         {
             if (Directory.Exists(value))
-                _graphVizBinFolder = value;
+                field = value;
 
             else
                 throw new DirectoryNotFoundException(value);
         }
-    }
+    } = @"C:\Program Files (x86)\Graphviz2.38\bin\";
 
     /// <summary>
     /// True if the rendering process resulted in an error

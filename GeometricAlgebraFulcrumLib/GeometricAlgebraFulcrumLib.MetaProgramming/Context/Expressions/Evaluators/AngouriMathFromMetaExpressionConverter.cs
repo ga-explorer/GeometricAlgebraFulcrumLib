@@ -1,4 +1,4 @@
-﻿using AngouriMath;
+using AngouriMath;
 using GeometricAlgebraFulcrumLib.Utilities.Structures;
 using Microsoft.CSharp.RuntimeBinder;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Composite;

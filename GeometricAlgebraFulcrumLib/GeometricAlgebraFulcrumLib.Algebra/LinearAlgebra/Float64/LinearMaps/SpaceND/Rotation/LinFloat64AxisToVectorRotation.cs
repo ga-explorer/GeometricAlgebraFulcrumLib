@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -63,7 +63,7 @@ public sealed class LinFloat64AxisToVectorRotation :
         var rotationAngle =
             useShortArc
                 ? rotatedVector.GetAngleWithUnit(basisAxis1)
-                : LinFloat64DirectedAngle.Angle360.AngleSubtract(rotatedVector.GetAngleWithUnit(basisAxis1).RadiansValue).ToPolarAngle();
+                : LinFloat64DirectedAngle.Angle360.RadiansSubtract(rotatedVector.GetAngleWithUnit(basisAxis1).RadiansValue).ToPolarAngle();
         
         var vSpaceDimensions = 
             Math.Max(
@@ -71,7 +71,7 @@ public sealed class LinFloat64AxisToVectorRotation :
                 rotatedVector.VSpaceDimensions
             );
 
-        if (rotationAngle.IsNearStraight() || rotationAngle.IsNearZeroOrFull())
+        if (rotationAngle.IsStraight() || rotationAngle.IsZeroOrFull())
             return new LinFloat64AxisToVectorRotation(
                 basisAxis1,
                 basisAxis1.GetUnitNormal(vSpaceDimensions).ToLinVector(),
@@ -205,7 +205,7 @@ public sealed class LinFloat64AxisToVectorRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override LinFloat64Vector MapBasisVector1(LinFloat64Angle rotationAngle)
+    public override LinFloat64Vector MapBasisVector1(ILinFloat64Angle rotationAngle)
     {
         return LinFloat64VectorComposer
             .Create()
@@ -215,7 +215,7 @@ public sealed class LinFloat64AxisToVectorRotation :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override LinFloat64Vector MapBasisVector2(LinFloat64Angle rotationAngle)
+    public override LinFloat64Vector MapBasisVector2(ILinFloat64Angle rotationAngle)
     {
         return LinFloat64VectorComposer
             .Create()

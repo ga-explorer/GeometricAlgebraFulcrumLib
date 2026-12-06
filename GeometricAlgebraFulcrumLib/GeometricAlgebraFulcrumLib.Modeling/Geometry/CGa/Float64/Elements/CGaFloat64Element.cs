@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra;
+using GeometricAlgebraFulcrumLib.Algebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -18,6 +18,7 @@ using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Versors;
 
+
 // ReSharper disable CompareOfFloatsByEqualityOperator
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
@@ -27,14 +28,13 @@ public abstract class CGaFloat64Element :
 {
     public CGaFloat64ElementSpecs Specs { get; }
 
-    private double _weight = 1d;
     public double Weight
     {
-        get => _weight;
-        set => _weight = value.IsValid() && value >= 0
+        get;
+        set => field = value.IsValid() && value >= 0
             ? value
             : throw new InvalidOperationException();
-    }
+    } = 1d;
 
     public abstract CGaFloat64Blade Position { get; }
 
@@ -312,6 +312,12 @@ public abstract class CGaFloat64Element :
     {
         return Position.Decode.VGaDirection.XGaVector();
     }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public double[] PositionToVectorArray1D()
+    {
+        return Position.Decode.VGaDirection.Vector().ToScalarArray(VSpaceDimensions - 2);
+    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -348,6 +354,12 @@ public abstract class CGaFloat64Element :
     public XGaFloat64Vector DirectionToXGaVector()
     {
         return Direction.Decode.VGaDirection.XGaVector();
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public double[] DirectionToVectorArray1D()
+    {
+        return Direction.Decode.VGaDirection.Vector().ToScalarArray(VSpaceDimensions - 2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -404,6 +416,12 @@ public abstract class CGaFloat64Element :
     {
         return Direction.Decode.VGaDirection.BladeToVectors();
     }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public double[,] DirectionToColumnsArray2D()
+    {
+        return Direction.Decode.VGaDirection.BladeToVectors().ToColumnsArray2D(VSpaceDimensions - 2);
+    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IReadOnlyList<CGaFloat64Blade> DirectionToVGaVectorBlades()
@@ -415,7 +433,7 @@ public abstract class CGaFloat64Element :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Vector2D NormalDirectionToVector2D()
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return NormalDirection.Decode.VGaDirection.Vector2D();
     }
@@ -423,7 +441,7 @@ public abstract class CGaFloat64Element :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Vector2D NormalDirectionToVector2D(double length)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return NormalDirection.Decode.VGaDirection.Vector2D().SetLength(length);
     }
@@ -444,6 +462,12 @@ public abstract class CGaFloat64Element :
     public LinFloat64Vector NormalDirectionToVector()
     {
         return NormalDirection.Decode.VGaDirection.Vector();
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public double[] NormalDirectionToVectorArray1D()
+    {
+        return NormalDirection.Decode.VGaDirection.Vector().ToScalarArray(VSpaceDimensions - 2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -506,6 +530,12 @@ public abstract class CGaFloat64Element :
     {
         return NormalDirection.Decode.VGaDirection.BladeToVectors();
     }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public double[,] NormalDirectionToColumnsArray2D()
+    {
+        return NormalDirection.Decode.VGaDirection.BladeToVectors().ToColumnsArray2D(VSpaceDimensions - 2);
+    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IReadOnlyList<CGaFloat64Blade> NormalDirectionToVGaVectorBlades()
@@ -518,7 +548,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionParallelTo(LinFloat64Vector2D egaVector)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Op(Direction.InternalKVector)
             .IsZero;
     }
@@ -527,7 +557,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionParallelTo(LinFloat64Vector3D egaVector)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Op(Direction.InternalKVector)
             .IsZero;
     }
@@ -536,7 +566,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionParallelTo(LinFloat64Vector egaVector)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Op(Direction.InternalKVector)
             .IsZero;
     }
@@ -545,7 +575,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionParallelTo(XGaFloat64Vector egaVector)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Op(Direction.InternalKVector)
             .IsZero;
     }
@@ -555,7 +585,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionOrthogonalTo(LinFloat64Vector2D egaVector)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Lcp(Direction.InternalKVector)
             .IsZero;
     }
@@ -564,7 +594,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionOrthogonalTo(LinFloat64Vector3D egaVector)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Lcp(Direction.InternalKVector)
             .IsZero;
     }
@@ -573,7 +603,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionOrthogonalTo(LinFloat64Vector egaVector)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Lcp(Direction.InternalKVector)
             .IsZero;
     }
@@ -582,7 +612,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionOrthogonalTo(XGaFloat64Vector egaVector)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Lcp(Direction.InternalKVector)
             .IsZero;
     }
@@ -592,7 +622,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionNearParallelTo(LinFloat64Vector2D egaVector, double tolerance = Float64Utils.DefaultTolerance)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Op(Direction.InternalKVector)
             .IsNearZero(tolerance);
     }
@@ -601,7 +631,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionNearParallelTo(LinFloat64Vector3D egaVector, double tolerance = Float64Utils.DefaultTolerance)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Op(Direction.InternalKVector)
             .IsNearZero(tolerance);
     }
@@ -610,7 +640,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionNearParallelTo(LinFloat64Vector egaVector, double tolerance = Float64Utils.DefaultTolerance)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Op(Direction.InternalKVector)
             .IsNearZero(tolerance);
     }
@@ -619,7 +649,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionNearParallelTo(XGaFloat64Vector egaVector, double tolerance = Float64Utils.DefaultTolerance)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Op(Direction.InternalKVector)
             .IsNearZero(tolerance);
     }
@@ -629,7 +659,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionNearOrthogonalTo(LinFloat64Vector2D egaVector, double tolerance = Float64Utils.DefaultTolerance)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Lcp(Direction.InternalKVector)
             .IsNearZero(tolerance);
     }
@@ -638,7 +668,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionNearOrthogonalTo(LinFloat64Vector3D egaVector, double tolerance = Float64Utils.DefaultTolerance)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Lcp(Direction.InternalKVector)
             .IsNearZero(tolerance);
     }
@@ -647,7 +677,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionNearOrthogonalTo(LinFloat64Vector egaVector, double tolerance = Float64Utils.DefaultTolerance)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Lcp(Direction.InternalKVector)
             .IsNearZero(tolerance);
     }
@@ -656,7 +686,7 @@ public abstract class CGaFloat64Element :
     public bool IsDirectionNearOrthogonalTo(XGaFloat64Vector egaVector, double tolerance = Float64Utils.DefaultTolerance)
     {
         return GeometricSpace
-            .Encode.VGa.VectorAsXGaVector(egaVector)
+            .Encode.VGa.XGaVector(egaVector)
             .Lcp(Direction.InternalKVector)
             .IsNearZero(tolerance);
     }
@@ -1063,18 +1093,18 @@ public abstract class CGaFloat64Element :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Element RotateUsing(LinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
+    public CGaFloat64Element RotateUsing(ILinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
     {
         return EncodeOpnsBlade()
-            .RotateUsing(angle, egaAxisPoint)
+            .Rotate2DUsing(angle, egaAxisPoint)
             .Decode.OpnsElement();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Element RotateUsing(LinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
+    public CGaFloat64Element RotateUsing(ILinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
     {
         return EncodeOpnsBlade()
-            .RotateUsing(angle, egaAxisPoint, egaAxisVector)
+            .Rotate3DUsing(angle, egaAxisPoint, egaAxisVector)
             .Decode.OpnsElement();
     }
 

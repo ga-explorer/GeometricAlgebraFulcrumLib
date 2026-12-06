@@ -1,5 +1,6 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Extensions;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Extensions;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Models;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -23,7 +24,7 @@ public sealed class RgbaBorderAnalyzer : BorderAnalyzer<Rgba32>
         for (var y = 0; y < h; y++)
         {
             // Get the color value
-            var c = image[0, y];
+            var c = image[0, y].ToColor();
             var ce = colors.ContainsKey(c);
 
             if (ce)
@@ -52,7 +53,7 @@ public sealed class RgbaBorderAnalyzer : BorderAnalyzer<Rgba32>
         // A loop of pixels along the right edge from top to bottom
         for (var y = 0; y < h; y++)
         {
-            var c = image[rectangle.Right - 1, y];
+            var c = image[rectangle.Right - 1, y].ToColor();
             var ce = colors.ContainsKey(c);
 
             if (ce)
@@ -67,14 +68,7 @@ public sealed class RgbaBorderAnalyzer : BorderAnalyzer<Rgba32>
             if (ce || colors.Count >= colorThreshold)
             {
                 var cb = c.ToColorBucket();
-                if (buckets.ContainsKey(cb))
-                {
-                    buckets[cb]++;
-                }
-                else
-                {
-                    buckets.Add(cb, 1);
-                }
+                if (!buckets.TryAdd(cb, 1)) buckets[cb]++;
             }
         }
 
@@ -85,7 +79,7 @@ public sealed class RgbaBorderAnalyzer : BorderAnalyzer<Rgba32>
 
             for (var x = 0; x < w; x++)
             {
-                var c = row[x];
+                var c = row[x].ToColor();
                 var ce = colors.ContainsKey(c);
 
                 if (ce)
@@ -100,14 +94,7 @@ public sealed class RgbaBorderAnalyzer : BorderAnalyzer<Rgba32>
                 if (ce || colors.Count >= colorThreshold)
                 {
                     var cb = c.ToColorBucket();
-                    if (buckets.ContainsKey(cb))
-                    {
-                        buckets[cb]++;
-                    }
-                    else
-                    {
-                        buckets.Add(cb, 1);
-                    }
+                    if (!buckets.TryAdd(cb, 1)) buckets[cb]++;
                 }
             }
 
@@ -116,7 +103,7 @@ public sealed class RgbaBorderAnalyzer : BorderAnalyzer<Rgba32>
 
             for (var x = 0; x < w; x++)
             {
-                var c = row[x];
+                var c = row[x].ToColor();
                 var ce = colors.ContainsKey(c);
 
                 if (ce)
@@ -131,14 +118,7 @@ public sealed class RgbaBorderAnalyzer : BorderAnalyzer<Rgba32>
                 if (ce || colors.Count >= colorThreshold)
                 {
                     var cb = c.ToColorBucket();
-                    if (buckets.ContainsKey(cb))
-                    {
-                        buckets[cb]++;
-                    }
-                    else
-                    {
-                        buckets.Add(cb, 1);
-                    }
+                    if (!buckets.TryAdd(cb, 1)) buckets[cb]++;
                 }
             }
         });

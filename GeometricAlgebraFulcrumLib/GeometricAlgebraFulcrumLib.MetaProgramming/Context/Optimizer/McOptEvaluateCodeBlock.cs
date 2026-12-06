@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Evaluation;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
 

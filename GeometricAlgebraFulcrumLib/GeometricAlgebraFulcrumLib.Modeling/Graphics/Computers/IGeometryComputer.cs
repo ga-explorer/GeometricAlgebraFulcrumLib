@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.Statistics;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Statistics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers;
 

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Color;
+using GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Color;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Elements.Tokens;
 

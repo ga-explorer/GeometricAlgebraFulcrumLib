@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Natural;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Natural;
 
 public class NfcLinearIntDoubleMap : NaturalFiniteCollection<double>
 {

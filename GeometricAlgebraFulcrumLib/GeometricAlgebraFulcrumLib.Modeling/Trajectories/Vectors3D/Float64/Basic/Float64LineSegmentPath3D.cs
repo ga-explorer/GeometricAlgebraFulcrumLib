@@ -1,24 +1,17 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors3D.Float64.Basic;
 
-public class Float64LineSegmentPath3D :
-    Float64ArcLengthPath3D
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public class Float64LineSegmentPath3D(bool isPeriodic, ILinFloat64Vector3D point1, ILinFloat64Vector3D point2)
+    :
+        Float64ArcLengthPath3D(Float64ScalarRange.ZeroToOne, isPeriodic)
 {
-    public LinFloat64Vector3D Point1 { get; }
+    public LinFloat64Vector3D Point1 { get; } = point1.ToLinVector3D();
 
-    public LinFloat64Vector3D Point2 { get; }
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64LineSegmentPath3D(bool isPeriodic, ILinFloat64Vector3D point1, ILinFloat64Vector3D point2)
-        : base(Float64ScalarRange.ZeroToOne, isPeriodic)
-    {
-        Point1 = point1.ToLinVector3D();
-        Point2 = point2.ToLinVector3D();
-    }
+    public LinFloat64Vector3D Point2 { get; } = point2.ToLinVector3D();
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

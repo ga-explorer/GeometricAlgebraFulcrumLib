@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Combinations;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Combinations;
 
 public sealed class UInt64Combination
 {

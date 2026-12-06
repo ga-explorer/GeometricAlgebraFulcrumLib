@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
@@ -918,7 +918,7 @@ sky_sphere {
 
     private GrVisualParallelogramSurface3D AddParallelogramSurface(GrVisualParallelogramSurface3D visualElement, GrVisualSurfaceThickStyle3D thickStyle)
     {
-        var matrix = SquareMatrix4.CreateAffineFromColumns(
+        var matrix = SquareMatrix4.AffineFromColumns3D(
             visualElement.Direction1,
             visualElement.Direction2,
             visualElement.UnitNormal.SetLength(thickStyle.Thickness),
@@ -939,7 +939,7 @@ sky_sphere {
 
     private GrVisualParallelogramSurface3D AddParallelogramSurface(GrVisualParallelogramSurface3D visualElement, GrVisualSurfaceThinStyle3D thinStyle)
     {
-        var matrix = SquareMatrix4.CreateAffineFromColumns(
+        var matrix = SquareMatrix4.AffineFromColumns3D(
             visualElement.Direction1,
             visualElement.Direction2,
             visualElement.UnitNormal,
@@ -1497,7 +1497,7 @@ sky_sphere {
         //return this;
     }
 
-    public GrPovRaySceneComposer AddDefaultPerspectiveCamera(double cameraDistance, LinFloat64Angle alpha, LinFloat64Angle beta)
+    public GrPovRaySceneComposer AddDefaultPerspectiveCamera(double cameraDistance, LinFloat64PolarAngle alpha, LinFloat64PolarAngle beta)
     {
         SceneObject.Camera =
             GrPovRayCamera.ArcRotatePerspective(
@@ -1512,7 +1512,7 @@ sky_sphere {
         return this;
     }
 
-    public GrPovRaySceneComposer AddDefaultOrthographicCamera(double cameraDistance, LinFloat64Angle alpha, LinFloat64Angle beta, double width, double height)
+    public GrPovRaySceneComposer AddDefaultOrthographicCamera(double cameraDistance, LinFloat64PolarAngle alpha, LinFloat64PolarAngle beta, double width, double height)
     {
         SceneObject.Camera = GrPovRayCamera.ArcRotateOrthographic(
             alpha,

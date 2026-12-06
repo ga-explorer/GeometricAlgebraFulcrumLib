@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic;
 
 public sealed class MetaContextGeneticOptimizer :
     MetaContextProcessorBase

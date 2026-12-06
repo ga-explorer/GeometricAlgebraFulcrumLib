@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -18,7 +18,7 @@ public sealed class GrVertexListTriangleGeometry3D :
         = new Dictionary<Triplet<int>, int>();
 
     private readonly List<Triplet<int>> _triangleIndexTripletList
-        = new List<Triplet<int>>();
+        = [];
 
 
     public GraphicsPrimitiveType3D PrimitiveType 

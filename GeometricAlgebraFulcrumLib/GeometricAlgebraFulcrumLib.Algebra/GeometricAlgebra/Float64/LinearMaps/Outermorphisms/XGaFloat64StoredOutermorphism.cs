@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -64,7 +64,7 @@ public sealed class XGaFloat64StoredOutermorphism :
 
         if (index1 > index2)
         {
-            var id = IndexSet.CreatePair(index1, index2);
+            var id = IndexSet.Pair(index1, index2);
 
             return _basisMapDictionary.TryGetValue(id, out var kVector)
                 ? kVector.GetBivectorPart()
@@ -72,7 +72,7 @@ public sealed class XGaFloat64StoredOutermorphism :
         }
         else
         {
-            var id = IndexSet.CreatePair(index2, index1);
+            var id = IndexSet.Pair(index2, index1);
 
             return _basisMapDictionary.TryGetValue(id, out var kVector)
                 ? kVector.GetBivectorPart().Negative()

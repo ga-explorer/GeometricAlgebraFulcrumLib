@@ -1,17 +1,10 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.SpaceND;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.SpaceND;
 
-public sealed class AxisAlignedSimplexND : ISpatialPrimitiveND
+public sealed class AxisAlignedSimplexND(float[] min, float[] max) : ISpatialPrimitiveND
 {
-    public readonly float[] Min;
-    public readonly float[] Max;
-    public BoundsND Bounds { get; }
-
-    public AxisAlignedSimplexND(float[] min, float[] max)
-    {
-        Min = min;
-        Max = max;
-        Bounds = new BoundsND(min, max);
-    }
+    public readonly float[] Min = min;
+    public readonly float[] Max = max;
+    public BoundsND Bounds { get; } = new BoundsND(min, max);
 
     public float DistanceSquared(float[] p)
     {

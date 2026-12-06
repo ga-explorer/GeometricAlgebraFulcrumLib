@@ -1,29 +1,24 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Pigments;
 
-public sealed class GrPovRayImageMapPigment :
-    GrPovRayTransformablePigment
+public sealed class GrPovRayImageMapPigment(
+    string bitmapFileName,
+    GrPovRayImageMapBitmapType bitmapType = GrPovRayImageMapBitmapType.Undefined)
+    :
+        GrPovRayTransformablePigment(string.Empty)
 {
-    public string BitmapFileName { get; }
+    public string BitmapFileName { get; } = bitmapFileName;
 
-    public GrPovRayImageMapBitmapType BitmapType { get; }
-    
+    public GrPovRayImageMapBitmapType BitmapType { get; } = bitmapType;
+
     public GrPovRayFloat32Value? Gamma { get; set; }
 
     public GrPovRayBooleanValue? PreMultiplied { get; set; }
 
     public GrPovRayImageMapPigmentProperties Properties { get; private set; }
         = new GrPovRayImageMapPigmentProperties();
-
-    
-    public GrPovRayImageMapPigment(string bitmapFileName, GrPovRayImageMapBitmapType bitmapType = GrPovRayImageMapBitmapType.Undefined)
-        : base(string.Empty)
-    {
-        BitmapType = bitmapType;
-        BitmapFileName = bitmapFileName;
-    }
 
 
     public GrPovRayImageMapPigment SetProperties(GrPovRayImageMapPigmentProperties properties)

@@ -1,18 +1,12 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.Space2D;
 
-public readonly struct Bounds2
+public readonly struct Bounds2(Vector2 min, Vector2 max)
 {
-    public Vector2 Min { get; }
+    public Vector2 Min { get; } = min;
 
-    public Vector2 Max { get; }
-
-    public Bounds2(Vector2 min, Vector2 max)
-    {
-        Min = min;
-        Max = max;
-    }
+    public Vector2 Max { get; } = max;
 
     public Vector2 Center => (Min + Max) * 0.5f;
     public Vector2 Extents => (Max - Min) * 0.5f;

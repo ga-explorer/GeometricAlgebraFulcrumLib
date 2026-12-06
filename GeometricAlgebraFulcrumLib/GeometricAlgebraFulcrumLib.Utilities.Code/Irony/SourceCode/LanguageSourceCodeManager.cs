@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.SourceCode;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.SourceCode;
 
 public class LanguageSourceCodeManager
 {

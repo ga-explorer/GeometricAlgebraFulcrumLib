@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -9,18 +9,16 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 public sealed class LinFloat64VectorComposer2D :
     ILinFloat64Vector2D
 {
-    private double _x;
-    public double X 
-    { 
-        get => _x;
-        private set => _x = value.IsValid() ? value : throw new InvalidOperationException();
+    public double X
+    {
+        get;
+        private set => field = value.IsValid() ? value : throw new InvalidOperationException();
     }
 
-    private double _y;
     public double Y
     {
-        get => _y; 
-        private set => _y = value.IsValid() ? value : throw new InvalidOperationException();
+        get;
+        private set => field = value.IsValid() ? value : throw new InvalidOperationException();
     }
 
     public int VSpaceDimensions

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
 
 /// <summary>
 /// A slot region of text that will be modified in the final generated text

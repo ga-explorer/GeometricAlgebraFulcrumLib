@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Natural;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite.Natural;
 
 /// <summary>
 /// This class represents a periodic interleave of several collections. If an item

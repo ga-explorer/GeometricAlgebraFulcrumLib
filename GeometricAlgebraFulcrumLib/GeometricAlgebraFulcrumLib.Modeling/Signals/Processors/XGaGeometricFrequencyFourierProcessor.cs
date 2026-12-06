@@ -1,21 +1,17 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Interpolators;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Processors;
 
-public sealed class XGaGeometricFrequencyFourierProcessor : 
-    XGaGeometricFrequencyProcessor
+public sealed class XGaGeometricFrequencyFourierProcessor(
+    int vSpaceDimensions,
+    DfFourierSignalInterpolatorOptions interpolationOptions)
+    :
+        XGaGeometricFrequencyProcessor(vSpaceDimensions)
 {
-    public DfFourierSignalInterpolatorOptions InterpolatorOptions { get; }
+    public DfFourierSignalInterpolatorOptions InterpolatorOptions { get; } = interpolationOptions;
 
     public IReadOnlyList<Float64ComplexSignalSpectrum> VectorSignalSpectrum { get; private set; }
-
-        
-    public XGaGeometricFrequencyFourierProcessor(int vSpaceDimensions, DfFourierSignalInterpolatorOptions interpolationOptions) 
-        : base(vSpaceDimensions)
-    {
-        InterpolatorOptions = interpolationOptions;
-    }
 
 
     protected override void ClearData()

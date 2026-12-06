@@ -1,12 +1,12 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text;
+using GeometricAlgebraFulcrumLib.Utilities.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Meshes;
 
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.InstancedMesh
 /// </summary>
-public sealed class GrBabylonJsInstancedMesh :
-    GrBabylonJsMesh
+public sealed class GrBabylonJsInstancedMesh(string constName, GrBabylonJsMesh sourceMesh) :
+    GrBabylonJsMesh(constName)
 {
     protected override string ConstructorName
         => "BABYLON.InstancedMesh";
@@ -14,16 +14,9 @@ public sealed class GrBabylonJsInstancedMesh :
     public override GrBabylonJsObjectOptions? ObjectOptions 
         => null;
 
-    public GrBabylonJsMesh SourceMesh { get; }
+    public GrBabylonJsMesh SourceMesh { get; } = sourceMesh;
 
 
-    public GrBabylonJsInstancedMesh(string constName, GrBabylonJsMesh sourceMesh) 
-        : base(constName)
-    {
-        SourceMesh = sourceMesh;
-    }
-
-        
     public GrBabylonJsInstancedMesh SetProperties(GrBabylonJsMeshProperties properties)
     {
         Properties = properties;

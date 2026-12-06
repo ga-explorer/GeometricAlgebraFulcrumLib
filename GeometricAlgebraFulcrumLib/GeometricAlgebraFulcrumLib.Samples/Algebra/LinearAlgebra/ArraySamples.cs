@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Algebra.LinearAlgebra
 {

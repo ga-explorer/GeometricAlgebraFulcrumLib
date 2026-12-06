@@ -1,11 +1,11 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Textures;
 
-public abstract class GrPovRayTexture :
+public abstract class GrPovRayTexture(string identifier) :
     IGrPovRayTexture
 {
-    public string BaseElementIdentifier { get; }
+    public string BaseElementIdentifier { get; } = identifier;
 
     public Float64InvertibleAffineMap3D AffineMap { get; } 
         = Float64InvertibleAffineMap3D.Create();
@@ -16,12 +16,6 @@ public abstract class GrPovRayTexture :
     //public GrPovRayTransformList Transforms { get; } 
     //    = new GrPovRayTransformList();
 
-
-    protected GrPovRayTexture(string identifier)
-    {
-        BaseElementIdentifier = identifier;
-    }
-    
 
     public abstract bool IsEmptyCodeElement();
     

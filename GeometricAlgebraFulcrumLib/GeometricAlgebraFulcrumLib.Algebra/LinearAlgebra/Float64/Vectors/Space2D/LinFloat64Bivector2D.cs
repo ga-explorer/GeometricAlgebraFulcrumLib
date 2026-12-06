@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -10,7 +10,7 @@ using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
-public sealed record LinFloat64Bivector2D :
+public readonly record struct LinFloat64Bivector2D :
     ILinFloat64Multivector2D
 {
     public static LinFloat64Bivector2D Zero { get; }
@@ -366,7 +366,7 @@ public sealed record LinFloat64Bivector2D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Bivector2D Op(LinFloat64Scalar2D mv2)
     {
-        return LinFloat64Bivector2D.Create(
+        return Create(
             Scalar12 * mv2.Scalar
         );
     }

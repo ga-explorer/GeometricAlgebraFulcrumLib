@@ -1,21 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Lines;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Lines;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Generators;
 
-public sealed class XeoglLinesMeshGenerator : XeoglMeshGenerator
+public sealed class XeoglLinesMeshGenerator(IGraphicsLineGeometry3D baseGeometry, string material)
+    : XeoglMeshGenerator(material)
 {
-    public IGraphicsLineGeometry3D BaseGeometry { get; }
+    public IGraphicsLineGeometry3D BaseGeometry { get; } = baseGeometry;
 
 
-    public XeoglLinesMeshGenerator(IGraphicsLineGeometry3D baseGeometry, string material)
-        : base(material)
-    {
-        BaseGeometry = baseGeometry;
-    }
-
-        
     private void GeneratePositions()
     {
         ScriptComposer

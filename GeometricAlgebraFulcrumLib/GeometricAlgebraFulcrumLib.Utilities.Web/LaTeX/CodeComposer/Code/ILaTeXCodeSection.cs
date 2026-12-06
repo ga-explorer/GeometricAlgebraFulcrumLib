@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Code.Commands;
+using GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Code.Commands;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Code;
 

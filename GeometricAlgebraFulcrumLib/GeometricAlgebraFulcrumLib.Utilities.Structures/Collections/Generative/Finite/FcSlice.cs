@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
 
 /// <summary>
 /// This class represents a part (slice) of another base finite collection

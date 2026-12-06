@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators.SavitzkyGolay;
+namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators.SavitzkyGolay;
 
 /**
  * Filters data using Ramer-Douglas-Peucker algorithm with specified tolerance

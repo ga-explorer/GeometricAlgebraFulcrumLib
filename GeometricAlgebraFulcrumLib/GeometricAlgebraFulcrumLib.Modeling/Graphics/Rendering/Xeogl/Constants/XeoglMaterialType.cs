@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Constants;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Constants;
 
 /// <summary>
 /// http://xeogl.org/docs/classes/Material.html

@@ -1,17 +1,18 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Modeling.Signals;
 using MathNet.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64;
 
-public class SampledD0FunctionIntegrator
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public class SampledD0FunctionIntegrator(Float64SampledTimeSignal valueSignal, DifferentialFunction derivativeFunction)
     : DifferentialBasicFunction
 {
-    public Float64SampledTimeSignal TimeSignal { get; }
+    public Float64SampledTimeSignal TimeSignal { get; } = valueSignal.GetSampledTimeSignal();
 
-    public Float64SampledTimeSignal ValueSignal { get; }
+    public Float64SampledTimeSignal ValueSignal { get; } = valueSignal;
 
-    public DifferentialFunction DerivativeFunction { get; }
+    public DifferentialFunction DerivativeFunction { get; } = derivativeFunction;
 
 
     public override bool CanBeSimplified
@@ -19,15 +20,6 @@ public class SampledD0FunctionIntegrator
 
     public override bool IsConstant
         => false;
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public SampledD0FunctionIntegrator(Float64SampledTimeSignal valueSignal, DifferentialFunction derivativeFunction)
-    {
-        ValueSignal = valueSignal;
-        DerivativeFunction = derivativeFunction;
-        TimeSignal = valueSignal.GetSampledTimeSignal();
-    }
 
 
     public override double GetValue(double t)

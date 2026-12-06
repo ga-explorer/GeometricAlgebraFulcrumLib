@@ -1,10 +1,10 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Styles;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Styles;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Filters;
 
-public class GrKonvaFilterHsv :
-    GrKonvaFilter
+public class GrKonvaFilterHsv(GrKonvaShapeStyle parentStyle) :
+    GrKonvaFilter(parentStyle)
 {
     public override string FilterName 
         => "HSV";
@@ -26,10 +26,5 @@ public class GrKonvaFilterHsv :
     {
         get => ParentStyle.GetAttributeValueOrNull<GrKonvaJsFloat32Value>("Value");
         init => ParentStyle.SetAttributeValue("Value", value);
-    }
-
-    public GrKonvaFilterHsv(GrKonvaShapeStyle parentStyle) 
-        : base(parentStyle)
-    {
     }
 }

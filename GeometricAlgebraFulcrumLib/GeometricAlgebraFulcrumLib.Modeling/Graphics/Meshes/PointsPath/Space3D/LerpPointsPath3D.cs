@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PathsMesh.Space3D;
@@ -6,10 +6,9 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space3D;
 
-public sealed class LerpPointsPath3D 
-    : IPointsPath3D
+public sealed class LerpPointsPath3D(LerpPathsMesh3D baseMesh, double paramValue) : IPointsPath3D
 {
-    public LerpPathsMesh3D BaseMesh { get; }
+    public LerpPathsMesh3D BaseMesh { get; } = baseMesh;
 
     public IPointsPath3D Path1 
         => BaseMesh.Path1;
@@ -17,7 +16,7 @@ public sealed class LerpPointsPath3D
     public IPointsPath3D Path2 
         => BaseMesh.Path2;
 
-    public double ParamValue { get; set; }
+    public double ParamValue { get; set; } = paramValue;
 
     public int Count 
         => Path1.Count;
@@ -41,19 +40,11 @@ public sealed class LerpPointsPath3D
         => false;
 
 
-    public LerpPointsPath3D(LerpPathsMesh3D baseMesh)
+    public LerpPointsPath3D(LerpPathsMesh3D baseMesh) : this(baseMesh, 0.5d)
     {
-        BaseMesh = baseMesh;
-        ParamValue = 0.5d;
     }
 
-    public LerpPointsPath3D(LerpPathsMesh3D baseMesh, double paramValue)
-    {
-        BaseMesh = baseMesh;
-        ParamValue = paramValue;
-    }
 
-        
     public bool IsValid()
     {
         return ParamValue.IsValid() && 

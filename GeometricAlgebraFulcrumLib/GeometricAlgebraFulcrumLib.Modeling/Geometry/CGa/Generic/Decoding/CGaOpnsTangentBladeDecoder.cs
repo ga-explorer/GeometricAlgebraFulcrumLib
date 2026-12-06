@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.SpaceND;
@@ -51,31 +51,31 @@ public sealed class CGaOpnsTangentBladeDecoder<T> :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(LinVector2D<T> egaProbePoint)
+    public Scalar<T> Weight(LinVector2D<T> vgaProbePoint)
     {
         return Weight(
-            Blade.GeometricSpace.EncodeVGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.EncodeVGa.Vector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(LinVector3D<T> egaProbePoint)
+    public Scalar<T> Weight(LinVector3D<T> vgaProbePoint)
     {
         return Weight(
-            Blade.GeometricSpace.EncodeVGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.EncodeVGa.Vector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(LinVector<T> egaProbePoint)
+    public Scalar<T> Weight(LinVector<T> vgaProbePoint)
     {
         return Weight(
-            Blade.GeometricSpace.EncodeVGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.EncodeVGa.Vector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(CGaBlade<T> egaProbePoint)
+    public Scalar<T> Weight(CGaBlade<T> vgaProbePoint)
     {
         var cgaGeometricSpace = Blade.GeometricSpace;
 
@@ -85,7 +85,7 @@ public sealed class CGaOpnsTangentBladeDecoder<T> :
                 .Op(cgaGeometricSpace.Ei)
                 .Negative();
 
-        return egaProbePoint
+        return vgaProbePoint
             .VGaVectorToIpnsPoint()
             .Lcp(directionOpEi)
             .SpSquared()
@@ -102,30 +102,30 @@ public sealed class CGaOpnsTangentBladeDecoder<T> :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaTangent<T> Element(LinVector2D<T> egaProbePoint)
+    public CGaTangent<T> Element(LinVector2D<T> vgaProbePoint)
     {
         return Element(
-            Blade.GeometricSpace.EncodeVGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.EncodeVGa.Vector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaTangent<T> Element(LinVector3D<T> egaProbePoint)
+    public CGaTangent<T> Element(LinVector3D<T> vgaProbePoint)
     {
         return Element(
-            Blade.GeometricSpace.EncodeVGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.EncodeVGa.Vector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaTangent<T> Element(LinVector<T> egaProbePoint)
+    public CGaTangent<T> Element(LinVector<T> vgaProbePoint)
     {
         return Element(
-            Blade.GeometricSpace.EncodeVGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.EncodeVGa.Vector(vgaProbePoint)
         );
     }
 
-    public CGaTangent<T> Element(CGaBlade<T> egaProbePoint)
+    public CGaTangent<T> Element(CGaBlade<T> vgaProbePoint)
     {
         var cgaGeometricSpace = Blade.GeometricSpace;
 
@@ -141,7 +141,7 @@ public sealed class CGaOpnsTangentBladeDecoder<T> :
                 .Negative();
 
         var weight =
-            egaProbePoint
+            vgaProbePoint
                 .VGaVectorToIpnsPoint()
                 .Lcp(directionOpEi)
                 .SpSquared()
@@ -183,7 +183,7 @@ public sealed class CGaOpnsTangentBladeDecoder<T> :
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaConformalParametricElement<T> Element<T>(this XGaConformalParametricBlade2D blade, IParametricCurve2D egaProbePoint)
+    //public XGaConformalParametricElement<T> Element<T>(this XGaConformalParametricBlade2D blade, IParametricCurve2D vgaProbePoint)
     //{
     //    if (!blade.Specs.IsOpnsTangent)
     //        throw new InvalidOperationException();
@@ -192,13 +192,13 @@ public sealed class CGaOpnsTangentBladeDecoder<T> :
     //        blade.Specs,
     //        blade.ParameterRange,
     //        t => blade.GetBlade(t).Element(
-    //            egaProbePoint.GetPoint(t).EncodeVGa.VectorBlade(blade.ConformalSpace)
+    //            vgaProbePoint.GetPoint(t).EncodeVGa.VectorBlade(blade.ConformalSpace)
     //        )
     //    );
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaConformalParametricElement<T> Element<T>(this XGaConformalParametricBlade3D blade, IParametricCurve3D egaProbePoint)
+    //public XGaConformalParametricElement<T> Element<T>(this XGaConformalParametricBlade3D blade, IParametricCurve3D vgaProbePoint)
     //{
     //    if (!blade.Specs.IsOpnsTangent)
     //        throw new InvalidOperationException();
@@ -207,7 +207,7 @@ public sealed class CGaOpnsTangentBladeDecoder<T> :
     //        blade.Specs,
     //        blade.ParameterRange,
     //        t => blade.GetBlade(t).Element(
-    //            egaProbePoint.GetPoint(t).EncodeVGa.VectorBlade(blade.ConformalSpace)
+    //            vgaProbePoint.GetPoint(t).EncodeVGa.VectorBlade(blade.ConformalSpace)
     //        )
     //    );
     //}

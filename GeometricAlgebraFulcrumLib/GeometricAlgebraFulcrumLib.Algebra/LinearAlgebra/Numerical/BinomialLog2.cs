@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
 
 public static class BinomialLog2
 {

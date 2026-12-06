@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic.Decoding;

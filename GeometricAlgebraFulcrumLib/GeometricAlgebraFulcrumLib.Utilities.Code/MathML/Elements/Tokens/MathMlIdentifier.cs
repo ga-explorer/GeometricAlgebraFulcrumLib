@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Elements.Tokens;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Elements.Tokens;
 
 /// <summary>
 /// https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mi

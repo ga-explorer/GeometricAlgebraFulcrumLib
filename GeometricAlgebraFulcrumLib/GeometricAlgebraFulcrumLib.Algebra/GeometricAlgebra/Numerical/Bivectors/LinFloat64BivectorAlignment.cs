@@ -1,6 +1,6 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
-using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Double;
 
@@ -43,20 +43,20 @@ public sealed class LinFloat64BivectorAlignment
         var rg = new Random(10);
 
         var u1 = 
-            XGaFloat64VectorUtils.ToXGaVector((IEnumerable<double>)rg.GetFloat64Array1D(4, -1, 1), ga);
+            XGaFloat64VectorUtils.ToXGaVector((IEnumerable<double>)rg.GetFloat64Array1D(4), ga);
 
         var u2 = 
-            XGaFloat64VectorUtils.ToXGaVector((IEnumerable<double>)rg.GetFloat64Array1D(4, -1, 1), ga);
+            XGaFloat64VectorUtils.ToXGaVector((IEnumerable<double>)rg.GetFloat64Array1D(4), ga);
 
         var v1 = 
-            XGaFloat64VectorUtils.ToXGaVector((IEnumerable<double>)rg.GetFloat64Array1D(4, -1, 1), ga);
+            XGaFloat64VectorUtils.ToXGaVector((IEnumerable<double>)rg.GetFloat64Array1D(4), ga);
 
         var v2 = 
-            XGaFloat64VectorUtils.ToXGaVector((IEnumerable<double>)rg.GetFloat64Array1D(4, -1, 1), ga);
+            XGaFloat64VectorUtils.ToXGaVector((IEnumerable<double>)rg.GetFloat64Array1D(4), ga);
 
         // Define two simple bivectors
-        var b1 = u1.Op(v1).DivideByNorm().BivectorToMathNetVector(6);
-        var b2 = u2.Op(v2).DivideByNorm().BivectorToMathNetVector(6);
+        var b1 = u1.Op(v1).DivideByMagnitude().BivectorToMathNetVector(6);
+        var b2 = u2.Op(v2).DivideByMagnitude().BivectorToMathNetVector(6);
         
         // Compute geodesic rotation
         var result = ComputeGeodesicRotation(b1, b2);

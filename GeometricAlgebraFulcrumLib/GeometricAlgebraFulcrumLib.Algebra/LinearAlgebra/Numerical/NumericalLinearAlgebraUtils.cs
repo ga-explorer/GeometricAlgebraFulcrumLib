@@ -1,10 +1,5 @@
-﻿using System.Collections.Immutable;
-using System.Diagnostics;
-using System.Numerics;
-using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.ComplexAlgebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
-using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space3D.Reflection;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space3D.Rotation;
@@ -25,65 +20,113 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
-using GeometricAlgebraFulcrumLib.Algebra.Utilities.MathNetNumerics;
-using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
-using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
-using MathNet.Numerics;
 using MathNet.Numerics.LinearAlgebra;
+using System.Collections.Immutable;
+using System.Diagnostics;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+using MathNet.Numerics.LinearAlgebra.Factorization;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
 {
-    using RealVector = MathNet.Numerics.LinearAlgebra.Vector<double>;
-    using RealMatrix = MathNet.Numerics.LinearAlgebra.Matrix<double>;
-    using RealDenseVector = MathNet.Numerics.LinearAlgebra.Double.DenseVector;
-    using RealDenseMatrix = MathNet.Numerics.LinearAlgebra.Double.DenseMatrix;
-    using RealSparseVector = MathNet.Numerics.LinearAlgebra.Double.SparseVector;
-    using RealSparseMatrix = MathNet.Numerics.LinearAlgebra.Double.SparseMatrix;
-
+    using ComplexMatrix = Matrix<Complex>;
     using ComplexVector = MathNet.Numerics.LinearAlgebra.Vector<Complex>;
-    using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<Complex>;
+    using RealDenseMatrix = MathNet.Numerics.LinearAlgebra.Double.DenseMatrix;
+    using RealDenseVector = MathNet.Numerics.LinearAlgebra.Double.DenseVector;
+    using RealMatrix = Matrix<double>;
+    using RealSparseMatrix = MathNet.Numerics.LinearAlgebra.Double.SparseMatrix;
+    using RealVector = MathNet.Numerics.LinearAlgebra.Vector<double>;
 
-
+    /// <summary>
+    /// Static utilities for numerical linear algebra over Math.NET Numerics real/complex matrices and
+    /// vectors, bridged to the library's geometric-algebra types: vector and matrix norms and inner
+    /// products (Euclidean, diagonal-metric, full-metric and degenerate Witt metrics), matrix–vector
+    /// products into GA vector types, eigendecomposition helpers and eigen-subspace decompositions of
+    /// linear maps into GA sequences of rotations, reflections and directional scalings, conformal
+    /// point embedding, exact hypersphere fitting through points, condition numbers, the principal
+    /// matrix logarithm and square root, null-space bases, binary matrix powers, symmetric
+    /// pseudo-inverses, Sylvester inertia transforms, and principal angles between subspaces.
+    /// </summary>
     public static class NumericalLinearAlgebraUtils
     {
+        /// <summary>
+        /// Computes the Euclidean 2-norm ‖x‖₂ = √(∑ᵢ xᵢ²) over all elements of the sequence.
+        /// </summary>
+        /// <param name="vector">The vector components.</param>
+        /// <returns>The norm ‖x‖₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double L2Norm(this IEnumerable<double> vector)
         {
             return vector.Sum(s => s * s).Sqrt();
         }
 
+        /// <summary>
+        /// Computes the Euclidean 2-norm ‖x‖₂ = √(∑ᵢ xᵢ²) over the stored (non-zero) values of a
+        /// dictionary-encoded sparse vector.
+        /// </summary>
+        /// <param name="vector">The sparse vector's stored components.</param>
+        /// <returns>The norm ‖x‖₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double L2Norm(this IReadOnlyDictionary<int, double> vector)
         {
             return vector.Values.Sum(s => s * s).Sqrt();
         }
 
+        /// <summary>
+        /// Computes the squared Euclidean 2-norm ‖x‖²₂ = ∑ᵢ xᵢ² over all elements of the sequence.
+        /// </summary>
+        /// <param name="vector">The vector components.</param>
+        /// <returns>The squared norm ‖x‖²₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double L2NormSquared(this IEnumerable<double> vector)
         {
             return vector.Sum(s => s * s);
         }
 
+        /// <summary>
+        /// Computes the squared Euclidean 2-norm ‖x‖²₂ = ∑ᵢ xᵢ² over the stored (non-zero) values of
+        /// a dictionary-encoded sparse vector.
+        /// </summary>
+        /// <param name="vector">The sparse vector's stored components.</param>
+        /// <returns>The squared norm ‖x‖²₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double L2NormSquared(this IReadOnlyDictionary<int, double> vector)
         {
             return vector.Values.Sum(s => s * s);
         }
 
+        /// <summary>
+        /// Computes the squared Euclidean 2-norm ‖u‖²₂ = ∑ᵢ uᵢ² over the non-zero stored entries of
+        /// the vector, in O(nnz).
+        /// </summary>
+        /// <param name="u">The vector.</param>
+        /// <returns>The squared norm ‖u‖²₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double L2NormSquared(this RealVector u)
         {
             return u.Storage.EnumerateNonZero().Sum(s => s * s);
         }
 
+        /// <summary>
+        /// Computes the square of the spectral norm, ‖A‖²₂ = σ₁² with σ₁ the largest singular value,
+        /// via the Math.NET L2Norm; note that this is generally different from the Frobenius norm.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <returns>The squared spectral norm σ₁².</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double L2NormSquared(this RealMatrix matrix)
         {
             return matrix.L2Norm().Square();
         }
 
+        /// <summary>
+        /// Computes the squared Frobenius norm ‖A‖²_F = ∑ᵢⱼ aᵢⱼ² over the non-zero stored entries of
+        /// the matrix, in O(nnz).
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <returns>The squared Frobenius norm ‖A‖²_F.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double FrobeniusNormSquared(this RealMatrix matrix)
         {
@@ -91,12 +134,21 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         }
 
 
+        /// <summary>
+        /// Finds the position (row i, column j), with the row index strictly above the column index,
+        /// of the largest-magnitude entry |aᵢⱼ| among the non-zero entries of the strict upper
+        /// triangle of the matrix. Returns the pair (−1, −1) when the strict upper triangle contains
+        /// no non-zero entries.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <returns>The pair (i, j) of the maximal strict-upper-triangle entry, or (−1, −1) if none.</returns>
         public static Pair<int> GetMaxMagnitudeItemPosition(this RealMatrix matrix)
         {
             var maxItemMag = double.NegativeInfinity;
             var maxItemRowIndex = -1;
             var maxItemColIndex = -1;
             
+            // scan only the non-zero entries of the strict upper triangle (row index above column index)
             foreach (var (i, j, item) in matrix.Storage.EnumerateNonZeroIndexed())
             {
                 if (i >= j) continue;
@@ -114,55 +166,11 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
 
         
         /// <summary>
-        /// Computes the condition number of the matrix
+        /// Computes the Euclidean norm of a single matrix row: ‖A[i, ·]‖₂ = √(∑ⱼ aᵢⱼ²), in O(n).
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static double ComputeConditionNumber(this RealMatrix matrix)
-        {
-            try
-            {
-                var svd = matrix.Svd(false);
-                var maxSingular = svd.S.Maximum();
-                var minSingular = svd.S.Where(s => Math.Abs(s) > 1e-15).DefaultIfEmpty(1e-15).Min();
-                return maxSingular / minSingular;
-            }
-            catch
-            {
-                return 1.0; // Return reasonable default if SVD fails
-            }
-        }
-
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static bool IsOrthogonalTo(this RealVector u, RealVector v, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            return u.VectorDot(v).IsNearZero(tolerance);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static bool IsOrthonormalWith(this RealVector u, RealVector v, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            return u.DotProduct(v).IsNearZero(tolerance) &&
-                   u.L2Norm().IsNearOne(tolerance) &&
-                   v.L2Norm().IsNearOne(tolerance);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static bool IsParallelTo(this RealVector u, RealVector v, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            var cosAngle =
-                u.DotProduct(v) / (u.L2NormSquared() * v.L2NormSquared()).Sqrt();
-
-            return cosAngle.Abs().IsNearOne(tolerance);
-        }
-
-
-        /// <summary>
-        /// Compute the L2-norm of a matrix row
-        /// </summary>
-        /// <param name="matrix"></param>
-        /// <param name="rowIndex"></param>
-        /// <returns></returns>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="rowIndex">The row index i.</param>
+        /// <returns>The row norm ‖A[i, ·]‖₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double RowL2Norm(this RealMatrix matrix, int rowIndex)
         {
@@ -175,11 +183,11 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         }
 
         /// <summary>
-        /// Compute the L2-norm of a matrix column
+        /// Computes the Euclidean norm of a single matrix column: ‖A[·, j]‖₂ = √(∑ᵢ aᵢⱼ²), in O(n).
         /// </summary>
-        /// <param name="matrix"></param>
-        /// <param name="colIndex"></param>
-        /// <returns></returns>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="colIndex">The column index j.</param>
+        /// <returns>The column norm ‖A[·, j]‖₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double ColumnL2Norm(this RealMatrix matrix, int colIndex)
         {
@@ -193,12 +201,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
 
 
         /// <summary>
-        /// Compute the dot-product of two matrix rows
+        /// Computes the dot product of two matrix rows: ∑ⱼ A[i₁, j]·A[i₂, j], in O(n).
         /// </summary>
-        /// <param name="matrix"></param>
-        /// <param name="rowIndex1"></param>
-        /// <param name="rowIndex2"></param>
-        /// <returns></returns>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="rowIndex1">The first row index i₁.</param>
+        /// <param name="rowIndex2">The second row index i₂.</param>
+        /// <returns>The dot product of the two rows.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double RowDotProduct(this RealMatrix matrix, int rowIndex1, int rowIndex2)
         {
@@ -211,12 +219,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         }
 
         /// <summary>
-        /// Compute the dot-product of two matrix columns
+        /// Computes the dot product of two matrix columns: ∑ᵢ A[i, j₁]·A[i, j₂], in O(n).
         /// </summary>
-        /// <param name="matrix"></param>
-        /// <param name="colIndex1"></param>
-        /// <param name="colIndex2"></param>
-        /// <returns></returns>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="colIndex1">The first column index j₁.</param>
+        /// <param name="colIndex2">The second column index j₂.</param>
+        /// <returns>The dot product of the two columns.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double ColumnDotProduct(this RealMatrix matrix, int colIndex1, int colIndex2)
         {
@@ -227,213 +235,56 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
 
             return dot;
         }
-
-
-        /// <summary>
-        /// Return the indices of items on the diagonal that are negative
-        /// </summary>
-        /// <param name="matrix"></param>
-        /// <returns></returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static IEnumerable<int> GetNegativeDiagonalItemIndices(this RealMatrix matrix)
-        {
-            var n = Math.Min(matrix.RowCount, matrix.ColumnCount);
-
-            for (var i = 0; i < n; i++)
-                if (matrix[i, i] < 0) yield return i;
-        }
-
-        /// <summary>
-        /// Return the number of items on the diagonal that are negative
-        /// </summary>
-        /// <param name="matrix"></param>
-        /// <returns></returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static int GetNegativeDiagonalItemsCount(this RealMatrix matrix)
-        {
-            var n = Math.Min(matrix.RowCount, matrix.ColumnCount);
-
-            var c = 0;
-            for (var i = 0; i < n; i++)
-                if (matrix[i, i] < 0) c++;
-            return c;
-        }
-
-
-        /// <summary>
-        /// Verify orthogonality of a square matrix
-        /// </summary>
-        /// <param name="matrix"></param>
-        /// <param name="tolerance">Numerical tolerance</param>
-        /// <returns>True if matrix is orthogonal</returns>
-        public static bool IsOrthogonal(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            var n = matrix.Size();
-
-            // Check if product is identity matrix
-            for (var i = 0; i < n; i++)
-            {
-                if (!matrix.ColumnL2Norm(i).IsNearOne(tolerance))
-                    return false;
-
-                for (var j = i + 1; j < n; j++)
-                {
-                    if (!matrix.ColumnDotProduct(i, j).IsNearZero(tolerance))
-                        return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Verify orthonormality of the columns of a matrix
-        /// </summary>
-        /// <param name="matrix"></param>
-        /// <param name="tolerance">Numerical tolerance</param>
-        /// <returns>True if matrix is orthogonal</returns>
-        public static bool IsRowOrthogonal(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            // Check if product is identity matrix
-            for (var i = 0; i < matrix.RowCount; i++)
-            {
-                if (!matrix.RowL2Norm(i).IsNearOne(tolerance))
-                    return false;
-
-                for (var j = i + 1; j < matrix.RowCount; j++)
-                {
-                    if (!matrix.RowDotProduct(i, j).IsNearZero(tolerance))
-                        return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Verify orthonormality of the columns of a matrix
-        /// </summary>
-        /// <param name="matrix"></param>
-        /// <param name="tolerance">Numerical tolerance</param>
-        /// <returns>True if matrix is orthogonal</returns>
-        public static bool IsColumnOrthogonal(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            // Check if product is identity matrix
-            for (var i = 0; i < matrix.ColumnCount; i++)
-            {
-                if (!matrix.ColumnL2Norm(i).IsNearOne(tolerance))
-                    return false;
-
-                for (var j = i + 1; j < matrix.ColumnCount; j++)
-                {
-                    if (!matrix.ColumnDotProduct(i, j).IsNearZero(tolerance))
-                        return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Verifies that a matrix is orthogonal (matrixQ^T * matrixQ = I).
-        /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static (bool isOrthogonal, double maxError) VerifyOrthogonality(this RealMatrix matrix, double tolerance)
-        {
-            var n = matrix.Size();
-            var maxError = 0.0;
-            var isOrthogonal = true;
-
-            // Compute matrixQ^T * matrixQ and check if it equals I
-            for (var i = 0; i < n; i++)
-            {
-                for (var j = 0; j < n; j++)
-                {
-                    double sum = 0;
-                    for (var k = 0; k < n; k++)
-                    {
-                        sum += matrix[k, i] * matrix[k, j];
-                    }
-
-                    var expected = i == j ? 1.0 : 0.0;
-                    var error = Math.Abs(sum - expected);
-                    maxError = Math.Max(maxError, error);
-
-                    if (error > tolerance)
-                        isOrthogonal = false;
-                }
-            }
-
-            return (isOrthogonal, maxError);
-        }
+        
         
         /// <summary>
-        /// Computes the residual norm ||A - Q * T * Q^T||_F
+        /// Produces a cheap heuristic estimate of the conditioning of a matrix with known structural
+        /// properties, avoiding any factorization: symmetric or orthogonal input uses the norm bound
+        /// √(‖A‖∞·‖A‖₁) ≥ σ₁, stochastic input uses ‖A‖∞, and anything else uses the crude growth
+        /// bound exp(‖A‖_F). Larger values mean worse conditioning; the estimate is not a true
+        /// condition number κ(A) = ‖A‖·‖A⁻¹‖.
         /// </summary>
-        /// <param name="originalMatrix"></param>
-        /// <param name="matrixQ"></param>
-        /// <param name="matrixT"></param>
-        /// <returns></returns>
-        public static double ComputeResidualNorm(this RealMatrix originalMatrix, RealMatrix matrixQ, RealMatrix matrixT)
-        {
-            var residual = originalMatrix - matrixQ * matrixT * matrixQ.Transpose();
-        
-            return residual.FrobeniusNorm();
-        }
-
-        /// <summary>
-        /// Computes the orthogonality error ||Q^T Q - I||_F
-        /// </summary>
-        public static double ComputeOrthogonalityError(this RealMatrix matrixQ)
-        {
-            var identity = RealMatrix.Build.DenseIdentity(matrixQ.RowCount);
-            var error = matrixQ.Transpose() * matrixQ - identity;
-            return error.FrobeniusNorm();
-        }
-
-        
-        /// <summary>
-        /// Estimates the numerical condition number of the matrix exponential problem.
-        /// This is an approximation based on matrix properties and norms.
-        /// </summary>
-        /// <param name="matrix">The matrix to analyze</param>
-        /// <param name="properties">Pre-computed matrix properties</param>
-        /// <returns>Estimated condition number</returns>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="properties">Known structural properties of the matrix.</param>
+        /// <returns>A heuristic conditioning estimate.</returns>
         public static double EstimateConditionNumber(this RealMatrix matrix, MatrixProperties properties)
         {
-            //matrix.ConditionNumber()
-            // For normal matrices, condition number = ||matrixA||_2
+            // symmetric or orthogonal: σ₁ ≤ √(‖A‖∞·‖A‖₁)
             if (properties.HasFlag(MatrixProperties.Symmetric) || properties.HasFlag(MatrixProperties.Orthogonal))
             {
                 return matrix.SpectralNorm();
             }
 
-            // For stochastic matrices, condition number = ||matrixA||_∞  
+            // stochastic: ‖A‖∞ is an exact norm of the map
             if (properties.HasFlag(MatrixProperties.Stochastic))
             {
                 return matrix.InfinityNorm();
             }
 
-            // General case: upper bound using Frobenius norm
+            // generic fallback: exp(‖A‖_F) as a crude conditioning proxy
             var frobNorm = matrix.FrobeniusNorm();
             return Math.Exp(frobNorm);
         }
 
         /// <summary>
-        /// Estimates the spectral norm (largest singular value) of a matrix.
-        /// This is a rough approximation for performance reasons.
+        /// Estimates the spectral norm σ₁ = ‖A‖₂ as the geometric mean √(‖A‖∞·‖A‖₁) of the maximum
+        /// absolute row and column sums. The estimate is an upper bound, since σ₁² ≤ ‖A‖₁·‖A‖∞ always
+        /// holds.
         /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <returns>The spectral-norm estimate √(‖A‖∞·‖A‖₁) ≥ σ₁.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double SpectralNorm(this RealMatrix matrix)
         {
-            // For symmetric matrices, spectral norm equals largest eigenvalue magnitude
-            // For general matrices, this is an approximation
             return Math.Sqrt(matrix.InfinityNorm() * matrix.OneNorm());
         }
 
         /// <summary>
-        /// Computes the 1-norm (maximum column sum) of a matrix.
+        /// Computes the induced matrix 1-norm ‖A‖₁ = maxⱼ ∑ᵢ |aᵢⱼ|, the maximum absolute column sum,
+        /// in O(n²).
         /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <returns>The 1-norm ‖A‖₁.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double OneNorm(this RealMatrix matrix)
         {
@@ -441,16 +292,43 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             for (var j = 0; j < matrix.ColumnCount; j++)
             {
                 double colSum = 0;
-                for (var i = 0; i < matrix.RowCount; i++)
-                {
+                for (var i = 0; i < matrix.RowCount; i++) 
                     colSum += Math.Abs(matrix[i, j]);
-                }
+                maxColSum = Math.Max(maxColSum, colSum);
+            }
+            return maxColSum;
+        }
+
+        /// <summary>
+        /// Computes the induced matrix 1-norm ‖A‖₁ = maxⱼ ∑ᵢ |aᵢⱼ|, the maximum column sum of the
+        /// complex moduli, in O(n²).
+        /// </summary>
+        /// <param name="matrix">The complex matrix A.</param>
+        /// <returns>The 1-norm ‖A‖₁.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static double OneNorm(this ComplexMatrix matrix)
+        {
+            double maxColSum = 0;
+            for (var j = 0; j < matrix.ColumnCount; j++)
+            {
+                double colSum = 0;
+                for (var i = 0; i < matrix.RowCount; i++) 
+                    colSum += matrix[i, j].Magnitude;
                 maxColSum = Math.Max(maxColSum, colSum);
             }
             return maxColSum;
         }
 
 
+        /// <summary>
+        /// Computes the matrix–vector product y = A·x for a 2D GA vector. The components of x are
+        /// read through the blade-index indexer (blade index 2^j, i.e. the coefficient of the
+        /// basis vector eⱼ), columns at or beyond colCount are skipped, and the scaled columns
+        /// xⱼ·A[·, j] are accumulated into a 2D GA vector composer.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="vector">The 2D GA vector x.</param>
+        /// <returns>The product y = A·x as a 2D GA vector.</returns>
         public static LinFloat64Vector2D Multiply(this RealMatrix matrix, LinFloat64Vector2D vector)
         {
             var composer = LinFloat64Vector2DComposer.Create();
@@ -460,6 +338,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
 
             for (var colIndex = 0; colIndex < 2; colIndex++)
             {
+                // coefficient of basis vector eⱼ, addressed through its blade index 1 << colIndex
                 var scalar = vector[1 << colIndex];
 
                 if (colIndex >= colCount)
@@ -475,6 +354,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return composer.GetVector();
         }
 
+        /// <summary>
+        /// Computes the matrix–vector product y = A·x for a 3D GA vector. The components of x are
+        /// read through the blade-index indexer (blade index 2^j, i.e. the coefficient of the
+        /// basis vector eⱼ), columns at or beyond colCount are skipped, and the scaled columns
+        /// xⱼ·A[·, j] are accumulated into a 3D GA vector composer.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="vector">The 3D GA vector x.</param>
+        /// <returns>The product y = A·x as a 3D GA vector.</returns>
         public static LinFloat64Vector3D Multiply(this RealMatrix matrix, LinFloat64Vector3D vector)
         {
             var composer = LinFloat64Vector3DComposer.Create();
@@ -484,6 +372,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
 
             for (var colIndex = 0; colIndex < 3; colIndex++)
             {
+                // coefficient of basis vector eⱼ, addressed through its blade index 1 << colIndex
                 var scalar = vector[1 << colIndex];
 
                 if (colIndex >= colCount)
@@ -499,6 +388,14 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return composer.GetVector();
         }
 
+        /// <summary>
+        /// Computes the matrix–vector product y = A·x for a 4D GA vector: the components of x are
+        /// read coordinate-wise, columns at or beyond colCount are skipped, and the scaled columns
+        /// xⱼ·A[·, j] are accumulated into a 4D GA vector composer.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="vector">The 4D GA vector x.</param>
+        /// <returns>The product y = A·x as a 4D GA vector.</returns>
         public static LinFloat64Vector4D Multiply(this RealMatrix matrix, LinFloat64Vector4D vector)
         {
             var composer = new LinFloat64Vector4DComposer();
@@ -508,6 +405,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
 
             for (var colIndex = 0; colIndex < 4; colIndex++)
             {
+                // coordinate-wise component access of the 4D vector
                 var scalar = vector[colIndex];
 
                 if (colIndex >= colCount)
@@ -523,6 +421,14 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return composer.GetVector();
         }
 
+        /// <summary>
+        /// Computes the matrix–vector product y = A·x for a sparse n-D GA vector: only the stored
+        /// components of x are visited, stored indices at or beyond colCount are skipped, and the
+        /// scaled columns xⱼ·A[·, j] are accumulated into an n-D GA vector composer.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="vector">The sparse GA vector x.</param>
+        /// <returns>The product y = A·x as a sparse GA vector.</returns>
         public static LinFloat64Vector Multiply(this RealMatrix matrix, LinFloat64Vector vector)
         {
             var composer = LinFloat64VectorComposer.Create();
@@ -530,6 +436,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             var rowCount = matrix.RowCount;
             var colCount = matrix.ColumnCount;
 
+            // sparse update: visit only the stored components, skip indices beyond the matrix width
             foreach (var (colIndex, scalar) in vector)
             {
                 if (colIndex >= colCount)
@@ -545,6 +452,14 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return composer.GetVector();
         }
 
+        /// <summary>
+        /// Computes the matrix–vector product y = A·x from a scalar sequence: components are
+        /// consumed in enumeration order and matched to columns 0, 1, 2, …; once all columns are
+        /// consumed the product is returned immediately and any remaining components are ignored.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="vector">The vector components as a sequence.</param>
+        /// <returns>The product y = A·x as a sparse GA vector.</returns>
         public static LinFloat64Vector Multiply(this RealMatrix matrix, IEnumerable<double> vector)
         {
             var composer = LinFloat64VectorComposer.Create();
@@ -555,6 +470,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             var colIndex = 0;
             foreach (var scalar in vector)
             {
+                // all columns consumed: the remaining sequence components are irrelevant
                 if (colIndex >= colCount)
                     return composer.GetVector();
 
@@ -570,6 +486,13 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return composer.GetVector();
         }
 
+        /// <summary>
+        /// Computes the matrix–vector product y = A·x for a dictionary-encoded sparse vector: only
+        /// the stored components are visited and stored indices at or beyond colCount are skipped.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="vector">The dictionary-encoded sparse vector x.</param>
+        /// <returns>The product y = A·x as a sparse GA vector.</returns>
         public static LinFloat64Vector Multiply(this RealMatrix matrix, IReadOnlyDictionary<int, double> vector)
         {
             var composer = LinFloat64VectorComposer.Create();
@@ -577,6 +500,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             var rowCount = matrix.RowCount;
             var colCount = matrix.ColumnCount;
 
+            // sparse update: visit only the stored components, skip indices beyond the matrix width
             foreach (var (colIndex, scalar) in vector)
             {
                 if (colIndex >= colCount)
@@ -592,12 +516,22 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return composer.GetVector();
         }
 
+        /// <summary>
+        /// Computes the matrix–vector product y = A·x for an XGa vector whose basis blades are
+        /// single indices: every stored basis index j of x selects column j of A, and the entry
+        /// A[i, j] contributes xⱼ·A[i, j] to the output basis index i. The result is created by the
+        /// same processor as x.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="vector">The XGa vector x over single-index basis blades.</param>
+        /// <returns>The product y = A·x as an XGa vector.</returns>
         public static XGaFloat64Vector Multiply(this RealMatrix matrix, XGaFloat64Vector vector)
         {
             var composer = vector.Processor.CreateVectorComposer();
 
             foreach (var (j, sc) in vector)
             {
+                // column j of A contains the images of basis blade {j}
                 var v = matrix.Column(j.FirstIndex).GetIndexScalarTuples();
 
                 foreach (var (i, sr) in v)
@@ -608,602 +542,49 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         }
 
 
+        /// <summary>
+        /// Computes the matrix square A² = A·A.
+        /// </summary>
+        /// <param name="matrix">The matrix A.</param>
+        /// <returns>The square A².</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static RealMatrix MatrixSquare(this RealMatrix matrix)
         {
             return matrix.Multiply(matrix);
         }
 
-        /// <summary>
-        /// Computes B^p for integer p using repeated squaring.
-        /// Efficient and stable for moderate p.
-        /// </summary>
-        public static RealMatrix MatrixPower(this RealMatrix matrix, int power)
-        {
-            if (power < 0)
-                throw new ArgumentException("Negative powers not supported");
-
-            if (power == 1) 
-                return matrix.Clone();
-
-            var n = matrix.Size();
-
-            RealMatrix result = 
-                matrix is RealDenseMatrix 
-                    ? RealDenseMatrix.CreateIdentity(n)
-                    : RealSparseMatrix.CreateIdentity(n);
-
-            if (power == 0) 
-                return result;
-
-            var baseMat = matrix;
-            
-            while (power > 0)
-            {
-                if ((power & 1) == 1)
-                    result *= baseMat;
-
-                baseMat *= baseMat;
-                power >>= 1;
-            }
-
-            return result;
-        }
-
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static double[] GetFloat64Array1D(this Random random, int size, double minValue = -1, double maxValue = 1)
-        {
-            var array = new double[size];
-
-            for (var i = 0; i < size; i++)
-                array[i] = random.GetFloat64(minValue, maxValue);
-
-            return array;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static double[,] GetFloat64Array2D(this Random random, int rowCount, int colCount, double minValue = -1, double maxValue = 1)
-        {
-            var array = new double[rowCount, colCount];
-
-            for (var i = 0; i < rowCount; i++)
-                for (var j = 0; j < rowCount; j++)
-                    array[i, j] = random.GetFloat64(minValue, maxValue);
-
-            return array;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static Permutation GetPermutation(this Random random, int size)
-        {
-            return new Permutation(
-                Enumerable.Range(0, size).Shuffled(random).ToArray()
-            );
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static double[,] GetPermutationArray2D(this Random random, int size)
-        {
-            return random.GetPermutation(size).ToArray();
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealSparseMatrix GetPermutationMatrix(this Random random, int size)
-        {
-            return random.GetPermutation(size).ToMatrix();
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealDenseVector GetRealDenseVector(this Random random, int size, double minValue = -1, double maxValue = 1)
-        {
-            return RealDenseVector.Create(
-                size,
-                _ => random.GetFloat64(minValue, maxValue)
-            );
-        }
-
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealSparseVector GetRealSparseVector(this Random random, int size, double minValue = -1, double maxValue = 1)
-        {
-            var scalarCount = random.GetInt32(1, size);
-
-            return random.GetRealSparseVector(
-                size, scalarCount, minValue, maxValue
-            );
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealSparseVector GetRealSparseVector(this Random random, int size, int scalarCount, double minValue = -1, double maxValue = 1)
-        {
-            return RealSparseVector.OfIndexedEnumerable(
-                size,
-                random
-                    .GetDistinctIndices(scalarCount, size)
-                    .Select(i => (i, random.GetFloat64(minValue, maxValue)))
-            );
-        }
-
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealDenseMatrix GetRealDenseMatrix(this Random random, int size, double minValue = -1, double maxValue = 1)
-        {
-            return RealDenseMatrix.Create(
-                size,
-                size,
-                (_, _) => random.GetFloat64(minValue, maxValue)
-            );
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealDenseMatrix GetRealDenseMatrix(this Random random, int rowCount, int colCount, double minValue = -1, double maxValue = 1)
-        {
-            return RealDenseMatrix.Create(
-                rowCount,
-                colCount,
-                (_, _) => random.GetFloat64(minValue, maxValue)
-            );
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealDenseMatrix GetRealDiagonalDenseMatrix(this Random random, int size, double minValue = -1, double maxValue = 1)
-        {
-            return RealDenseMatrix.Create(
-                size,
-                size,
-                (i, j) => i == j ? random.GetFloat64(minValue, maxValue) : 0
-            );
-        }
-
-        public static RealDenseMatrix GetRealSymmetricDenseMatrix(this Random random, int size, double minValue = -1, double maxValue = 1)
-        {
-            var matrix = RealDenseMatrix.Create(size, size, 0);
-
-            for (var i = 0; i < size; i++)
-            {
-                matrix[i, i] = random.GetFloat64(minValue, maxValue);
-
-                for (var j = i + 1; j < size; j++)
-                {
-                    var scalar = random.GetFloat64(minValue, maxValue);
-
-                    matrix[i, j] = scalar;
-                    matrix[j, i] = scalar;
-                }
-            }
-
-            return matrix;
-        }
-
-        public static RealDenseMatrix GetRealSkewSymmetricDenseMatrix(this Random random, int size, double minValue = -1, double maxValue = 1)
-        {
-            var matrix = RealDenseMatrix.Create(size, size, 0);
-
-            for (var i = 0; i < size; i++)
-            {
-                for (var j = i + 1; j < size; j++)
-                {
-                    var scalar = random.GetFloat64(minValue, maxValue);
-
-                    matrix[i, j] = scalar;
-                    matrix[j, i] = -scalar;
-                }
-            }
-
-            return matrix;
-        }
-
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealDenseMatrix GetCirculantDenseColumnMatrix(this Random random, int size, double minValue = -1d, double maxValue = 1d)
-        {
-            return random
-                .GetFloat64Array1D(size, minValue, maxValue)
-                .ToCirculantDenseColumnMatrix();
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static Pair<RealMatrix> GetInvertibleMatrixPair(this Random randomGenerator, int n, int maxOpCount = 10)
-        {
-            var arrayComposer = InvertibleRealMatrixComposer.Create(n);
-
-            arrayComposer.ApplyRandomOperations(randomGenerator, maxOpCount);
-
-            var matrix = arrayComposer.GetMatrix();
-            var matrixInverse = arrayComposer.GetMatrixInverse();
-
-            return new Pair<RealMatrix>(matrix, matrixInverse);
-        }
-
         
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealMatrix GetOrthogonalMatrix(this Random random, int size)
-        {
-            return random
-                .GetFloat64Array2D(size, size)
-                .ToMatrix()
-                .QR()
-                .Q;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealMatrix GetOrthogonalMatrix(this Random random, int rowCount, int colCount)
-        {
-            Debug.Assert(rowCount >= colCount);
-
-            return random
-                .GetFloat64Array2D(rowCount, colCount)
-                .ToMatrix()
-                .QR()
-                .Q;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static IReadOnlyList<RealVector> GetOrthonormalVectors(this Random random, int size, int count)
-        {
-            var matrix = random.GetOrthogonalMatrix(size, count);
-
-            return count.GetRange(
-                i => matrix.Column(i)
-            ).ToArray();
-        }
-
-
         /// <summary>
-        /// Computes the first column of the inverse of a square matrix
+        /// Computes the first column of the inverse, A⁻¹·e₁ with e₁ = (1, 0, …, 0)ᵀ, by solving the
+        /// linear system A·x = e₁ instead of forming the full inverse. Throws
+        /// <see cref="ArgumentException"/> when the matrix is not square.
         /// </summary>
-        /// <param name="matrix">The input square matrix</param>
-        /// <returns>The first column of the inverse matrix</returns>
+        /// <param name="matrix">The square matrix A.</param>
+        /// <returns>The first column of A⁻¹.</returns>
         public static RealVector FirstColumnOfInverse(this RealMatrix matrix)
         {
             var n = matrix.RowCount;
-
             if (n != matrix.ColumnCount)
                 throw new ArgumentException("Matrix must be square");
 
-            // Create augmented matrix [A|e1] where e1 is the first standard basis vector
-            var augmented = new double[n, n + 1];
+            // right-hand side e₁ of the system A·x = e₁
+            var e1 = RealVector.Build.Dense(n, i => i == 0 ? 1.0 : 0.0);
 
-            // Copy original matrix to the left part of augmented matrix
-            for (var i = 0; i < n; i++)
-                for (var j = 0; j < n; j++)
-                    augmented[i, j] = matrix[i, j];
-
-            // Set up the right part: first column is [1, 0, 0, ..., 0]^T
-            for (var i = 0; i < n; i++)
-                augmented[i, n] = (i == 0) ? 1.0 : 0.0;
-
-            // Perform Gaussian elimination with partial pivoting
-            for (var i = 0; i < n; i++)
-            {
-                // Find pivot
-                var maxRow = i;
-                var maxVal = Math.Abs(augmented[i, i]);
-
-                for (var k = i + 1; k < n; k++)
-                {
-                    var val = Math.Abs(augmented[k, i]);
-                    if (val > maxVal)
-                    {
-                        maxVal = val;
-                        maxRow = k;
-                    }
-                }
-
-                // Check for singular matrix
-                if (Math.Abs(augmented[maxRow, i]) < 1e-12)
-                    throw new InvalidOperationException("Matrix is singular");
-
-                // Swap rows if needed
-                if (maxRow != i)
-                {
-                    for (var j = i; j <= n; j++)
-                    {
-                        (augmented[i, j], augmented[maxRow, j]) =
-                            (augmented[maxRow, j], augmented[i, j]);
-                    }
-                }
-
-                // Scale the pivot row
-                var pivot = augmented[i, i];
-                for (var j = i; j <= n; j++)
-                    augmented[i, j] /= pivot;
-
-                // Eliminate column entries below and above the pivot
-                for (var k = 0; k < n; k++)
-                {
-                    if (k == i) continue;
-
-                    var factor = augmented[k, i];
-                    for (var j = i; j <= n; j++)
-                        augmented[k, j] -= factor * augmented[i, j];
-                }
-            }
-
-            // Extract the first column of the inverse (last column of augmented matrix)
-            var result = new double[n];
-            for (var i = 0; i < n; i++)
-                result[i] = augmented[i, n];
-
-            return result.ToMathNetDenseVector();
+            return matrix.Solve(e1);
         }
 
         /// <summary>
-        /// Creates an n x n sparse permutation matrix from a permutation array.
-        /// The input p[i] specifies that row i has a 1 in column p[i].
+        /// Computes the eigendecomposition of a real square matrix over the complex numbers and
+        /// splits every eigen pair (λⱼ, vⱼ) into real and imaginary parts:
+        /// realPairs[j] = (Re λⱼ, Re vⱼ) and imagPairs[j] = (Im λⱼ, Im vⱼ).
         /// </summary>
-        /// <param name="permutationArray">Array of unique integers from 0 to n-1 representing the permutation</param>
-        /// <param name="assumeValidPermutationArray"></param>
-        /// <returns>Sparse permutation matrix P where P[i, p[i]] = 1</returns>
-        public static RealSparseMatrix ToSparsePermutationMatrix(this int[] permutationArray, bool assumeValidPermutationArray = false)
-        {
-            if (permutationArray == null)
-                throw new ArgumentNullException(nameof(permutationArray));
-
-            var n = permutationArray.Length;
-
-            if (n == 0)
-                return RealSparseMatrix.Create(0, 0, 0);
-
-            if (!assumeValidPermutationArray)
-            {
-                // Validate input: all values in [0, n-1] and unique
-                var seen = new bool[n];
-                foreach (var value in permutationArray)
-                {
-                    if (value < 0 || value >= n)
-                        throw new ArgumentException($"Value {value} is out of range [0, {n - 1}].", nameof(permutationArray));
-
-                    if (seen[value])
-                        throw new ArgumentException($"Duplicate value {value} detected. Permutation must be unique.", nameof(permutationArray));
-
-                    seen[value] = true;
-                }
-            }
-
-            // We know there are exactly n non-zero entries (one per row)
-            var matrix = RealSparseMatrix.Create(n, n, 0); // pre-allocate n non-zeros
-
-            for (var rowIdx = 0; rowIdx < n; rowIdx++)
-            {
-                // Set P[i, p[i]] = 1
-                var colIdx = permutationArray[rowIdx];
-                matrix.At(rowIdx, colIdx, 1.0);
-            }
-
-            return matrix;
-        }
-
-        /// <summary>
-        /// Creates an n x n permutation matrix from a permutation.
-        /// The input p[i] specifies that row i has a 1 in column p[i].
-        /// </summary>
-        /// <param name="permutation">Array of unique integers from 0 to n-1 representing the permutation</param>
-        /// <returns>Sparse permutation matrix P where P[i, p[i]] = 1</returns>
-        public static double[,] ToArray(this Permutation permutation)
-        {
-            if (permutation == null)
-                throw new ArgumentNullException(nameof(permutation));
-
-            var n = permutation.Dimension;
-
-            if (n == 0)
-                return new double[0, 0];
-
-            // We know there are exactly n non-zero entries (one per row)
-            var matrix = new double[n, n];
-
-            for (var rowIdx = 0; rowIdx < n; rowIdx++)
-            {
-                // Set P[i, p[i]] = 1
-                var colIdx = permutation[rowIdx];
-                matrix[rowIdx, colIdx] = 1.0;
-            }
-
-            return matrix;
-        }
-
-        /// <summary>
-        /// Creates an n x n sparse permutation matrix from a permutation.
-        /// The input p[i] specifies that row i has a 1 in column p[i].
-        /// </summary>
-        /// <param name="permutation">Array of unique integers from 0 to n-1 representing the permutation</param>
-        /// <returns>Sparse permutation matrix P where P[i, p[i]] = 1</returns>
-        public static RealSparseMatrix ToMatrix(this Permutation permutation)
-        {
-            if (permutation == null)
-                throw new ArgumentNullException(nameof(permutation));
-
-            var n = permutation.Dimension;
-
-            if (n == 0)
-                return RealSparseMatrix.Create(0, 0, 0);
-
-            // We know there are exactly n non-zero entries (one per row)
-            var matrix = RealSparseMatrix.Create(n, n, 0); // pre-allocate n non-zeros
-
-            for (var rowIdx = 0; rowIdx < n; rowIdx++)
-            {
-                // Set P[i, p[i]] = 1
-                var colIdx = permutation[rowIdx];
-                matrix.At(rowIdx, colIdx, 1.0);
-            }
-
-            return matrix;
-        }
-
-
-        /// <summary>
-        /// See the paper "Generalized Clarke Components for Poly-phase Networks", 1969
-        /// </summary>
-        /// <param name="size"></param>
-        /// <returns></returns>
-        private static double[,] ClarkeRotationArrayOdd(int size)
-        {
-            var clarkeArray = new double[size, size];
-
-            var s = (2d / size).Sqrt();
-            //$"Sqrt[2 / {m}]";
-
-            // m is odd, fill all rows except the last
-            var n = (size - 1) / 2;
-            for (var k = 0; k < n; k++)
-            {
-                var rowIndex1 = 2 * k;
-                var rowIndex2 = 2 * k + 1;
-
-                clarkeArray[rowIndex1, 0] = s;
-                clarkeArray[rowIndex2, 0] = 0d;
-
-                for (var colIndex = 1; colIndex < size; colIndex++)
-                {
-                    var angle = Math.Tau * (k + 1) * colIndex / size;
-                    // $"2 * Pi * {k + 1} * {i} / {m}";
-
-                    var cosAngle = s * Math.Cos(angle); // $"{s} * Cos[{angle}]";
-                    var sinAngle = s * Math.Sin(angle); // $"{s} * Sin[{angle}]";
-
-                    clarkeArray[rowIndex1, colIndex] = cosAngle;
-                    clarkeArray[rowIndex2, colIndex] = sinAngle;
-                }
-            }
-
-            //Fill the last column
-            var v = 1d / Math.Sqrt(size);
-            // $"1 / Sqrt[{m}]";
-
-            for (var colIndex = 0; colIndex < size; colIndex++)
-                clarkeArray[size - 1, colIndex] = v;
-
-            return clarkeArray;
-        }
-
-        /// <summary>
-        /// See the paper "Generalized Clarke Components for Poly-phase Networks", 1969
-        /// </summary>
-        /// <param name="size"></param>
-        /// <returns></returns>
-        private static double[,] ClarkeRotationArrayEven(int size)
-        {
-            var clarkeArray = new double[size, size];
-
-            var s = Math.Sqrt(2d / size);
-            //$"Sqrt[2 / {m}]";
-
-            //m is even, fill all rows except the last two
-            var n = (size - 1) / 2;
-            for (var k = 0; k < n; k++)
-            {
-                var rowIndex1 = 2 * k;
-                var rowIndex2 = 2 * k + 1;
-
-                clarkeArray[rowIndex1, 0] = s;
-                clarkeArray[rowIndex2, 0] = 0d;
-
-                for (var colIndex = 1; colIndex < size; colIndex++)
-                {
-                    var angle = Math.Tau * (k + 1) * colIndex / size;
-                    // $"2 * Pi * {k + 1} * {i} / {m}";
-
-                    var cosAngle = s * Math.Cos(angle); // $"{s} * Cos[{angle}]";
-                    var sinAngle = s * Math.Sin(angle); // $"{s} * Sin[{angle}]";
-
-                    clarkeArray[rowIndex1, colIndex] = cosAngle;
-                    clarkeArray[rowIndex2, colIndex] = sinAngle;
-                }
-            }
-
-            //Fill the last two rows
-            var v0 = 1d / Math.Sqrt(size);
-            // $"1 / Sqrt[{m}]";
-
-            var v1 = -v0;
-            // $"-1 / Sqrt[{m}]";
-
-            for (var colIndex = 0; colIndex < size; colIndex++)
-            {
-                clarkeArray[size - 2, colIndex] = colIndex % 2 == 0 ? v0 : v1;
-                clarkeArray[size - 1, colIndex] = v0;
-            }
-
-            return clarkeArray;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealMatrix ClarkeRotationMatrix(int size)
-        {
-            var clarkeArray = size % 2 == 0
-                ? ClarkeRotationArrayEven(size)
-                : ClarkeRotationArrayOdd(size);
-
-            return clarkeArray.ToMathNetDenseMatrix();
-        }
-
-
-        public static RealDenseMatrix ToCirculantDenseColumnMatrix(this double[] column)
-        {
-            var n = column.Length;
-            var array = new double[n, n];
-
-            for (var j = 0; j < n; j++)
-                for (var i = 0; i < n; i++)
-                    array[i, j] = column[(i - j).Mod(n)];
-
-            return array.ToMathNetDenseMatrix();
-        }
-
-        public static RealDenseMatrix ToCirculantDenseColumnMatrix(this RealVector column)
-        {
-            var n = column.Count;
-            var array = new double[n, n];
-
-            for (var j = 0; j < n; j++)
-                for (var i = 0; i < n; i++)
-                    array[i, j] = column[(i - j).Mod(n)];
-
-            return array.ToMathNetDenseMatrix();
-        }
-
-        public static RealSparseMatrix ToCirculantSparseColumnMatrix(this RealVector column)
-        {
-            var n = column.Count;
-            var array = new double[n, n];
-
-            for (var j = 0; j < n; j++)
-                for (var i = 0; i < n; i++)
-                    array[i, j] = column[(i - j).Mod(n)];
-
-            return array.ToMathNetSparseMatrix();
-        }
-
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static RealMatrix CreateDenseIdentityMatrix(this int size)
-        {
-            return RealMatrix.Build.DenseIdentity(size);
-        }
-
-        public static ComplexMatrix UnitaryDftMatrix(this int size, bool inverse = false)
-        {
-            var nSqrtInv = 1d / Math.Sqrt(size);
-            var array = new Complex[size, size];
-
-            for (var i = 0; i < size; i++)
-                for (var j = 0; j < size; j++)
-                {
-                    var c = size.NthRootOfOne(i * j);
-
-                    array[i, j] = nSqrtInv * (inverse ? c.Conjugate() : c);
-                }
-
-            return array.ToMathNetDenseMatrix();
-        }
-
-
-
+        /// <param name="matrix">The square matrix to decompose.</param>
+        /// <param name="realPairs">Output: per-eigenvalue real parts (Re λⱼ, Re vⱼ).</param>
+        /// <param name="imagPairs">Output: per-eigenvalue imaginary parts (Im λⱼ, Im vⱼ).</param>
+        /// <returns>The number of eigen pairs, equal to the matrix dimension.</returns>
         public static int MatrixEigenDecomposition(this RealMatrix matrix, out Tuple<double, double[]>[] realPairs, out Tuple<double, double[]>[] imagPairs)
         {
+            // complex eigendecomposition
             var sysExpr = matrix.ToComplex().Evd();
 
             var count = sysExpr.EigenValues.Count;
@@ -1211,20 +592,6 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             realPairs = new Tuple<double, double[]>[count];
             imagPairs = new Tuple<double, double[]>[count];
 
-            //Console.WriteLine("Eigen Vectors Matrix");
-            //Console.WriteLine(
-            //    GeoTextComposerFloat64.DefaultComposer.GetArrayText(
-            //        sysExpr.EigenVectors.Real().ToArray()
-            //    )
-            //);
-            //Console.WriteLine();
-
-            //Console.WriteLine(
-            //    GeoTextComposerFloat64.DefaultComposer.GetArrayText(
-            //        sysExpr.EigenVectors.Imaginary().ToArray()
-            //    )
-            //);
-            //Console.WriteLine();
 
             for (var j = 0; j < count; j++)
             {
@@ -1246,10 +613,18 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         }
 
 
+        /// <summary>
+        /// Computes all eigen pairs (λⱼ, vⱼ) of the real matrix over the complex numbers (the matrix
+        /// is promoted to complex entries first), returned in the order produced by the underlying
+        /// eigendecomposition.
+        /// </summary>
+        /// <param name="matrix">The real square matrix.</param>
+        /// <returns>The list of complex eigen pairs (λⱼ, vⱼ).</returns>
         public static IReadOnlyList<Tuple<Complex, ComplexVector>> GetComplexEigenPairs(this RealMatrix matrix)
         {
             var eigenPairList = new List<Tuple<Complex, ComplexVector>>(matrix.RowCount);
 
+            // complex eigendecomposition of the promoted real matrix
             var sysExpr = matrix.ToComplex().Evd();
             var count = sysExpr.EigenValues.Count;
 
@@ -1267,10 +642,17 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return eigenPairList;
         }
 
+        /// <summary>
+        /// Computes all eigen pairs (λⱼ, vⱼ) of the complex matrix, returned in the order produced by
+        /// the underlying eigendecomposition.
+        /// </summary>
+        /// <param name="matrix">The complex square matrix.</param>
+        /// <returns>The list of complex eigen pairs (λⱼ, vⱼ).</returns>
         public static IReadOnlyList<Tuple<Complex, ComplexVector>> GetComplexEigenPairs(this ComplexMatrix matrix)
         {
             var eigenPairList = new List<Tuple<Complex, ComplexVector>>(matrix.RowCount);
 
+            // complex eigendecomposition
             var sysExpr = matrix.Evd();
             var count = sysExpr.EigenValues.Count;
 
@@ -1288,6 +670,14 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return eigenPairList;
         }
 
+        /// <summary>
+        /// Extracts the rotational part of a 3D linear map as a planar rotation: among the simple
+        /// eigen-subspaces it selects the unique 2-dimensional one — the rotation plane, whose complex
+        /// eigenvalue pair λ = cos θ ± i·sin θ encodes the rotation angle θ. Returns the identity when
+        /// no plane eigen-subspace exists (e.g. a pure scaling, a reflection, or the identity).
+        /// </summary>
+        /// <param name="matrix">The 3×3 matrix.</param>
+        /// <returns>The planar rotation of the rotation plane, or the identity map.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64Rotation3D GetRotationPart(this SquareMatrix3 matrix)
         {
@@ -1306,6 +696,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return subspaceList[0].GetPlanarRotation();
         }
 
+        /// <summary>
+        /// Returns the plane (2-dimensional) eigen-subspaces of the 3D matrix — the rotation planes of
+        /// the map.
+        /// </summary>
+        /// <param name="matrix">The 3×3 matrix.</param>
+        /// <returns>The plane eigen-subspaces.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static IReadOnlyList<LinFloat64PlaneSubspace3D> GetPlaneEigenSubspaces(this SquareMatrix3 matrix)
         {
@@ -1313,13 +709,23 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
                 .GetSimpleEigenSubspaces()
                 .Where(s => s.Subspace is LinFloat64PlaneSubspace3D)
                 .Select(s => (LinFloat64PlaneSubspace3D)s.Subspace)
-                .ToImmutableArray();
+                .ToArray();
         }
 
+        /// <summary>
+        /// Computes the simple eigen-subspaces of a 3×3 matrix: eigenvalues λ ≈ 1 are skipped (they
+        /// span the fixed, identity part of the map, e.g. the rotation axis); each remaining
+        /// eigenvector spans a simple eigen-subspace (a line for a real λ, a plane for a
+        /// complex-conjugate pair); empty subspaces are dropped, the rest is ordered by decreasing
+        /// subspace dimension, and any subspace nearly contained in an already-kept one is removed.
+        /// </summary>
+        /// <param name="matrix">The 3×3 matrix.</param>
+        /// <returns>The simple eigen-subspaces, largest first.</returns>
         public static IReadOnlyList<LinFloat64SimpleEigenSubspace3D> GetSimpleEigenSubspaces(this SquareMatrix3 matrix)
         {
             var list1 = new List<LinFloat64SimpleEigenSubspace3D>();
 
+            // complex eigendecomposition
             var sysExpr = matrix.GetComplexMatrix().Evd();
             var count = sysExpr.EigenValues.Count;
 
@@ -1327,16 +733,19 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             {
                 var eigenValue = sysExpr.EigenValues[j];
 
+                // skip λ ≈ 1: the fixed (identity) part of the map
                 if (eigenValue.IsNearOne())
                     continue;
 
                 var eigenVector = sysExpr.EigenVectors.Column(j);
 
+                // eigen-subspace of λ: a line for real λ, a plane for a complex-conjugate pair
                 var subspace = new LinFloat64SimpleEigenSubspace3D(
                     eigenValue,
                     eigenVector
                 );
 
+                // keep only non-empty subspaces
                 if (subspace.VSpaceDimensions > 0)
                     list1.Add(subspace);
             }
@@ -1344,6 +753,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             if (list1.Count == 0)
                 return list1;
 
+            // order by decreasing subspace dimension, largest first
             list1 = list1
                 .OrderByDescending(s => s.SubspaceDimensions)
                 .ToList();
@@ -1353,6 +763,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             list1[0]
         };
 
+            // skip subspaces nearly contained in an already-kept one
             foreach (var subspace in list1.Skip(1))
             {
                 if (subspaceList.Any(s => s.NearContains(subspace)))
@@ -1364,51 +775,11 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return subspaceList;
         }
 
-        public static IReadOnlyList<LinFloat64SimpleEigenSubspace4D> GetSimpleEigenSubspaces(this SquareMatrix4 matrix)
-        {
-            var list1 = new List<LinFloat64SimpleEigenSubspace4D>();
-
-            var sysExpr = matrix.GetComplexMatrix().Evd();
-            var count = sysExpr.EigenValues.Count;
-
-            for (var j = 0; j < count; j++)
-            {
-                var eigenValue = sysExpr.EigenValues[j];
-
-                if (eigenValue.IsNearOne())
-                    continue;
-
-                var eigenVector = sysExpr.EigenVectors.Column(j);
-
-                var subspace = new LinFloat64SimpleEigenSubspace4D(
-                    eigenValue,
-                    eigenVector
-                );
-
-                if (subspace.VSpaceDimensions > 0)
-                    list1.Add(subspace);
-            }
-
-            list1 = list1
-                .OrderByDescending(s => s.SubspaceDimensions)
-                .ToList();
-
-            var subspaceList = new List<LinFloat64SimpleEigenSubspace4D>
-        {
-            list1[0]
-        };
-
-            foreach (var subspace in list1.Skip(1))
-            {
-                if (subspaceList.Any(s => s.NearContains(subspace)))
-                    continue;
-
-                subspaceList.Add(subspace);
-            }
-
-            return subspaceList;
-        }
-
+        /// <summary>
+        /// Returns the plane (2-dimensional) eigen-subspaces of the matrix.
+        /// </summary>
+        /// <param name="matrix">The matrix.</param>
+        /// <returns>The plane eigen-subspaces.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static IReadOnlyList<LinFloat64PlaneSubspace> GetPlaneEigenSubspaces(this RealMatrix matrix)
         {
@@ -1416,54 +787,16 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
                 .GetSimpleEigenSubspaces()
                 .Where(s => s.Subspace is LinFloat64PlaneSubspace)
                 .Select(s => (LinFloat64PlaneSubspace)s.Subspace)
-                .ToImmutableArray();
+                .ToArray();
         }
 
-        public static IReadOnlyList<LinFloat64SimpleEigenSubspace> GetSimpleEigenSubspaces(this RealMatrix matrix)
-        {
-            var list1 = new List<LinFloat64SimpleEigenSubspace>(matrix.RowCount);
-
-            var sysExpr = matrix.ToComplex().Evd();
-            var count = sysExpr.EigenValues.Count;
-
-            for (var j = 0; j < count; j++)
-            {
-                var eigenValue = sysExpr.EigenValues[j];
-
-                if (eigenValue.IsNearOne())
-                    continue;
-
-                var eigenVector = sysExpr.EigenVectors.Column(j);
-
-                var subspace = new LinFloat64SimpleEigenSubspace(
-                    eigenValue,
-                    eigenVector
-                );
-
-                if (subspace.VSpaceDimensions > 0)
-                    list1.Add(subspace);
-            }
-
-            list1 = list1
-                .OrderByDescending(s => s.SubspaceDimensions)
-                .ToList();
-
-            var subspaceList = new List<LinFloat64SimpleEigenSubspace>
-        {
-            list1[0]
-        };
-
-            foreach (var subspace in list1.Skip(1))
-            {
-                if (subspaceList.Any(s => s.NearContains(subspace)))
-                    continue;
-
-                subspaceList.Add(subspace);
-            }
-
-            return subspaceList;
-        }
-
+        /// <summary>
+        /// Decomposes the 3D matrix into a sequence of vector directional scaling maps obtained from
+        /// its simple eigen-subspaces: a real eigenvalue λ with eigenvector v contributes the scaling
+        /// by λ along span(v); eigenvalues near 1 are skipped as the identity part.
+        /// </summary>
+        /// <param name="matrix">The 3×3 matrix.</param>
+        /// <returns>The sequence of directional scaling maps.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64VectorDirectionalScalingSequence3D GetVectorDirectionalScalingSequence3D(this SquareMatrix3 matrix)
         {
@@ -1479,6 +812,13 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return scaling;
         }
 
+        /// <summary>
+        /// Decomposes the 4D matrix into a sequence of vector directional scaling maps obtained from
+        /// its simple eigen-subspaces: a real eigenvalue λ with eigenvector v contributes the scaling
+        /// by λ along span(v); eigenvalues near 1 are skipped as the identity part.
+        /// </summary>
+        /// <param name="matrix">The 4×4 matrix.</param>
+        /// <returns>The sequence of directional scaling maps.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64VectorDirectionalScalingSequence4D GetVectorDirectionalScalingSequence4D(this SquareMatrix4 matrix)
         {
@@ -1494,6 +834,14 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return scaling;
         }
 
+        /// <summary>
+        /// Decomposes the matrix into a sequence of vector directional scaling maps obtained from its
+        /// simple eigen-subspaces: a real eigenvalue λ with eigenvector v contributes the scaling by
+        /// λ along span(v); eigenvalues near 1 are skipped as the identity part. The sequence lives in
+        /// the n-dimensional space of the matrix.
+        /// </summary>
+        /// <param name="matrix">The n×n matrix.</param>
+        /// <returns>The sequence of directional scaling maps.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64VectorDirectionalScalingSequence GetVectorDirectionalScalingSequence(this RealMatrix matrix)
         {
@@ -1509,6 +857,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return scaling;
         }
 
+        /// <summary>
+        /// Decomposes a 3D orthogonal matrix (|det A| ≈ 1, asserted) into a sequence of hyperplane-normal
+        /// reflection maps obtained from its simple eigen-subspaces, so that their composition
+        /// reproduces the action of the matrix (Cartan–Dieudonné): an eigenvalue −1 with eigenvector n
+        /// gives the reflection in the hyperplane orthogonal to n, and a rotation plane contributes its
+        /// pair of generating reflections. Eigenvalues near 1 are skipped as the fixed part.
+        /// </summary>
+        /// <param name="matrix">The 3×3 orthogonal matrix.</param>
+        /// <returns>The sequence of hyperplane-normal reflections.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64HyperPlaneNormalReflectionSequence3D GetHyperPlaneNormalReflectionSequence(this SquareMatrix3 matrix)
         {
@@ -1528,6 +885,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return reflection;
         }
 
+        /// <summary>
+        /// Decomposes a 4D orthogonal matrix (|det A| ≈ 1, asserted) into a sequence of hyperplane-normal
+        /// reflection maps obtained from its simple eigen-subspaces, so that their composition
+        /// reproduces the action of the matrix (Cartan–Dieudonné): an eigenvalue −1 with eigenvector n
+        /// gives the reflection in the hyperplane orthogonal to n. Eigenvalues near 1 are skipped as
+        /// the fixed part.
+        /// </summary>
+        /// <param name="matrix">The 4×4 orthogonal matrix.</param>
+        /// <returns>The sequence of hyperplane-normal reflections.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64HyperPlaneNormalReflectionSequence4D GetHyperPlaneNormalReflectionSequence(this SquareMatrix4 matrix)
         {
@@ -1547,6 +913,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return reflection;
         }
 
+        /// <summary>
+        /// Decomposes an n×n orthogonal matrix (|det A| ≈ 1, asserted) into a sequence of
+        /// hyperplane-normal reflection maps obtained from its simple eigen-subspaces, so that their
+        /// composition reproduces the action of the matrix (Cartan–Dieudonné): an eigenvalue −1 with
+        /// eigenvector n gives the reflection in the hyperplane orthogonal to n. Eigenvalues near 1
+        /// are skipped as the fixed part. The sequence lives in the n-dimensional space of the matrix.
+        /// </summary>
+        /// <param name="matrix">The n×n orthogonal matrix.</param>
+        /// <returns>The sequence of hyperplane-normal reflections.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64HyperPlaneNormalReflectionSequence GetHyperPlaneNormalReflectionSequence(this RealMatrix matrix)
         {
@@ -1566,6 +941,13 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return reflection;
         }
 
+        /// <summary>
+        /// Returns the planar rotation defined by the first plane eigen-subspace of the 3D matrix, or
+        /// the identity when no plane eigen-subspace exists. The rotation angle θ is encoded by the
+        /// complex eigenvalue pair λ = cos θ ± i·sin θ of the plane.
+        /// </summary>
+        /// <param name="matrix">The 3×3 matrix.</param>
+        /// <returns>The planar rotation of the first rotation plane, or the identity.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64PlanarRotation3D GetPlanarRotation3D(this SquareMatrix3 matrix)
         {
@@ -1581,6 +963,13 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
                 : planarSubspace.GetPlanarRotation();
         }
 
+        /// <summary>
+        /// Decomposes a 4D rotation matrix (det A ≈ 1, asserted) into a sequence of vector-to-vector
+        /// rotation maps obtained from its simple eigen-subspaces; eigenvalues near 1 are skipped as
+        /// the fixed (identity) part.
+        /// </summary>
+        /// <param name="matrix">The 4×4 rotation matrix.</param>
+        /// <returns>The sequence of vector-to-vector rotations.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64VectorToVectorRotationSequence4D GetVectorToVectorRotationSequence4D(this SquareMatrix4 matrix)
         {
@@ -1600,13 +989,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             return rotation;
         }
 
+        /// <summary>
+        /// Decomposes the matrix into a sequence of planar rotation maps obtained from its simple
+        /// eigen-subspaces; eigenvalues near 1 are skipped as the fixed (identity) part.
+        /// </summary>
+        /// <param name="matrix">The matrix.</param>
+        /// <returns>The sequence of planar rotations.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64PlanarRotationSequence GetVectorToVectorRotationSequence(this RealMatrix matrix)
         {
-            //Debug.Assert(
-            //    matrix.Determinant().IsNearOne()
-            //);
-
             var rotation = LinFloat64PlanarRotationSequence.Create(matrix.RowCount);
 
             var mapList =
@@ -1618,7 +1009,13 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
 
             return rotation;
         }
-
+        
+        /// <summary>
+        /// Factorizes the matrix into a sequence of basic orthogonal linear maps whose composition
+        /// reproduces the matrix (see LinFloat64OrthogonalLinearMapSequence.CreateFromMatrix).
+        /// </summary>
+        /// <param name="matrix">The matrix.</param>
+        /// <returns>The sequence of basic orthogonal linear maps.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static LinFloat64OrthogonalLinearMapSequence GetBasicLinearMapSequence(this RealMatrix matrix)
         {
@@ -1626,710 +1023,1399 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         }
 
 
+        /// <summary>
+        /// Computes the Euclidean inner product ⟨u, v⟩ = uᵀ·v = ∑ᵢ uᵢ·vᵢ.
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <returns>The inner product uᵀ·v.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void NegateRows(this RealMatrix matrix, IEnumerable<int> rowIndexList)
+        public static double EuclideanInnerProduct(this RealVector u, RealVector v)
         {
-            foreach (var rowIdx in rowIndexList)
-                for (var colIdx = 0; colIdx < matrix.ColumnCount; colIdx++)
-                    matrix[rowIdx, colIdx] = -matrix[rowIdx, colIdx];
+            return u.DotProduct(v);
         }
 
+        /// <summary>
+        /// Computes the inner product in the degenerate Witt-basis metric with p = positive and
+        /// q = negative signature dimensions: the first r = min(p, q) coordinate pairs are hyperbolic
+        /// pairs (metric blocks [[0,1],[1,0]], so ⟨e₂ᵢ, e₂ᵢ₊₁⟩ = 1), and the remaining |p − q| tail
+        /// coordinates carry the sign +1 when p ≥ q and −1 otherwise. Hence
+        /// ⟨u, v⟩ = ∑ over the pairs (u₂ᵢ·v₂ᵢ₊₁ + u₂ᵢ₊₁·v₂ᵢ) + s·∑ over the tail (uᵢ·vᵢ).
+        /// The total dimension is p + q. A dense fast path operates on the raw value arrays.
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="positiveSignatureDimensions">Number p of positive signature dimensions.</param>
+        /// <param name="negativeSignatureDimensions">Number q of negative signature dimensions.</param>
+        /// <returns>The Witt-metric inner product ⟨u, v⟩.</returns>
+        public static double WittMetricInnerProduct(this RealVector u, RealVector v, int positiveSignatureDimensions, int negativeSignatureDimensions)
+        {
+            var dim = positiveSignatureDimensions + negativeSignatureDimensions;
+            // r = min(p, q) hyperbolic pairs occupy the first 2r coordinates
+            var nullPairs = Math.Min(positiveSignatureDimensions, negativeSignatureDimensions);
+            var twoR = 2 * nullPairs;
+            // tail sign: +1 when p ≥ q, −1 otherwise
+            var tailSign = positiveSignatureDimensions >= negativeSignatureDimensions ? 1.0 : -1.0;
+
+            // accumulate the hyperbolic pairs, then the signed tail
+            var sum = 0.0;
+            if (u is RealDenseVector du && v is RealDenseVector dv)
+            {
+                var uVals = du.Values;
+                var vVals = dv.Values;
+
+                for (var i = 0; i < twoR; i += 2)
+                    sum += uVals[i] * vVals[i + 1] + uVals[i + 1] * vVals[i];
+
+                for (var i = twoR; i < dim; i++)
+                    sum += tailSign * uVals[i] * vVals[i];
+            }
+            else
+            {
+                for (var i = 0; i < twoR; i += 2)
+                    sum += u[i] * v[i + 1] + u[i + 1] * v[i];
+
+                for (var i = twoR; i < dim; i++)
+                    sum += tailSign * u[i] * v[i];
+            }
+            return sum;
+        }
+
+        /// <summary>
+        /// Computes the diagonal-metric inner product ⟨u, v⟩_D = uᵀ·D·v = ∑ᵢ dᵢ·uᵢ·vᵢ for the diagonal
+        /// metric D = diag(d₁, …, dₙ). Throws <see cref="ArgumentException"/> when the vector
+        /// dimensions differ from the metric dimension. A dense fast path operates on the raw value
+        /// arrays.
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="metricDiagonal">The diagonal (d₁, …, dₙ) of the metric.</param>
+        /// <returns>The inner product uᵀ·D·v.</returns>
+        public static double MetricInnerProduct(this RealVector u, RealVector v, RealVector metricDiagonal)
+        {
+            var n = metricDiagonal.Count;
+            if (u.Count != n || v.Count != n)
+                throw new ArgumentException("Vector dimensions do not match metric dimensions.");
+
+            var uArr = u.AsArray();
+            var vArr = v.AsArray();
+            var dArr = metricDiagonal.AsArray();
+
+            // fast path over the contiguous backing arrays
+            if (uArr != null && vArr != null && dArr != null)
+            {
+                var sum = 0d;
+                for (var i = 0; i < uArr.Length; i++)
+                    sum += uArr[i] * vArr[i] * dArr[i];
+                return sum;
+            }
+
+            // fallback through the storage indexers
+            var fallbackSum = 0d;
+            for (var i = 0; i < n; i++)
+            {
+                fallbackSum += u[i] * v[i] * metricDiagonal[i];
+            }
+            return fallbackSum;
+        }
+
+        /// <summary>
+        /// Computes the full-metric inner product ⟨u, v⟩_M = uᵀ·M·v for a symmetric metric matrix M.
+        /// The dense fast path accumulates the diagonal terms and both off-diagonal halves
+        /// M[r,c]·(u_r·v_c + u_c·v_r) in a single pass over the column-major values array; the generic
+        /// path evaluates u·(M·v).
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="metricMatrix">The symmetric metric matrix M.</param>
+        /// <returns>The inner product uᵀ·M·v.</returns>
+        public static double MetricInnerProduct(this RealVector u, RealVector v, RealMatrix metricMatrix)
+        {
+            // dense fast path exploiting the symmetry of M
+            if (u is RealDenseVector denseU && v is RealDenseVector denseV && metricMatrix is RealDenseMatrix denseM)
+            {
+                var n = metricMatrix.Size();
+                var uArr = denseU.Values;
+                var vArr = denseV.Values;
+                var mArr = denseM.Values;
+                var sum = 0.0;
+
+                for (var c = 0; c < n; c++)
+                {
+                    var colOffset = c * n;
+                    var uc = uArr[c];
+                    var vc = vArr[c];
+
+                    // diagonal term M[c,c]·u_c·v_c
+                    sum += mArr[colOffset + c] * uc * vc;
+
+                    // off-diagonal pair: M[r,c]·(u_r·v_c + u_c·v_r)
+                    for (var r = 0; r < c; r++)
+                    {
+                        sum += mArr[colOffset + r] * (uArr[r] * vc + uc * vArr[r]);
+                    }
+                }
+
+                return sum;
+            }
+
+            // generic path: uᵀ·(M·v)
+            return u.DotProduct(metricMatrix * v);
+        }
+
+
+        /// <summary>
+        /// Computes the squared Euclidean norm ‖v‖² = ∑ᵢ vᵢ² over the non-zero stored entries of the
+        /// vector.
+        /// </summary>
+        /// <param name="v">The vector.</param>
+        /// <returns>The squared norm ‖v‖².</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void NegateRows(this ComplexMatrix matrix, IEnumerable<int> rowIndexList)
+        public static double EuclideanNormSquared(this RealVector v)
         {
-            foreach (var rowIdx in rowIndexList)
-                for (var colIdx = 0; colIdx < matrix.ColumnCount; colIdx++)
-                    matrix[rowIdx, colIdx] = -matrix[rowIdx, colIdx];
+            return v.L2NormSquared();
         }
 
+        /// <summary>
+        /// Computes the squared norm of v in the degenerate Witt-basis metric with p = positive and
+        /// q = negative signature dimensions: the first r = min(p, q) coordinate pairs are hyperbolic
+        /// and the remaining |p − q| tail coordinates carry sign s = +1 when p ≥ q and −1 otherwise,
+        /// so ‖v‖² = 2·∑ over the pairs (v₂ᵢ·v₂ᵢ₊₁) + s·∑ over the tail (vᵢ²). The result can be
+        /// negative or zero for non-zero v, because the metric is indefinite and degenerate.
+        /// </summary>
+        /// <param name="v">The vector.</param>
+        /// <param name="positiveSignatureDimensions">Number p of positive signature dimensions.</param>
+        /// <param name="negativeSignatureDimensions">Number q of negative signature dimensions.</param>
+        /// <returns>The squared Witt-metric norm ‖v‖².</returns>
+        public static double WittMetricNormSquared(this RealVector v, int positiveSignatureDimensions, int negativeSignatureDimensions)
+        {
+            // r = min(p, q) hyperbolic pairs, then the |p − q| signed tail dimensions
+            var nullPairs = Math.Min(positiveSignatureDimensions, negativeSignatureDimensions);
+            var tailDim = Math.Abs(positiveSignatureDimensions - negativeSignatureDimensions);
+            var tailSign = positiveSignatureDimensions >= negativeSignatureDimensions ? 1.0 : -1.0;
+
+            // ‖v‖² = 2·∑ over the pairs (v₂ᵢ·v₂ᵢ₊₁) + s·∑ over the tail (vᵢ²)
+            var sum = 0.0;
+            if (v is RealDenseVector dv)
+            {
+                var vals = dv.Values;
+
+                for (var i = 0; i < nullPairs; i++)
+                    sum += 2.0 * vals[2 * i] * vals[2 * i + 1];
+
+                var tailStart = 2 * nullPairs;
+                for (var i = 0; i < tailDim; i++)
+                {
+                    var val = vals[tailStart + i];
+                    sum += tailSign * val * val;
+                }
+            }
+            else
+            {
+                for (var i = 0; i < nullPairs; i++)
+                    sum += 2.0 * v[2 * i] * v[2 * i + 1];
+
+                var tailStart = 2 * nullPairs;
+                for (var i = 0; i < tailDim; i++)
+                {
+                    var val = v[tailStart + i];
+                    sum += tailSign * val * val;
+                }
+            }
+            return sum;
+        }
+
+        /// <summary>
+        /// Computes the squared diagonal-metric norm ‖v‖²_D = vᵀ·D·v = ∑ᵢ dᵢ·vᵢ² for the diagonal
+        /// metric D = diag(d₁, …, dₙ). Throws <see cref="ArgumentException"/> when the vector
+        /// dimension differs from the metric dimension.
+        /// </summary>
+        /// <param name="v">The vector.</param>
+        /// <param name="metricDiagonal">The diagonal (d₁, …, dₙ) of the metric.</param>
+        /// <returns>The squared norm vᵀ·D·v.</returns>
+        public static double MetricNormSquared(this RealVector v, RealVector metricDiagonal)
+        {
+            var n = metricDiagonal.Count;
+            if (v.Count != n)
+                throw new ArgumentException(
+                    $"Vector dimension ({v.Count}) does not match metric dimensions ({n}).");
+
+            var vArr = v.AsArray();
+            var dArr = metricDiagonal.AsArray();
+
+            // fast path over the contiguous backing arrays
+            if (vArr != null && dArr != null)
+            {
+                double sum = 0.0;
+                
+                for (int i = 0; i < n; i++)
+                {
+                    sum += vArr[i] * vArr[i] * dArr[i];
+                }
+                return sum;
+            }
+
+            // fallback through the storage indexers
+            double fallbackSum = 0.0;
+            for (int i = 0; i < n; i++)
+            {
+                fallbackSum += v[i] * v[i] * metricDiagonal[i];
+            }
+            return fallbackSum;
+        }
+
+        /// <summary>
+        /// Computes the squared full-metric norm ‖v‖²_M = vᵀ·M·v for a symmetric metric matrix M:
+        /// the dense fast path accumulates the diagonal terms and both off-diagonal halves
+        /// 2·M[r,c]·v_r·v_c in a single pass over the column-major values array; the generic path
+        /// evaluates v·(M·v).
+        /// </summary>
+        /// <param name="v">The vector.</param>
+        /// <param name="metricMatrix">The symmetric metric matrix M.</param>
+        /// <returns>The squared norm vᵀ·M·v.</returns>
+        public static double MetricNormSquared(this RealVector v, RealMatrix metricMatrix)
+        {
+            if (v is RealDenseVector denseV && metricMatrix is RealDenseMatrix denseM)
+            {
+                var n = metricMatrix.Size();
+                var vArr = denseV.Values;
+                var mArr = denseM.Values;
+                var sum = 0.0;
+
+                // vᵀ·M·v: diagonal terms plus both off-diagonal halves per column pair
+                for (var c = 0; c < n; c++)
+                {
+                    var colOffset = c * n;
+                    var vc = vArr[c];
+
+                    sum += mArr[colOffset + c] * vc * vc;
+
+                    for (var r = 0; r < c; r++)
+                    {
+                        sum += 2.0 * mArr[colOffset + r] * vArr[r] * vc;
+                    }
+                }
+
+                return sum;
+            }
+
+            // generic path: vᵀ·(M·v)
+            return v.DotProduct(metricMatrix * v);
+        }
+
+
+        /// <summary>
+        /// Computes the Euclidean distance ‖u − v‖₂.
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <returns>The distance ‖u − v‖₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void NegateColumns(this RealMatrix matrix, IEnumerable<int> colIndexList)
+        public static double EuclideanDistance(this RealVector u, RealVector v)
         {
-            foreach (var colIdx in colIndexList)
-                for (var rowIdx = 0; rowIdx < matrix.RowCount; rowIdx++)
-                    matrix[rowIdx, colIdx] = -matrix[rowIdx, colIdx];
+            return Math.Sqrt(u.EuclideanDistanceSquared(v));
         }
 
+        /// <summary>
+        /// Computes the Witt-metric distance √|⟨u−v, u−v⟩|; the absolute value is required because
+        /// the squared distance in the degenerate Witt metric can be negative.
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="positiveSignatureDimensions">Number p of positive signature dimensions.</param>
+        /// <param name="negativeSignatureDimensions">Number q of negative signature dimensions.</param>
+        /// <returns>The Witt-metric distance.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void NegateColumns(this ComplexMatrix matrix, IEnumerable<int> colIndexList)
+        public static double WittMetricDistance(this RealVector u, RealVector v, int positiveSignatureDimensions, int negativeSignatureDimensions)
         {
-            foreach (var colIdx in colIndexList)
-                for (var rowIdx = 0; rowIdx < matrix.RowCount; rowIdx++)
-                    matrix[rowIdx, colIdx] = -matrix[rowIdx, colIdx];
+            return Math.Sqrt(Math.Abs(u.WittMetricDistanceSquared(v, positiveSignatureDimensions, negativeSignatureDimensions)));
         }
 
+        /// <summary>
+        /// Computes the diagonal-metric distance √|∑ᵢ dᵢ·(uᵢ − vᵢ)²|; the absolute value handles
+        /// indefinite (negative) metrics.
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="metricDiagonal">The diagonal (d₁, …, dₙ) of the metric.</param>
+        /// <returns>The diagonal-metric distance.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static double MetricDistance(this RealVector u, RealVector v, RealVector metricDiagonal)
+        {
+            return Math.Sqrt(Math.Abs(u.MetricDistanceSquared(v, metricDiagonal)));
+        }
 
         /// <summary>
-        /// Create a symmetric matrix from a square matrix
+        /// Computes the full-metric distance √|(u−v)ᵀ·M·(u−v)| for a symmetric metric matrix M; the
+        /// absolute value handles indefinite metrics.
         /// </summary>
-        /// <param name="matrix">Matrix to validate</param>
-        public static RealMatrix ToSymmetric(this RealMatrix matrix)
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="metricMatrix">The symmetric metric matrix M.</param>
+        /// <returns>The full-metric distance.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static double MetricDistance(this RealVector u, RealVector v, RealMatrix metricMatrix)
         {
-            var n = matrix.Size();
-            var result = new double[n, n];
+            return Math.Sqrt(Math.Abs(u.MetricDistanceSquared(v, metricMatrix)));
+        }
+
+        
+        /// <summary>
+        /// Computes the squared Euclidean distance ‖u − v‖²₂ = ∑ᵢ (uᵢ − vᵢ)²; uses the contiguous
+        /// backing arrays when available, otherwise falls back to (u − v).L2NormSquared().
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <returns>The squared distance ‖u − v‖²₂.</returns>
+        public static double EuclideanDistanceSquared(this RealVector u, RealVector v)
+        {
+            var n = u.Count;
+            var sumSq = 0.0;
+
+            var uArr = u.AsArray();
+            var vArr = v.AsArray();
+
+            if (uArr == null || vArr == null) 
+                return (u - v).L2NormSquared();
+            
+            // ∑ᵢ (uᵢ − vᵢ)² over the contiguous arrays
+            for (var i = 0; i < n; i++)
+            {
+                var diff = uArr[i] - vArr[i];
+                sumSq += diff * diff;
+            }
+            return sumSq;
+        }
+
+        /// <summary>
+        /// Computes the squared Witt-metric distance between u and v, i.e. the squared norm of the
+        /// difference d = u − v in the degenerate Witt metric with (p, q) signature:
+        /// 2·∑ over the pairs (d₂ᵢ·d₂ᵢ₊₁) + s·∑ over the tail (dᵢ²).
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="positiveSignatureDimensions">Number p of positive signature dimensions.</param>
+        /// <param name="negativeSignatureDimensions">Number q of negative signature dimensions.</param>
+        /// <returns>The squared Witt-metric distance.</returns>
+        public static double WittMetricDistanceSquared(this RealVector u, RealVector v, int positiveSignatureDimensions, int negativeSignatureDimensions)
+        {
+            var nullPairs = Math.Min(positiveSignatureDimensions, negativeSignatureDimensions);
+            var tailDim = Math.Abs(positiveSignatureDimensions - negativeSignatureDimensions);
+            var tailSign = positiveSignatureDimensions >= negativeSignatureDimensions ? 1.0 : -1.0;
+
+            // squared Witt norm of the difference d = u − v
+            var sum = 0.0;
+            if (u is RealDenseVector du && v is RealDenseVector dv)
+            {
+                var uVals = du.Values;
+                var vVals = dv.Values;
+
+                // hyperbolic pairs on the difference vector
+                for (var i = 0; i < nullPairs; i++)
+                {
+                    var idx = 2 * i;
+                    var d0 = uVals[idx] - vVals[idx];
+                    var d1 = uVals[idx + 1] - vVals[idx + 1];
+                    sum += 2.0 * d0 * d1;
+                }
+
+                var tailStart = 2 * nullPairs;
+                for (var i = 0; i < tailDim; i++)
+                {
+                    var idx = tailStart + i;
+                    var d = uVals[idx] - vVals[idx];
+                    sum += tailSign * d * d;
+                }
+            }
+            else
+            {
+                for (var i = 0; i < nullPairs; i++)
+                {
+                    var idx = 2 * i;
+                    var d0 = u[idx] - v[idx];
+                    var d1 = u[idx + 1] - v[idx + 1];
+                    sum += 2.0 * d0 * d1;
+                }
+
+                var tailStart = 2 * nullPairs;
+                for (var i = 0; i < tailDim; i++)
+                {
+                    var idx = tailStart + i;
+                    var d = u[idx] - v[idx];
+                    sum += tailSign * d * d;
+                }
+            }
+            return sum;
+        }
+
+        /// <summary>
+        /// Computes the squared diagonal-metric distance ∑ᵢ dᵢ·(uᵢ − vᵢ)² for the diagonal metric
+        /// D = diag(d₁, …, dₙ). Throws <see cref="ArgumentException"/> when the vector dimensions
+        /// differ from the metric dimension.
+        /// </summary>
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="metricDiagonal">The diagonal (d₁, …, dₙ) of the metric.</param>
+        /// <returns>The squared diagonal-metric distance.</returns>
+        public static double MetricDistanceSquared(this RealVector u, RealVector v, RealVector metricDiagonal)
+        {
+            var n = metricDiagonal.Count;
+            if (u.Count != n || v.Count != n)
+                throw new ArgumentException(
+                    "Vector dimensions do not match metric dimensions.");
+            
+            var sumSq = 0.0;
+
+            var uArr = u.AsArray();
+            var vArr = v.AsArray();
+            var dArr = metricDiagonal.AsArray();
+
+            // fast path over the contiguous backing arrays: ∑ᵢ dᵢ·(uᵢ − vᵢ)²
+            if (uArr != null && vArr != null && dArr != null)
+            {
+                for (var i = 0; i < n; i++)
+                {
+                    var diff = uArr[i] - vArr[i];
+                    sumSq += dArr[i] * diff * diff;
+                }
+                return sumSq;
+            }
 
             for (var i = 0; i < n; i++)
             {
-                result[i, i] = matrix[i, i];
-
-                for (var j = i + 1; j < n; j++)
-                {
-                    var scalar = (matrix[i, j] + matrix[j, i]) / 2;
-                    result[i, j] = scalar;
-                    result[j, i] = scalar;
-                }
+                var diff = u[i] - v[i];
+                sumSq += metricDiagonal[i] * diff * diff;
             }
 
-            return result.ToMatrix();
+            return sumSq;
         }
 
         /// <summary>
-        /// Create a skew-symmetric matrix from a square matrix
+        /// Computes the squared full-metric distance (u−v)ᵀ·M·(u−v) for a symmetric metric matrix M:
+        /// the dense fast path accumulates the diagonal terms and both off-diagonal halves
+        /// 2·M[r,c]·d_r·d_c of the difference d = u − v; the generic path delegates to
+        /// MetricNormSquared of the difference.
         /// </summary>
-        /// <param name="matrix">Matrix to validate</param>
-        public static RealMatrix ToSkewSymmetric(this RealMatrix matrix)
+        /// <param name="u">The first vector.</param>
+        /// <param name="v">The second vector.</param>
+        /// <param name="metricMatrix">The symmetric metric matrix M.</param>
+        /// <returns>The squared full-metric distance.</returns>
+        public static double MetricDistanceSquared(this RealVector u, RealVector v, RealMatrix metricMatrix)
         {
-            var n = matrix.Size();
-            var result = new double[n, n];
-
-            for (var i = 0; i < n; i++)
+            if (u is RealDenseVector denseU && v is RealDenseVector denseV && metricMatrix is RealDenseMatrix denseM)
             {
-                for (var j = i + 1; j < n; j++)
+                var n = metricMatrix.Size();
+                var uArr = denseU.Values;
+                var vArr = denseV.Values;
+                var mArr = denseM.Values;
+                var sum = 0.0;
+
+                // (u−v)ᵀ·M·(u−v): diagonal terms plus both off-diagonal halves per column pair
+                for (var c = 0; c < n; c++)
                 {
-                    var scalar = (matrix[i, j] - matrix[j, i]) / 2;
-                    result[i, j] = scalar;
-                    result[j, i] = -scalar;
+                    var colOffset = c * n;
+                    var dc = uArr[c] - vArr[c];
+
+                    sum += mArr[colOffset + c] * dc * dc;
+
+                    for (var r = 0; r < c; r++)
+                    {
+                        var dr = uArr[r] - vArr[r];
+                        sum += 2.0 * mArr[colOffset + r] * dr * dc;
+                    }
                 }
+
+                return sum;
             }
 
-            return result.ToMatrix();
+            // generic path: squared metric norm of the difference
+            var diff = u - v;
+            return diff.MetricNormSquared(metricMatrix);
         }
 
-
+        
         /// <summary>
-        /// Validate that a matrix is identity
+        /// Computes the vector norm ‖v‖₂ = √(v·v) via the dot product.
         /// </summary>
-        /// <param name="matrix">Matrix to validate</param>
-        /// <param name="tolerance"></param>
-        public static bool IsNearIdentity(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            var n = matrix.RowCount;
-            if (n != matrix.ColumnCount)
-                return false;
-
-            for (var i = 0; i < n; i++)
-            {
-                for (var j = 0; j < i; j++)
-                {
-                    if (!matrix[i, j].IsNearZero(tolerance))
-                        return false;
-                }
-
-                if (!matrix[i, i].IsNearOne(tolerance))
-                    return false;
-
-                for (var j = i + 1; j < n; j++)
-                {
-                    if (!matrix[i, j].IsNearZero(tolerance))
-                        return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Validate that a matrix is diagonal with ±1 scalars
-        /// </summary>
-        /// <param name="matrix">Matrix to validate</param>
-        /// <param name="tolerance"></param>
-        public static bool IsNearUnitDiagonal(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            var n = matrix.RowCount;
-            if (n != matrix.ColumnCount)
-                return false;
-
-            for (var i = 0; i < n; i++)
-            {
-                for (var j = 0; j < i; j++)
-                {
-                    if (!matrix[i, j].IsNearZero(tolerance))
-                        return false;
-                }
-
-                if (!Math.Abs(matrix[i, i]).IsNearOne(tolerance))
-                    return false;
-
-                for (var j = i + 1; j < n; j++)
-                {
-                    if (!matrix[i, j].IsNearZero(tolerance))
-                        return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Validate that a matrix is diagonal
-        /// </summary>
-        /// <param name="matrix">Matrix to validate</param>
-        /// <param name="tolerance"></param>
-        public static bool IsNearDiagonal(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            var n = matrix.RowCount;
-            if (n != matrix.ColumnCount)
-                return false;
-
-            for (var i = 0; i < n; i++)
-            {
-                for (var j = 0; j < i; j++)
-                {
-                    if (!matrix[i, j].IsNearZero(tolerance))
-                        return false;
-                }
-
-                for (var j = i + 1; j < n; j++)
-                {
-                    if (!matrix[i, j].IsNearZero(tolerance))
-                        return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Validate that a matrix is symmetric
-        /// </summary>
-        /// <param name="matrix">Matrix to validate</param>
-        /// <param name="tolerance"></param>
-        public static bool IsNearSymmetric(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            var n = matrix.RowCount;
-            if (n != matrix.ColumnCount)
-                return false;
-
-            for (var i = 0; i < n; i++)
-                for (var j = 0; j < n; j++)
-                {
-                    if (Math.Abs(matrix[i, j] - matrix[j, i]) > tolerance)
-                        return false;
-                }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Validate that a matrix is skew-symmetric
-        /// </summary>
-        /// <param name="matrix">Matrix to validate</param>
-        /// <param name="tolerance"></param>
-        public static bool IsNearSkewSymmetric(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            var n = matrix.RowCount;
-            if (n != matrix.ColumnCount)
-                return false;
-
-            for (var i = 0; i < n; i++)
-            {
-                // Check diagonal is zero
-                if (Math.Abs(matrix[i, i]) > tolerance)
-                    return false;
-
-                // Check skew-symmetry
-                for (var j = 0; j < n; j++)
-                {
-                    if (Math.Abs(matrix[i, j] + matrix[j, i]) > tolerance)
-                        return false;
-                }
-            }
-
-            return true;
-        }
-
-
+        /// <param name="vector">The vector v.</param>
+        /// <returns>The norm ‖v‖₂.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double GetVectorNorm(this RealVector vector)
         {
             return vector.DotProduct(vector).Sqrt();
         }
 
+        /// <summary>
+        /// Computes the squared vector norm v·v = ‖v‖²₂.
+        /// </summary>
+        /// <param name="vector">The vector v.</param>
+        /// <returns>The squared norm v·v.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double GetVectorNormSquared(this RealVector vector)
         {
             return vector.DotProduct(vector);
         }
 
+        /// <summary>
+        /// Computes the dot product vector1·vector2 = ∑ᵢ vector1ᵢ·vector2ᵢ.
+        /// </summary>
+        /// <param name="vector1">The first vector.</param>
+        /// <param name="vector2">The second vector.</param>
+        /// <returns>The dot product vector1·vector2.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double VectorDot(this RealVector vector1, RealVector vector2)
         {
             return vector1.DotProduct(vector2);
         }
 
-
         /// <summary>
-        /// Reduce a square matrix to upper Hessenberg form using Householder reflections
-        /// https://en.wikipedia.org/wiki/Hessenberg_matrix
+        /// Thin singular value decomposition of an n × k matrix with n ≥ k, computed through QR: X = QR and R = U_R Σ Vᵀ,
+        /// so X = (Q·U_R)·Σ·Vᵀ. The cost is O(nk²).
         /// </summary>
-        /// <returns>Tuple of (tridiagonal bivector, accumulated versor)</returns>
-        public static (RealMatrix hessenbergMatrix, List<XGaFloat64Vector> householderVectors) ToUpperHessenbergForm(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
+        public static (RealMatrix U, RealVector S, RealMatrix VT) ThinSvd(this RealMatrix x)
         {
-            // Convert bivector to matrix for Householder reduction
-            var vSpaceDimensions = matrix.Size();
-            var hessenbergMatrix = matrix;
-            var householderVectors = new List<XGaFloat64Vector>(vSpaceDimensions);
-
-            // Apply Householder reflections iteratively
-            for (var basisVectorIndex = 0; basisVectorIndex < vSpaceDimensions - 2; basisVectorIndex++)
-            {
-                // Apply Householder reflection to zero out elements below the subdiagonal
-                (matrix, var householderVector) =
-                    matrix.ToUpperHessenbergFormStep(basisVectorIndex, tolerance);
-
-                // Accumulate the orthogonal transformations
-                if (!householderVector.IsZero)
-                    householderVectors.Add(householderVector);
-            }
-
-            if (ReferenceEquals(hessenbergMatrix, matrix))
-                hessenbergMatrix = matrix.Clone();
-
-            return (hessenbergMatrix, householderVectors);
+            var qr = x.QR(QRMethod.Thin);
+            var svd = qr.R.Svd(computeVectors: true);
+            return (qr.Q * svd.U, svd.S, svd.VT);
+        }
+        
+        /// <summary>
+        /// Thin singular value decomposition of an n × k matrix with n ≥ k, computed through QR: X = QR and R = U_R Σ Vᵀ,
+        /// so X = (Q·U_R)·Σ·Vᵀ. The cost is O(nk²).
+        /// </summary>
+        public static (ComplexMatrix U, ComplexVector S, ComplexMatrix VT) ThinSvd(this ComplexMatrix x)
+        {
+            var qr = x.QR(QRMethod.Thin);
+            var svd = qr.R.Svd(computeVectors: true);
+            return (qr.Q * svd.U, svd.S, svd.VT);
         }
 
         /// <summary>
-        /// Apply a single Householder reflection step to reduce a square matrix to upper Hessenberg form
-        /// https://en.wikipedia.org/wiki/Householder_transformation
+        /// Embeds a Euclidean point p ∈ ℝⁿ as a conformal-GA point vector q ∈ ℝⁿ⁺²:
+        /// q = (p, ½·(‖p‖² − 1), ½·(‖p‖² + 1)). The two extra coordinates α, β satisfy
+        /// α + β = ‖p‖² and β − α = 1, so that under the conformal metric (signature (n+1, 1) on the
+        /// last two axes, α along the +1 and β along the −1 axis) q is a null vector:
+        /// ‖q‖² = ‖p‖² + α² − β² = 0.
         /// </summary>
-        /// <param name="matrix">Current matrix</param>
-        /// <param name="basisVectorIndex">Current step index</param>
-        /// <param name="tolerance"></param>
-        /// <returns>Tuple of (reflected matrix, Householder matrix)</returns>
-        private static (RealMatrix transformedMatrix, XGaFloat64Vector householderVector) ToUpperHessenbergFormStep(this RealMatrix matrix, int basisVectorIndex, double tolerance = Float64Utils.DefaultTolerance)
+        /// <param name="euclideanPoint">The Euclidean point p ∈ ℝⁿ.</param>
+        /// <returns>The conformal point vector q ∈ ℝⁿ⁺².</returns>
+        public static RealVector ToCGaPointVector(this RealVector euclideanPoint)
         {
-            var processor = XGaFloat64Processor.Euclidean;
-            var vSpaceDimensions = matrix.Size();
-            var householderMatrix = RealDenseMatrix.CreateIdentity(vSpaceDimensions);
-
-            if (basisVectorIndex >= vSpaceDimensions - 1)
-                return (matrix, processor.VectorZero);
-
-            // Extract the column vector from position (step+1, step) downward
-            var columnLength = vSpaceDimensions - basisVectorIndex - 1;
-            if (columnLength <= 0) return (matrix, processor.VectorZero);
-
-            var x = new double[columnLength];
-            for (var i = 0; i < columnLength; i++)
-                x[i] = matrix[basisVectorIndex + 1 + i, basisVectorIndex];
-
-            // Compute Householder vector
-            var norm = 0.0;
-            for (var i = 0; i < columnLength; i++)
-                norm += x[i] * x[i];
-            norm = Math.Sqrt(norm);
-
-            if (norm < tolerance) return (matrix, processor.VectorZero);
-
-            // Create Householder vector v = x - ||x||e₁
-            var v = new double[columnLength];
-            v[0] = x[0] - (x[0] >= 0 ? norm : -norm);
-            for (var i = 1; i < columnLength; i++)
-                v[i] = x[i];
-
-            // Normalize v
-            var vNorm = 0.0;
-            for (var i = 0; i < columnLength; i++)
-                vNorm += v[i] * v[i];
-
-            if (vNorm < tolerance)
-                return (matrix, processor.VectorZero);
-
-            vNorm = Math.Sqrt(vNorm);
-            var composer = processor.CreateVectorComposer();
-            for (var i = 0; i < columnLength; i++)
+            var nVGa = euclideanPoint.Count;
+            var nCGa = nVGa + 2;
+            var vec = new RealDenseVector(nCGa);
+            var qValues = vec.Values;
+            var normSq = 0.0;
+            
+            // copy the Euclidean part and accumulate ‖p‖²
+            if (euclideanPoint is RealDenseVector denseP)
             {
-                var scalar = v[i] / vNorm;
-                if (scalar.IsNearZero(tolerance))
+                var pVals = denseP.Values;
+                Array.Copy(pVals, 0, qValues, 0, nVGa);
+                for (var i = 0; i < nVGa; i++)
                 {
-                    v[i] = 0;
-                    continue;
+                    var val = pVals[i];
+                    normSq += val * val;
                 }
-
-                v[i] = scalar;
-                composer.SetVectorTerm(basisVectorIndex + 1 + i, scalar);
-            }
-            var householderVector = composer.GetVector();
-
-            // Create Householder matrix H = I - 2vvᵀ for the subspace
-            var subH = Float64ArrayUtils.CreateIdentity(columnLength);
-            for (var i = 0; i < columnLength; i++)
-                for (var j = 0; j < columnLength; j++)
-                    subH[i, j] -= 2.0 * v[i] * v[j];
-
-            // Embed subH into the full Householder matrix
-            for (var i = 0; i < columnLength; i++)
-                for (var j = 0; j < columnLength; j++)
-                    householderMatrix[basisVectorIndex + 1 + i, basisVectorIndex + 1 + j] = subH[i, j];
-
-            // Apply similarity transformation: A' = H A H (since H is symmetric)
-            var transformedMatrix =
-                householderMatrix.Multiply(matrix).Multiply(householderMatrix);
-
-            return (transformedMatrix, householderVector);
-        }
-
-
-
-
-        //TODO: This is AI generated and needs validation.
-        /// <summary>
-        /// Computes the Schur decomposition of a real square matrix using the QR algorithm.
-        /// A = Q * T * Q^T where Q is orthogonal and T is upper quasi-triangular.
-        /// </summary>
-        /// <param name="matrix">The square matrix to decompose</param>
-        /// <param name="maxIterations">Maximum number of QR iterations (default: 1000)</param>
-        /// <param name="tolerance">Convergence tolerance (default: 1e-12)</param>
-        /// <returns>Schur decomposition result containing Q and T matrices</returns>
-        /// <exception cref="ArgumentException">Thrown when matrix is not square</exception>
-        public static SchurDecompositionResult SchurDecomposition(this RealMatrix matrix, int maxIterations = 1000, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            if (matrix == null)
-                throw new ArgumentNullException(nameof(matrix));
-
-            if (matrix.RowCount != matrix.ColumnCount)
-                throw new ArgumentException("Matrix must be square for Schur decomposition.", nameof(matrix));
-
-            if (matrix.RowCount == 0)
-                throw new ArgumentException("Matrix cannot be empty.", nameof(matrix));
-
-            var n = matrix.RowCount;
-
-            // Handle 1x1 matrix
-            if (n == 1)
-            {
-                return new SchurDecompositionResult(
-                    RealDenseMatrix.CreateIdentity(n),
-                    matrix.Clone(),
-                    true
-                );
-            }
-
-            // Make a copy to avoid modifying the original
-            var matrixT = matrix.Clone();
-            var matrixQ = RealDenseMatrix.CreateIdentity(n);
-
-            // Reduce to Hessenberg form first (improves convergence)
-            ReduceToHessenberg(matrixT, matrixQ);
-
-            // Apply QR algorithm with shifts
-            var converged = ApplyQrIterations(matrixT, matrixQ, maxIterations, tolerance);
-
-            // Ensure T is properly quasi-triangular
-            EnsureQuasiTriangular(matrixT, tolerance);
-
-            return new SchurDecompositionResult(matrixQ, matrixT, IsStrictlyUpperTriangular(matrixT, tolerance));
-        }
-
-        /// <summary>
-        /// Reduces a matrix to upper Hessenberg form using Householder reflections.
-        /// </summary>
-        private static void ReduceToHessenberg(RealMatrix matrix, RealMatrix matrixQ)
-        {
-            var n = matrix.RowCount;
-
-            for (var k = 0; k < n - 2; k++)
-            {
-                // Extract subvector for Householder reflection
-                var x = matrix.SubMatrix(k + 1, n - k - 1, k, 1).Column(0);
-                var xNorm = x.L2Norm();
-
-                if (xNorm < 1e-15) continue; // Already zero below
-
-                // Determine sign to avoid cancellation
-                var alpha = x[0] >= 0 ? -xNorm : xNorm;
-                var beta = 1.0 / Math.Sqrt(2.0 * xNorm * (xNorm - Math.Abs(alpha)));
-
-                // Compute Householder vector
-                var v = x.Clone();
-                v[0] -= alpha;
-                v.Multiply(beta, v);
-
-                // Apply Householder transformation to matrix
-                ApplyHouseholder(matrix, v, k + 1, k);
-
-                // Accumulate transformation in Q
-                ApplyHouseholderLeft(matrixQ, v, k + 1);
-            }
-        }
-
-        /// <summary>
-        /// Applies Householder transformation to a matrix: A = (I - 2*v*v^T)*A
-        /// </summary>
-        private static void ApplyHouseholder(RealMatrix matrix, RealVector v, int rowOffset, int colOffset)
-        {
-            var n = matrix.RowCount;
-            var m = v.Count;
-
-            // Compute v^T * A_part
-            var vTbyA = RealDenseVector.Create(
-                n - colOffset,
-                j =>
-                    v.DotProduct(
-                        matrix.SubMatrix(rowOffset, m, colOffset + j, 1).Column(0)
-                    )
-                );
-
-            // Compute outer product and subtract 2*v*(v^T*A)
-            for (var i = 0; i < m; i++)
-            {
-                for (var j = 0; j < n - colOffset; j++)
-                {
-                    matrix[rowOffset + i, colOffset + j] -= 2.0 * v[i] * vTbyA[j];
-                }
-            }
-        }
-
-        /// <summary>
-        /// Applies Householder transformation from the left to Q: Q = Q*(I - 2*v*v^T)
-        /// </summary>
-        private static void ApplyHouseholderLeft(RealMatrix matrixQ, RealVector v, int rowOffset)
-        {
-            var n = matrixQ.RowCount;
-            var m = v.Count;
-
-            // Compute Q_part * v
-            var matrixQv = RealDenseVector.Create(n, i =>
-                matrixQ.SubMatrix(i, 1, rowOffset, m).Row(0).DotProduct(v));
-
-            // Compute outer product and subtract 2*(Q*v)*v^T
-            for (var i = 0; i < n; i++)
-            {
-                for (var j = 0; j < m; j++)
-                {
-                    matrixQ[i, rowOffset + j] -= 2.0 * matrixQv[i] * v[j];
-                }
-            }
-        }
-
-        /// <summary>
-        /// Applies QR iterations with Wilkinson shift to compute Schur form.
-        /// </summary>
-        private static bool ApplyQrIterations(RealMatrix matrixT, RealMatrix matrixQ, int maxIterations, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            var n = matrixT.RowCount;
-            var iter = 0;
-
-            while (iter < maxIterations)
-            {
-                // Check for convergence
-                if (CheckConvergence(matrixT, tolerance))
-                    break;
-
-                // Find the smallest k such that T is block upper triangular
-                var k = FindConvergencePoint(matrixT, tolerance);
-
-                if (k >= n - 1)
-                    break;
-
-                // Apply QR step with shift
-                ApplyQrStep(matrixT, matrixQ, k, n, tolerance);
-                iter++;
-            }
-
-            return iter < maxIterations;
-        }
-
-        /// <summary>
-        /// Applies a single QR iteration step with Wilkinson shift.
-        /// </summary>
-        private static void ApplyQrStep(RealMatrix matrixT, RealMatrix matrixQ, int start, int end, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            // Compute Wilkinson shift
-            var shift = ComputeWilkinsonShift(matrixT, end - 1, tolerance);
-
-            // Deflate by shift
-            for (var i = start; i < end; i++)
-            {
-                matrixT[i, i] -= shift;
-            }
-
-            // Perform QR factorization implicitly
-            for (var i = start; i < end - 1; i++)
-            {
-                // Create Givens rotation to zero out T[i+1,i]
-                double c, s;
-                ComputeGivensRotation(matrixT[i, i], matrixT[i + 1, i], out c, out s);
-
-                // Apply Givens rotation from the left
-                ApplyGivensLeft(matrixT, c, s, i, i + 1, start, end);
-
-                // Apply Givens rotation from the right
-                ApplyGivensRight(matrixT, c, s, i, i + 1, start, end);
-
-                // Accumulate in Q
-                ApplyGivensLeft(matrixQ, c, s, i, i + 1, 0, matrixQ.ColumnCount);
-            }
-
-            // Add shift back
-            for (var i = start; i < end; i++)
-            {
-                matrixT[i, i] += shift;
-            }
-        }
-
-        /// <summary>
-        /// Computes Wilkinson shift for QR algorithm.
-        /// </summary>
-        private static double ComputeWilkinsonShift(RealMatrix matrixT, int idx, double tolerance = Float64Utils.DefaultTolerance)
-        {
-            if (idx == 0) return matrixT[idx, idx];
-
-            // 2x2 trailing principal submatrix
-            var a = matrixT[idx - 1, idx - 1];
-            var b = matrixT[idx - 1, idx];
-            var c = matrixT[idx, idx - 1];
-            var d = matrixT[idx, idx];
-
-            var trace = a + d;
-            var det = a * d - b * c;
-
-            // Eigenvalues of the 2x2 matrix
-            var discriminant = trace * trace - 4 * det;
-
-            if (discriminant >= 0)
-            {
-                var sqrtDisc = Math.Sqrt(discriminant);
-                var lambda1 = (trace + sqrtDisc) / 2;
-                var lambda2 = (trace - sqrtDisc) / 2;
-
-                // Choose eigenvalue closer to d
-                return Math.Abs(lambda1 - d) < Math.Abs(lambda2 - d) ? lambda1 : lambda2;
-            }
-
-            // Complex eigenvalues - use d as shift
-            return d;
-        }
-
-        /// <summary>
-        /// Computes Givens rotation parameters to zero out element (i+1,i).
-        /// </summary>
-        private static void ComputeGivensRotation(double a, double b, out double c, out double s)
-        {
-            if (Math.Abs(b) < 1e-15)
-            {
-                c = 1.0;
-                s = 0.0;
-                return;
-            }
-
-            if (Math.Abs(a) < 1e-15)
-            {
-                c = 0.0;
-                s = b > 0 ? 1.0 : -1.0;
-                return;
-            }
-
-            if (Math.Abs(a) > Math.Abs(b))
-            {
-                var t = b / a;
-                var s1 = 1.0 / Math.Sqrt(1.0 + t * t);
-                c = Math.Abs(a) / a * s1;
-                s = c * t;
             }
             else
             {
-                var t = a / b;
-                var s1 = 1.0 / Math.Sqrt(1.0 + t * t);
-                s = Math.Abs(b) / b * s1;
-                c = s * t;
+                for (var i = 0; i < nVGa; i++)
+                {
+                    var val = euclideanPoint[i];
+                    qValues[i] = val;
+                    normSq += val * val;
+                }
             }
+
+            // conformal coordinates α = ½(‖p‖² − 1), β = ½(‖p‖² + 1) with α² − β² = −‖p‖²
+            qValues[nCGa - 2] = -0.5 + 0.5 * normSq;
+            qValues[nCGa - 1] = 0.5 + 0.5 * normSq;
+
+            return vec;
         }
 
+        
         /// <summary>
-        /// Applies Givens rotation from the left: A = G*A
+        /// Fits the hypersphere passing exactly through a set of points: fixing p₀ as reference, every
+        /// other point pᵢ must satisfy ‖pᵢ − c‖² = ‖p₀ − c‖², which linearizes to
+        /// 2·(pᵢ − p₀)ᵀ·c = ‖pᵢ‖² − ‖p₀‖².
+        /// The m − 1 equations obtained this way for the center c are handed to the Math.NET solver
+        /// (least squares when more than n + 1 points are given), and the radius is ‖p₀ − c‖₂.
         /// </summary>
-        private static void ApplyGivensLeft(RealMatrix matrixA, double c, double s, int i1, int i2, int colStart, int colEnd)
+        /// <param name="points">At least n + 1 points in ℝⁿ; for an exact fit they must be cospherical.</param>
+        /// <returns>The center c and radius r of the hypersphere.</returns>
+        /// <exception cref="ArgumentException">Thrown when the point set is empty or has fewer than n + 1 points.</exception>
+        public static (RealVector Center, double Radius) GetExactHyperSphere(this IList<RealVector> points)
         {
-            for (var j = colStart; j < colEnd; j++)
+            if (points == null || points.Count == 0)
+                throw new ArgumentException("Point set cannot be empty.");
+
+            var dimensions = points[0].Count;
+            var equationsCount = points.Count - 1;
+
+            if (equationsCount < dimensions)
+                throw new ArgumentException($"At least {dimensions + 1} points are required to define a {dimensions}-dimensional hypersphere.");
+
+            var matrixA = RealMatrix.Build.Dense(equationsCount, dimensions);
+            var vectorB = RealVector.Build.Dense(equationsCount);
+
+            // reference point p₀ of the sphere
+            var p0 = points[0];
+            var p0NormSq = p0.DotProduct(p0);
+
+            for (var i = 0; i < equationsCount; i++)
             {
-                var a1 = matrixA[i1, j];
-                var a2 = matrixA[i2, j];
-                matrixA[i1, j] = c * a1 + s * a2;
-                matrixA[i2, j] = -s * a1 + c * a2;
+                // equation i: 2·(pᵢ − p₀)ᵀ·c = ‖pᵢ‖² − ‖p₀‖²
+                var pi = points[i + 1];
+            
+                for (var j = 0; j < dimensions; j++) 
+                    matrixA[i, j] = 2.0 * (pi[j] - p0[j]);
+            
+                vectorB[i] = pi.DotProduct(pi) - p0NormSq;
             }
+
+            // solve the linear system for the center (least squares when over-determined)
+            var center = matrixA.Solve(vectorB);
+
+            // radius from the reference point p₀
+            var radius = (p0 - center).L2Norm();
+
+            return (center, radius);
         }
+        
+        
+        /// <summary>
+        /// IEEE-754 double-precision machine epsilon ε = 2⁻⁵² ≈ 2.22·10⁻¹⁶, used as the base stopping
+        /// level of the iterative algorithms of this class.
+        /// </summary>
+        private const double MachineEpsilon = 2.220446049250313e-16;
 
         /// <summary>
-        /// Applies Givens rotation from the right: A = A*G^T
+        /// Computes the 2-norm condition number κ₂(A) = σ₁/σₙ from the singular values of A. Returns
+        /// +∞ when A is numerically singular: when the SVD yields no singular values, when σ₁ is
+        /// non-finite or non-positive, when σₙ ≤ tolerance·σ₁ (a relative threshold, scaled by σ₁),
+        /// or when the SVD fails to converge.
         /// </summary>
-        private static void ApplyGivensRight(RealMatrix matrixA, double c, double s, int i1, int i2, int rowStart, int rowEnd)
+        /// <param name="matrix">The matrix A.</param>
+        /// <param name="tolerance">Relative singularity threshold, multiplied by σ₁.</param>
+        /// <returns>κ₂(A) = σ₁/σₙ, or +∞ for a numerically singular matrix.</returns>
+        public static double ComputeConditionNumber(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
         {
-            for (var i = rowStart; i < rowEnd; i++)
+            ArgumentNullException.ThrowIfNull(matrix);
+
+            try
             {
-                var a1 = matrixA[i, i1];
-                var a2 = matrixA[i, i2];
-                matrixA[i, i1] = c * a1 - s * a2;
-                matrixA[i, i2] = s * a1 + c * a2;
+                // singular values σ₁ ≥ ⋯ ≥ σₙ
+                var s = matrix.Svd(false).S;
+                if (s.Count == 0)
+                    return double.PositiveInfinity;
+
+                var maxSingular = s.Maximum();
+                var minSingular = s.Minimum();
+
+                // σₙ ≤ tolerance·σ₁ (relative), or non-finite / non-positive σ₁ ⇒ numerically singular
+                if (!double.IsFinite(maxSingular) || !(maxSingular > 0.0) || minSingular <= tolerance * maxSingular)
+                    return double.PositiveInfinity;
+
+                // κ₂(A) = σ₁/σₙ
+                return maxSingular / minSingular;
+            }
+            catch (MathNet.Numerics.NonConvergenceException)
+            {
+                return double.PositiveInfinity;
             }
         }
 
         /// <summary>
-        /// Checks if the matrix has converged to quasi-triangular form.
+        /// Computes the principal matrix logarithm log(A) of a square matrix with no eigenvalues on the
+        /// closed negative real axis, by inverse scaling-and-squaring: principal square roots are
+        /// applied until ‖A − I‖₁ ≤ 0.25, then
+        /// log(A) = 2^(s+1)·atanh(Z) with Z = (A − I)(A + I)⁻¹, ‖Z‖₁ ≤ 0.25,
+        /// where atanh(Z) = Z + Z³/3 + Z⁵/5 + ⋯ is evaluated by its odd-power series (terms up to Z⁶¹,
+        /// stopped once ‖term‖₁ ≤ ε·‖sum‖₁).
         /// </summary>
-        private static bool CheckConvergence(RealMatrix matrixT, double tolerance = Float64Utils.DefaultTolerance)
+        /// <param name="rotor">The square matrix A.</param>
+        /// <returns>The principal logarithm log(A).</returns>
+        /// <exception cref="ArgumentException">Thrown when A is not square or contains non-finite entries.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when 64 square roots do not bring A near the identity, i.e. no principal logarithm exists.</exception>
+        public static RealMatrix GetPrincipalMatrixLogarithm(this RealMatrix rotor)
         {
-            var n = matrixT.RowCount;
+            ArgumentNullException.ThrowIfNull(rotor);
+
+            var n = rotor.RowCount;
+            if (rotor.ColumnCount != n)
+                throw new ArgumentException("Matrix must be square.", nameof(rotor));
+
+            if (n == 0)
+                return new RealDenseMatrix(0, 0);
+
+            const double squareRootThreshold = 0.25;
+            const int maxSquareRoots = 64;
+
+            var identity = RealDenseMatrix.CreateIdentity(n);
+            RealMatrix a = RealDenseMatrix.OfMatrix(rotor);
+
+            // reject non-finite entries
+            foreach (var value in ((RealDenseMatrix)a).Values)
+                if (!double.IsFinite(value))
+                    throw new ArgumentException("Matrix contains NaN or infinity.", nameof(rotor));
+
+            // scaling phase: principal square roots until ‖A − I‖₁ ≤ 0.25 (at most 64)
+            var squareRoots = 0;
+            while ((a - identity).L1Norm() > squareRootThreshold)
+            {
+                if (squareRoots == maxSquareRoots)
+                    throw new InvalidOperationException(
+                        "The matrix has no principal logarithm: repeated square roots do not approach the identity.");
+
+                a = PrincipalSquareRoot(a, identity);
+                squareRoots++;
+            }
+
+            // Z = (A − I)(A + I)⁻¹ of the scaled matrix, with ‖Z‖₁ ≤ 0.25
+            var z = (a + identity).Solve(a - identity);
+            var z2 = z * z;
+
+            // atanh series: the running term goes Z, Z³, Z⁵, … (odd powers only)
+            var term = z;
+            var sum = z.Clone();
+
+            for (var m = 3; m <= 61; m += 2)
+            {
+                term = term * z2;
+                var scaledTerm = term.Divide(m);
+                sum = sum + scaledTerm;
+
+                // term at rounding level relative to the accumulated sum ⇒ series converged
+                if (scaledTerm.L1Norm() <= MachineEpsilon * sum.L1Norm())
+                    break;
+            }
+
+            // log(A) = 2^(s+1)·atanh(Z)
+            return sum.Multiply(Math.ScaleB(1.0, squareRoots + 1));
+        }
+
+        /// <summary>
+        /// Computes an orthonormal basis of the null space of the matrix from its SVD A = U·Σ·Vᵀ:
+        /// singular values σᵢ ≤ 10·tolerance·max(1, σ₁) are treated as zero, the rank is the number of
+        /// singular values above that threshold, and the null space is spanned by the corresponding
+        /// right singular vectors (rows of Vᵀ from index rank on), returned as the columns of an
+        /// n × nullity matrix. A full-rank matrix yields a 0-column result.
+        /// </summary>
+        /// <param name="matrix">The matrix A with n columns.</param>
+        /// <param name="tolerance">Rank threshold factor; σᵢ ≤ 10·tolerance·max(1, σ₁) counts as zero.</param>
+        /// <returns>The n × nullity matrix whose columns span the null space.</returns>
+        public static RealMatrix GetNullSpaceBasis(this RealMatrix matrix, double tolerance = Float64Utils.DefaultTolerance)
+        {
+            ArgumentNullException.ThrowIfNull(matrix);
+
+            var n = matrix.ColumnCount;
+            if (n == 0)
+                return new RealDenseMatrix(0, 0);
+
+            var svd = matrix.Svd(computeVectors: true);
+            var s = svd.S;
+
+            var maxSingular = s.Count > 0 ? s[0] : 0.0;
+            var threshold = 10.0 * tolerance * Math.Max(1.0, maxSingular);
+
+            // rank = number of singular values above the threshold
+            var rank = 0;
+            while (rank < s.Count && s[rank] > threshold)
+                rank++;
+
+            var nullity = n - rank;
+            var basis = new RealDenseMatrix(n, nullity);
+
+            // null-space basis: right singular vectors of the zeroed singular values (rows rank … of Vᵀ)
+            for (var i = 0; i < nullity; i++)
+                basis.SetColumn(i, svd.VT.Row(rank + i));
+
+            return basis;
+        }
+
+        /// <summary>
+        /// Constructs a unit vector orthogonal to v: the seed is the standard basis vector eⱼ at the
+        /// index j of the smallest |v̂ⱼ| of the unit vector v̂ = v/‖v‖₂ (the component direction
+        /// farthest from v, which keeps the deflation well conditioned), then two successive
+        /// deflations o ← o − (o·v̂)·v̂ are applied — the second pass removes the rounding residue of
+        /// the first — and the result is normalized.
+        /// </summary>
+        /// <param name="v">A non-zero, finite vector of dimension at least 2.</param>
+        /// <returns>A unit vector orthogonal to v.</returns>
+        /// <exception cref="ArgumentException">Thrown when the dimension is below 2 or v is zero/non-finite.</exception>
+        public static RealVector GetOrthogonalUnitVector(this RealVector v)
+        {
+            ArgumentNullException.ThrowIfNull(v);
+
+            var n = v.Count;
+            if (n < 2)
+                throw new ArgumentException("A non-zero orthogonal vector exists only in dimension 2 or more.", nameof(v));
+
+            var vNorm = v.L2Norm();
+            if (!(vNorm > 0.0) || !double.IsFinite(vNorm))
+                throw new ArgumentException("Vector must be non-zero and finite.", nameof(v));
+
+            var unit = v.Divide(vNorm);
+
+            // seed index: smallest |component| of v̂, the direction farthest from being parallel to v
+            var minIndex = 0;
+            var minVal = Math.Abs(unit[0]);
             for (var i = 1; i < n; i++)
             {
-                if (Math.Abs(matrixT[i, i - 1]) > tolerance)
-                    return false;
+                var a = Math.Abs(unit[i]);
+                if (a < minVal)
+                {
+                    minVal = a;
+                    minIndex = i;
+                }
             }
 
-            return true;
+            var ortho = CreateVector.Dense<double>(n);
+            ortho[minIndex] = 1.0;
+
+            // two Gram–Schmidt deflation passes: the second cleans up the first pass's rounding error
+            for (var pass = 0; pass < 2; pass++)
+                ortho.Subtract(unit.Multiply(ortho.DotProduct(unit)), ortho);
+
+            return ortho.Normalize(2);
         }
 
         /// <summary>
-        /// Finds the point where subdiagonal elements are negligible.
+        /// Power iteration for the highest-weight singular-vector pair of a square matrix A: u is
+        /// iterated by u⁺ ∝ Aᵀ·A·u and converges to the dominant right singular vector (the top
+        /// eigenvector of Aᵀ·A), while v = A·u/‖A·u‖ is the corresponding left singular vector; the
+        /// associated singular value σ₁ = ‖A·u‖ is the weight of the plane spanned by (u, v). The
+        /// iteration starts from a fixed pseudo-random vector (seed 42) and stops once the sine of
+        /// the angle between successive iterates, ‖u⁺ − (u·u⁺)·u‖, drops to ≤ tolerance. Returns the
+        /// pair of zero vectors when the dimension is below 2, when A is the zero matrix, or when the
+        /// iterate collapses (‖Aᵀ·A·u‖ ≤ ε·‖A‖²_F, or σ₁ ≤ n·ε·‖A‖_F after convergence).
         /// </summary>
-        private static int FindConvergencePoint(RealMatrix matrixT, double tolerance = Float64Utils.DefaultTolerance)
+        /// <param name="matrix">The square matrix A.</param>
+        /// <param name="maxIterations">Maximum number of power iterations.</param>
+        /// <param name="tolerance">Convergence threshold on the iterate sine.</param>
+        /// <returns>The unit right and left singular vectors (u, v) of the dominant singular value.</returns>
+        public static (RealVector u, RealVector v) ExtractHighestWeightPlane(this RealMatrix matrix, int maxIterations = 1000, double tolerance = Float64Utils.DefaultTolerance)
         {
-            var n = matrixT.RowCount;
-            for (var i = n - 1; i >= 1; i--)
+            ArgumentNullException.ThrowIfNull(matrix);
+
+            var dim = matrix.RowCount;
+            var zeroVector = RealDenseVector.Build.Dense(dim);
+
+            if (dim < 2)
+                return (zeroVector, zeroVector);
+
+            var scale = matrix.FrobeniusNorm();
+            if (!double.IsFinite(scale))
+                throw new ArgumentException("Matrix contains NaN or infinity.", nameof(matrix));
+
+            if (scale == 0.0)
+                return (zeroVector, zeroVector);
+
+            var u = RealDenseVector.Build.Dense(dim);
+            var uNext = RealDenseVector.Build.Dense(dim);
+            var temp = RealDenseVector.Build.Dense(dim);
+
+            // deterministic pseudo-random start vector, then normalized
+            var rand = new Random(42);
+            for (var i = 0; i < dim; i++)
+                u[i] = rand.NextDouble() - 0.5;
+
+            u.Divide(u.L2Norm(), u);
+
+            var uValues = u.AsArray()!;
+            var nextValues = uNext.AsArray()!;
+
+            for (var iteration = 0; iteration < maxIterations; iteration++)
             {
-                if (Math.Abs(matrixT[i, i - 1]) > tolerance)
-                    return i - 1;
+                // one power step: u⁺ ∝ Aᵀ·(A·u)
+                matrix.Multiply(u, temp);
+                matrix.TransposeThisAndMultiply(temp, uNext);
+
+                var norm = uNext.L2Norm();
+
+                // iterate collapsed to a numerically zero singular value
+                if (norm <= MachineEpsilon * scale * scale)
+                    return (zeroVector, zeroVector);
+
+                uNext.Divide(norm, uNext);
+
+                // fix the sign so successive iterates do not flip
+                var dot = u.DotProduct(uNext);
+                if (dot < 0.0)
+                {
+                    uNext.Negate(uNext);
+                    dot = -dot;
+                }
+
+                // sine of the angle between successive iterates
+                var sineSq = 0.0;
+                for (var i = 0; i < dim; i++)
+                {
+                    var d = nextValues[i] - dot * uValues[i];
+                    sineSq += d * d;
+                }
+
+                uNext.CopyTo(u);
+
+                if (Math.Sqrt(sineSq) <= tolerance)
+                    break;
             }
 
-            return 0;
+            // converged u is the right singular vector; the left one is v = A·u/σ₁
+            var v = RealDenseVector.Build.Dense(dim);
+            matrix.Multiply(u, v);
+
+            var weight = v.L2Norm();
+            // σ₁ numerically zero relative to ‖A‖_F
+            if (weight <= dim * MachineEpsilon * scale)
+                return (zeroVector, zeroVector);
+
+            v.Divide(weight, v);
+
+            return (u, v);
+        }
+        
+        
+        
+        /// <summary>
+        /// Computes the integer matrix power A^p for p ≥ 0 by binary (square-and-multiply) powering:
+        /// ⌊log₂ p⌋ matrix squarings and popcount(p) − 1 matrix products. A⁰ is the identity matrix,
+        /// dense or sparse to match the storage of A.
+        /// </summary>
+        /// <param name="matrix">The square matrix A.</param>
+        /// <param name="power">The non-negative exponent p.</param>
+        /// <returns>The power A^p.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when p is negative.</exception>
+        /// <exception cref="ArgumentException">Thrown when A is not square.</exception>
+        public static RealMatrix MatrixPower(this RealMatrix matrix, int power)
+        {
+            ArgumentNullException.ThrowIfNull(matrix);
+
+            if (power < 0)
+                throw new ArgumentOutOfRangeException(nameof(power), power, "Negative powers are not supported here; use IntegerPowerOfMatrix.");
+
+            var n = matrix.RowCount;
+            if (matrix.ColumnCount != n)
+                throw new ArgumentException("Matrix must be square.", nameof(matrix));
+
+            // p = 0 ⇒ the identity, matching the storage kind of A
+            if (power == 0)
+                return matrix is RealDenseMatrix
+                    ? RealDenseMatrix.CreateIdentity(n)
+                    : RealSparseMatrix.CreateIdentity(n);
+
+            RealMatrix? result = null;
+            var baseMatrix = matrix;
+
+            // process the bits of p from least to most significant
+            while (true)
+            {
+                // current bit set: multiply the accumulated power of the base into the result
+                if ((power & 1) == 1)
+                    result = result is null ? baseMatrix.Clone() : result * baseMatrix;
+
+                power >>= 1;
+                if (power == 0)
+                    break;
+
+                // square the base for the next bit
+                baseMatrix = baseMatrix * baseMatrix;
+            }
+
+            return result!;
         }
 
         /// <summary>
-        /// Ensures the matrix is properly in quasi-triangular form.
+        /// Computes the Moore–Penrose pseudo-inverse of a symmetric matrix from its eigendecomposition
+        /// A = V·Λ·Vᵀ as A⁺ = V·Λ⁺·Vᵀ: eigenvalues with |λ| ≤ max(tolerance, n·ε)·|λ|max are treated as
+        /// zero (a relative threshold, so A⁺(c·A) = A⁺(A)/c holds for any scale c), the remaining
+        /// columns of V are scaled by 1/λ, and the final product is re-symmetrized. Returns the zero
+        /// matrix when all eigenvalues are numerically zero.
         /// </summary>
-        private static void EnsureQuasiTriangular(RealMatrix matrixT, double tolerance = Float64Utils.DefaultTolerance)
+        /// <param name="symmetricMatrix">The symmetric matrix A.</param>
+        /// <param name="tolerance">Relative zero threshold factor for the eigenvalues.</param>
+        /// <returns>The pseudo-inverse A⁺.</returns>
+        /// <exception cref="ArgumentException">Thrown when A is not square or contains non-finite entries.</exception>
+        public static RealMatrix SymmetricPseudoInverse(this RealMatrix symmetricMatrix, double tolerance = Float64Utils.DefaultTolerance)
         {
-            var n = matrixT.RowCount;
-            for (var i = 1; i < n; i++)
+            ArgumentNullException.ThrowIfNull(symmetricMatrix);
+
+            var n = symmetricMatrix.RowCount;
+            if (symmetricMatrix.ColumnCount != n)
+                throw new ArgumentException("Matrix must be square.", nameof(symmetricMatrix));
+
+            if (n == 0)
+                return new RealDenseMatrix(0, 0);
+
+            Debug.Assert(symmetricMatrix.IsNearSymmetric(tolerance));
+
+            var evd = symmetricMatrix.Evd(Symmetricity.Symmetric);
+            var v = evd.EigenVectors;
+            var d = evd.EigenValues;
+
+            // |λ|max over all eigenvalues
+            var maxEigenValue = 0.0;
+            for (var j = 0; j < n; j++)
+                maxEigenValue = Math.Max(maxEigenValue, Math.Abs(d[j].Real));
+
+            if (!double.IsFinite(maxEigenValue))
+                throw new ArgumentException("Matrix contains NaN or infinity.", nameof(symmetricMatrix));
+
+            if (maxEigenValue == 0.0)
+                return new RealDenseMatrix(n, n);
+
+            // relative rank threshold for the eigenvalues
+            var threshold = Math.Max(tolerance, n * MachineEpsilon) * maxEigenValue;
+
+            // W = V·Λ⁺: scale column j by 1/λⱼ, or clear it when λⱼ is numerically zero
+            var w = RealDenseMatrix.OfMatrix(v);
+            var wValues = w.Values;
+            for (var j = 0; j < n; j++)
             {
-                if (Math.Abs(matrixT[i, i - 1]) < tolerance)
-                    matrixT[i, i - 1] = 0.0;
+                var lambda = d[j].Real;
+                var scale = Math.Abs(lambda) > threshold ? 1.0 / lambda : 0.0;
+
+                var column = wValues.AsSpan(j * n, n);
+                if (scale == 0.0)
+                    column.Clear();
+                else
+                    for (var i = 0; i < n; i++)
+                        column[i] *= scale;
             }
+
+            var result = RealDenseMatrix.OfMatrix(w.TransposeAndMultiply(v));
+
+            // re-symmetrize: average the product with its transpose to remove rounding asymmetry
+            var r = result.Values;
+            for (var j = 0; j < n; j++)
+            for (var i = j + 1; i < n; i++)
+            {
+                var s = 0.5 * (r[j * n + i] + r[i * n + j]);
+                r[j * n + i] = s;
+                r[i * n + j] = s;
+            }
+
+            return result;
         }
 
         /// <summary>
-        /// Checks if the matrix is strictly upper triangular (no 2x2 blocks).
+        /// Computes the simple eigen-subspaces of a 4×4 matrix: eigenvalues λ ≈ 1 are skipped (they
+        /// span the fixed, identity part of the map); each remaining eigenvector spans a simple
+        /// eigen-subspace (a line for a real λ, a plane for a complex-conjugate pair); empty
+        /// subspaces are dropped, the rest is ordered by decreasing subspace dimension, and any
+        /// subspace nearly contained in an already-kept one is removed.
         /// </summary>
-        private static bool IsStrictlyUpperTriangular(RealMatrix matrixT, double tolerance = Float64Utils.DefaultTolerance)
+        /// <param name="matrix">The 4×4 matrix.</param>
+        /// <returns>The simple eigen-subspaces, largest first.</returns>
+        public static IReadOnlyList<LinFloat64SimpleEigenSubspace4D> GetSimpleEigenSubspaces(this SquareMatrix4 matrix)
         {
-            var n = matrixT.RowCount;
-            for (var i = 0; i < n - 1; i++)
+            var list1 = new List<LinFloat64SimpleEigenSubspace4D>();
+
+            // complex eigendecomposition
+            var sysExpr = matrix.GetComplexMatrix().Evd();
+            var count = sysExpr.EigenValues.Count;
+
+            for (var j = 0; j < count; j++)
             {
-                if (Math.Abs(matrixT[i + 1, i]) > tolerance)
-                    return false;
+                var eigenValue = sysExpr.EigenValues[j];
+
+                // skip λ ≈ 1: the fixed (identity) part of the map
+                if (eigenValue.IsNearOne())
+                    continue;
+
+                var eigenVector = sysExpr.EigenVectors.Column(j);
+
+                // eigen-subspace of λ: a line for real λ, a plane for a complex-conjugate pair
+                var subspace = new LinFloat64SimpleEigenSubspace4D(
+                    eigenValue,
+                    eigenVector
+                );
+
+                // keep only non-empty subspaces
+                if (subspace.VSpaceDimensions > 0)
+                    list1.Add(subspace);
             }
 
-            return true;
+            if (list1.Count == 0)
+                return list1;
+
+            // order by decreasing subspace dimension, largest first
+            list1 = list1
+                .OrderByDescending(s => s.SubspaceDimensions)
+                .ToList();
+
+            var subspaceList = new List<LinFloat64SimpleEigenSubspace4D>
+            {
+                list1[0]
+            };
+
+            // skip subspaces nearly contained in an already-kept one
+            foreach (var subspace in list1.Skip(1))
+            {
+                if (subspaceList.Any(s => s.NearContains(subspace)))
+                    continue;
+
+                subspaceList.Add(subspace);
+            }
+
+            return subspaceList;
+        }
+
+        /// <summary>
+        /// Computes the simple eigen-subspaces of an n×n matrix: eigenvalues λ ≈ 1 are skipped (they
+        /// span the fixed, identity part of the map); each remaining eigenvector spans a simple
+        /// eigen-subspace (a line for a real λ, a plane for a complex-conjugate pair); empty
+        /// subspaces are dropped, the rest is ordered by decreasing subspace dimension, and any
+        /// subspace nearly contained in an already-kept one is removed.
+        /// </summary>
+        /// <param name="matrix">The n×n matrix.</param>
+        /// <returns>The simple eigen-subspaces, largest first.</returns>
+        public static IReadOnlyList<LinFloat64SimpleEigenSubspace> GetSimpleEigenSubspaces(this RealMatrix matrix)
+        {
+            var list1 = new List<LinFloat64SimpleEigenSubspace>(matrix.RowCount);
+
+            // complex eigendecomposition
+            var sysExpr = matrix.ToComplex().Evd();
+            var count = sysExpr.EigenValues.Count;
+
+            for (var j = 0; j < count; j++)
+            {
+                var eigenValue = sysExpr.EigenValues[j];
+
+                // skip λ ≈ 1: the fixed (identity) part of the map
+                if (eigenValue.IsNearOne())
+                    continue;
+
+                var eigenVector = sysExpr.EigenVectors.Column(j);
+
+                // eigen-subspace of λ: a line for real λ, a plane for a complex-conjugate pair
+                var subspace = new LinFloat64SimpleEigenSubspace(
+                    eigenValue,
+                    eigenVector
+                );
+
+                // keep only non-empty subspaces
+                if (subspace.VSpaceDimensions > 0)
+                    list1.Add(subspace);
+            }
+
+            if (list1.Count == 0)
+                return list1;
+
+            // order by decreasing subspace dimension, largest first
+            list1 = list1
+                .OrderByDescending(s => s.SubspaceDimensions)
+                .ToList();
+
+            var subspaceList = new List<LinFloat64SimpleEigenSubspace>
+            {
+                list1[0]
+            };
+
+            // skip subspaces nearly contained in an already-kept one
+            foreach (var subspace in list1.Skip(1))
+            {
+                if (subspaceList.Any(s => s.NearContains(subspace)))
+                    continue;
+
+                subspaceList.Add(subspace);
+            }
+
+            return subspaceList;
+        }
+
+        /// <summary>
+        /// Computes a Sylvester inertia (congruence) transform of a symmetric matrix M: from the
+        /// eigendecomposition M = V·Λ·Vᵀ, each column j of the output P is the eigenvector vⱼ scaled
+        /// by 1/√|λⱼ| when λⱼ is significant, and the unscaled orthonormal eigenvector when
+        /// |λⱼ| ≤ zeroTolerance·|λ|max (a relative threshold). Then Pᵀ·M·P = D is diagonal with
+        /// entries sign(λⱼ) ∈ {−1, 0, +1}, whose counts give the inertia (n₊, n₀, n₋) of M.
+        /// </summary>
+        /// <param name="matrixM">The symmetric input matrix M.</param>
+        /// <param name="zeroTolerance">Relative zero threshold on the eigenvalues, scaled by |λ|max.</param>
+        /// <returns>The congruence matrix P and the diagonal inertia D with entries in {−1, 0, +1}.</returns>
+        /// <exception cref="ArgumentException">Thrown when M is not square or contains non-finite entries.</exception>
+        public static (RealMatrix P, RealVector D) ComputeInertiaTransform(this RealMatrix matrixM, double zeroTolerance = Float64Utils.DefaultTolerance)
+        {
+            ArgumentNullException.ThrowIfNull(matrixM);
+
+            if (matrixM.RowCount != matrixM.ColumnCount)
+                throw new ArgumentException("Matrix must be square.", nameof(matrixM));
+
+            Debug.Assert(matrixM.IsNearSymmetric(zeroTolerance));
+
+            var n = matrixM.RowCount;
+
+            var evd = matrixM.Evd(Symmetricity.Symmetric);
+            var eigenvalues = evd.EigenValues.Real();
+
+            // |λ|max over all eigenvalues
+            var maxAbs = 0.0;
+            for (var i = 0; i < n; i++)
+                maxAbs = Math.Max(maxAbs, Math.Abs(eigenvalues[i]));
+
+            if (!double.IsFinite(maxAbs))
+                throw new ArgumentException("Matrix contains NaN or infinity.", nameof(matrixM));
+
+            // relative zero threshold for the eigenvalues
+            var threshold = zeroTolerance * maxAbs;
+
+            var p = RealDenseMatrix.OfMatrix(evd.EigenVectors);
+            var pValues = p.Values;
+            var dDiagonal = new double[n];
+
+            for (var j = 0; j < n; j++)
+            {
+                var lambda = eigenvalues[j];
+
+                // λ ≈ 0: D entry is 0 and the orthonormal eigenvector is kept unscaled
+                if (Math.Abs(lambda) <= threshold)
+                {
+                    dDiagonal[j] = 0.0;
+                    continue;
+                }
+
+                // significant λ: D entry is sign(λ), and scaling the column by 1/√|λ| makes Pᵀ·M·P give ±1
+                dDiagonal[j] = lambda > 0 ? 1.0 : -1.0;
+
+                var scale = 1.0 / Math.Sqrt(Math.Abs(lambda));
+                var column = pValues.AsSpan(j * n, n);
+                for (var i = 0; i < n; i++)
+                    column[i] *= scale;
+            }
+
+            return (p, RealVector.Build.Dense(dDiagonal));
+        }
+
+        /// <summary>
+        /// Product-form Denman–Beavers iteration for the principal square root: starting from
+        /// M₀ = Y₀ = A, the updates Y ← ½·Y·(I + M⁻¹), M ← ½·I + ¼·(M + M⁻¹) converge quadratically
+        /// with Y → A^½ and M → I. The iteration is accepted when ‖M − I‖₁ ≤ 4·n·ε, or, once the
+        /// residual stagnates at rounding level, when the previous residual is ≤ √ε ≈ 1.5·10⁻⁸ (the
+        /// attainable accuracy for an ill-conditioned A); stagnation at a larger residual signals an
+        /// eigenvalue on the closed negative real axis and throws.
+        /// </summary>
+        /// <param name="a">The matrix A, with no eigenvalues on the closed negative real axis.</param>
+        /// <param name="identity">The identity matrix of the same size as A.</param>
+        /// <returns>The principal square root A^½.</returns>
+        private static RealMatrix PrincipalSquareRoot(RealMatrix a, RealMatrix identity)
+        {
+            const int maxIterations = 100;
+            // residual level at which stagnation is accepted: √ε ≈ 1.5e-8
+            var stagnationAcceptance = Math.Sqrt(MachineEpsilon);
+
+            var n = a.RowCount;
+            // convergence tolerance on ‖M − I‖₁
+            var tolerance = 4.0 * n * MachineEpsilon;
+
+            var y = a.Clone();
+            var m = a.Clone();
+            var previous = double.PositiveInfinity;
+
+            for (var iteration = 0; iteration < maxIterations; iteration++)
+            {
+                // a singular M-iterate means no principal square root exists
+                RealMatrix mInverse;
+                try
+                {
+                    mInverse = m.Inverse();
+                }
+                catch (Exception e) when (e is not OutOfMemoryException)
+                {
+                    throw new InvalidOperationException(
+                        "The matrix has no principal logarithm: a square-root iterate is singular.", e);
+                }
+
+                // product-form updates: Y ← ½·Y·(I + M⁻¹), M ← ½·I + ¼·(M + M⁻¹)
+                var yNext = (y * (identity + mInverse)).Multiply(0.5);
+                var mNext = identity.Multiply(0.5) + (m + mInverse).Multiply(0.25);
+
+                var residual = (mNext - identity).L1Norm();
+                if (!double.IsFinite(residual))
+                    throw new InvalidOperationException(
+                        "The matrix has no principal logarithm: a square-root iterate is singular.");
+
+                if (residual <= tolerance)
+                    return yNext;
+
+                if (residual >= previous)
+                {
+                    // rounding level reached: the previous iterate is the more accurate one
+                    if (previous <= stagnationAcceptance)
+                        return y;
+
+                    // Denman–Beavers decreases monotonically in the quadratic phase, so persistent
+                    // stagnation means an eigenvalue on the closed negative real axis
+                    if (iteration >= 20)
+                        break;
+                }
+
+                y = yNext;
+                m = mNext;
+                previous = residual;
+            }
+
+            throw new InvalidOperationException(
+                "The matrix has no principal logarithm: the square-root iteration did not converge " +
+                "(eigenvalue on the closed negative real axis?).");
+        }
+        
+        
+        /// <summary>
+        /// Computes the principal angles 0 ≤ θ₁ ≤ ⋯ ≤ θ_k ≤ π/2 between the subspaces spanned by two
+        /// Euclidean-orthonormal bases (Knyazev–Argentati method): with (Q_small, Q_large) the bases
+        /// ordered by column count and C = Q_largeᵀ·Q_small, the cosines are the singular values of C
+        /// and the sines are the singular values of the residual Q_small − Q_large·C. Each angle is
+        /// recovered from its sine (arcsin) when cos²θ ≥ ½ — the regime where the sine is the better
+        /// conditioned quantity — and from its cosine (arccos) otherwise, giving full accuracy over
+        /// the whole interval [0, π/2]. The k = smaller column count angles are returned in ascending
+        /// order; an empty basis yields an empty result. Cost O(n·k_large·k_small).
+        /// </summary>
+        /// <param name="qa">Matrix whose columns form the first orthonormal basis.</param>
+        /// <param name="qb">Matrix whose columns form the second orthonormal basis.</param>
+        /// <returns>The principal angles between span(Qa) and span(Qb), ascending.</returns>
+        public static double[] EuclideanPrincipalAngles(this RealMatrix qa, RealMatrix qb)
+        {
+            // order the bases by column count, so k = min(k_a, k_b) angles are produced
+            var (small, large) = qa.ColumnCount <= qb.ColumnCount ? (qa, qb) : (qb, qa);
+            var k = small.ColumnCount;
+            if (k == 0) return [];
+
+            // cosines of the principal angles: singular values of C = Q_largeᵀ·Q_small (descending)
+            var cross = large.TransposeThisAndMultiply(small);
+            var cosines = cross.Svd(false).S;
+            // sines: singular values of the residual Q_small − Q_large·C (descending)
+            var sines = (small - large * cross).Svd(false).S;
+
+            var angles = new double[k];
+            for (var i = 0; i < k; i++)
+            {
+                // i-th smallest angle: cosine at position i, sine at the mirrored position k−1−i
+                var c = Math.Min(1.0, cosines[i]);
+                var s = Math.Min(1.0, sines[k - 1 - i]);
+                // cos²θ ≥ ½ ⇒ take θ from the sine; otherwise from the cosine
+                angles[i] = c * c >= 0.5 ? Math.Asin(s) : Math.Acos(c);
+            }
+
+            return angles;
+        }
+
+        /// <summary>
+        /// Computes sin θ_max, the sine of the largest principal angle between two subspaces of equal
+        /// dimension given by Euclidean-orthonormal bases: it is the largest singular value of the
+        /// residual Q_b − Q_a·(Q_aᵀ·Q_b), clamped to at most 1. sin θ_max = 1 exactly when some
+        /// direction of one subspace is orthogonal to the entire other subspace (θ_max = π/2).
+        /// </summary>
+        /// <param name="qa">Matrix whose columns form the first orthonormal basis.</param>
+        /// <param name="qb">Matrix whose columns form the second orthonormal basis.</param>
+        /// <returns>The largest principal sine, in [0, 1].</returns>
+        public static double LargestPrincipalSine(this RealMatrix qa, RealMatrix qb)
+        {
+            // residual of projecting Q_b off span(Q_a); its top singular value is sin θ_max
+            var residual = qb - qa * qa.TransposeThisAndMultiply(qb);
+            return Math.Min(1.0, residual.Svd(false).S[0]);
         }
     }
 }

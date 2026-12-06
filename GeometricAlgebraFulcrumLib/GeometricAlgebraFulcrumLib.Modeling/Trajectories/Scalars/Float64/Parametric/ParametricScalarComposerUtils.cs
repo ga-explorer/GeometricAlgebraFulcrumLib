@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -26,7 +26,7 @@ public static class ParametricScalarComposerUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64ScalarComputedSignal ToParametricScalar(this LinFloat64PolarAngleTimeSignal curve, Func<LinFloat64Angle, double> vectorMapping)
+    public static Float64ScalarComputedSignal ToParametricScalar(this LinFloat64PolarAngleTimeSignal curve, Func<ILinFloat64Angle, double> vectorMapping)
     {
         return Float64ScalarComputedSignal.Finite(
             curve.TimeRange,

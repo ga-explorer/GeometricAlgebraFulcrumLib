@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures;
 using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.ExprFactory;

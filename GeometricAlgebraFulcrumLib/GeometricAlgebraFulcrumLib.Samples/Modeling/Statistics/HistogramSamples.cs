@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Statistics

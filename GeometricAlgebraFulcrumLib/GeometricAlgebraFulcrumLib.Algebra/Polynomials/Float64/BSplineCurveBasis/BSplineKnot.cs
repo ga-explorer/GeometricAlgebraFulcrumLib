@@ -1,11 +1,11 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 
 //namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.BSplineCurveBasis;
 
 ///// <summary>
 ///// This represents a single knot with multiplicity in the domain of the spline
 ///// </summary>
-//public sealed record BSplineKnot
+//public readonly record struct BSplineKnot
 //{
 //    /// <summary>
 //    /// The knot start index in the knot vector

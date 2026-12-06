@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative;
 
 public sealed class GcConstant<T> : GenerativeCollection<T>
 {

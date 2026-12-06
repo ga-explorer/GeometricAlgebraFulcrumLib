@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using NumpyDotNet;
 
@@ -41,19 +41,18 @@ public sealed class ScalarProcessorOfFloat64NdArray :
 
     
     public shape ScalarShape { get; }
-    
-    private double _zeroEpsilon = 1e-12;
+
     public double DefaultTolerance
     {
-        get => _zeroEpsilon;
+        get;
         set
         {
             if (value.IsNaN() || value.Abs() > 1)
                 throw new ArgumentException(nameof(value));
 
-            _zeroEpsilon = value.Abs();
+            field = value.Abs();
         }
-    }
+    } = 1e-12;
 
     public bool IsNumeric
         => true;

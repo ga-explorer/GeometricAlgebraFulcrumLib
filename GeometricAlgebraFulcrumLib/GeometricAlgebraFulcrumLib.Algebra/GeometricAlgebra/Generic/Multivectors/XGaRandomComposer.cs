@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
@@ -42,10 +42,11 @@ public class XGaRandomComposer<T> :
         VSpaceDimensions = vSpaceDimensions;
 
         _kVectorSpaceDimensions =
-            GradeCount
-                .GetRange()
-                .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
-                .ToImmutableArray();
+            [
+                ..GradeCount
+                    .GetRange()
+                    .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
+            ];
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -59,10 +60,11 @@ public class XGaRandomComposer<T> :
         VSpaceDimensions = vSpaceDimensions;
 
         _kVectorSpaceDimensions =
-            GradeCount
-                .GetRange()
-                .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
-                .ToImmutableArray();
+            [
+                ..GradeCount
+                    .GetRange()
+                    .Select(grade => (int)VSpaceDimensions.GetBinomialCoefficient(grade))
+            ];
     }
 
 

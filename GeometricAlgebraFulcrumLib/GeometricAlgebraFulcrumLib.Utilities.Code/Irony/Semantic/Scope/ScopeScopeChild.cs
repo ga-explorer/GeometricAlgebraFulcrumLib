@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Scope;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Scope;
 
 /// <summary>
 /// This class represents a scope that is a direct child for a parent scope

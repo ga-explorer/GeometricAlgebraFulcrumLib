@@ -1,22 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Processors;
 
-public class AngularVelocityPolynomialSignalProcessor :
+public class AngularVelocityPolynomialSignalProcessor(int polynomialOrder, int interpolationSamples) :
     AngularVelocitySignalProcessor
 {
-    public int PolynomialOrder { get; }
+    public int PolynomialOrder { get; } = polynomialOrder;
 
-    public int InterpolationSamples { get; }
-
-
-    public AngularVelocityPolynomialSignalProcessor(int polynomialOrder, int interpolationSamples) 
-    {
-        PolynomialOrder = polynomialOrder;
-        InterpolationSamples = interpolationSamples;
-    }
+    public int InterpolationSamples { get; } = interpolationSamples;
 
 
     protected override void ComputeVectorSignalTimeDerivatives()

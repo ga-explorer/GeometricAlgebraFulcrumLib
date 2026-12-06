@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -8,6 +8,7 @@ using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
 
@@ -393,8 +394,8 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Flat FlatPlane3D(double[] position, double[] normal)
     {
-        if (position.Length != 3 || normal.Length != 3)
-            throw new ArgumentException();
+        position.ValidateLength(3);  
+        normal.ValidateLength(3); 
 
         return new CGaFloat64Flat(
             this,
@@ -754,7 +755,7 @@ public partial class CGaFloat64GeometricSpace
             1,
             Encode.VGa.Vector(position),
             directionVectors
-                .Select(v => v.ToXGaFloat64Vector())
+                .Select(v => v.ToXGaVector())
                 .Op(Processor)
                 .EncodeVGaBlade(this)
         );
@@ -814,7 +815,7 @@ public partial class CGaFloat64GeometricSpace
             weight,
             Encode.VGa.Vector(position),
             directionVectors
-                .Select(v => v.ToXGaFloat64Vector())
+                .Select(v => v.ToXGaVector())
                 .Op(Processor)
                 .EncodeVGaBlade(this)
         );
@@ -844,7 +845,7 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Flat FlatFromPoints(double weight, params LinFloat64Vector2D[] egaPoints)
     {
-        return Encode.OpnsFlat.BladeFromPoints(
+        return Encode.OpnsFlat.FlatFromPoints(
                 (IReadOnlyList<XGaFloat64Vector>)egaPoints.SelectToArray(p => p.ToXGaVector())
             ).DecodeOpnsFlat.Element();
     }
@@ -852,7 +853,7 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Flat FlatFromPoints(double weight, params LinFloat64Vector3D[] egaPoints)
     {
-        return Encode.OpnsFlat.BladeFromPoints(
+        return Encode.OpnsFlat.FlatFromPoints(
                 (IReadOnlyList<XGaFloat64Vector>)egaPoints.SelectToArray(p => p.ToXGaVector())
             ).DecodeOpnsFlat.Element();
     }
@@ -860,8 +861,8 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Flat FlatFromPoints(double weight, params LinFloat64Vector[] egaPoints)
     {
-        return Encode.OpnsFlat.BladeFromPoints(
-                (IReadOnlyList<XGaFloat64Vector>)egaPoints.SelectToArray(p => p.ToXGaFloat64Vector())
+        return Encode.OpnsFlat.FlatFromPoints(
+                (IReadOnlyList<XGaFloat64Vector>)egaPoints.SelectToArray(p => p.ToXGaVector())
             )
             .DecodeOpnsFlat.Element();
     }
@@ -869,14 +870,14 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Flat FlatFromPoints(double weight, params XGaFloat64Vector[] egaPoints)
     {
-        return Encode.OpnsFlat.BladeFromPoints((IReadOnlyList<XGaFloat64Vector>)egaPoints)
+        return Encode.OpnsFlat.FlatFromPoints((IReadOnlyList<XGaFloat64Vector>)egaPoints)
             .DecodeOpnsFlat.Element();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Flat FlatFromPoints(double weight, IReadOnlyList<XGaFloat64Vector> egaPoints)
     {
-        return Encode.OpnsFlat.BladeFromPoints(egaPoints)
+        return Encode.OpnsFlat.FlatFromPoints(egaPoints)
             .DecodeOpnsFlat.Element();
     }
 }

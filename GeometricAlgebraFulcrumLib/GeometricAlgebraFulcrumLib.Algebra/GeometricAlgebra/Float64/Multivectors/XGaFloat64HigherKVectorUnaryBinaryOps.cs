@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
@@ -316,27 +316,27 @@ public sealed partial class XGaFloat64HigherKVector
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64HigherKVector DivideByENorm()
+    public override XGaFloat64HigherKVector DivideByEMagnitude()
     {
-        return Divide(ENorm());
+        return Divide(EMagnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64HigherKVector DivideByENormSquared()
+    public override XGaFloat64HigherKVector DivideByEMagnitudeSquared()
     {
-        return Divide(ENormSquared());
+        return Divide(EMagnitudeSquared());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64HigherKVector DivideByNorm()
+    public override XGaFloat64HigherKVector DivideByMagnitude()
     {
-        return Divide(Norm());
+        return Divide(Magnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64HigherKVector DivideByNormSquared()
+    public override XGaFloat64HigherKVector DivideByMagnitudeSquared()
     {
-        return Divide(NormSquared());
+        return Divide(MagnitudeSquared());
     }
     
 
@@ -390,7 +390,7 @@ public sealed partial class XGaFloat64HigherKVector
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64HigherKVector Conjugate()
+    public override XGaFloat64HigherKVector HermitianConjugate()
     {
         return IsZero
             ? this
@@ -416,9 +416,9 @@ public sealed partial class XGaFloat64HigherKVector
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64HigherKVector VersorPseudoInverse()
+    public override XGaFloat64HigherKVector VersorHermitianInverse()
     {
-        var kVectorConjugate = Conjugate();
+        var kVectorConjugate = HermitianConjugate();
 
         return kVectorConjugate.Divide(
             kVectorConjugate.Sp(this)

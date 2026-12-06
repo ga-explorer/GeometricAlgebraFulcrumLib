@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Value;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Graphics.GraphViz;

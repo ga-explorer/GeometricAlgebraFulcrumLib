@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -12,19 +12,18 @@ public sealed class ScalarProcessorOfComplex
     public static ScalarProcessorOfComplex Instance { get; }
         = new ScalarProcessorOfComplex();
 
-    
-    private double _zeroEpsilon = 1e-12;
+
     public double DefaultTolerance
     {
-        get => _zeroEpsilon;
+        get;
         set
         {
             if (value.IsNaN() || value.Abs() > 1)
                 throw new ArgumentException(nameof(value));
 
-            _zeroEpsilon = value.Abs();
+            field = value.Abs();
         }
-    }
+    } = 1e-12;
 
     public Complex ZeroValue
         => Complex.Zero;

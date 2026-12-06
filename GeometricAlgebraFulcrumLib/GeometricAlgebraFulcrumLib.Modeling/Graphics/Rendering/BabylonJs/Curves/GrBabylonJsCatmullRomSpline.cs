@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Curves;
 
-public sealed class GrBabylonJsCatmullRomSpline :
-    GrBabylonJsCurve3Base
+public sealed class GrBabylonJsCatmullRomSpline(string constName) :
+    GrBabylonJsCurve3Base(constName)
 {
     protected override string ConstructorName 
         => "BABYLON.Curve3.CreateCatmullRomSpline";
@@ -13,12 +13,6 @@ public sealed class GrBabylonJsCatmullRomSpline :
     public GrBabylonJsVector3Value PointNumber { get; set; }
 
     public GrBabylonJsBooleanValue Closed { get; set; }
-
-
-    public GrBabylonJsCatmullRomSpline(string constName) 
-        : base(constName)
-    {
-    }
 
 
     protected override IEnumerable<string> GetConstructorArguments()

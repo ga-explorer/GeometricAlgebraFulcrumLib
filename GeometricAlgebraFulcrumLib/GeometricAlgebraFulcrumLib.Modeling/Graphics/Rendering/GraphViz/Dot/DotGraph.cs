@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Color;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Color;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Image;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label.Text;
@@ -85,7 +85,7 @@ public class DotGraph : IDotGraph
         = new Dictionary<string, DotNode>();
 
     internal readonly List<IDotStatement> StatementsList 
-        = new List<IDotStatement>();
+        = [];
 
     internal Dictionary<string, IDotGraphImage> ImagesCache
         = new Dictionary<string, IDotGraphImage>();

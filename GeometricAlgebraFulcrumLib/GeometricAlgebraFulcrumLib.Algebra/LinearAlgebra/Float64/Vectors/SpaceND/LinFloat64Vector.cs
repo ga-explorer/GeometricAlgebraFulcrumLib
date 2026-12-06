@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -909,7 +909,7 @@ public sealed class LinFloat64Vector :
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector ToXGaFloat64Vector()
+    public XGaFloat64Vector ToXGaVector()
     {
         var idScalarDictionary =
             GetIndexScalarDictionary().ToDictionary(
@@ -921,7 +921,7 @@ public sealed class LinFloat64Vector :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector ToXGaFloat64Vector(XGaFloat64Processor processor)
+    public XGaFloat64Vector ToXGaVector(XGaFloat64Processor processor)
     {
         var idScalarDictionary =
             GetIndexScalarDictionary().ToDictionary(
@@ -1306,7 +1306,7 @@ public sealed class LinFloat64Vector :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector RotateToUnitVector(LinFloat64Vector unitVector, LinFloat64DirectedAngle angle)
+    public LinFloat64Vector RotateToUnitVector(LinFloat64Vector unitVector, ILinFloat64Angle angle)
     {
         Debug.Assert(
             IsNearUnit() &&
@@ -1322,12 +1322,11 @@ public sealed class LinFloat64Vector :
         );
 
         // Compute a rotated version of v in the u-v rotational plane by the given angle
-        return Times(angle.Cos())
-            .Add(v1.Times(angle.Sin() / v1Length));
+        return Times(angle.CosValue).Add(v1.Times(angle.SinValue / v1Length));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector RotateFromUnitVector(LinFloat64Vector unitVector, LinFloat64DirectedAngle angle)
+    public LinFloat64Vector RotateFromUnitVector(LinFloat64Vector unitVector, ILinFloat64Angle angle)
     {
         Debug.Assert(
             unitVector.IsNearUnit() &&
@@ -1344,8 +1343,8 @@ public sealed class LinFloat64Vector :
 
         // Compute a rotated version of v in the u-v rotational plane by the given angle
         return unitVector
-            .Times(angle.Cos())
-            .Add(v1.Times(angle.Sin() / v1Length));
+            .Times(angle.CosValue)
+            .Add(v1.Times(angle.SinValue / v1Length));
     }
 
 

@@ -1,4 +1,3 @@
-﻿using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.ComplexAlgebra;
@@ -780,9 +779,10 @@ public abstract record LinAngle<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IReadOnlyList<LinVector2D<T>> Rotate(params IPair<Scalar<T>>[] vectorArray)
     {
-        return vectorArray
-            .Select(Rotate)
-            .ToImmutableArray();
+        return [
+            ..vectorArray
+                .Select(Rotate)
+        ];
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

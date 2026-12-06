@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Stride
+namespace GeometricAlgebraFulcrumLib.Stride
 {
     internal class Program
     {

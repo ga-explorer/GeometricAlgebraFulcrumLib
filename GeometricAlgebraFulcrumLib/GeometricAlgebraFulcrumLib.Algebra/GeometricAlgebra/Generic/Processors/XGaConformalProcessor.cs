@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
@@ -463,7 +463,7 @@ public class XGaConformalProcessor<T> :
                 ScalarProcessor.TwoValue
             ).ScalarValue;
 
-        var x2 = LinFloat64Vector2DUtils.L2NormSquared(egaPoint).ScalarValue;
+        var x2 = LinFloat64Vector2DUtils.L2NormSquared(egaPoint);
         var sn = ScalarProcessor.Times(scalarHalf, 1 + x2);
         var sp = ScalarProcessor.Times(scalarHalf, 1 - x2);
 

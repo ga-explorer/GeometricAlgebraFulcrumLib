@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Composers;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Composers;
 
 /// <summary>
 /// This abstract class can be used to implement a sub-process of string code generation

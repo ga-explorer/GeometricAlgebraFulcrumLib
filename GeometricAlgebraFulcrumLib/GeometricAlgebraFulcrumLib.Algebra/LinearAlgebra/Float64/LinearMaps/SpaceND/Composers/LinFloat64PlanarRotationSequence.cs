@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -133,7 +133,7 @@ public sealed class LinFloat64PlanarRotationSequence :
         var rotationSequence = new LinFloat64PlanarRotationSequence(dimensions);
 
         var vectorList =
-            random.GetOrthonormalVectors(dimensions, 2 * count);
+            random.GetMathNetOrthonormalVectors(dimensions, 2 * count);
 
         for (var i = 0; i < count; i++)
         {
@@ -151,7 +151,7 @@ public sealed class LinFloat64PlanarRotationSequence :
 
 
     private readonly List<LinFloat64PlanarRotation> _mapList
-        = new List<LinFloat64PlanarRotation>();
+        = [];
 
 
     public override int VSpaceDimensions { get; }

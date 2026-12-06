@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
@@ -66,7 +66,7 @@ public sealed class XGaFloat64PureVersorsSequence :
     private XGaFloat64PureVersorsSequence(XGaFloat64Processor metric)
         : base(metric)
     {
-        _versorsList = new List<XGaFloat64PureVersor>();
+        _versorsList = [];
     }
 
     private XGaFloat64PureVersorsSequence(List<XGaFloat64PureVersor> versorsList)

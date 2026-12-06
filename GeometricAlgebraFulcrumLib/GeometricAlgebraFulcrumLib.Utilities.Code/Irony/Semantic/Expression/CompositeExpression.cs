@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Command;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Command;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Scope;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Symbol;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
@@ -14,23 +14,18 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Expression;
 public class CompositeExpression : CommandBlock, ILanguageExpression
 {
     /// <summary>
-    /// The local variable holding the output value for this composite expression
-    /// </summary>
-    private SymbolLocalVariable _outputVariable;
-
-    /// <summary>
     /// The local variable holding the output value for this composite expression. This attribute can be set once.
     /// </summary>
     public SymbolLocalVariable OutputVariable
     {
         get
         {
-            return _outputVariable;
+            return field;
         }
         set
         {
-            if (ReferenceEquals(_outputVariable, null))
-                _outputVariable = value;
+            if (ReferenceEquals(field, null))
+                field = value;
             else
                 throw new InvalidOperationException("Output variable already declared");
         }

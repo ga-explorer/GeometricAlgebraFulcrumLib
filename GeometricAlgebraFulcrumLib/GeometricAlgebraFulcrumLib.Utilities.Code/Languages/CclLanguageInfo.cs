@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
 
 /// <summary>
 /// This class contains information about a specific target language

@@ -1,4 +1,4 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Maps.SpaceND.Rotation;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Maps.SpaceND.Scaling;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Tuples.Mutable;

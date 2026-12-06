@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors.GuidedBinaryTraversal.Multivectors;
@@ -59,7 +59,7 @@ public sealed class XGaGbtKVectorStorageStack1<T>
     {
         ScalarProcessor = scalarProcessor;
         XGaKVector = multivectorStorage;
-        ActiveGradesBitPattern = IndexSet.CreateUnit(multivectorStorage.Grade);
+        ActiveGradesBitPattern = IndexSet.Unit(multivectorStorage.Grade);
 
         ActiveGradesBitMask0Array = new IndexSet[capacity];
         ActiveGradesBitMask1Array = new IndexSet[capacity];

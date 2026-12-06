@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Generic.BSplines;

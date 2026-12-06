@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Color;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label;
@@ -2379,7 +2379,7 @@ public static class DotUtils
     /// <returns></returns>
     public static DotHtmlRow Row()
     {
-        return new DotHtmlRow();
+        return [];
     }
 
     /// <summary>
@@ -2388,7 +2388,7 @@ public static class DotUtils
     /// <returns></returns>
     public static DotHtmlTable Table()
     {
-        return new DotHtmlTable();
+        return [];
     }
     #endregion
 }

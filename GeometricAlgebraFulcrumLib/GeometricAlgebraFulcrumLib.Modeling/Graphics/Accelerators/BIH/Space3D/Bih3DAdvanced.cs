@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
@@ -540,13 +540,12 @@ public sealed class Bih3DAdvanced
         }
     }
 
-    public ref struct PrimitiveVisitor
+    public ref struct PrimitiveVisitor(PrimitiveVisitor.VisitFn fn)
     {
         public delegate void VisitFn(int primIdx, ref bool stop);
-        private readonly VisitFn _fn;
-        public PrimitiveVisitor(VisitFn fn) => _fn = fn;
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void Invoke(int primIdx, ref bool stop) => _fn(primIdx, ref stop);
+        public void Invoke(int primIdx, ref bool stop) => fn(primIdx, ref stop);
     }
 
 

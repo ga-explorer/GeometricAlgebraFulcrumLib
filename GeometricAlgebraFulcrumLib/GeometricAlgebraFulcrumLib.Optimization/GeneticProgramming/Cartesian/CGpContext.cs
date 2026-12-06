@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Evaluators;
+using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Evaluators;
 using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Functions;
 
 namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian

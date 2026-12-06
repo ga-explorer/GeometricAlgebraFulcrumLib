@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.1.32421.90
+# Visual Studio Version 18
+VisualStudioVersion = 18.8.12023.21 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GeometricAlgebraFulcrumLib.UnitTests", "GeometricAlgebraFulcrumLib.UnitTests\GeometricAlgebraFulcrumLib.UnitTests.csproj", "{9211DAA6-C7F2-4058-82D2-8F8DB5CD6034}"
 EndProject
@@ -31,11 +31,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GeometricAlgebraFulcrumLib.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GeometricAlgebraFulcrumLib.Optimization", "GeometricAlgebraFulcrumLib.Optimization\GeometricAlgebraFulcrumLib.Optimization.csproj", "{C66C8284-D610-42D1-BBA7-04CBAD905EFF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeometricAlgebraFulcrumLib.Stride", "GeometricAlgebraFulcrumLib.Stride\GeometricAlgebraFulcrumLib.Stride.csproj", "{86BCD600-957C-43FA-A200-A0D20417B6D3}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeometricAlgebraFulcrumLib.MonoGame", "GeometricAlgebraFulcrumLib.MonoGame\GeometricAlgebraFulcrumLib.MonoGame.csproj", "{91931E46-CD24-443A-B6EA-AD78822C8D2C}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeometricAlgebraFulcrumLib.Samples", "GeometricAlgebraFulcrumLib.Samples\GeometricAlgebraFulcrumLib.Samples.csproj", "{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeometricAlgebraFulcrumLib.MachineLearning", "GeometricAlgebraFulcrumLib.MachineLearning\GeometricAlgebraFulcrumLib.MachineLearning.csproj", "{DA236644-C60D-447F-9FE4-989E400CD6A1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -215,42 +213,30 @@ Global
 		{C66C8284-D610-42D1-BBA7-04CBAD905EFF}.Release|ARM32.Build.0 = Release|Any CPU
 		{C66C8284-D610-42D1-BBA7-04CBAD905EFF}.Release|x64.ActiveCfg = Release|x64
 		{C66C8284-D610-42D1-BBA7-04CBAD905EFF}.Release|x64.Build.0 = Release|x64
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Debug|ARM32.ActiveCfg = Debug|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Debug|ARM32.Build.0 = Debug|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Debug|x64.Build.0 = Debug|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Release|Any CPU.Build.0 = Release|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Release|ARM32.ActiveCfg = Release|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Release|ARM32.Build.0 = Release|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Release|x64.ActiveCfg = Release|Any CPU
-		{86BCD600-957C-43FA-A200-A0D20417B6D3}.Release|x64.Build.0 = Release|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Debug|ARM32.ActiveCfg = Debug|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Debug|ARM32.Build.0 = Debug|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Debug|x64.Build.0 = Debug|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Release|Any CPU.Build.0 = Release|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Release|ARM32.ActiveCfg = Release|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Release|ARM32.Build.0 = Release|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Release|x64.ActiveCfg = Release|Any CPU
-		{91931E46-CD24-443A-B6EA-AD78822C8D2C}.Release|x64.Build.0 = Release|Any CPU
 		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Debug|ARM32.ActiveCfg = Debug|Any CPU
 		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Debug|ARM32.Build.0 = Debug|Any CPU
-		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Debug|x64.Build.0 = Debug|Any CPU
+		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Debug|x64.ActiveCfg = Debug|x64
+		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Debug|x64.Build.0 = Debug|x64
 		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Release|Any CPU.Build.0 = Release|Any CPU
 		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Release|ARM32.ActiveCfg = Release|Any CPU
 		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Release|ARM32.Build.0 = Release|Any CPU
-		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Release|x64.ActiveCfg = Release|Any CPU
-		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Release|x64.Build.0 = Release|Any CPU
+		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Release|x64.ActiveCfg = Release|x64
+		{50C02252-4BA9-4DB1-84B2-FBEFCA072A51}.Release|x64.Build.0 = Release|x64
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Debug|ARM32.ActiveCfg = Debug|Any CPU
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Debug|ARM32.Build.0 = Debug|Any CPU
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Debug|x64.ActiveCfg = Debug|x64
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Debug|x64.Build.0 = Debug|x64
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Release|ARM32.ActiveCfg = Release|Any CPU
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Release|ARM32.Build.0 = Release|Any CPU
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Release|x64.ActiveCfg = Release|x64
+		{DA236644-C60D-447F-9FE4-989E400CD6A1}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

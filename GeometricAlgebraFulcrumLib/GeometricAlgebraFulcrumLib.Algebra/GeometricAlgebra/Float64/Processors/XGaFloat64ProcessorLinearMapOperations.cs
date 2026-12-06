@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
@@ -10,6 +10,7 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceN
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -45,7 +46,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
                 var vector = array.Column(i);
 
                 if (!vector.IsZero())
-                    basisVectorImagesDictionary.Add(i, vector.ToLinFloat64Vector());
+                    basisVectorImagesDictionary.Add(i, vector.ToVectorNd());
             }
 
             return basisVectorImagesDictionary
@@ -57,7 +58,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
         public XGaFloat64LinearMapOutermorphism ClarkeRotationOutermorphism(int vectorsCount)
         {
             return LinearMapOutermorphismFromColumns(
-                NumericalLinearAlgebraUtils.ClarkeRotationMatrix(vectorsCount)
+                MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(vectorsCount)
             );
 
             //var clarkeMapArray =
@@ -102,7 +103,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
             //    scalarProcessor.Times(imagValue, imagValue)
             //);
 
-            var angle = LinFloat64PolarAngle.CreateFromVector(realValue, imagValue);
+            var angle = LinFloat64PolarAngle.FromVector(realValue, imagValue);
 
             return realVector.Op(imagVector).ToEuclideanPureRotor(angle);
 
@@ -238,7 +239,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
         /// <param name="j"></param>
         /// <param name="rotationAngle"></param>
         /// <returns></returns>
-        public XGaFloat64PureScalingRotor GivensScalingRotor(int i, int j, LinFloat64Angle rotationAngle)
+        public XGaFloat64PureScalingRotor GivensScalingRotor(int i, int j, ILinFloat64Angle rotationAngle)
         {
             Debug.Assert(j != i);
 
@@ -391,7 +392,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
         /// <param name="targetVector"></param>
         /// <param name="angleTheta"></param>
         /// <returns></returns>
-        public XGaFloat64PureScalingRotor EuclideanParametricPureScalingRotor3D(ILinFloat64Vector3D sourceVector, ILinFloat64Vector3D targetVector, LinFloat64Angle angleTheta)
+        public XGaFloat64PureScalingRotor EuclideanParametricPureScalingRotor3D(ILinFloat64Vector3D sourceVector, ILinFloat64Vector3D targetVector, ILinFloat64Angle angleTheta)
         {
             //var this = BasisBladeSet.CreateEuclidean(3);
 
@@ -419,7 +420,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
 
             // Define parametric angle of rotation
             var rotorAngle =
-                (1 + 2 * (cosAngle0 - 1) / (2 - angleTheta.Sin().Square() * (cosAngle0 + 1))).ArcCos();
+                (1 + 2 * (cosAngle0 - 1) / (2 - angleTheta.Sin().Square() * (cosAngle0 + 1))).ArcCos().RadiansToPolarAngle();
 
             // Math.Acos(1 + 2 * (cosAngle0 - 1) / (2 - Math.Pow(Math.Sin(angleTheta), 2) * (cosAngle0 + 1)));
 
@@ -428,7 +429,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public XGaFloat64PureScalingRotor EuclideanParametricPureScalingRotor3D(ILinFloat64Vector3D sourceVector, ILinFloat64Vector3D targetVector, LinFloat64Angle angleTheta, bool assumeUnitVectors = false)
+        public XGaFloat64PureScalingRotor EuclideanParametricPureScalingRotor3D(ILinFloat64Vector3D sourceVector, ILinFloat64Vector3D targetVector, ILinFloat64Angle angleTheta, bool assumeUnitVectors = false)
         {
             if (assumeUnitVectors)
                 EuclideanParametricPureScalingRotor3D(sourceVector, targetVector, angleTheta);
@@ -446,7 +447,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public XGaFloat64PureScalingRotor EuclideanParametricPureScalingRotor3D(ILinFloat64Vector3D sourceVector, ILinFloat64Vector3D targetVector, LinFloat64Angle angleTheta, double scalingFactor)
+        public XGaFloat64PureScalingRotor EuclideanParametricPureScalingRotor3D(ILinFloat64Vector3D sourceVector, ILinFloat64Vector3D targetVector, ILinFloat64Angle angleTheta, double scalingFactor)
         {
             return EuclideanParametricPureScalingRotor3D(sourceVector, targetVector, angleTheta)
                 .CreatePureScalingRotor(scalingFactor);

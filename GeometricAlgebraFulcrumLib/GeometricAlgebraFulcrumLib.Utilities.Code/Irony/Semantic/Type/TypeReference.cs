@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
 
 /// <summary>
 /// This class represents a reference to another type

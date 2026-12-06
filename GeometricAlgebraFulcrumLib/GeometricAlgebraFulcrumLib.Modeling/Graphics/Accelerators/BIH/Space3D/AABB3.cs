@@ -1,16 +1,13 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.BIH.Space3D;
 
-public struct AABB3
+public struct AABB3(double minx, double miny, double minz, double maxx, double maxy, double maxz)
 {
-    public double MinX, MinY, MinZ, MaxX, MaxY, MaxZ;
-    public AABB3(double minx, double miny, double minz, double maxx, double maxy, double maxz)
-    {
-        MinX = minx; MinY = miny; MinZ = minz; MaxX = maxx; MaxY = maxy; MaxZ = maxz;
-    }
+    public double MinX = minx, MinY = miny, MinZ = minz, MaxX = maxx, MaxY = maxy, MaxZ = maxz;
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Intersects(in AABB3 other)
     {

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear.LineHeader;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear.LineHeader;
 
 public sealed class LtcIndentation : LtcLineHeader
 {

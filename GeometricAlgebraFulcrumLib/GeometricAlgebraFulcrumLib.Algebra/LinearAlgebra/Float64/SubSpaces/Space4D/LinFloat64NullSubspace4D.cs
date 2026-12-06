@@ -1,10 +1,10 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.SubSpaces.Space4D;
 
-public sealed record LinFloat64NullSubspace4D :
+public readonly record struct LinFloat64NullSubspace4D :
     ILinFloat64Subspace4D
 {
     public static LinFloat64NullSubspace4D Instance { get; }
@@ -22,7 +22,7 @@ public sealed record LinFloat64NullSubspace4D :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private LinFloat64NullSubspace4D()
+    public LinFloat64NullSubspace4D()
     {
     }
 

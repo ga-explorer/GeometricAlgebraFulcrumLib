@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSpline;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 

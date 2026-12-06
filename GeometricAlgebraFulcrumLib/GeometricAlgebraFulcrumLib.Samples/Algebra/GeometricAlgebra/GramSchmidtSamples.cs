@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Frames;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Frames;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -293,13 +293,13 @@ public static class GramSchmidtSamples
         var u2 = v2 - v2.ProjectOnVector(v1);
         var u3 = v3 - v3.ProjectOnVector(u2) - v3.ProjectOnVector(v1);
 
-        var u1Norm = v1.Norm();
-        var u2Norm = u2.Norm();
-        var u3Norm = u3.Norm();
+        var u1Norm = v1.Magnitude();
+        var u2Norm = u2.Magnitude();
+        var u3Norm = u3.Magnitude();
 
-        var e1 = v1.DivideByENorm();
-        var e2 = u2.DivideByENorm();
-        var e3 = u3.DivideByENorm();
+        var e1 = v1.DivideByEMagnitude();
+        var e2 = u2.DivideByEMagnitude();
+        var e3 = u3.DivideByEMagnitude();
 
         Console.WriteLine($"u1 = {v1}");
         Console.WriteLine($"u2 = {u2}");

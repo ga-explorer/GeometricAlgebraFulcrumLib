@@ -1,8 +1,12 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Bezier.Optimizers;
 
-public class PhCurveOptimizerNSGA2
+public class PhCurveOptimizerNSGA2(
+    int dim,
+    Func<double[], PhBezierPolyCurve2D> map,
+    PhOptimizerOptions opts,
+    List<LinFloat64Vector2D> wps)
 {
     public int PopulationSize { get; set; } = 100;
     
@@ -23,19 +27,10 @@ public class PhCurveOptimizerNSGA2
     public double InjectionStd { get; set; } = 0.05;
 
 
-    private readonly int _dim;
-    private readonly Func<double[], PhBernsteinPolyCurve2D> _map;
-    private readonly PhOptimizerOptions _opts;
-    private readonly List<LinFloat64Vector2D> _wps;
     private readonly Random _rng = new Random(1);
 
 
-    public PhCurveOptimizerNSGA2(int dim, Func<double[], PhBernsteinPolyCurve2D> map, PhOptimizerOptions opts, List<LinFloat64Vector2D> wps)
-    {
-        _dim = dim; _map = map; _opts = opts; _wps = wps;
-    }
-
-    public List<(double[] genome, double[] objectives, PhBernsteinPolyCurve2D curve)> Run()
+    public List<(double[] genome, double[] objectives, PhBezierPolyCurve2D curve)> Run()
     {
         var popN = PopulationSize;
         var pop = new double[popN][];
@@ -56,8 +51,8 @@ public class PhCurveOptimizerNSGA2
         // Fill rest with random
         for (; idx < popN; idx++)
         {
-            pop[idx] = new double[_dim];
-            for (var d=0; d<_dim; d++)
+            pop[idx] = new double[dim];
+            for (var d=0; d<dim; d++)
                 pop[idx][d] = _rng.NextDouble()*2.0 - 1.0;
             objs[idx] = EvalObjectives(pop[idx]);
         }
@@ -74,16 +69,16 @@ public class PhCurveOptimizerNSGA2
                 {
                     int a = _rng.Next(popN), b = _rng.Next(popN);
                     var p1 = pop[a]; var p2 = pop[b];
-                    child = new double[_dim];
-                    var cp = _rng.Next(_dim);
-                    for (var k = 0; k < _dim; k++) child[k] = k < cp ? p1[k] : p2[k];
+                    child = new double[dim];
+                    var cp = _rng.Next(dim);
+                    for (var k = 0; k < dim; k++) child[k] = k < cp ? p1[k] : p2[k];
                 }
                 else
                 {
                     child = (double[])pop[_rng.Next(popN)].Clone();
                 }
                 // mutation
-                for (var d = 0; d < _dim; d++)
+                for (var d = 0; d < dim; d++)
                     if (_rng.NextDouble() < MutationRate) child[d] += Normal(0, MutationStd);
                 offspring[i] = child;
             }
@@ -121,10 +116,10 @@ public class PhCurveOptimizerNSGA2
 
         // extract pareto front
         var pareto = FastNonDominatedSort(pop, objs)[0];
-        var result = new List<(double[], double[], PhBernsteinPolyCurve2D)>();
+        var result = new List<(double[], double[], PhBezierPolyCurve2D)>();
         foreach (var i in pareto)
         {
-            var curve = _map(pop[i]);
+            var curve = map(pop[i]);
             result.Add((pop[i], objs[i], curve));
         }
         return result;
@@ -132,9 +127,9 @@ public class PhCurveOptimizerNSGA2
 
     private double[] EvalObjectives(double[] genome)
     {
-        var curve = _map(genome);
-        var dev = PhOptimizerHelpers.WaypointProximityEnergy(curve, _wps, _opts);
-        var (maxK, energy) = PhOptimizerHelpers.SampleCurvatureAndEnergy(curve, _opts);
+        var curve = map(genome);
+        var dev = PhOptimizerHelpers.WaypointProximityEnergy(curve, wps, opts);
+        var (maxK, energy) = PhOptimizerHelpers.SampleCurvatureAndEnergy(curve, opts);
         // note: for NSGA-II we return [deviation, energy]
         return [dev, energy];
     }

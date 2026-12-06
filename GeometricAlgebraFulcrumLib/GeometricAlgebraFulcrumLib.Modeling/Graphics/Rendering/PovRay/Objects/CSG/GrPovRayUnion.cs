@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
@@ -14,7 +14,7 @@ public sealed class GrPovRayUnion :
     public bool? SplitUnion { get; set; }
 
     public GrPovRayObjectList Objects { get; }
-        = new GrPovRayObjectList();
+        = [];
 
     public int Count 
         => Objects.Count;

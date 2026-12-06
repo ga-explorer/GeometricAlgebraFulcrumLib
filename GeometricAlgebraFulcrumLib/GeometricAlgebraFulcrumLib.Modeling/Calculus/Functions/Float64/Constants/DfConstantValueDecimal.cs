@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using PeterO.Numbers;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Constants;

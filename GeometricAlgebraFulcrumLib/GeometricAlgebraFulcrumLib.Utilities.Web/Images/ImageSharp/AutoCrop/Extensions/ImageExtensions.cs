@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 

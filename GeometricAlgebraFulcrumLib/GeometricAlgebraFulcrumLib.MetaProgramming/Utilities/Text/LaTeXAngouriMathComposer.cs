@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using AngouriMath;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Utilities.Text;
@@ -20,7 +20,7 @@ public sealed class LaTeXAngouriMathComposer
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override string GetAngleText(LinFloat64Angle angle)
+    public override string GetAngleText(ILinFloat64Angle angle)
     {
         return $"{angle.DegreesValue}^{{\\circ}}";
     }
@@ -28,6 +28,6 @@ public sealed class LaTeXAngouriMathComposer
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override string GetScalarText(Entity scalar)
     {
-        return scalar.Latexise();
+        return scalar.Latexize();
     }
 }

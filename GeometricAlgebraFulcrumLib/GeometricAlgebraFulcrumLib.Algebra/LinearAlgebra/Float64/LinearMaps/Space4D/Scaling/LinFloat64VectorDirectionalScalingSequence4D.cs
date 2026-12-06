@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
@@ -56,7 +56,7 @@ public sealed class LinFloat64VectorDirectionalScalingSequence4D :
 
 
     private readonly List<LinFloat64VectorDirectionalScaling4D> _mapList
-        = new List<LinFloat64VectorDirectionalScaling4D>();
+        = [];
 
 
     public int Count
@@ -204,7 +204,7 @@ public sealed class LinFloat64VectorDirectionalScalingSequence4D :
         foreach (var scaling in _mapList)
         {
             var u = scaling.ScalingVector;
-            var s = (scaling.ScalingFactor - 1d) * composer.VectorESp(u);
+            var s = (scaling.ScalingFactor - 1d) * composer.VectorDot(u);
 
             if (s.IsZero()) continue;
 
@@ -227,7 +227,7 @@ public sealed class LinFloat64VectorDirectionalScalingSequence4D :
         foreach (var scaling in _mapList)
         {
             var u = scaling.ScalingVector;
-            var s = (scaling.ScalingFactor - 1d) * composer.VectorESp(u);
+            var s = (scaling.ScalingFactor - 1d) * composer.VectorDot(u);
 
             if (s.IsZero()) continue;
 

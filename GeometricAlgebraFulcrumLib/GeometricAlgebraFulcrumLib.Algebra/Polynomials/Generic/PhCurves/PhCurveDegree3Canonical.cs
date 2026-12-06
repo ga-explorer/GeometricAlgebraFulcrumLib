@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Generic.PhCurves;
+namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Generic.PhCurves;
 
 ///// <summary>
 ///// This class represents a cubic Pythagorean hodograph curve in 3D Euclidean space

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Numbers;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Numbers;
 
 public static class MetaExpressionNumberNames
 {

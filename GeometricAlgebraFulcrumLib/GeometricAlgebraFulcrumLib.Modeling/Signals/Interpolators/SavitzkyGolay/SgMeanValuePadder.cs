@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators.SavitzkyGolay;
+namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators.SavitzkyGolay;
 
 /**
  * Pads data to left and/or right.:

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Constants;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Constants;
 
 /// <summary>
 /// https://developer.mozilla.org/en-US/docs/Web/CSS/length

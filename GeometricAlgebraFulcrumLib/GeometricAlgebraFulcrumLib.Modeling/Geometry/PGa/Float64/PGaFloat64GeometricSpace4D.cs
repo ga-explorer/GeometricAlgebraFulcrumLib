@@ -1,4 +1,4 @@
-﻿
+
 //namespace GeometricAlgebraFulcrumLib.Core.Modeling.Geometry.PGa;
 
 ///// <summary>

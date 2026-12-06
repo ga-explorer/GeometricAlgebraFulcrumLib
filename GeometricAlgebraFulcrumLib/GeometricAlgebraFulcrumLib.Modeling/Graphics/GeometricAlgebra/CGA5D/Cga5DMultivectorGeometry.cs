@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.GeometricAlgebra.CGA5D;
 
-public abstract class Cga5DMultivectorGeometry
-    : MultivectorGeometry3D
+public abstract class Cga5DMultivectorGeometry(double[] bladeScalars, MultivectorNullSpaceKind nullSpaceKind)
+    : MultivectorGeometry3D(bladeScalars, nullSpaceKind)
 {
     public static Cga5D1VectorGeometry CreateOpnsPoint(LinFloat64Vector3D point)
     {
@@ -1854,11 +1854,5 @@ public abstract class Cga5DMultivectorGeometry
             bladeScalars,
             MultivectorNullSpaceKind.InnerProductNullSpace
         );
-    }
-
-
-    protected Cga5DMultivectorGeometry(double[] bladeScalars, MultivectorNullSpaceKind nullSpaceKind)
-        : base(bladeScalars, nullSpaceKind)
-    {
     }
 }

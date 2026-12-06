@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra;
+namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra;
 
 public interface IXGaElement : 
     IAlgebraicElement

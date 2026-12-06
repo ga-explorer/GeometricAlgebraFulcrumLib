@@ -1,4 +1,4 @@
-﻿//using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Tuples.Mutable;
+//using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Tuples.Mutable;
 //using MathNet.Numerics.LinearAlgebra;
 
 //namespace GeometricAlgebraFulcrumLib.Algebra.BasicMath.Maps.SpaceND

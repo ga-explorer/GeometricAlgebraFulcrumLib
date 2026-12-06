@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
@@ -458,7 +458,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         //}
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public abstract XGaFloat64Multivector Conjugate();
+        public abstract XGaFloat64Multivector HermitianConjugate();
         //{
         //    return this switch
         //    {
@@ -473,7 +473,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         //}
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public abstract XGaFloat64Multivector DivideByENorm();
+        public abstract XGaFloat64Multivector DivideByEMagnitude();
         //{
         //    return this switch
         //    {
@@ -488,7 +488,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         //}
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public abstract XGaFloat64Multivector DivideByENormSquared();
+        public abstract XGaFloat64Multivector DivideByEMagnitudeSquared();
         //{
         //    return this switch
         //    {
@@ -503,7 +503,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         //}
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public abstract XGaFloat64Multivector DivideByNorm();
+        public abstract XGaFloat64Multivector DivideByMagnitude();
         //{
         //    return this switch
         //    {
@@ -518,7 +518,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         //}
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public abstract XGaFloat64Multivector DivideByNormSquared();
+        public abstract XGaFloat64Multivector DivideByMagnitudeSquared();
         //{
         //    return this switch
         //    {
@@ -575,7 +575,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// </summary>
         /// <returns></returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public abstract XGaFloat64Multivector VersorPseudoInverse();
+        public abstract XGaFloat64Multivector VersorHermitianInverse();
         //{
         //    return this switch
         //    {
@@ -747,7 +747,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
                 termSum += term;
 
-                if (termPower.ENorm() > tolerance && term.ENorm() < tolerance) 
+                if (termPower.EMagnitude() > tolerance && term.EMagnitude() < tolerance) 
                     return termSum.RemoveSmallTerms(tolerance);
 
                 n++;
@@ -776,7 +776,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
                 termSum += term;
 
-                if (termPower.ENorm() > tolerance && term.ENorm() < tolerance) 
+                if (termPower.EMagnitude() > tolerance && term.EMagnitude() < tolerance) 
                     return termSum.RemoveSmallTerms(tolerance);
 
                 n++;
@@ -805,7 +805,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
                 termSum += term;
 
-                if (termPower.ENorm() > tolerance && term.ENorm() < tolerance) 
+                if (termPower.EMagnitude() > tolerance && term.EMagnitude() < tolerance) 
                     return termSum.RemoveSmallTerms(tolerance);
 
                 n++;
@@ -834,7 +834,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
                 termSum += term;
 
-                if (termPower.ENorm() > tolerance && term.ENorm() < tolerance) 
+                if (termPower.EMagnitude() > tolerance && term.EMagnitude() < tolerance) 
                     return termSum.RemoveSmallTerms(tolerance);
 
                 n++;
@@ -863,7 +863,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
                 termSum += term;
 
-                if (termPower.ENorm() > tolerance && term.ENorm() < tolerance) 
+                if (termPower.EMagnitude() > tolerance && term.EMagnitude() < tolerance) 
                     return termSum.RemoveSmallTerms(tolerance);
 
                 n++;
@@ -889,7 +889,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
             var mvB = 1 - Divide(a);
 
-            if (mvB.Norm() >= 1)
+            if (mvB.Magnitude() >= 1)
                 throw new InvalidOperationException();
 
             XGaFloat64Multivector termPower = Processor.ScalarOne;
@@ -902,7 +902,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
                 termSum += termPower;
 
-                if (termPower.ENorm() < tolerance)
+                if (termPower.EMagnitude() < tolerance)
                     return termSum.Divide(a).RemoveSmallTerms(tolerance);
 
                 n++;
@@ -913,7 +913,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public virtual double ENormSquared()
+        public virtual double EMagnitudeSquared()
         {
             if (IsZero)
                 return Float64Scalar.Zero;
@@ -925,7 +925,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public virtual double NormSquared()
+        public virtual double MagnitudeSquared()
         {
             if (IsZero)
                 return Float64Scalar.Zero;
@@ -939,15 +939,15 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         }
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public virtual double ENorm()
+        public virtual double EMagnitude()
         {
-            return ENormSquared().Sqrt();
+            return EMagnitudeSquared().Sqrt();
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public virtual double Norm()
+        public virtual double Magnitude()
         {
-            return NormSquared().SqrtOfAbs();
+            return MagnitudeSquared().SqrtOfAbs();
         }
 
     }

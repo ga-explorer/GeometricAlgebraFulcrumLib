@@ -1,7 +1,18 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
+using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein;
+
+namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64;
 
 public static class PolynomialUtils
 {
+    public static BernsteinPolynomial GetBernsteinPolynomial(this Random randGen, int degree, double minValue = -1, double maxValue = 1)
+    {
+        return BernsteinPolynomial.Create(
+            randGen.GetFloat64Array1D(degree, minValue, maxValue)
+        );
+    }
+
+
     public static double NewtonCotes(Func<double, double> func, double a, double b, int n, int m)
     {
         var sum = 0d;

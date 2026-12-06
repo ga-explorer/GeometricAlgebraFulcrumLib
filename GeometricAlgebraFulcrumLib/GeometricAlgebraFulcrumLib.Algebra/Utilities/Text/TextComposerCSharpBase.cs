@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
@@ -85,7 +85,7 @@ public abstract class TextComposerCSharpBase<T>
         throw new NotImplementedException();
     }
 
-    public string GetAngleText(LinFloat64Angle angle)
+    public string GetAngleText(ILinFloat64Angle angle)
     {
         throw new NotImplementedException();
     }

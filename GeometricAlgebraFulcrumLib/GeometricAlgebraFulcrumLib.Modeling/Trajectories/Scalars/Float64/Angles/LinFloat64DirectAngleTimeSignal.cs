@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64.Angles;

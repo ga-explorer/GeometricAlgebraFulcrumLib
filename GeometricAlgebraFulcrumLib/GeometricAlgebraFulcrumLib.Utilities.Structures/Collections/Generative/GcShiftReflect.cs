@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative;
 
 public sealed class GcShiftReflect<T> : GenerativeCollection<T>
 {

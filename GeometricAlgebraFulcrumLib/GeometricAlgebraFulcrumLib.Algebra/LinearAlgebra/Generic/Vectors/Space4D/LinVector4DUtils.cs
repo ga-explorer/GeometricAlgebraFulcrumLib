@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
@@ -956,13 +956,12 @@ public static class LinVector4DUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinVector4D<T> ToLinVector4D<T>(this IQuad<Scalar<T>> vector)
     {
-        return vector as LinVector4D<T> 
-               ?? LinVector4D<T>.Create(
-                   vector.Item1, 
-                   vector.Item2, 
-                   vector.Item3, 
-                   vector.Item4
-                );
+        return LinVector4D<T>.Create(
+           vector.Item1, 
+           vector.Item2, 
+           vector.Item3, 
+           vector.Item4
+        );
     }
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]

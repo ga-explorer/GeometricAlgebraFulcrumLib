@@ -1,19 +1,12 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.Space2D;
 
-public sealed class CirclePrimitive : ISpatialPrimitive2D
+public sealed class CirclePrimitive(Vector2 center, float radius) : ISpatialPrimitive2D
 {
-    public Vector2 Center { get; }
-    public float Radius { get; }
-    public Bounds2 Bounds { get; }
-
-    public CirclePrimitive(Vector2 center, float radius)
-    {
-        Center = center;
-        Radius = radius;
-        Bounds = new Bounds2(center - new Vector2(radius), center + new Vector2(radius));
-    }
+    public Vector2 Center { get; } = center;
+    public float Radius { get; } = radius;
+    public Bounds2 Bounds { get; } = new Bounds2(center - new Vector2(radius), center + new Vector2(radius));
 
     public float DistanceSquared(Vector2 p)
     {

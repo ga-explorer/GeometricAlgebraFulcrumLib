@@ -1,9 +1,10 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Euclidean.Space3D.Objects;
 
-public sealed record E3DVector<T>
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public sealed record E3DVector<T>(IScalarProcessor<T> ScalarProcessor, T X, T Y, T Z, bool AssumeUnit = false)
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static E3DVector<T> operator -(E3DVector<T> v1)
@@ -402,14 +403,6 @@ public sealed record E3DVector<T>
     }
 
 
-    public IScalarProcessor<T> ScalarProcessor { get; }
-
-    public T X { get; }
-
-    public T Y { get; }
-
-    public T Z { get; }
-
     public Scalar<T> XScalar
         => ScalarProcessor.ScalarFromValue(X);
 
@@ -419,27 +412,10 @@ public sealed record E3DVector<T>
     public Scalar<T> ZScalar
         => ScalarProcessor.ScalarFromValue(Z);
 
-    public bool AssumeUnit { get; }
-
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public E3DVector(IScalarProcessor<T> scalarProcessor, T x, T y, T z, bool assumeUnit = false)
+    public E3DVector(IScalar<T> x, IScalar<T> y, IScalar<T> z, bool assumeUnit = false) : this(x.ScalarProcessor, x.ScalarValue, y.ScalarValue, z.ScalarValue, assumeUnit)
     {
-        ScalarProcessor = scalarProcessor;
-        X = x;
-        Y = y;
-        Z = z;
-        AssumeUnit = assumeUnit;
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public E3DVector(IScalar<T> x, IScalar<T> y, IScalar<T> z, bool assumeUnit = false)
-    {
-        ScalarProcessor = x.ScalarProcessor;
-        X = x.ScalarValue;
-        Y = y.ScalarValue;
-        Z = z.ScalarValue;
-        AssumeUnit = assumeUnit;
     }
 
 

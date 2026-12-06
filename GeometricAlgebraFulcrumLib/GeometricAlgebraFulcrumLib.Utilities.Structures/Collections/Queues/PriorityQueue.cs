@@ -1,4 +1,4 @@
-﻿/*
+/*
  * This code implements priority queue which uses min-heap as underlying storage
  * 
  * Copyright (C) 2010 Alexey Kurakin

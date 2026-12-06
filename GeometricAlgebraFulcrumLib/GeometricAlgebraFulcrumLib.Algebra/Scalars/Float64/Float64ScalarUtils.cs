@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -523,13 +523,13 @@ public static class Float64ScalarUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64PolarAngle ArcTan2(this IFloat64Scalar scalarX, Float64Scalar scalarY)
     {
-        return LinFloat64PolarAngle.CreateFromVector(scalarX.ScalarValue, scalarY.ScalarValue);
+        return LinFloat64PolarAngle.FromVector(scalarX.ScalarValue, scalarY.ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64PolarAngle ArcTan2(this IFloat64Scalar scalarX, IFloat64Scalar scalarY)
     {
-        return LinFloat64PolarAngle.CreateFromVector(scalarX.ScalarValue, scalarY.ScalarValue);
+        return LinFloat64PolarAngle.FromVector(scalarX.ScalarValue, scalarY.ScalarValue);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

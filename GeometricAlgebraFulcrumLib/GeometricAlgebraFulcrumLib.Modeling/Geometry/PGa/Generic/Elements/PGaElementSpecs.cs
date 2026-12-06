@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic.Elements;
@@ -201,10 +201,10 @@ public sealed class PGaElementSpecs<T> :
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaProjectiveParametricElement<T> CreateParametricElement(ScalarRange<T> parameterRange, Func<Scalar<T>, PGaBlade<T>> getBladeFunc, IPair<Scalar<T>> egaProbePoint)
+    //public XGaProjectiveParametricElement<T> CreateParametricElement(ScalarRange<T> parameterRange, Func<Scalar<T>, PGaBlade<T>> getBladeFunc, IPair<Scalar<T>> vgaProbePoint)
     //{
     //    var egaProbePointBlade = 
-    //        egaProbePoint.EncodeVGaVectorBlade(ProjectiveSpace);
+    //        vgaProbePoint.EncodeVGaVectorBlade(ProjectiveSpace);
 
     //    return XGaProjectiveParametricElement<T>.Create(
     //        ProjectiveSpace,
@@ -218,10 +218,10 @@ public sealed class PGaElementSpecs<T> :
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaProjectiveParametricElement<T> CreateParametricElement(ScalarRange<T> parameterRange, Func<Scalar<T>, PGaBlade<T>> getBladeFunc, ITriplet<Scalar<T>> egaProbePoint)
+    //public XGaProjectiveParametricElement<T> CreateParametricElement(ScalarRange<T> parameterRange, Func<Scalar<T>, PGaBlade<T>> getBladeFunc, ITriplet<Scalar<T>> vgaProbePoint)
     //{
     //    var egaProbePointBlade = 
-    //        egaProbePoint.EncodeVGaVectorBlade(ProjectiveSpace);
+    //        vgaProbePoint.EncodeVGaVectorBlade(ProjectiveSpace);
 
     //    return XGaProjectiveParametricElement<T>.Create(
     //        ProjectiveSpace,
@@ -235,10 +235,10 @@ public sealed class PGaElementSpecs<T> :
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaProjectiveParametricElement<T> CreateParametricElement(ScalarRange<T> parameterRange, Func<Scalar<T>, PGaBlade<T>> getBladeFunc, LinVector<T> egaProbePoint)
+    //public XGaProjectiveParametricElement<T> CreateParametricElement(ScalarRange<T> parameterRange, Func<Scalar<T>, PGaBlade<T>> getBladeFunc, LinVector<T> vgaProbePoint)
     //{
     //    var egaProbePointBlade = 
-    //        egaProbePoint.EncodeVGaVectorBlade(ProjectiveSpace);
+    //        vgaProbePoint.EncodeVGaVectorBlade(ProjectiveSpace);
 
     //    return XGaProjectiveParametricElement<T>.Create(
     //        ProjectiveSpace,
@@ -252,10 +252,10 @@ public sealed class PGaElementSpecs<T> :
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaProjectiveParametricElement<T> CreateParametricElement(ScalarRange<T> parameterRange, Func<Scalar<T>, PGaBlade<T>> getBladeFunc, XGaVector<T> egaProbePoint)
+    //public XGaProjectiveParametricElement<T> CreateParametricElement(ScalarRange<T> parameterRange, Func<Scalar<T>, PGaBlade<T>> getBladeFunc, XGaVector<T> vgaProbePoint)
     //{
     //    var egaProbePointBlade = 
-    //        egaProbePoint.EncodeVGaVectorBlade(ProjectiveSpace);
+    //        vgaProbePoint.EncodeVGaVectorBlade(ProjectiveSpace);
 
     //    return XGaProjectiveParametricElement<T>.Create(
     //        ProjectiveSpace,

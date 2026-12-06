@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 
 namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.LibraryGenerators.CSharp.SparseKVectorsLib.SampleCode;
 

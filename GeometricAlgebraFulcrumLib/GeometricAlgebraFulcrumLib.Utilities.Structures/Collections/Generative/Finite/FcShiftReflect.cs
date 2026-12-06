@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
 
 /// <summary>
 /// This class represents an index shift\reflect operation on the elements of a base

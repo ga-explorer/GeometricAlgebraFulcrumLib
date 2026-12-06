@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -62,7 +62,7 @@ public sealed class LinFloat64AxisToVectorRotation4D :
     public override LinFloat64Vector4D ProjectOnRotationPlane(LinFloat64Vector4D vector)
     {
         var xuDot = vector.VectorESp(SourceAxis);
-        var xvDot = vector.VectorESp(TargetVector);
+        var xvDot = vector.VectorDot(TargetVector);
         var bivectorNormSquaredInv = 1d / (1d - AngleCos * AngleCos);
 
         var uScalar = (xuDot - xvDot * AngleCos) * bivectorNormSquaredInv;
@@ -100,7 +100,7 @@ public sealed class LinFloat64AxisToVectorRotation4D :
 
     public override LinFloat64Vector4D MapVector(ILinFloat64Vector4D vector)
     {
-        var r = vector.VectorESp(TargetOrthogonalVector);
+        var r = vector.VectorDot(TargetOrthogonalVector);
 
         var s = SourceAxis.IsNegative
             ? -vector.GetItem(SourceAxis.Index)
@@ -121,7 +121,7 @@ public sealed class LinFloat64AxisToVectorRotation4D :
 
     public override LinFloat64Vector4D MapVectorProjection(LinFloat64Vector4D vector)
     {
-        var r = vector.VectorESp(TargetOrthogonalVector);
+        var r = vector.VectorDot(TargetOrthogonalVector);
         var s = SourceAxis.IsNegative ? -vector[SourceAxis.Index] : vector[SourceAxis.Index];
 
         var uScalar = r / (AngleCos - 1);

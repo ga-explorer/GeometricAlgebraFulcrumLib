@@ -1,12 +1,12 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs;
 
-public abstract class GrBabylonJsObject :
+public abstract class GrBabylonJsObject(string constName) :
     IGrBabylonJsCodeElement
 {
-    public string ConstName { get; }
+    public string ConstName { get; } = constName;
 
     public bool UseLetDeclaration { get; set; }
 
@@ -15,12 +15,6 @@ public abstract class GrBabylonJsObject :
     public abstract GrBabylonJsObjectOptions? ObjectOptions { get; }
 
     public abstract GrBabylonJsObjectProperties? ObjectProperties { get; }
-
-
-    protected GrBabylonJsObject(string constName)
-    {
-        ConstName = constName;
-    }
 
 
     protected abstract IEnumerable<string> GetConstructorArguments();

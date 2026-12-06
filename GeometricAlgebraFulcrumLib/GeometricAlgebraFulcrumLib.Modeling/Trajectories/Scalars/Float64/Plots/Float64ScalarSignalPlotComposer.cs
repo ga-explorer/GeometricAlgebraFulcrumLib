@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Files;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Images;
 using OxyPlot;
@@ -11,13 +11,13 @@ using PngEncoder = SixLabors.ImageSharp.Formats.Png.PngEncoder;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64.Plots;
 
-public sealed class Float64ScalarSignalPlotComposer
+public sealed class Float64ScalarSignalPlotComposer(string workingFolder, int width = 1280, int height = 720)
 {
-    public string WorkingFolder { get; }
+    public string WorkingFolder { get; } = workingFolder;
 
-    public int Width { get; }
+    public int Width { get; } = width;
 
-    public int Height { get; }
+    public int Height { get; } = height;
 
     public double ValueRangeExpandingFactor { get; init; } = 0.1;
 
@@ -26,14 +26,6 @@ public sealed class Float64ScalarSignalPlotComposer
     public double TimeRangePeriodicExpandingFactor { get; init; } = 2.2;
 
     public int SampleCount { get; init; } = 1024;
-
-
-    public Float64ScalarSignalPlotComposer(string workingFolder, int width = 1280, int height = 720)
-    {
-        WorkingFolder = workingFolder;
-        Width = width;
-        Height = height;
-    }
 
 
     private Image PlotToImage(Func<double, double> scalarFunction, double xMin, double xMax, double yMin, double yMax)

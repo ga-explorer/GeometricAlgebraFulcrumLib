@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.CurveBasis;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Double;
@@ -21,11 +21,12 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
         public int Degree => 2 * BasisSet.Degree;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static BSplineBasisPairProductSet Create(BSplineBasisSet bSplineBasisSet) => new(bSplineBasisSet);
+        internal static BSplineBasisPairProductSet Create(BSplineBasisSet bSplineBasisSet) =>
+            new BSplineBasisPairProductSet(bSplineBasisSet);
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static BSplineBasisPairProductSet Create(BSplineKnotVector knotVector, int degree) 
-            => new(BSplineBasisSet.Create(knotVector, degree));
+        internal static BSplineBasisPairProductSet Create(BSplineKnotVector knotVector, int degree) =>
+            new BSplineBasisPairProductSet(BSplineBasisSet.Create(knotVector, degree));
 
         private BSplineBasisPairProductSet(BSplineBasisSet bSplineBasisSet)
         {

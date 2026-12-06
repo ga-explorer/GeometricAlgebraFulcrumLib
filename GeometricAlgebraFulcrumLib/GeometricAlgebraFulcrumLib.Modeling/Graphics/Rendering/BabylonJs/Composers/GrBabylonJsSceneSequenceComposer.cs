@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Cameras;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Cameras;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Constants;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals;
 using GeometricAlgebraFulcrumLib.Modeling.Signals;
@@ -8,8 +8,8 @@ using SixLabors.ImageSharp;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Composers;
 
-public abstract class GrBabylonJsSceneSequenceComposer :
-    GrVisualSceneSequenceComposer
+public abstract class GrBabylonJsSceneSequenceComposer(string workingFolder, Float64SamplingSpecs samplingSpecs) :
+    GrVisualSceneSequenceComposer(workingFolder, samplingSpecs)
 {
     public string HostUrl { get; init; }
 
@@ -22,12 +22,6 @@ public abstract class GrBabylonJsSceneSequenceComposer :
         => CodeFilesComposer.FirstScene;
 
 
-    public GrBabylonJsSceneSequenceComposer(string workingFolder, Float64SamplingSpecs samplingSpecs)
-        : base(workingFolder, samplingSpecs)
-    {
-    }
-
-    
     protected override void CleanSceneFiles()
     {
         CleanOutputFiles("*.html");

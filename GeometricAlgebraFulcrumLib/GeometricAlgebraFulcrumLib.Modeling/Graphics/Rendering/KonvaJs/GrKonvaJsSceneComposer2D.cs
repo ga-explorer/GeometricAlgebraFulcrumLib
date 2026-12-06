@@ -1,4 +1,4 @@
-﻿//using GraphicsComposerLib.Rendering.KonvaJs.Containers;
+//using GraphicsComposerLib.Rendering.KonvaJs.Containers;
 //using GraphicsComposerLib.Rendering.Visuals.Space2D;
 //using GraphicsComposerLib.Rendering.Visuals.Space2D.Basic;
 //using GraphicsComposerLib.Rendering.Visuals.Space2D.Curves;

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Dictionary;
 
@@ -36,7 +36,7 @@ public class DistinctTuplesList3D
 
     public DistinctTuplesList3D()
     {
-        _tuplesList = new List<LinFloat64Vector3D>();
+        _tuplesList = [];
     }
 
     public DistinctTuplesList3D(int capacity)
@@ -46,7 +46,7 @@ public class DistinctTuplesList3D
 
     public DistinctTuplesList3D(LinFloat64Vector3D tuple)
     {
-        _tuplesList = new List<LinFloat64Vector3D>();
+        _tuplesList = [];
 
         AddTuple(tuple);
     }
@@ -60,7 +60,7 @@ public class DistinctTuplesList3D
 
     public DistinctTuplesList3D(IEnumerable<LinFloat64Vector3D> tuplesList)
     {
-        _tuplesList = new List<LinFloat64Vector3D>();
+        _tuplesList = [];
 
         AddTuples(tuplesList);
     }

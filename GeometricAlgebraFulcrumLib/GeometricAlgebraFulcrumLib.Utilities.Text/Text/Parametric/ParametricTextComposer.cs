@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using Humanizer;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 

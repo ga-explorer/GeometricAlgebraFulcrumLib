@@ -1,4 +1,3 @@
-﻿using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -7,6 +6,7 @@ using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Decoding;
 
@@ -22,7 +22,7 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Round Circle2D()
     {
-        Debug.Assert(Blade.GeometricSpace.Is4D);
+        Blade.GeometricSpace.ValidateIs4D();
 
         return HyperSphere();
     }
@@ -30,7 +30,7 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Round Sphere3D()
     {
-        Debug.Assert(Blade.GeometricSpace.Is5D);
+        Blade.GeometricSpace.ValidateIs5D();
 
         return HyperSphere();
     }
@@ -50,14 +50,14 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Round Element(LinFloat64Vector egaProbePoint)
+    public CGaFloat64Round Element(LinFloat64Vector vgaProbePoint)
     {
         return Element(
-            Blade.GeometricSpace.Encode.VGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.Encode.VGa.Vector(vgaProbePoint)
         );
     }
 
-    public CGaFloat64Round Element(CGaFloat64Blade egaProbePoint)
+    public CGaFloat64Round Element(CGaFloat64Blade vgaProbePoint)
     {
         var cgaGeometricSpace = Blade.GeometricSpace;
 
@@ -84,7 +84,7 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
                 .Negative();
 
         var weight =
-            egaProbePoint
+            vgaProbePoint
                 .VGaVectorToIpnsPoint()
                 .Lcp(directionOpEi)
                 .SpSquared()
@@ -129,7 +129,7 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaConformalParametricElement Element(this XGaConformalParametricBlade2D blade, IParametricCurve2D egaProbePoint)
+    //public XGaConformalParametricElement Element(this XGaConformalParametricBlade2D blade, IParametricCurve2D vgaProbePoint)
     //{
     //    if (!blade.Specs.IsOpnsRound)
     //        throw new InvalidOperationException();
@@ -138,13 +138,13 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
     //        blade.Specs,
     //        blade.ParameterRange,
     //        t => blade.GetBlade(t).Element(
-    //            egaProbePoint.GetPoint(t).Encode.VGa.VectorBlade(blade.ConformalSpace)
+    //            vgaProbePoint.GetPoint(t).Encode.VGa.VectorBlade(blade.ConformalSpace)
     //        )
     //    );
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaConformalParametricElement Element(this XGaConformalParametricBlade3D blade, IParametricCurve3D egaProbePoint)
+    //public XGaConformalParametricElement Element(this XGaConformalParametricBlade3D blade, IParametricCurve3D vgaProbePoint)
     //{
     //    if (!blade.Specs.IsOpnsRound)
     //        throw new InvalidOperationException();
@@ -153,7 +153,7 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
     //        blade.Specs,
     //        blade.ParameterRange,
     //        t => blade.GetBlade(t).Element(
-    //            egaProbePoint.GetPoint(t).Encode.VGa.VectorBlade(blade.ConformalSpace)
+    //            vgaProbePoint.GetPoint(t).Encode.VGa.VectorBlade(blade.ConformalSpace)
     //        )
     //    );
     //}
@@ -371,31 +371,31 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public double Weight2D(LinFloat64Vector2D egaProbePoint)
+    public double Weight2D(LinFloat64Vector2D vgaProbePoint)
     {
         return Weight(
-            Blade.GeometricSpace.Encode.VGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.Encode.VGa.Vector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public double Weight3D(LinFloat64Vector3D egaProbePoint)
+    public double Weight3D(LinFloat64Vector3D vgaProbePoint)
     {
         return Weight(
-            Blade.GeometricSpace.Encode.VGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.Encode.VGa.Vector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public double Weight(LinFloat64Vector egaProbePoint)
+    public double Weight(LinFloat64Vector vgaProbePoint)
     {
         return Weight(
-            Blade.GeometricSpace.Encode.VGa.Vector(egaProbePoint)
+            Blade.GeometricSpace.Encode.VGa.Vector(vgaProbePoint)
         );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public double Weight(CGaFloat64Blade egaProbePoint)
+    public double Weight(CGaFloat64Blade vgaProbePoint)
     {
         var cgaGeometricSpace = Blade.GeometricSpace;
 
@@ -405,7 +405,7 @@ public sealed class CGaFloat64OpnsRoundBladeDecoder :
                 .Op(cgaGeometricSpace.Ei)
                 .Negative();
 
-        return egaProbePoint
+        return vgaProbePoint
             .VGaVectorToIpnsPoint()
             .Lcp(directionOpEi)
             .SpSquared()

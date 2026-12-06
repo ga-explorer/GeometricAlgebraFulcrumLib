@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Calculus.Curves;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64;
@@ -289,7 +289,7 @@ public abstract class Float64Path3D(Float64ScalarRange timeRange, bool isPeriodi
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RotatedNormalsPath3D RotateNormals(Func<double, LinFloat64Angle> angleFunction)
+    public Float64RotatedNormalsPath3D RotateNormals(Func<double, ILinFloat64Angle> angleFunction)
     {
         return new Float64RotatedNormalsPath3D(
             this,

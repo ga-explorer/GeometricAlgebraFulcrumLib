@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Functions;
 using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Mutation;
 using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Reproduction;
@@ -92,35 +92,30 @@ public class CGpParameters
     public int MaxNodeCount 
         => GridRows * GridColumns;
 
-    private int _maxLevelsBack;
     /// <summary>
     /// Maximum number of previous columns (> 0) that in input to a node can connect to
     /// </summary>
     public int MaxLevelsBack
     {
-        get => _maxLevelsBack;
+        get;
         set
         {
             if (value < 1)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _maxLevelsBack = value;
+            field = value;
         }
     }
-    
-    /// <summary>
-    /// Maximum number of following columns (>= 0) that in input to a node can connect to
-    /// </summary>
-    private int _maxLevelsForward;
+
     public int MaxLevelsForward
     {
-        get => _maxLevelsForward;
+        get;
         set
         {
             if (value < 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _maxLevelsForward = value;
+            field = value;
         }
     }
 
@@ -135,44 +130,41 @@ public class CGpParameters
     public CGpFunctionSet FunctionSet { get; }
 
 
-    private int _mu;
     public int Mu
     {
-        get => _mu;
+        get;
         set
         {
             if (value <= 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _mu = value;
+            field = value;
         }
     }
 
-    private int _lambda;
     public int Lambda
     {
-        get => _lambda;
+        get;
         set
         {
             if (value <= 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _lambda = value;
+            field = value;
         }
     }
 
     public CGpEvolutionaryStrategy EvolutionaryStrategy { get; set; }
 
-    private double _mutationRate;
     public double MutationRate
     {
-        get => _mutationRate;
+        get;
         set
         {
             if (value is < 0 or > 1)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _mutationRate = value;
+            field = value;
         }
     }
 
@@ -192,23 +184,21 @@ public class CGpParameters
     public bool RecurrentConnectionsAllowed 
         => _recurrentConnectionProbability > 0;
 
-    private double _nodeInputWeightRange;
     public double NodeInputWeightRange
     {
-        get => _nodeInputWeightRange;
+        get;
         set
         {
             if (double.IsNaN(value) || double.IsInfinity(value))
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _nodeInputWeightRange = Math.Abs(value);
+            field = Math.Abs(value);
         }
     }
 
-    private double _parametricNodeInputWeightRatio;
     public double ParametricNodeInputWeightRatio
     {
-        get => _parametricNodeInputWeightRatio;
+        get;
         set
         {
             if (double.IsNaN(value) || double.IsInfinity(value))
@@ -217,46 +207,43 @@ public class CGpParameters
             if (value is < 0 or > 1)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _parametricNodeInputWeightRatio = value;
+            field = value;
         }
     }
 
-    private double _targetCost;
     public double TargetCost
     {
-        get => _targetCost;
+        get;
         set
         {
             if (double.IsNaN(value))
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _targetCost = value;
+            field = value;
         }
     }
 
-    private int _updateFrequency;
     public int UpdateFrequency
     {
-        get => _updateFrequency;
+        get;
         set
         {
             if (value < 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _updateFrequency = value;
+            field = value;
         }
     }
-    
-    private int _threadCount;
+
     public int ThreadCount
     {
-        get => _threadCount;
+        get;
         set
         {
-            if (value <= 0) 
+            if (value <= 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _threadCount = value;
+            field = value;
         }
     }
 

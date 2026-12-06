@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Frames;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -381,7 +381,7 @@ public static class XGaFloat64OutermorphismUtils
         var metric = XGaFloat64Processor.Euclidean;
         var dimensions = matrix.RowCount;
         var kVectorDimension = dimensions.GetBinomialCoefficient(grade);
-        var columnList = matrix.ColumnsToLinFloat64Vectors().ToArray();
+        var columnList = matrix.ColumnsToLinVectors().ToArray();
 
         var array = new double[kVectorDimension, kVectorDimension];
 

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Colors;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.SdfGeometry.Primitives;
@@ -16,7 +16,7 @@ public sealed class RayMarchingScene3D
         = new RayMarchingCamera3D();
 
     public List<RayMarchingPointLight3D> LightsList { get; }
-        = new List<RayMarchingPointLight3D>();
+        = [];
 
     public RayMarchingShape3D Shape { get; set; }
         = new RayMarchingShape3D(new SdfSphere3D());
@@ -86,7 +86,7 @@ public sealed class RayMarchingScene3D
                         ); 
                 }
 
-                image[pixelX, pixelY] = colorVector.ToRgbColor();
+                image[pixelX, pixelY] = colorVector.ToRgbColor().ToPixel<Rgba32>();
             }
         }
 

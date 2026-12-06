@@ -1,21 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space3D;
 
-public sealed class Mapped2DPointsPath3D : 
-    PSeqMapped1D<LinFloat64Vector2D, LinFloat64Vector3D>, 
-    IPointsPath3D
+public sealed class Mapped2DPointsPath3D(IPointsPath2D basePath, Func<LinFloat64Vector2D, LinFloat64Vector3D> mapping)
+    :
+        PSeqMapped1D<LinFloat64Vector2D, LinFloat64Vector3D>(basePath),
+        IPointsPath3D
 {
-    public Func<LinFloat64Vector2D, LinFloat64Vector3D> Mapping { get; set; }
-
-
-    public Mapped2DPointsPath3D(IPointsPath2D basePath, Func<LinFloat64Vector2D, LinFloat64Vector3D> mapping)
-        : base(basePath)
-    {
-        Mapping = mapping;
-    }
+    public Func<LinFloat64Vector2D, LinFloat64Vector3D> Mapping { get; set; } = mapping;
 
 
     protected override LinFloat64Vector3D MappingFunction(LinFloat64Vector2D input)

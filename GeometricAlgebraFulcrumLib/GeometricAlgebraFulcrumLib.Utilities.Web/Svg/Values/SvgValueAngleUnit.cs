@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
 
 /// <summary>
 /// https://www.w3.org/TR/css-values-3/#angles

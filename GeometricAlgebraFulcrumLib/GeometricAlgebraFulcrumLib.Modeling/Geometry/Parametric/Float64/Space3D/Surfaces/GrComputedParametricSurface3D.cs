@@ -1,25 +1,20 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3D.Surfaces;
 
-public class GrComputedParametricSurface3D :
-    IGraphicsParametricSurface3D
+public class GrComputedParametricSurface3D(
+    Func<double, double, LinFloat64Vector3D> getPointFunc,
+    Func<double, double, LinFloat64Vector3D> getNormalFunc)
+    :
+        IGraphicsParametricSurface3D
 {
-    public Func<double, double, LinFloat64Vector3D> GetPointFunc { get; }
+    public Func<double, double, LinFloat64Vector3D> GetPointFunc { get; } = getPointFunc;
 
-    public Func<double, double, LinFloat64Vector3D> GetNormalFunc { get; }
+    public Func<double, double, LinFloat64Vector3D> GetNormalFunc { get; } = getNormalFunc;
 
 
-    public GrComputedParametricSurface3D(Func<double, double, LinFloat64Vector3D> getPointFunc)
+    public GrComputedParametricSurface3D(Func<double, double, LinFloat64Vector3D> getPointFunc) : this(getPointFunc, null)
     {
-        GetPointFunc = getPointFunc;
-        GetNormalFunc = null;
-    }
-
-    public GrComputedParametricSurface3D(Func<double, double, LinFloat64Vector3D> getPointFunc, Func<double, double, LinFloat64Vector3D> getNormalFunc)
-    {
-        GetPointFunc = getPointFunc;
-        GetNormalFunc = getNormalFunc;
     }
 
 

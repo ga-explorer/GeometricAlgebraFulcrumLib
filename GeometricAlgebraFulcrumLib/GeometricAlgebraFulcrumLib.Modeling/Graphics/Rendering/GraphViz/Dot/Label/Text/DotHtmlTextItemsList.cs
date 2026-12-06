@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label.Text;
@@ -9,7 +9,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.La
 /// </summary>
 public sealed class DotHtmlTextItemsList : DotHtmlText, IList<DotHtmlTextItem>
 {
-    private readonly List<DotHtmlTextItem> _items = new List<DotHtmlTextItem>();
+    private readonly List<DotHtmlTextItem> _items = [];
 
     public override string Value => _items.Concatenate(" ");
 

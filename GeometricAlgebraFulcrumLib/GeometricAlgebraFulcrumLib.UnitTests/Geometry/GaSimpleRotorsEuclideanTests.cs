@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -63,8 +63,8 @@ public sealed class GeoSimpleRotorsEuclideanTests
         var count = 1;
         while (count > 0)
         {
-            var u = _randomGenerator.GetVector().DivideByENorm();
-            var v = _randomGenerator.GetVector().DivideByENorm();
+            var u = _randomGenerator.GetVector().DivideByEMagnitude();
+            var v = _randomGenerator.GetVector().DivideByEMagnitude();
 
             var rotor = 
                 u.CreatePureRotor(v);
@@ -72,7 +72,7 @@ public sealed class GeoSimpleRotorsEuclideanTests
             var v1 = rotor.OmMap(u);
 
             var vectorDiffNormSquared = 
-                (v1 - v).ENormSquared();
+                (v1 - v).EMagnitudeSquared();
 
             if (!vectorDiffNormSquared.IsNearZero())
             {

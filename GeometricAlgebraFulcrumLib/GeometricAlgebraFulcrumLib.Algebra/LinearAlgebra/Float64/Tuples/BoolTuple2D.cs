@@ -1,10 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Text;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 
-public sealed record BoolTuple2D :
+public readonly record struct BoolTuple2D :
     IEnumerable<bool>
 {
     public static BoolTuple2D operator !(BoolTuple2D v1)

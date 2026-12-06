@@ -1,4 +1,4 @@
-﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Drawing;
 using SixLabors.ImageSharp.Drawing.Processing;
 
@@ -25,12 +25,12 @@ public class ImageSharpSolidStrokeStyle(Color strokeColor, float strokeWidth = 1
     /// <summary>
     /// The joint style.
     /// </summary>
-    public JointStyle JointStyle { get; set; } = JointStyle.Square;
+    public LineJoin JointStyle { get; set; } = LineJoin.Round;
 
     /// <summary>
     /// The end cap style.
     /// </summary>
-    public EndCapStyle EndCapStyle { get; set; } = EndCapStyle.Butt;
+    public LineCap EndCapStyle { get; set; } = LineCap.Butt;
 
 
     public Brush GetStrokeBrush()
@@ -44,8 +44,11 @@ public class ImageSharpSolidStrokeStyle(Color strokeColor, float strokeWidth = 1
 
         return new PenOptions(brush, StrokeWidth, StrokePattern)
         {
-            JointStyle = JointStyle,
-            EndCapStyle = EndCapStyle
+            StrokeOptions = new StrokeOptions()
+            {
+                LineJoin = JointStyle,
+                LineCap = EndCapStyle
+            }
         };
     }
 

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Generic.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -128,7 +128,7 @@ public static class NumericPhConstructionSample
             GeometricProcessor.Vector(1, 1, 1);
 
         var d1 = p1 - e1;
-        var d1Norm = d1.ENorm();
+        var d1Norm = d1.EMagnitude();
         var d1Unit = d1 / d1Norm;
 
         var scaledRotor0 =

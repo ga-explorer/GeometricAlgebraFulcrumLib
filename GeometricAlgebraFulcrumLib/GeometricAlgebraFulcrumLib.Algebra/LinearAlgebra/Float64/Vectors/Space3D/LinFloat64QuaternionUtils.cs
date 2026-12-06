@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float32;
 
@@ -73,9 +73,9 @@ public static class LinFloat64QuaternionUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Tuple<double, LinFloat64Vector3D> GetScalarVectorParts(this Quaternion quaternion)
+    public static (double, LinFloat64Vector3D) GetScalarVectorParts(this Quaternion quaternion)
     {
-        return new Tuple<double, LinFloat64Vector3D>(
+        return (
             quaternion.W,
             LinFloat64Vector3D.Create(quaternion.X, quaternion.Y, quaternion.Z)
         );

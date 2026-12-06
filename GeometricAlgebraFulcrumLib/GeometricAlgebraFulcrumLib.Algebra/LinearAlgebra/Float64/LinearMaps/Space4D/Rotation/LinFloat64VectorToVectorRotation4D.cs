@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -40,7 +40,7 @@ public sealed class LinFloat64VectorToVectorRotation4D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64VectorToVectorRotation4D Create(LinFloat64Vector4D sourceVector, LinFloat64Vector4D targetVector, LinFloat64Angle angle)
+    public static LinFloat64VectorToVectorRotation4D Create(LinFloat64Vector4D sourceVector, LinFloat64Vector4D targetVector, ILinFloat64Angle angle)
     {
         if (angle.RadiansValue.IsNearZero())
             return new LinFloat64VectorToVectorRotation4D(sourceVector, sourceVector);
@@ -58,8 +58,8 @@ public sealed class LinFloat64VectorToVectorRotation4D :
         var angle = eigenValue.GetPhaseAsPolarAngle();
 
         //TODO: Why is this the correct one, but not the reverse??!!
-        var u = eigenVector.Imaginary().ToLinVector4D();
-        var v = eigenVector.Real().ToLinVector4D();
+        var u = eigenVector.Imaginary().ToVector4D();
+        var v = eigenVector.Real().ToVector4D();
 
         return Create(u, v, angle);
     }
@@ -103,7 +103,7 @@ public sealed class LinFloat64VectorToVectorRotation4D :
         SourceVector = sourceVector.ToLinVector4D();
         TargetVector = targetVector.ToLinVector4D();
 
-        AngleCos = TargetVector.VectorESp(SourceVector).Clamp(-1d, 1d);
+        AngleCos = TargetVector.VectorDot(SourceVector).Clamp(-1d, 1d);
 
         Debug.Assert(
             !AngleCos.IsNearMinusOne()
@@ -126,7 +126,7 @@ public sealed class LinFloat64VectorToVectorRotation4D :
         SourceVector = sourceVector;
         TargetVector = targetVector;
 
-        AngleCos = TargetVector.VectorESp(SourceVector).Clamp(-1d, 1d);
+        AngleCos = TargetVector.VectorDot(SourceVector).Clamp(-1d, 1d);
 
         Debug.Assert(
             !AngleCos.IsNearMinusOne()
@@ -147,7 +147,7 @@ public sealed class LinFloat64VectorToVectorRotation4D :
 
     public override LinFloat64Vector4D ProjectOnRotationPlane(LinFloat64Vector4D vector)
     {
-        var (xuDot, xvDot) = vector.VectorESp(SourceVector, TargetVector);
+        var (xuDot, xvDot) = vector.VectorDot(SourceVector, TargetVector);
         var bivectorNormSquaredInv = 1d / (1d - AngleCos * AngleCos);
 
         var uScalar = (xuDot - xvDot * AngleCos) * bivectorNormSquaredInv;
@@ -193,7 +193,7 @@ public sealed class LinFloat64VectorToVectorRotation4D :
 
         //return vector - (r + s) * SourceVector - (r - s) * TargetVector;
 
-        var (r, s) = vector.VectorESp(TargetOrthogonalVector, SourceVector);
+        var (r, s) = vector.VectorDot(TargetOrthogonalVector, SourceVector);
         var rsPlus = r + s;
         var rsMinus = r - s;
 
@@ -207,7 +207,7 @@ public sealed class LinFloat64VectorToVectorRotation4D :
 
     public override LinFloat64Vector4D MapVectorProjection(LinFloat64Vector4D vector)
     {
-        var (r, s) = vector.VectorESp(TargetOrthogonalVector, SourceVector);
+        var (r, s) = vector.VectorDot(TargetOrthogonalVector, SourceVector);
 
         var uScalar = r / (AngleCos - 1d);
         var vScalar = s - uScalar * AngleCos;

@@ -1,4 +1,4 @@
-﻿//using System.Globalization;
+//using System.Globalization;
 //using System.Numerics;
 
 //namespace GeometricAlgebraFulcrumLib.Algebra.ScalarAlgebra;

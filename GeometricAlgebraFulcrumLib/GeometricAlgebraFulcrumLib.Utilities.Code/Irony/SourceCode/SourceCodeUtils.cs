@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLException;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLException;
 using Irony.Parsing;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.SourceCode;

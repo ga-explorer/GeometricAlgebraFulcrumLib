@@ -1,10 +1,10 @@
-﻿using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
 
@@ -18,7 +18,7 @@ public class CGaFloat64OpnsTangentEncoder :
 
 
     /// <summary>
-    /// Convert a 2D Euclidean point into a CGA IPNS flat point
+    /// Convert a 2D Euclidean point into a CGA IPNS tangent point
     /// </summary>
     /// <param name="pointX"></param>
     /// <param name="pointY"></param>
@@ -32,7 +32,7 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 2D Euclidean point into a CGA IPNS flat point
+    /// Convert a 2D Euclidean point into a CGA IPNS tangent point
     /// </summary>
     /// <param name="egaPoint"></param>
     /// <returns></returns>
@@ -45,7 +45,7 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 3D Euclidean point into a CGA IPNS flat point
+    /// Convert a 3D Euclidean point into a CGA IPNS tangent point
     /// </summary>
     /// <param name="pointX"></param>
     /// <param name="pointY"></param>
@@ -60,7 +60,7 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 3D Euclidean point into a CGA IPNS flat point
+    /// Convert a 3D Euclidean point into a CGA IPNS tangent point
     /// </summary>
     /// <param name="egaPoint"></param>
     /// <returns></returns>
@@ -73,7 +73,7 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a Euclidean point a CGA IPNS flat point
+    /// Convert a Euclidean point a CGA IPNS tangent point
     /// </summary>
     /// <param name="egaPoint"></param>
     /// <returns></returns>
@@ -81,12 +81,12 @@ public class CGaFloat64OpnsTangentEncoder :
     public CGaFloat64Blade Point(LinFloat64Vector egaPoint)
     {
         return Point(
-            egaPoint.ToXGaFloat64Vector()
+            egaPoint.ToXGaVector()
         );
     }
 
     /// <summary>
-    /// Convert a Euclidean point a CGA IPNS flat point
+    /// Convert a Euclidean point a CGA IPNS tangent point
     /// </summary>
     /// <param name="egaPoint"></param>
     /// <returns></returns>
@@ -94,12 +94,12 @@ public class CGaFloat64OpnsTangentEncoder :
     public CGaFloat64Blade Point(XGaFloat64Vector egaPoint)
     {
         return GeometricSpace.Eo.TranslateBy(egaPoint);
-        // This is the same as a IPNS point
+        // This is the same as an IPNS point
     }
 
 
     /// <summary>
-    /// Convert a 2D egaNormalVector vector and distance to origin into a CGA IPNS flat line
+    /// Convert a 2D egaNormalVector vector and distance to origin into a CGA IPNS tangent line
     /// </summary>
     /// <param name="distance"></param>
     /// <param name="normalX"></param>
@@ -115,7 +115,7 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 2D egaNormalVector vector and distance to origin into a CGA IPNS flat line
+    /// Convert a 2D egaNormalVector vector and distance to origin into a CGA IPNS tangent line
     /// </summary>
     /// <param name="distance"></param>
     /// <param name="egaNormalVector"></param>
@@ -130,7 +130,7 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 2D Euclidean point and vector into a CGA IPNS flat line
+    /// Convert a 2D Euclidean point and vector into a CGA IPNS tangent line
     /// </summary>
     /// <param name="point"></param>
     /// <param name="vector"></param>
@@ -145,9 +145,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert two 2D Euclidean points into a CGA IPNS flat line
+    /// Convert two 2D Euclidean points into a CGA IPNS tangent line
     /// </summary>
-    
     /// <param name="point1"></param>
     /// <param name="point2"></param>
     /// <returns></returns>
@@ -161,9 +160,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 3D Euclidean point and a direction vector into a CGA IPNS flat line
+    /// Convert a 3D Euclidean point and a direction vector into a CGA IPNS tangent line
     /// </summary>
-    
     /// <param name="egaPoint"></param>
     /// <param name="egaVector"></param>
     /// <returns></returns>
@@ -177,9 +175,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a set of 2 Euclidean points in 3D into a CGA IPNS flat line
+    /// Convert a set of 2 Euclidean points in 3D into a CGA IPNS tangent line
     /// </summary>
-    
     /// <param name="egaPoint1"></param>
     /// <param name="egaPoint2"></param>
     /// <returns></returns>
@@ -193,9 +190,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a Euclidean point and direction vector into a CGA IPNS flat line
+    /// Convert a Euclidean point and direction vector into a CGA IPNS tangent line
     /// </summary>
-    
     /// <param name="egaPoint"></param>
     /// <param name="egaDirection"></param>
     /// <returns></returns>
@@ -204,16 +200,15 @@ public class CGaFloat64OpnsTangentEncoder :
     {
         var direction =
             egaDirection
-                .EncodeVGaBlade(GeometricSpace)
+                .EncodeVGaVector(GeometricSpace)
                 .DivideByNorm();
 
         return GeometricSpace.Eo.Op(direction).TranslateBy(egaPoint);
     }
 
     /// <summary>
-    /// Convert a set of 2 Euclidean points into a CGA IPNS flat line
+    /// Convert a set of 2 Euclidean points into a CGA IPNS tangent line
     /// </summary>
-    
     /// <param name="egaPoint1"></param>
     /// <param name="egaPoint2"></param>
     /// <returns></returns>
@@ -231,9 +226,8 @@ public class CGaFloat64OpnsTangentEncoder :
 
 
     /// <summary>
-    /// Convert a 3D egaNormalVector vector and distance to origin into a CGA IPNS flat plane
+    /// Convert a 3D egaNormalVector vector and distance to origin into a CGA IPNS tangent plane
     /// </summary>
-    
     /// <param name="distance"></param>
     /// <param name="normalX"></param>
     /// <param name="normalY"></param>
@@ -249,9 +243,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 3D egaNormalVector vector and distance to origin into a CGA IPNS flat plane
+    /// Convert a 3D egaNormalVector vector and distance to origin into a CGA IPNS tangent plane
     /// </summary>
-    
     /// <param name="distance"></param>
     /// <param name="egaNormalVector"></param>
     /// <returns></returns>
@@ -265,9 +258,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 3D Euclidean point and two direction vectors into a CGA IPNS flat plane
+    /// Convert a 3D Euclidean point and two direction vectors into a CGA IPNS tangent plane
     /// </summary>
-    
     /// <param name="egaPoint"></param>
     /// <param name="egaVector1"></param>
     /// <param name="egaVector2"></param>
@@ -285,9 +277,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 3D Euclidean point and egaNormalVector direction vector into a CGA IPNS flat plane
+    /// Convert a 3D Euclidean point and egaNormalVector direction vector into a CGA IPNS tangent plane
     /// </summary>
-    
     /// <param name="egaPoint"></param>
     /// <param name="egaNormalVector"></param>
     /// <returns></returns>
@@ -304,9 +295,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a 3D Euclidean point and direction 2-blade into a CGA IPNS flat plane
+    /// Convert a 3D Euclidean point and direction 2-blade into a CGA IPNS tangent plane
     /// </summary>
-    
     /// <param name="egaPoint"></param>
     /// <param name="egaBivector"></param>
     /// <returns></returns>
@@ -320,9 +310,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a set of 3 Euclidean points in 3D into a CGA IPNS flat plane
+    /// Convert a set of 3 Euclidean points in 3D into a CGA IPNS tangent plane
     /// </summary>
-    
     /// <param name="egaPoint1"></param>
     /// <param name="egaPoint2"></param>
     /// <param name="egaPoint3"></param>
@@ -338,9 +327,8 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a Euclidean point and direction 2-blade into a CGA IPNS flat plane
+    /// Convert a Euclidean point and direction 2-blade into a CGA IPNS tangent plane
     /// </summary>
-    
     /// <param name="egaPoint"></param>
     /// <param name="egaDirection"></param>
     /// <returns></returns>
@@ -349,16 +337,15 @@ public class CGaFloat64OpnsTangentEncoder :
     {
         var direction =
             egaDirection
-                .EncodeVGaBlade(GeometricSpace)
+                .EncodeVGaBivector(GeometricSpace)
                 .DivideByNorm();
 
         return GeometricSpace.Eo.Op(direction).TranslateBy(egaPoint);
     }
 
     /// <summary>
-    /// Convert a set of 3 Euclidean points into a CGA IPNS flat
+    /// Convert a set of 3 Euclidean points into a CGA IPNS tangent
     /// </summary>
-    
     /// <param name="egaPoint1"></param>
     /// <param name="egaPoint2"></param>
     /// <param name="egaPoint3"></param>
@@ -377,32 +364,31 @@ public class CGaFloat64OpnsTangentEncoder :
 
 
     /// <summary>
-    /// Convert a egaNormalVector vector and distance to origin into a CGA IPNS flat hyper-plane
+    /// Convert a egaNormalVector vector and distance to origin into a CGA IPNS tangent hyper-plane
     /// </summary>
-    
     /// <param name="distance"></param>
     /// <param name="egaNormalVector"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Blade HyperPlane(double distance, XGaFloat64Vector egaNormalVector)
     {
-        Debug.Assert(GeometricSpace.IsValidVGaElement(egaNormalVector));
-
         return new CGaFloat64Blade(
             GeometricSpace,
-            egaNormalVector.DivideByNorm() + distance * GeometricSpace.EiVector
+            GeometricSpace
+                .EncodeVGa
+                .XGaVector(egaNormalVector)
+                .DivideByMagnitude() + distance * GeometricSpace.EiVector
         );
     }
 
     /// <summary>
-    /// Convert a Euclidean point and direction blade into a CGA IPNS flat
+    /// Convert a Euclidean point and direction blade into a CGA IPNS tangent
     /// </summary>
-    
     /// <param name="egaPoint"></param>
     /// <param name="egaDirection"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade Blade(XGaFloat64Vector egaPoint, XGaFloat64KVector egaDirection)
+    public CGaFloat64Blade Tangent(XGaFloat64Vector egaPoint, XGaFloat64KVector egaDirection)
     {
         var direction =
             egaDirection
@@ -413,13 +399,12 @@ public class CGaFloat64OpnsTangentEncoder :
     }
 
     /// <summary>
-    /// Convert a set of Euclidean points into a CGA IPNS flat
+    /// Convert a set of Euclidean points into a CGA IPNS tangent
     /// </summary>
-    
     /// <param name="egaPointArray"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade BladeFromPoints(params XGaFloat64Vector[] egaPointArray)
+    public CGaFloat64Blade TangentFromPoints(params XGaFloat64Vector[] egaPointArray)
     {
         var egaPoint1 =
             egaPointArray[0];
@@ -430,20 +415,19 @@ public class CGaFloat64OpnsTangentEncoder :
                 .Select(egaPoint2 => egaPoint2 - egaPoint1)
                 .Op(GeometricSpace.Processor);
 
-        return Blade(
+        return Tangent(
             egaPoint1,
             egaDirection
         );
     }
 
     /// <summary>
-    /// Convert a set of Euclidean points into a CGA IPNS flat
+    /// Convert a set of Euclidean points into a CGA IPNS tangent
     /// </summary>
-    
     /// <param name="egaPointList"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Blade BladeFromPoints(IReadOnlyList<XGaFloat64Vector> egaPointList)
+    public CGaFloat64Blade TangentFromPoints(IReadOnlyList<XGaFloat64Vector> egaPointList)
     {
         var egaPoint1 =
             egaPointList[0];
@@ -454,7 +438,7 @@ public class CGaFloat64OpnsTangentEncoder :
                 .Select(egaPoint2 => egaPoint2 - egaPoint1)
                 .Op(GeometricSpace.Processor);
 
-        return Blade(
+        return Tangent(
             egaPoint1,
             egaDirection
         );

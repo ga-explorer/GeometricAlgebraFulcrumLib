@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
 
 public sealed class FcPermutation<T> : FiniteCollection<T>
 {

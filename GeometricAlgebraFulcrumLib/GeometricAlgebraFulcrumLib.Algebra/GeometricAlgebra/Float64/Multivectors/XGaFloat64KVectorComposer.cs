@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -143,7 +143,7 @@ public sealed partial class XGaFloat64KVectorComposer :
     public XGaFloat64KVectorComposer ClearBivectorTerm(int index1, int index2)
     {
         _idScalarDictionary.Remove(
-            IndexSet.CreatePair(index1, index2)
+            IndexSet.Pair(index1, index2)
         );
 
         return this;
@@ -153,7 +153,7 @@ public sealed partial class XGaFloat64KVectorComposer :
     public XGaFloat64KVectorComposer ClearBivectorTerm(IPair<int> indexPair)
     {
         _idScalarDictionary.Remove(
-            IndexSet.CreatePair(indexPair.Item1, indexPair.Item2)
+            IndexSet.Pair(indexPair.Item1, indexPair.Item2)
         );
 
         return this;
@@ -246,7 +246,7 @@ public sealed partial class XGaFloat64KVectorComposer :
     public XGaFloat64KVectorComposer SetTrivectorTerm(int index1, int index2, int index3, double scalar)
     {
         SetTerm(
-            IndexSet.CreateTriplet(index1, index2, index3),
+            IndexSet.Triplet(index1, index2, index3),
             scalar
         );
 
@@ -257,7 +257,7 @@ public sealed partial class XGaFloat64KVectorComposer :
     public XGaFloat64KVectorComposer SetBivectorTerm(IPair<int> indexPair, double scalar)
     {
         SetTerm(
-            IndexSet.CreatePair(indexPair.Item1, indexPair.Item2),
+            IndexSet.Pair(indexPair.Item1, indexPair.Item2),
             scalar
         );
 

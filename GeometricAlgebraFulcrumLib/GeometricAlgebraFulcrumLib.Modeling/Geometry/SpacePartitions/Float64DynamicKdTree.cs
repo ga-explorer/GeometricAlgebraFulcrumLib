@@ -1,4 +1,4 @@
-﻿using System.Buffers;
+using System.Buffers;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -232,6 +232,49 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.SpacePartitions
             }
             return true;
         }
+        
+        /// <summary>
+        /// Removes a specific geometric object from the tree.
+        /// </summary>
+        /// <param name="item">The object instance to remove.</param>
+        public void Remove(TGeom item)
+        {
+            if (item == null) return;
+
+            // 1. Find the index of the object. 
+            // Note: This is O(N). If you perform thousands of removals per second, 
+            // consider maintaining a Dictionary<TGeom, int> internally.
+            var index = _objects.IndexOf(item);
+
+            // 2. Delegate to the existing index-based removal logic
+            if (index != -1)
+            {
+                Remove(index);
+            }
+        }
+
+        /// <summary>
+        /// Efficiently removes a collection of geometric objects from the tree.
+        /// Useful for the Voronoi 'Finalize' step.
+        /// </summary>
+        /// <param name="items">The collection of objects to remove.</param>
+        public void Remove(IEnumerable<TGeom> items)
+        {
+            // Convert to a HashSet for O(1) lookup if many items are passed
+            var itemSet = items is HashSet<TGeom> set ? set : [..items];
+
+            // We iterate backwards through the objects to maintain index stability 
+            // if the tree were to shrink (though your current Remove marks boxes as Empty 
+            // rather than calling List.RemoveAt to preserve O(1) indices).
+            for (var i = 0; i < _objects.Count; i++)
+            {
+                if (!_boxes[i].IsEmpty && itemSet.Contains(_objects[i]))
+                {
+                    Remove(i);
+                }
+            }
+        }
+
         #endregion
 
         #region --- Update ---

@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using CSharpMath;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;

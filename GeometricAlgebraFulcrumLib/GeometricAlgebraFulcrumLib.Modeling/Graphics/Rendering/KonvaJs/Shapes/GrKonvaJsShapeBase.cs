@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Containers;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Containers;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Shapes;
@@ -6,20 +6,14 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Shapes;
 /// <summary>
 /// https://konvajs.org/api/Konva.Shape.html
 /// </summary>
-public abstract class GrKonvaJsShapeBase :
-    GrKonvaJsNode,
+public abstract class GrKonvaJsShapeBase(string constName) :
+    GrKonvaJsNode(constName),
     IGrKonvaJsGroupObject
 {
     public abstract GrKonvaJsShapeBaseProperties? ShapeBaseProperties { get; }
     
     public override GrKonvaJsNodeProperties? NodeProperties
         => ShapeBaseProperties;
-
-
-    protected GrKonvaJsShapeBase(string constName)
-        : base(constName)
-    {
-    }
 
 
     public override string GetKonvaJsCode()

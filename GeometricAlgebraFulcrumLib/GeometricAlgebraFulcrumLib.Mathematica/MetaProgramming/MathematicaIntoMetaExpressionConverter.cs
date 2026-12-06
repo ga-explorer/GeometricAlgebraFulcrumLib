@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures;

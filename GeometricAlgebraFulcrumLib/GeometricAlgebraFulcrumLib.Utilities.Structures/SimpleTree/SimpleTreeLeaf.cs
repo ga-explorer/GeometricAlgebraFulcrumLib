@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree;
 
 /// <summary>
 /// A leaf node of a simple tree. It contains a mutable value of type TLeaf and it can have no child nodes

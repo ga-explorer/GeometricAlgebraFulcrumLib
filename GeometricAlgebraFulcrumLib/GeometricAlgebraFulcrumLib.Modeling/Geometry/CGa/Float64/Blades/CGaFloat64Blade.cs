@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -140,10 +140,9 @@ public sealed partial record CGaFloat64Blade
     public bool IsPseudoScalar
         => InternalKVector.Grade == GeometricSpace.VSpaceDimensions;
 
-    
-    private CGaFloat64BladeDecoder? _decoder;
+
     public CGaFloat64BladeDecoder Decode 
-        => _decoder ??= new CGaFloat64BladeDecoder(this);
+        => field ??= new CGaFloat64BladeDecoder(this);
 
     public CGaFloat64VGaDirectionBladeDecoder DecodeVGaDirection 
         => Decode.VGaDirection;
@@ -281,7 +280,7 @@ public sealed partial record CGaFloat64Blade
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double NormSquared()
     {
-        return InternalKVector.NormSquared();
+        return InternalKVector.MagnitudeSquared();
     }
 
     /// <summary>
@@ -291,7 +290,7 @@ public sealed partial record CGaFloat64Blade
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double Norm()
     {
-        return InternalKVector.NormSquared().SqrtOfAbs();
+        return InternalKVector.MagnitudeSquared().SqrtOfAbs();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -360,7 +359,7 @@ public sealed partial record CGaFloat64Blade
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Blade DivideByNorm()
     {
-        var norm = InternalKVector.Norm();
+        var norm = InternalKVector.Magnitude();
 
         return norm.IsNearZero()
             ? this
@@ -820,7 +819,7 @@ public sealed partial record CGaFloat64Blade
         var join =
             InternalKVector.Op(
                 meet.InternalKVector.Lcp(blade2.InternalKVector)
-            ).DivideByENorm().ToConformalBlade(GeometricSpace);
+            ).DivideByEMagnitude().ToConformalBlade(GeometricSpace);
 
         return new Pair<CGaFloat64Blade>(meet, join);
     }
@@ -879,7 +878,7 @@ public sealed partial record CGaFloat64Blade
 
         // IPNS vector encoding a hyper-plane
         var normal = vector.GetVectorPart((int index) => index >= 2);
-        var normalNorm = normal.Norm();
+        var normalNorm = normal.Magnitude();
 
         if (normalNorm.IsNearZero())
             throw new InvalidOperationException();

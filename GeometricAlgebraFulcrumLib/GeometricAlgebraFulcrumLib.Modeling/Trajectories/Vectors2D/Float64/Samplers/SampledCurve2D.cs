@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using System.Runtime.CompilerServices;
 
@@ -289,7 +289,7 @@ public sealed class SampledCurve2D(
             var c0 = newSampler.GetOrAddCorner(this, pos0, t0, t1);
             var c1 = newSampler.GetOrAddCorner(this, pos1, t0, t1);
 
-            double segArc = GetArcLength(t0, t1);
+            var segArc = GetArcLength(t0, t1);
 
             newSampler.AddLeaf(t0, t1, c0, c1, cumulative, segArc);
             cumulative = newSampler.TotalLength;
@@ -340,7 +340,7 @@ public sealed class SampledCurve2D(
             var c0 = newSampler.GetOrAddCorner(this, pos0, t0, t1);
             var c1 = newSampler.GetOrAddCorner(this, pos1, t0, t1);
 
-            double segArc = GetArcLength(t0, t1);
+            var segArc = GetArcLength(t0, t1);
 
             newSampler.AddLeaf(t0, t1, c0, c1, cumulative, segArc);
             cumulative = newSampler.TotalLength;
@@ -377,7 +377,7 @@ public sealed class SampledCurve2D(
             var cornerPos = new CornerPosition(0, i); // not meaningful dyadic, but ok for uniqueness
             var corner = GetOrAddCorner(curve, cornerPos, MinTime, MaxTime);
 
-            double segArc = 
+            var segArc = 
                 curve.GetArcLength(CornerList[prevCorner].ParameterValue, t);
 
             AddLeaf(CornerList[prevCorner].ParameterValue, t, prevCorner, corner, cumulative, segArc);
@@ -404,7 +404,7 @@ public sealed class SampledCurve2D(
         _arcLengthCache.Clear();
 
         // Compute total length once
-        double totalLength = curve.GetArcLength(MinTime, MaxTime);
+        var totalLength = curve.GetArcLength(MinTime, MaxTime);
         var ds = totalLength / (sampleCount - 1);
 
         var cumulative = 0.0;
@@ -423,7 +423,7 @@ public sealed class SampledCurve2D(
             for (var iter = 0; iter < 40; iter++) // ~1e-12 precision
             {
                 tMid = 0.5 * (tLow + tHigh);
-                double len = curve.GetArcLength(MinTime, tMid);
+                var len = curve.GetArcLength(MinTime, tMid);
 
                 if (len < targetLength)
                     tLow = tMid;
@@ -434,7 +434,7 @@ public sealed class SampledCurve2D(
             var cornerPos = new CornerPosition(0, i);
             var corner = GetOrAddCorner(curve, cornerPos, MinTime, MaxTime);
 
-            double segArc = curve.GetArcLength(tPrev, tMid);
+            var segArc = curve.GetArcLength(tPrev, tMid);
 
             AddLeaf(tPrev, tMid, prevCorner, corner, cumulative, segArc);
             cumulative = TotalLength;
@@ -474,7 +474,7 @@ public sealed class SampledCurve2D(
             var cornerPos = new CornerPosition(0, i);
             var corner = GetOrAddCorner(curve, cornerPos, MinTime, MaxTime);
 
-            double segArc = curve.GetArcLength(tPrev, t);
+            var segArc = curve.GetArcLength(tPrev, t);
 
             AddLeaf(tPrev, t, prevCorner, corner, cumulative, segArc);
             cumulative = TotalLength;

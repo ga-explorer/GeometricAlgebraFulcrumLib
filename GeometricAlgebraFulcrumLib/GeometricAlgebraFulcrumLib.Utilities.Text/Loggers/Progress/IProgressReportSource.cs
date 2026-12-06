@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Loggers.Progress;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Loggers.Progress;
 
 public interface IProgressReportSource
 {

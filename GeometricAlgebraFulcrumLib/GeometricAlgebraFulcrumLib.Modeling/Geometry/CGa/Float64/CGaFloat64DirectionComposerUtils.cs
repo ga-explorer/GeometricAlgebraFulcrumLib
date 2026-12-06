@@ -1,9 +1,8 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
-using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
@@ -227,7 +226,7 @@ public partial class CGaFloat64GeometricSpace
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Direction Direction(CGaFloat64Blade direction)
+    public CGaFloat64Direction Direction(Blades.CGaFloat64Blade direction)
     {
         return new CGaFloat64Direction(
             this,
@@ -248,7 +247,7 @@ public partial class CGaFloat64GeometricSpace
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Direction Direction(double weight, CGaFloat64Blade direction)
+    public CGaFloat64Direction Direction(double weight, Blades.CGaFloat64Blade direction)
     {
         return new CGaFloat64Direction(
             this,
@@ -299,7 +298,7 @@ public partial class CGaFloat64GeometricSpace
     {
         return Direction(
             1,
-            directionVectors.Select(v => v.ToXGaFloat64Vector()).Op(Processor)
+            directionVectors.Select(v => v.ToXGaVector()).Op(Processor)
         );
     }
 
@@ -363,7 +362,7 @@ public partial class CGaFloat64GeometricSpace
     {
         return Direction(
             weight,
-            directionVectors.Select(v => v.ToXGaFloat64Vector()).Op(Processor)
+            directionVectors.Select(v => v.ToXGaVector()).Op(Processor)
         );
     }
 

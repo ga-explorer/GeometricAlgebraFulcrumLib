@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Cost;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Mutation;
@@ -15,35 +15,33 @@ public class McGOptParameters
     
     public McGOptEvolutionaryStrategy EvolutionaryStrategy { get; set; }
 
-    private int _mu;
     /// <summary>
     /// Number of parent chromosomes to be selected for reproduction
     /// </summary>
     public int Mu
     {
-        get => _mu;
+        get;
         set
         {
             if (value <= 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _mu = value;
+            field = value;
         }
     }
 
-    private int _lambda;
     /// <summary>
     /// Number of child chromosomes to be generated from 'mu' selected parents
     /// </summary>
     public int Lambda
     {
-        get => _lambda;
+        get;
         set
         {
             if (value <= 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _lambda = value;
+            field = value;
         }
     }
 
@@ -62,64 +60,60 @@ public class McGOptParameters
             )
         };
 
-    private double _mutationRate;
     public double MutationRate
     {
-        get => _mutationRate;
+        get;
         set
         {
             if (value is < 0 or > 1)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _mutationRate = value;
+            field = value;
         }
     }
 
-    private int _progressUpdateFrequency;
     /// <summary>
     /// Frequency of reporting algorithm progress to console
     /// </summary>
     public int ProgressUpdateFrequency
     {
-        get => _progressUpdateFrequency;
+        get;
         set
         {
             if (value < 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _progressUpdateFrequency = value;
+            field = value;
         }
     }
-    
-    private double _targetCost;
+
     /// <summary>
     /// Target cost threshold to stop searching if reached
     /// </summary>
     public double TargetCost
     {
-        get => _targetCost;
+        get;
         set
         {
             if (double.IsNaN(value))
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _targetCost = value;
+            field = value;
         }
     }
 
-    private int _generationCount;
     /// <summary>
     /// Max number of generations to stop searching
     /// </summary>
     public int GenerationCount
     {
-        get => _generationCount;
+        get;
         set
         {
             if (value < 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _generationCount = value;
+            field = value;
         }
     }
 

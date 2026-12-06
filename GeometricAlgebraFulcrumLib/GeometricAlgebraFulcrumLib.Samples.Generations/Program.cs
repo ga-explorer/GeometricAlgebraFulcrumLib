@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Samples.Generations;
+namespace GeometricAlgebraFulcrumLib.Samples.Generations;
 
 internal class Program
 {

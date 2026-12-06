@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -21,7 +21,7 @@ public sealed class GrVisualCircleArcCurve3D :
         LinFloat64Vector3D Center, 
         LinFloat64Vector3D Direction1,
         LinFloat64Vector3D Direction2,
-        LinFloat64Angle Angle,
+        ILinFloat64Angle Angle,
         double Radius
     ) : GrVisualAnimatedGeometryKeyFrameRecord(
         FrameIndex,
@@ -29,7 +29,7 @@ public sealed class GrVisualCircleArcCurve3D :
         Visibility
     );
 
-    public static GrVisualCircleArcCurve3D CreateStatic(string name, GrVisualCurveStyle3D style, ILinFloat64Vector3D center, ILinFloat64Vector3D direction1, ILinFloat64Vector3D direction2, double radius, LinFloat64Angle angle)
+    public static GrVisualCircleArcCurve3D CreateStatic(string name, GrVisualCurveStyle3D style, ILinFloat64Vector3D center, ILinFloat64Vector3D direction1, ILinFloat64Vector3D direction2, double radius, ILinFloat64Angle angle)
     {
         return new GrVisualCircleArcCurve3D(
             name,
@@ -67,7 +67,7 @@ public sealed class GrVisualCircleArcCurve3D :
                 radius, Float64SamplingSpecs.Static);
     }
 
-    public static GrVisualCircleArcCurve3D Create(string name, GrVisualCurveStyle3D style, ILinFloat64Vector3D center, ILinFloat64Vector3D direction1, ILinFloat64Vector3D direction2, LinFloat64Angle angle, double radius, Float64SamplingSpecs samplingSpecs)
+    public static GrVisualCircleArcCurve3D Create(string name, GrVisualCurveStyle3D style, ILinFloat64Vector3D center, ILinFloat64Vector3D direction1, ILinFloat64Vector3D direction2, ILinFloat64Angle angle, double radius, Float64SamplingSpecs samplingSpecs)
     {
         return new GrVisualCircleArcCurve3D(
             name,
@@ -141,7 +141,7 @@ public sealed class GrVisualCircleArcCurve3D :
     /// The angle of the circular arc starting from Direction1 and rotating in the
     /// direction of Direction2, between 0 and 2*Pi
     /// </summary>
-    public LinFloat64Angle Angle { get; }
+    public ILinFloat64Angle Angle { get; }
         
     public override int PathPointCount 
         => (360 * ArcRatio).RoundToInt32();
@@ -172,7 +172,7 @@ public sealed class GrVisualCircleArcCurve3D :
     public GrVisualAnimatedScalar? AnimatedRadius { get; set; }
 
 
-    private GrVisualCircleArcCurve3D(string name, GrVisualCurveStyle3D style, ILinFloat64Vector3D center, ILinFloat64Vector3D direction1, ILinFloat64Vector3D direction2, LinFloat64Angle angle, double radius, Float64SamplingSpecs samplingSpecs)
+    private GrVisualCircleArcCurve3D(string name, GrVisualCurveStyle3D style, ILinFloat64Vector3D center, ILinFloat64Vector3D direction1, ILinFloat64Vector3D direction2, ILinFloat64Angle angle, double radius, Float64SamplingSpecs samplingSpecs)
         : base(name, style, samplingSpecs)
     {
         Center = center;
@@ -308,7 +308,7 @@ public sealed class GrVisualCircleArcCurve3D :
         return direction2.RejectOnUnitVector(direction1).ToUnitLinVector3D();
     }
         
-    public LinFloat64Angle GetAngle(double time)
+    public ILinFloat64Angle GetAngle(double time)
     {
         return SamplingSpecs.IsStatic || AnimatedAngle is null
             ? Angle

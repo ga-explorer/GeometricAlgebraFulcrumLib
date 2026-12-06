@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.ImageComposers;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.ImageComposers;
 
 public enum WclCSharpMathLaTeXRendererType
 {

@@ -1,4 +1,4 @@
-﻿// Copyright 2017-2018 Alexander Luzgarev
+// Copyright 2017-2018 Alexander Luzgarev
 
 using System.Numerics;
 
@@ -11,7 +11,6 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.Matlab
     {
         private readonly double[] data;
         private readonly double[] data2;
-        private readonly int[] dimensions;
 
         private readonly DateTimeOffset epoch;
 
@@ -35,14 +34,14 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.Matlab
                     data = dataArray.ConvertToDoubleArray()
                         ?? throw new HandlerException("Cannot extract data for the datetime adapter.");
                     data2 = new double[data.Length];
-                    dimensions = dataArray.Dimensions;
+                    Dimensions = dataArray.Dimensions;
                     break;
                 case IArrayOf<Complex> dataComplex:
                     var complexData = dataComplex.ConvertToComplexArray()
                         ?? throw new HandlerException("Cannot extract data for the datetime adapter.");
                     data = complexData.Select(c => c.Real).ToArray();
                     data2 = complexData.Select(c => c.Imaginary).ToArray();
-                    dimensions = dataComplex.Dimensions;
+                    Dimensions = dataComplex.Dimensions;
                     break;
                 default:
                     throw new HandlerException("Datetime data not found.");
@@ -52,7 +51,7 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.Matlab
         /// <summary>
         /// Gets datetime array dimensions.
         /// </summary>
-        public int[] Dimensions => dimensions;
+        public int[] Dimensions { get; }
 
         /// <summary>
         /// Gets values of datetime object at given position in the array converted to <see cref="DateTimeOffset"/>.

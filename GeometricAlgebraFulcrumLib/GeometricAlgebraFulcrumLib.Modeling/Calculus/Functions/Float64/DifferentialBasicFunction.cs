@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64;
 
 public abstract class DifferentialBasicFunction :
     DifferentialFunction

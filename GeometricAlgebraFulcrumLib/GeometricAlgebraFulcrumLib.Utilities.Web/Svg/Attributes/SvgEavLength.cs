@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
 

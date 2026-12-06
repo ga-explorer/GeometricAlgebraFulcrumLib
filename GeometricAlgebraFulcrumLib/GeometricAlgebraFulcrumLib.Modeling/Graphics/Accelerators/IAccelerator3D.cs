@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators;
 

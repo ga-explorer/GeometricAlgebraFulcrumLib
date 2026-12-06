@@ -1,12 +1,12 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Finishes;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Finishes;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Pigments;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Textures;
 
-public class GrPovRayPlainTexture : 
-    GrPovRayTexture
+public class GrPovRayPlainTexture(string identifier) :
+    GrPovRayTexture(identifier)
 {
     public IGrPovRayPigment? Pigment { get; set; }
 
@@ -19,12 +19,7 @@ public class GrPovRayPlainTexture :
 
 
     public GrPovRayPlainTexture()
-        : base(string.Empty)
-    {
-    }
-
-    public GrPovRayPlainTexture(string identifier)
-        : base(identifier)
+        : this(string.Empty)
     {
     }
 

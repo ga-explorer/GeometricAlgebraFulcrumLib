@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;

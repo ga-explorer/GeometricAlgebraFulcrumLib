@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Region;
 
 /// <summary>
 /// This template can be used to inject text at specific regions in a text template

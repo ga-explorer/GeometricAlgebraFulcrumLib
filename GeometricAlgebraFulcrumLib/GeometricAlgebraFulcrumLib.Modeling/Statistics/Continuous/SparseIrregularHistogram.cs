@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous
 {
@@ -28,7 +28,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous
 
         private SparseIrregularHistogram()
         {
-            BinList = new List<HistogramBinData>();
+            BinList = [];
         }
 
 

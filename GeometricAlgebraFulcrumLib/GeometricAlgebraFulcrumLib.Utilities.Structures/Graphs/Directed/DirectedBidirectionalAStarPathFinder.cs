@@ -1,5 +1,17 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Graphs.Directed
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Graphs.Directed
 {
+    // =========================================================================================
+    // §G. DIRECTEDBIDIRECTIONALASTARPATHFINDER
+    //
+    //  Same architecture as §F with heuristic-augmented priorities: the forward
+    //  search prioritizes g + h(n, goal), the backward search g + h(n, start) (the
+    //  heuristic is evaluated toward each search's own target - the correct
+    //  orientation). Distances remain TRUE g-values, so the exhaustion-correctness
+    //  argument of §F carries over for any heuristic (a poor h costs speed, not
+    //  correctness). Same caveats as §F: no early termination, symmetric-weight
+    //  requirement, start == goal mishandled, default-equality dictionaries.
+    // =========================================================================================
+
     /// <summary>
     /// Computes the shortest path between two nodes in a directed graph
     /// using Bidirectional A* search.
@@ -12,12 +24,19 @@
     /// 
     /// Recommended for large directed graphs when a good heuristic (e.g., Euclidean distance) is available.
     /// </summary>
+    /// <remarks>[ANALYSIS NOTE] As with §F, the early-stop pattern never fires - both
+    /// searches run to exhaustion; the claimed pruning is not realized in this
+    /// implementation.</remarks>
     public class DirectedBidirectionalAStarPathFinder<TNode>(DirectedAdjacencyGraph<TNode> graph, Func<TNode, TNode, double> edgeWeightFunc, Func<TNode, TNode, double> heuristic) : 
         DirectedPathFinder<TNode>(graph, edgeWeightFunc)
         where TNode : notnull
     {
         private readonly Func<TNode, TNode, double> _heuristic = heuristic ?? throw new ArgumentNullException(nameof(heuristic));
 
+        /// <summary>
+        /// Alternating bidirectional A* to full exhaustion; path via the best-meeting
+        /// node (see the class remarks and §F's analysis).
+        /// </summary>
         public override (List<TNode> Path, double Cost) FindPath(TNode start, TNode goal)
         {
             var forwardPq = new PriorityQueue<TNode, double>();
@@ -29,6 +48,7 @@
             var forwardParent = new Dictionary<TNode, TNode>();
             var backwardParent = new Dictionary<TNode, TNode>();
 
+            // Seeds prioritized with each direction's own target orientation.
             forwardPq.Enqueue(start, _heuristic(start, goal));
             backwardPq.Enqueue(goal, _heuristic(goal, start));
 
@@ -47,6 +67,10 @@
             return (Reconstruct(forwardParent, backwardParent, start, goal, meeting), best);
         }
 
+        /// <summary>
+        /// One expansion of one direction (out-edges forward / in-edges backward),
+        /// heuristic-augmented priorities, meeting bookkeeping. Always returns false.
+        /// </summary>
         private bool Step(
             PriorityQueue<TNode, double> pq,
             Dictionary<TNode, double> dist,
@@ -73,6 +97,8 @@
                 {
                     dist[neighbor] = nd;
                     parent[neighbor] = current;
+                    // Priority toward THIS direction's target (goal forward, start
+                    // backward) - the correct orientation for bidirectional A*.
                     pq.Enqueue(neighbor, nd + _heuristic(neighbor, target));
                 }
 
@@ -90,6 +116,11 @@
             return false;
         }
 
+        /// <summary>
+        /// Path reconstruction: forward parent chain (stack-reversed) then backward
+        /// parent chain (which follows forward edges toward the goal) - identical to
+        /// §F.
+        /// </summary>
         private List<TNode> Reconstruct(
             Dictionary<TNode, TNode> forwardParent,
             Dictionary<TNode, TNode> backwardParent,

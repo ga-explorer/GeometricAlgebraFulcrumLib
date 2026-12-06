@@ -1,4 +1,4 @@
-﻿using Wolfram.NETLink;
+using Wolfram.NETLink;
 
 namespace GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.Expression;
 

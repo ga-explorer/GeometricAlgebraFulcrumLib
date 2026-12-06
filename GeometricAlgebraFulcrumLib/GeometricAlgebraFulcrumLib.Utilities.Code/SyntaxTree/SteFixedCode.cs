@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree;
 
 public sealed class SteFixedCode : SteSyntaxElement
 {

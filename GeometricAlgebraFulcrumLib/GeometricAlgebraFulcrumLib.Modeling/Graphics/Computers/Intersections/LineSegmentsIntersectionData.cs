@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers.Intersections;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers.Intersections;
 
 //public sealed class LineSegmentsIntersectionData
 //{

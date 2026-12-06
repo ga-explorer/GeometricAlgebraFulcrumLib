@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SubArray;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SubArray;
 
 /// <inheritdoc />
 /// <summary>

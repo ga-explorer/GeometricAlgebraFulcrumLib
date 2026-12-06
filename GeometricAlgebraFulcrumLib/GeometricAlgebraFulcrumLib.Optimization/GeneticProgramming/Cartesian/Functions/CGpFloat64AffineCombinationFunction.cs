@@ -1,4 +1,4 @@
-﻿//using GeometricAlgebraFulcrumLib.Utilities.Structures.Basic;
+//using GeometricAlgebraFulcrumLib.Utilities.Structures.Basic;
 
 //namespace GeometricAlgebraFulcrumLib.SymbolicApplications.GeneticProgramming.Cartesian.Functions;
 

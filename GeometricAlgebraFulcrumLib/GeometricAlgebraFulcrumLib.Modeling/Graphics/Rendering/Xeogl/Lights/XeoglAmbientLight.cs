@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Lights;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Lights;
 
 /// <summary>
 /// http://xeogl.org/docs/classes/AmbientLight.html

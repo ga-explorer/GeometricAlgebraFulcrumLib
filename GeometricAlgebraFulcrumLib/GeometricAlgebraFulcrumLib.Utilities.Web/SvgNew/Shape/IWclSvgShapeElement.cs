@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.SvgNew.Shape;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.SvgNew.Shape;
 
 public interface IWclSvgShapeElement : 
     IWclSvgGraphicsElement

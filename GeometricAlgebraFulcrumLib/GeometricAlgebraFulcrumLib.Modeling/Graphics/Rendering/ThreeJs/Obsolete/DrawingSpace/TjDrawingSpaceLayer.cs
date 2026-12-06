@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.DrawingSpace;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.DrawingSpace;
 
 ///// <summary>
 ///// This class represents a single layer in a 3D xeogl drawing space.

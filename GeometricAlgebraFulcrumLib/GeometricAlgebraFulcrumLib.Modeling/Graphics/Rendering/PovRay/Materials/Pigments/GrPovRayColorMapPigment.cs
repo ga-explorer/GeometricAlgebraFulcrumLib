@@ -1,28 +1,21 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Patterns;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Pigments;
 
-public sealed class GrPovRayColorMapPigment :
-    GrPovRayTransformablePigment
+public sealed class GrPovRayColorMapPigment(string basePigmentName, IGrPovRayPattern pattern) :
+    GrPovRayTransformablePigment(basePigmentName)
 {
-    public IGrPovRayPattern Pattern { get; }
+    public IGrPovRayPattern Pattern { get; } = pattern;
 
     public GrPovRayColorMap ColorMap { get; }
         = new GrPovRayColorMap();
 
 
     public GrPovRayColorMapPigment(IGrPovRayPattern pattern) 
-        : base(string.Empty)
+        : this(string.Empty, pattern)
     {
-        Pattern = pattern;
-    }
-
-    public GrPovRayColorMapPigment(string basePigmentName, IGrPovRayPattern pattern)
-        : base(basePigmentName)
-    {
-        Pattern = pattern;
     }
 
 

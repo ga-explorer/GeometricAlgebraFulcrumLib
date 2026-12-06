@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic;
 
 /// <summary>
 /// This class represents a role that may be given to a language symbol

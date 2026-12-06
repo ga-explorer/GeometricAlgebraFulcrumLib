@@ -1,4 +1,4 @@
-﻿//using System.Collections;
+//using System.Collections;
 //using System.Diagnostics;
 //using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -48,8 +48,8 @@
 //            }
 //        }
 
-//        private LinFloat64Angle _maxEdgeFramesAngle = LinFloat64PolarAngle.Angle45;
-//        public LinFloat64Angle MaxEdgeFramesAngle
+//        private ILinFloat64Angle _maxEdgeFramesAngle = LinFloat64PolarAngle.Angle45;
+//        public ILinFloat64Angle MaxEdgeFramesAngle
 //        {
 //            get => _maxEdgeFramesAngle;
 //            set
@@ -88,7 +88,7 @@
 //        }
 
 
-//        public SamplingOptions(LinFloat64Angle maxAngleError, int minLevelCount, int maxLevelCount)
+//        public SamplingOptions(ILinFloat64Angle maxAngleError, int minLevelCount, int maxLevelCount)
 //        {
 //            MaxEdgeFramesAngle = maxAngleError;
 //            MinLevelCount = minLevelCount;

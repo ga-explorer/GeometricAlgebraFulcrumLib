@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -128,7 +128,7 @@ public static class LinFloat64Vector2DUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsNearOppositeToUnit(this IPair<double> vector1, IPair<double> vector2, double tolerance = Float64Utils.DefaultTolerance)
     {
-        return vector1.GetAngleCosWithUnit(vector2).IsNearNegativeOne(tolerance);
+        return vector1.GetAngleCosWithUnit(vector2).IsNearMinusOne(tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -327,7 +327,7 @@ public static class LinFloat64Vector2DUtils
     /// <param name="v2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorDot(this IPair<double> v1, IPair<double> v2)
+    public static double VectorDot(this IPair<double> v1, IPair<double> v2)
     {
         return v1.Item1 * v2.Item1 + v1.Item2 * v2.Item2;
     }
@@ -346,7 +346,7 @@ public static class LinFloat64Vector2DUtils
     /// <param name="v2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorDotAbs(this IPair<double> v1, IPair<double> v2)
+    public static double VectorDotAbs(this IPair<double> v1, IPair<double> v2)
     {
         return Math.Abs(v1.Item1 * v2.Item1 + v1.Item2 * v2.Item2);
     }
@@ -381,7 +381,7 @@ public static class LinFloat64Vector2DUtils
     /// <summary>
     /// The Euclidean squared length of this vector when it represents a vector
     /// </summary>
-    public static Float64Scalar L2NormSquared(this IPair<double> vector)
+    public static double L2NormSquared(this IPair<double> vector)
     {
         return vector.Item1 * vector.Item1 +
                vector.Item2 * vector.Item2;

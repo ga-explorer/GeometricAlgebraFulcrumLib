@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using AngouriMath;
 using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Directives;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Directives;
 
 /// <summary>
 /// http://www.povray.org/documentation/3.7.0/r3_3.html#r3_3_2_2_4

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -14,7 +14,37 @@ public static class Float64ArrayUtils
     {
         return vector.Sum();
     }
+    
+    /// <summary>
+    /// Computes the product of a sequence of numbers using log-sum accumulation.
+    /// This is numerically robust against overflow/underflow in high dimensions.
+    /// </summary>
+    public static double GetProductViaLog(this IEnumerable<double> valueList)
+    {
+        var logSum = 0.0;
+        var sign = 1;
+        var hasValues = false;
 
+        foreach (var value in valueList)
+        {
+            if (value == 0.0) return 0.0;
+
+            if (value < 0)
+            {
+                sign *= -1;
+                logSum += Math.Log(-value);
+            }
+            else
+            {
+                logSum += Math.Log(value);
+            }
+
+            hasValues = true;
+        }
+
+        return hasValues ? sign * Math.Exp(logSum) : 1.0;
+    }
+    
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double GetMin(this IEnumerable<double> vector)
     {

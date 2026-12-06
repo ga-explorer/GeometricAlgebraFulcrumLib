@@ -1,4 +1,3 @@
-﻿using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -6,6 +5,9 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
+using System.Runtime.CompilerServices;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
 
@@ -270,6 +272,8 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Round RoundCircle2D(double radiusSquared, double centerX, double centerY)
     {
+        ValidateIs4D();
+
         return new CGaFloat64Round(
             this,
             1,
@@ -282,8 +286,8 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Round RoundCircle2D(double radiusSquared, double[] center)
     {
-        if (center.Length != 2)
-            throw new ArgumentException();
+        ValidateIs4D();
+        center.ValidateLength(2); 
 
         return new CGaFloat64Round(
             this,
@@ -322,6 +326,8 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Round RoundCircle2D(double weight, double radiusSquared, double centerX, double centerY)
     {
+        ValidateIs4D();
+
         return new CGaFloat64Round(
             this,
             weight,
@@ -334,8 +340,8 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Round RoundCircle2D(double weight, double radiusSquared, double[] center)
     {
-        if (center.Length != 2)
-            throw new ArgumentException();
+        ValidateIs4D();
+        center.ValidateLength(2); 
 
         return new CGaFloat64Round(
             this,
@@ -472,8 +478,7 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Round RoundSphere3D(double radiusSquared, double[] center)
     {
-        if (center.Length != 3)
-            throw new ArgumentException();
+        center.ValidateLength(3); 
 
         return new CGaFloat64Round(
             this,
@@ -524,8 +529,7 @@ public partial class CGaFloat64GeometricSpace
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Round RoundSphere3D(double weight, double radiusSquared, double[] center)
     {
-        if (center.Length != 3)
-            throw new ArgumentException();
+        center.ValidateLength(3); 
 
         return new CGaFloat64Round(
             this,
@@ -687,7 +691,7 @@ public partial class CGaFloat64GeometricSpace
             radiusSquared,
             Encode.VGa.Vector(center),
             directionVectors
-                .Select(v => v.ToXGaFloat64Vector())
+                .Select(v => v.ToXGaVector())
                 .Op(Processor)
                 .EncodeVGaBlade(this)
         );
@@ -780,7 +784,7 @@ public partial class CGaFloat64GeometricSpace
             radiusSquared,
             Encode.VGa.Vector(center),
             directionVectors
-                .Select(v => v.ToXGaFloat64Vector())
+                .Select(v => v.ToXGaVector())
                 .Op(Processor)
                 .EncodeVGaBlade(this)
         );

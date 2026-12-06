@@ -1,5 +1,6 @@
-﻿using System.Numerics;
+using System.Numerics;
 using MathNet.Numerics.IntegralTransforms;
+// ReSharper disable InconsistentNaming
 
 namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Chebyshev;
 

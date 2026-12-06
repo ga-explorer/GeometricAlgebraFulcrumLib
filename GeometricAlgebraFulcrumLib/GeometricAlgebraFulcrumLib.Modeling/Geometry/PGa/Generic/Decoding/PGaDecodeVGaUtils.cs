@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
@@ -16,7 +16,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic.Decoding;
 public static class PGaDecodeVGaUtils
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static XGaScalar<T> DecodeVGaBladeToXGaFloat64Scalar<T>(this XGaScalar<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
+    internal static XGaScalar<T> DecodeVGaBladeToXGaScalar<T>(this XGaScalar<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
     {
         return pgaGeometricSpace.EuclideanProcessor.Scalar(
             cgaKVector.ScalarValue
@@ -24,7 +24,7 @@ public static class PGaDecodeVGaUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static LinVector<T> DecodeVGaBladeToFloat64Vector<T>(this XGaVector<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
+    internal static LinVector<T> DecodeVGaBladeToLinVector<T>(this XGaVector<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
     {
         Debug.Assert(
             pgaGeometricSpace.IsValidVGaElement(cgaKVector)
@@ -39,7 +39,7 @@ public static class PGaDecodeVGaUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static XGaVector<T> DecodeVGaBladeToXGaFloat64Vector<T>(this XGaVector<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
+    internal static XGaVector<T> DecodeVGaBladeToXGaVector<T>(this XGaVector<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
     {
         Debug.Assert(
             pgaGeometricSpace.IsValidVGaElement(cgaKVector)
@@ -55,7 +55,7 @@ public static class PGaDecodeVGaUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static XGaBivector<T> DecodeVGaBladeToXGaFloat64Bivector<T>(this XGaBivector<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
+    internal static XGaBivector<T> DecodeVGaBladeToXGaBivector<T>(this XGaBivector<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
     {
         Debug.Assert(
             pgaGeometricSpace.IsValidVGaElement(cgaKVector)
@@ -71,7 +71,7 @@ public static class PGaDecodeVGaUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static XGaKVector<T> DecodeVGaBladeToXGaFloat64KVector<T>(this XGaKVector<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
+    internal static XGaKVector<T> DecodeVGaBladeToXGaKVector<T>(this XGaKVector<T> cgaKVector, PGaGeometricSpace<T> pgaGeometricSpace)
     {
         Debug.Assert(
             pgaGeometricSpace.IsValidVGaElement(cgaKVector)
@@ -155,7 +155,7 @@ public static class PGaDecodeVGaUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinVector<T> DecodeVGaVectorND<T>(this PGaBlade<T> blade)
     {
-        return blade.InternalVector.DecodeVGaBladeToFloat64Vector(
+        return blade.InternalVector.DecodeVGaBladeToLinVector(
             blade.GeometricSpace
         );
     }
@@ -163,7 +163,7 @@ public static class PGaDecodeVGaUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static XGaVector<T> DecodeVGaVector<T>(this PGaBlade<T> blade)
     {
-        return blade.InternalVector.DecodeVGaBladeToXGaFloat64Vector(
+        return blade.InternalVector.DecodeVGaBladeToXGaVector(
             blade.GeometricSpace
         );
     }
@@ -199,7 +199,7 @@ public static class PGaDecodeVGaUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static XGaBivector<T> DecodeVGaBivector<T>(this PGaBlade<T> blade)
     {
-        return blade.InternalBivector.DecodeVGaBladeToXGaFloat64Bivector(
+        return blade.InternalBivector.DecodeVGaBladeToXGaBivector(
             blade.GeometricSpace
         );
     }
@@ -220,7 +220,7 @@ public static class PGaDecodeVGaUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static XGaKVector<T> DecodeVGaKVector<T>(this PGaBlade<T> blade)
     {
-        return blade.InternalKVector.DecodeVGaBladeToXGaFloat64KVector(
+        return blade.InternalKVector.DecodeVGaBladeToXGaKVector(
             blade.GeometricSpace
         );
     }

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Animations;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Styles;
@@ -126,8 +126,7 @@ public sealed class GrVisualParallelogramSurface3D :
     public double Length2 
         => Direction2.L2Norm();
 
-    public LinFloat64DirectedArea3D DirectedArea 
-        => new(Direction1, Direction2);
+    public LinFloat64DirectedArea3D DirectedArea => new LinFloat64DirectedArea3D(Direction1, Direction2);
 
     public LinFloat64Vector3D UnitNormal
         => Direction1.VectorUnitCross(Direction2);

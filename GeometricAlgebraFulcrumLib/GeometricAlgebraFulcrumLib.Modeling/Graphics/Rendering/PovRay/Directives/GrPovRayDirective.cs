@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Directives;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Directives;
 
 public abstract class GrPovRayDirective :
     IGrPovRayDirective

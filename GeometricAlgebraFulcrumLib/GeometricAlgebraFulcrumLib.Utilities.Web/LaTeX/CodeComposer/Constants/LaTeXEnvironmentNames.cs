@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Constants;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.CodeComposer.Constants;
 
 /// <summary>
 /// http://latex.wikia.com/wiki/List_of_LaTeX_environments

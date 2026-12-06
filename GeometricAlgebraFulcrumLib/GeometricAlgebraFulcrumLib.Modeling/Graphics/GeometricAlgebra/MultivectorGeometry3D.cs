@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D.Float64;
@@ -7,23 +7,24 @@ using GeometricAlgebraFulcrumLib.Modeling.Graphics.SdfGeometry;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.GeometricAlgebra;
 
-public abstract class MultivectorGeometry3D : 
-    ISdfGeometry3D, 
-    IReadOnlyList<double>
+public abstract class MultivectorGeometry3D(double[] bladeScalars, MultivectorNullSpaceKind nullSpaceKind)
+    :
+        ISdfGeometry3D,
+        IReadOnlyList<double>
 {
     
     private double _distanceDeltaInv = 1 << 13;
     private double _distanceDelta = 1.0d / (1 << 13);
 
         
-    protected double[] Scalars { get; }
+    protected double[] Scalars { get; } = bladeScalars;
 
     public int Count => Scalars.Length;
 
     public double this[int index] => Scalars[index];
 
-    public MultivectorNullSpaceKind NullSpaceKind { get; } 
-        
+    public MultivectorNullSpaceKind NullSpaceKind { get; } = nullSpaceKind;
+
 
     public double SdfDistanceDelta
     {
@@ -50,13 +51,6 @@ public abstract class MultivectorGeometry3D :
 
     public double SdfDelta { get; set; } 
         = 0.01d;
-
-
-    protected MultivectorGeometry3D(double[] bladeScalars, MultivectorNullSpaceKind nullSpaceKind)
-    {
-        Scalars = bladeScalars;
-        NullSpaceKind = nullSpaceKind;
-    }
 
 
     protected abstract double ComputeSdfOpns(ILinFloat64Vector3D point);

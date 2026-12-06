@@ -1,17 +1,11 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 
-public abstract class GrPovRayValue :
-    SparseCodeAttributeValue,
+public abstract class GrPovRayValue(string valueText) :
+    SparseCodeAttributeValue(valueText),
     IGrPovRayCodeElement
 {
-    protected GrPovRayValue(string valueText) 
-        : base(valueText)
-    {
-    }
-
-
     public bool IsEmptyCodeElement()
     {
         return IsEmpty;

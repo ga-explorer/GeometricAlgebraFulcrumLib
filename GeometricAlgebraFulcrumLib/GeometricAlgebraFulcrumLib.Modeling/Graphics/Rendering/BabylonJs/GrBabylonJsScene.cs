@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Animations;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Cameras;
@@ -18,8 +18,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs;
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.Scene
 /// </summary>
-public sealed class GrBabylonJsScene :
-    GrBabylonJsObject
+public sealed class GrBabylonJsScene(string constName) :
+    GrBabylonJsObject(constName)
 {
     protected override string ConstructorName 
         => "new BABYLON.Scene";
@@ -40,39 +40,25 @@ public sealed class GrBabylonJsScene :
         = "engine";
 
     public GrBabylonJsObjectList ObjectList { get; } 
-        = new GrBabylonJsObjectList();
+        = [];
 
     public IEnumerable<GrBabylonJsMaterial> Materials
-        => ObjectList
-            .Where(s => s is GrBabylonJsMaterial)
-            .Cast<GrBabylonJsMaterial>();
+        => ObjectList.OfType<GrBabylonJsMaterial>();
         
     public IEnumerable<GrBabylonJsCurve3> Curves
-        => ObjectList
-            .Where(s => s is GrBabylonJsCurve3)
-            .Cast<GrBabylonJsCurve3>();
+        => ObjectList.OfType<GrBabylonJsCurve3>();
         
     public IEnumerable<GrBabylonJsMesh> Meshes
-        => ObjectList
-            .Where(s => s is GrBabylonJsMesh)
-            .Cast<GrBabylonJsMesh>();
+        => ObjectList.OfType<GrBabylonJsMesh>();
         
     public IEnumerable<GrBabylonJsAnimation> Animations
-        => ObjectList
-            .Where(s => s is GrBabylonJsAnimation)
-            .Cast<GrBabylonJsAnimation>();
+        => ObjectList.OfType<GrBabylonJsAnimation>();
 
     public GrBabylonJsKeyFrameDictionaryCache KeyFramesCache { get; }
         = new GrBabylonJsKeyFrameDictionaryCache();
 
     public List<GrBabylonJsCodeValue> BeforeSceneRenderCode { get; }
-        = new List<GrBabylonJsCodeValue>();
-
-
-    public GrBabylonJsScene(string constName) 
-        : base(constName)
-    {
-    }
+        = [];
 
 
     public GrBabylonJsScene SetOptions(GrBabylonJsSceneOptions options)

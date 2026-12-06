@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Content;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Content;
 
 public interface IHtmlContent
 {

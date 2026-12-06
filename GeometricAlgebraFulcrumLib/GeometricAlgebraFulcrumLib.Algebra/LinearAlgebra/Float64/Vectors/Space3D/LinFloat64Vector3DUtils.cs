@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -194,7 +194,7 @@ public static class LinFloat64Vector3DUtils
         );
     }
 
-    public static Float64Scalar L2NormNormSquared(this ITriplet<Complex> vector)
+    public static double L2NormNormSquared(this ITriplet<Complex> vector)
     {
         return (vector.Item1 * vector.Item1.Conjugate()).Real +
                (vector.Item2 * vector.Item2.Conjugate()).Real +
@@ -205,7 +205,7 @@ public static class LinFloat64Vector3DUtils
     /// The Euclidean squared length of this tuple when it represents a vector
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar L2Norm(this ITriplet<double> vector)
+    public static double L2Norm(this ITriplet<double> vector)
     {
         return Math.Sqrt(
             vector.Item1 * vector.Item1 +
@@ -241,7 +241,7 @@ public static class LinFloat64Vector3DUtils
     /// The Euclidean squared length of this tuple when it represents a vector
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar L2NormSquared(this ITriplet<double> vector)
+    public static double L2NormSquared(this ITriplet<double> vector)
     {
         return vector.Item1 * vector.Item1 +
                vector.Item2 * vector.Item2 +
@@ -249,7 +249,7 @@ public static class LinFloat64Vector3DUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar L2Norm(double vectorX, double vectorY, double vectorZ)
+    public static double L2Norm(double vectorX, double vectorY, double vectorZ)
     {
         return Math.Sqrt(
             vectorX * vectorX +
@@ -329,14 +329,14 @@ public static class LinFloat64Vector3DUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar L2NormSquared(double vectorX, double vectorY, double vectorZ)
+    public static double L2NormSquared(double vectorX, double vectorY, double vectorZ)
     {
         return vectorX * vectorX +
                vectorY * vectorY +
                vectorZ * vectorZ;
     }
 
-    public static Float64Scalar L2Norm(this ITriplet<Complex> vector)
+    public static double L2Norm(this ITriplet<Complex> vector)
     {
         return Math.Sqrt(
             (vector.Item1 * vector.Item1.Conjugate()).Real +
@@ -352,7 +352,7 @@ public static class LinFloat64Vector3DUtils
     /// <param name="v2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorDot(this ITriplet<double> v2, LinBasisVector v1)
+    public static double VectorDot(this ITriplet<double> v2, LinBasisVector v1)
     {
         if (v1 == LinBasisVector.Px) return v2.Item1;
         if (v1 == LinBasisVector.Nx) return -v2.Item1;
@@ -373,7 +373,7 @@ public static class LinFloat64Vector3DUtils
     /// <param name="v2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorDot(this ITriplet<double> v1, ITriplet<double> v2)
+    public static double VectorDot(this ITriplet<double> v1, ITriplet<double> v2)
     {
         return v1.Item1 * v2.Item1 + v1.Item2 * v2.Item2 + v1.Item3 * v2.Item3;
     }
@@ -417,7 +417,7 @@ public static class LinFloat64Vector3DUtils
     /// <param name="v2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorDotAbs(this ITriplet<double> v1, ITriplet<double> v2)
+    public static double VectorDotAbs(this ITriplet<double> v1, ITriplet<double> v2)
     {
         return (v1.Item1 * v2.Item1 + v1.Item2 * v2.Item2 + v1.Item3 * v2.Item3).Abs();
     }
@@ -439,7 +439,7 @@ public static class LinFloat64Vector3DUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorCrossNorm(this ITriplet<double> v1, ITriplet<double> v2)
+    public static double VectorCrossNorm(this ITriplet<double> v1, ITriplet<double> v2)
     {
         var x = v1.Item2 * v2.Item3 - v1.Item3 * v2.Item2;
         var y = v1.Item3 * v2.Item1 - v1.Item1 * v2.Item3;
@@ -449,7 +449,7 @@ public static class LinFloat64Vector3DUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorCrossNormSquared(this ITriplet<double> v1, ITriplet<double> v2)
+    public static double VectorCrossNormSquared(this ITriplet<double> v1, ITriplet<double> v2)
     {
         var x = v1.Item2 * v2.Item3 - v1.Item3 * v2.Item2;
         var y = v1.Item3 * v2.Item1 - v1.Item1 * v2.Item3;
@@ -838,7 +838,7 @@ public static class LinFloat64Vector3DUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsNearOppositeToUnit(this ITriplet<double> vector1, ITriplet<double> vector2, double tolerance = Float64Utils.DefaultTolerance)
     {
-        return vector1.GetAngleCosWithUnit(vector2).IsNearNegativeOne(tolerance);
+        return vector1.GetAngleCosWithUnit(vector2).IsNearMinusOne(tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

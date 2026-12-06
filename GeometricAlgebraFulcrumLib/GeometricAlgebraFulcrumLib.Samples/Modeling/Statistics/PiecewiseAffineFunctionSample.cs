@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous;
+using GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Statistics
 {

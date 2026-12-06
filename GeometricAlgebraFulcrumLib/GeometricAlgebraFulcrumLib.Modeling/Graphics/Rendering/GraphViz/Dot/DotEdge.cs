@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Color;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Color;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label.Text;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Value;
@@ -13,7 +13,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot;
 /// </summary>
 public sealed class DotEdge : IDotStatement
 {
-    internal List<IDotEdgeSide> SidesList = new List<IDotEdgeSide>();
+    internal List<IDotEdgeSide> SidesList = [];
 
     internal readonly Dictionary<string, string> AttrValues = 
         new Dictionary<string, string>();

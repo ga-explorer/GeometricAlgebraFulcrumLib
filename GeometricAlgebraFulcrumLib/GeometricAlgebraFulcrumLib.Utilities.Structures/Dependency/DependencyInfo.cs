@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Dependency;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Dependency;
 
 /// <summary>
 /// This class holds information about the dependencies of a single item

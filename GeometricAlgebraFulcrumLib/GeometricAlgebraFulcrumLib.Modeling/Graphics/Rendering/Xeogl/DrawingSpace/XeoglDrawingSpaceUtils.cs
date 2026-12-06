@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
@@ -750,7 +750,7 @@ public static class XeoglDrawingSpaceUtils
         var baseMaterial = new XeoglPhongMaterial()
         {
             AmbientColor = Color.Black,
-            SpecularColor = GrColorUtils.ToSystemColor(0.6, 0.6, 0.3),
+            SpecularColor = ColorUtils.ToSystemColor(0.6, 0.6, 0.3),
             Shininess = 80,
             LinePixelsWidth = 2
         };

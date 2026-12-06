@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -569,7 +569,7 @@ public sealed record LinBasisVector
     /// <param name="angle"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Quaternion RotationAxisAngleToQuaternion(LinFloat64Angle angle)
+    public LinFloat64Quaternion RotationAxisAngleToQuaternion(ILinFloat64Angle angle)
     {
         return LinFloat64Quaternion.CreateFromAxisAngle(this, angle);
     }
@@ -582,7 +582,7 @@ public sealed record LinBasisVector
         return u.VectorTimes(a.RadiansValue / Math.Tau);
     }
 
-    public Tuple<LinFloat64Vector3D, LinFloat64Angle> VectorToVectorRotationAxisAngle(ILinFloat64Vector3D dstVector)
+    public Tuple<LinFloat64Vector3D, ILinFloat64Angle> VectorToVectorRotationAxisAngle(ILinFloat64Vector3D dstVector)
     {
         Debug.Assert(
             dstVector.IsNearUnitVector()
@@ -592,20 +592,20 @@ public sealed record LinBasisVector
 
         // The case where the two vectors are almost the same
         if (angleCos.IsNearOne())
-            return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(
+            return new Tuple<LinFloat64Vector3D, ILinFloat64Angle>(
                 GetUnitNormal(3).ToLinVector3D(),
                 LinFloat64PolarAngle.Angle0
             );
 
         // The case where the two vectors are almost opposite
         if (angleCos.IsNearNegativeOne())
-            return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(
+            return new Tuple<LinFloat64Vector3D, ILinFloat64Angle>(
                 GetUnitNormal(3).ToLinVector3D(),
                 LinFloat64PolarAngle.Angle180
             );
 
         // The general case
-        return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(
+        return new Tuple<LinFloat64Vector3D, ILinFloat64Angle>(
             VectorUnitCross(dstVector),
             angleCos.CosToPolarAngle()
         );

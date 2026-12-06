@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PathsMesh;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space3D;
@@ -7,10 +7,9 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsMesh.Space3D;
 
-public sealed class PathsMeshAsPointsMesh3D
-    : IPointsMesh3D
+public sealed class PathsMeshAsPointsMesh3D(IPathsMesh3D baseMesh) : IPointsMesh3D
 {
-    public IPathsMesh3D BaseMesh { get; }
+    public IPathsMesh3D BaseMesh { get; } = baseMesh;
 
     public int Count 
         => BaseMesh.MeshPointsCount;
@@ -41,12 +40,6 @@ public sealed class PathsMeshAsPointsMesh3D
 
     public bool IsOperator 
         => false;
-
-
-    public PathsMeshAsPointsMesh3D(IPathsMesh3D baseMesh)
-    {
-        BaseMesh = baseMesh;
-    }
 
 
     public PSeqSlice1D<LinFloat64Vector3D> GetSliceAt(int dimension, int index)

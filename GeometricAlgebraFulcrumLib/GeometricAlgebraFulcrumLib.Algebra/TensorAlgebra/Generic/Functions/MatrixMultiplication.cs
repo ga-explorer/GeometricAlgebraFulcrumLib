@@ -1,4 +1,4 @@
-﻿#region copyright
+#region copyright
 /*
  * MIT License
  * 
@@ -126,7 +126,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Functions
                 Parallel.For(0, subdims.Length, subId =>
                 {
                     var subDimensions = subdims[subId];
-                    var product = Multiply(a.GetSubtensor(subDimensions), b.GetSubtensor(subDimensions), Threading.Single);
+                    var product = Multiply(a.GetSubtensor(subDimensions), b.GetSubtensor(subDimensions));
                     resTensor.SetSubtensor(product, subDimensions);
                 });
             }

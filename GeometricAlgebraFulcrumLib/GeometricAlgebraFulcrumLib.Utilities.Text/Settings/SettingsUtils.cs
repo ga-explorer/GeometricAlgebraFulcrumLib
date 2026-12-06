@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Settings;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Settings;
 
 public static class SettingsUtils
 {

@@ -1,4 +1,4 @@
-﻿#region copyright
+#region copyright
 /*
  * MIT License
  * 
@@ -90,7 +90,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Functions
         // TODO: replace with an existing solution
         internal class ByteBuilder
         {
-            private readonly List<byte> bytes = new List<byte>();
+            private readonly List<byte> bytes = [];
 
             public void AddInt(int val)
                 => bytes.AddRange(BitConverter.GetBytes(val));

@@ -1,9 +1,10 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space2D.Float64;
 
-public sealed class Float64Line2D : 
-    IFloat64Line2D
+public sealed class Float64Line2D(double originX, double originY, double directionX, double directionY)
+    :
+        IFloat64Line2D
 {
     public static Float64Line2D Create(double originX, double originY, double directionX, double directionY)
     {
@@ -26,14 +27,14 @@ public sealed class Float64Line2D :
     }
 
 
-    public double OriginX { get; }
+    public double OriginX { get; } = originX;
 
-    public double OriginY { get; }
+    public double OriginY { get; } = originY;
 
 
-    public double DirectionX { get; }
+    public double DirectionX { get; } = directionX;
 
-    public double DirectionY { get; }
+    public double DirectionY { get; } = directionY;
 
 
     public bool IsValid()
@@ -42,16 +43,6 @@ public sealed class Float64Line2D :
                !double.IsNaN(OriginY) &&
                !double.IsNaN(DirectionX) &&
                !double.IsNaN(DirectionY);
-    }
-
-
-    public Float64Line2D(double originX, double originY, double directionX, double directionY)
-    {
-        OriginX = originX;
-        OriginY = originY;
-
-        DirectionX = directionX;
-        DirectionY = directionY;
     }
 
 

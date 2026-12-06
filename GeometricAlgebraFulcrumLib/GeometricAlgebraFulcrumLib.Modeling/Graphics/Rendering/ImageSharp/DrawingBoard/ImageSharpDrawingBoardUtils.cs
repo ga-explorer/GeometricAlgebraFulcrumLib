@@ -1,8 +1,10 @@
-﻿using System.Numerics;
+using System.Numerics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space2D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Polytopes.Space2D.Float64;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Rays;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.DrawingStyles;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
@@ -23,7 +25,7 @@ public static class ImageSharpDrawingBoardUtils
         var brush = pointStyle.GetFillBrush();
         var size = pointStyle.Size;
         var halfSize = size / 2f;
-
+        
         if (pointStyle.Shape is PointMarkerShape.Cross or PointMarkerShape.X)
         {
             foreach (var point in points)
@@ -32,31 +34,36 @@ public static class ImageSharpDrawingBoardUtils
 
                 if (pointStyle.Shape == PointMarkerShape.Cross)
                 {
-                    ctx.DrawLine(
-                        pen, 
-                        new PointF(center.X - halfSize, center.Y),
-                        new PointF(center.X + halfSize, center.Y)
-                    );
+                    ctx.Paint(c =>
+                    {
+                        c.DrawLine(pen,
+                            new PointF(center.X - halfSize, center.Y),
+                            new PointF(center.X + halfSize, center.Y)
+                        );
 
-                    ctx.DrawLine(
-                        pen,
-                        new PointF(center.X, center.Y - halfSize),
-                        new PointF(center.X, center.Y + halfSize)
-                    );
+                        c.DrawLine(
+                            pen,
+                            new PointF(center.X, center.Y - halfSize),
+                            new PointF(center.X, center.Y + halfSize)
+                        );
+                    });
                 }
                 else
                 {
-                    ctx.DrawLine(
-                        pen,
-                        new PointF(center.X - halfSize, center.Y - halfSize),
-                        new PointF(center.X + halfSize, center.Y + halfSize)
-                    );
+                    ctx.Paint(c =>
+                    {
+                        c.DrawLine(
+                            pen,
+                            new PointF(center.X - halfSize, center.Y - halfSize),
+                            new PointF(center.X + halfSize, center.Y + halfSize)
+                        );
 
-                    ctx.DrawLine(
-                        pen,
-                        new PointF(center.X - halfSize, center.Y + halfSize),
-                        new PointF(center.X + halfSize, center.Y - halfSize)
-                    );
+                        c.DrawLine(
+                            pen,
+                            new PointF(center.X - halfSize, center.Y + halfSize),
+                            new PointF(center.X + halfSize, center.Y - halfSize)
+                        );
+                    });
                 }
             }
 
@@ -69,8 +76,8 @@ public static class ImageSharpDrawingBoardUtils
                 new EllipsePolygon(new PointF(0, 0), halfSize),
 
             PointMarkerShape.Square =>
-                new RectangularPolygon(-halfSize, -halfSize, size, size),
-
+                new RectanglePolygon(-halfSize, -halfSize, size, size),
+            
             PointMarkerShape.TriangleUp =>
                 new Polygon([
                     new PointF(0, -halfSize), 
@@ -93,8 +100,11 @@ public static class ImageSharpDrawingBoardUtils
             var center = point.ToImageSharpPointF(wtsMap);
             var markerShape = markerPath.Translate(center);
 
-            ctx.Fill(brush, markerShape);
-            ctx.Draw(pen, markerShape);
+            ctx.Paint(c =>
+            {
+                c.Fill(brush, markerShape);
+                c.Draw(pen, markerShape);
+            });
         }
 
         return ctx;
@@ -116,14 +126,19 @@ public static class ImageSharpDrawingBoardUtils
 
         foreach (var (endPoint, angle) in pointAnglePairs)
         {
-            var m2 = Matrix3x2.CreateTranslation(endPoint.ToImageSharpPointF(wtsMap));
-            var m1 = Matrix3x2.CreateRotation(-(float)angle.RadiansValue);
+            var v1 = endPoint.ToImageSharpPointF(wtsMap);
+            var v = new Vector3(v1.X, v1.Y, 0.0f);
+            var m2 = Matrix4x4.CreateTranslation(v);
+            var m1 = Matrix4x4.CreateRotationZ(-(float)angle.RadiansValue);
 
             var arrowShape =
                 arrowPath.Transform(m1 * m2);
 
-            ctx.Fill(brush, arrowShape);
-            ctx.Draw(pen, arrowShape);
+            ctx.Paint(c =>
+            {
+                c.Fill(brush, arrowShape);
+                c.Draw(pen, arrowShape);
+            });
         }
 
         return ctx;
@@ -138,7 +153,7 @@ public static class ImageSharpDrawingBoardUtils
             var p1 = points[i].ToImageSharpPointF(wtsMap);
             var p2 = points[i + 1].ToImageSharpPointF(wtsMap);
 
-            ctx.DrawLine(pen, p1, p2);
+            ctx.Paint(c => c.DrawLine(pen, p1, p2));
         }
 
         return ctx;
@@ -158,7 +173,7 @@ public static class ImageSharpDrawingBoardUtils
         var p1 = pointPair.Item1.ToImageSharpPointF(wtsMap);
         var p2 = pointPair.Item2.ToImageSharpPointF(wtsMap);
 
-        ctx.DrawLine(pen, p1, p2);
+        ctx.Paint(c => c.DrawLine(pen, p1, p2));
 
         return ctx;
     }
@@ -170,7 +185,7 @@ public static class ImageSharpDrawingBoardUtils
         var p1 = pointPair.Item1.ToImageSharpPointF(wtsMap);
         var p2 = pointPair.Item2.ToImageSharpPointF(wtsMap);
 
-        ctx.DrawLine(pen, p1, p2);
+        ctx.Paint(c => c.DrawLine(pen, p1, p2));
 
         return ctx;
     }
@@ -184,7 +199,7 @@ public static class ImageSharpDrawingBoardUtils
             var p1 = pointPair.Item1.ToImageSharpPointF(wtsMap);
             var p2 = pointPair.Item2.ToImageSharpPointF(wtsMap);
 
-            ctx.DrawLine(pen, p1, p2);
+            ctx.Paint(c => c.DrawLine(pen, p1, p2));
         }
 
         return ctx;
@@ -199,7 +214,7 @@ public static class ImageSharpDrawingBoardUtils
             var p1 = pointPair.Item1.ToImageSharpPointF(wtsMap);
             var p2 = pointPair.Item2.ToImageSharpPointF(wtsMap);
 
-            ctx.DrawLine(pen, p1, p2);
+            ctx.Paint(c => c.DrawLine(pen, p1, p2));
         }
 
         return ctx;
@@ -214,12 +229,32 @@ public static class ImageSharpDrawingBoardUtils
             var p1 = point1.ToImageSharpPointF(wtsMap);
             var p2 = point2.ToImageSharpPointF(wtsMap);
 
-            ctx.DrawLine(pen, p1, p2);
+            ctx.Paint(c => c.DrawLine(pen, p1, p2));
         }
 
         return ctx;
     }
+       
+    public static IImageProcessingContext DrawRays(this IImageProcessingContext ctx, WorldToScreenMap2D wtsMap, IEnumerable<Float64Ray2D> rays, ImageSharpLineDrawingStyle style)
+    {
+        var pen = style.GetStrokePen();
         
+        foreach (var ray in rays)
+        {
+            var (found, lineSegment) =
+                wtsMap.WorldBox.ClipRay(ray);
+
+            if (!found || lineSegment.GetLength().IsNearZero()) continue;
+
+            var p1 = lineSegment.Point1.ToImageSharpPointF(wtsMap);
+            var p2 = lineSegment.Point2.ToImageSharpPointF(wtsMap);
+
+            ctx.Paint(c => c.DrawLine(pen, p1, p2));
+        }
+
+        return ctx;
+    }
+ 
     public static IImageProcessingContext DrawVectors(this IImageProcessingContext ctx, WorldToScreenMap2D wtsMap, LinFloat64Vector2D origin, IEnumerable<LinFloat64Vector2D> directions, ImageSharpLineDrawingStyle lineStyle)
     {
         var pointPairs =
@@ -284,10 +319,12 @@ public static class ImageSharpDrawingBoardUtils
             ellipseSize
         );
 
-        return ctx.DrawPolygon(
+        ctx.Paint(c => c.Draw(
             lineStyle.GetStrokePen(), 
-            ellipseShape.Points.ToArray()
-        );
+            ellipseShape
+        ));
+
+        return ctx;
     }
     
     public static IImageProcessingContext DrawSquare(this IImageProcessingContext ctx, WorldToScreenMap2D wtsMap, LinFloat64Vector2D center, double size, ImageSharpLineDrawingStyle lineStyle)
@@ -298,14 +335,13 @@ public static class ImageSharpDrawingBoardUtils
         var rectCorner =
             center.VectorAdd(-size / 2, size / 2).ToImageSharpPointF(wtsMap);
 
-        var rectShape = new RectangularPolygon(
+        var rectShape = new RectanglePolygon(
             rectCorner,
             rectSize
         );
 
-        return ctx.DrawPolygon(
-            lineStyle.GetStrokePen(), 
-            rectShape.Points.ToArray()
+        return ctx.Paint(c => 
+            c.Draw(lineStyle.GetStrokePen(), rectShape)
         );
     }
 
@@ -317,14 +353,13 @@ public static class ImageSharpDrawingBoardUtils
         var rectCorner =
             center.VectorAdd(-sizeX / 2, sizeY / 2).ToImageSharpPointF(wtsMap);
 
-        var rectShape = new RectangularPolygon(
+        var rectShape = new RectanglePolygon(
             rectCorner,
             rectSize
         );
 
-        return ctx.DrawPolygon(
-            lineStyle.GetStrokePen(), 
-            rectShape.Points.ToArray()
+        return ctx.Paint(c => 
+            c.Draw(lineStyle.GetStrokePen(), rectShape)
         );
     }
     
@@ -336,14 +371,13 @@ public static class ImageSharpDrawingBoardUtils
         var bottomRight = 
             wtsMap.MapPointToImageSharpPointF(box.MaxPoint);
         
-        var rectShape = new RectangularPolygon(
+        var rectShape = new RectanglePolygon(
             leftTop,
             bottomRight
         );
 
-        return ctx.DrawPolygon(
-            lineStyle.GetStrokePen(), 
-            rectShape.Points.ToArray()
+        return ctx.Paint(c => 
+            c.Draw(lineStyle.GetStrokePen(), rectShape)
         );
     }
     

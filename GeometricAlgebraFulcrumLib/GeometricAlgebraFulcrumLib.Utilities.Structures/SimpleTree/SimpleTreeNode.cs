@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree;
 
 /// <summary>
 /// A simple tree is a node with possibly several child nodes of the same base class type.

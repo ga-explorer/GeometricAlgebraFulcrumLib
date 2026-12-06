@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
@@ -88,7 +88,7 @@ public sealed class LinFloat64PlanarRotation3D :
                 ? rotatedVector.GetAngleWithUnit(basisVector1)
                 : LinFloat64PolarAngle.Angle360 - rotatedVector.GetAngleWithUnit(basisVector1);
 
-        if (rotationAngle.IsNearStraight() || rotationAngle.IsNearZeroOrFull())
+        if (rotationAngle.IsStraight() || rotationAngle.IsZeroOrFull())
             return new LinFloat64PlanarRotation3D(
                 basisVector1,
                 basisVector1.GetUnitNormal(),
@@ -118,7 +118,7 @@ public sealed class LinFloat64PlanarRotation3D :
                 ? rotatedVector.GetAngleWithUnit(basisVector1)
                 : LinFloat64PolarAngle.Angle360 - rotatedVector.GetAngleWithUnit(basisVector1);
 
-        if (rotationAngle.IsNearStraight())
+        if (rotationAngle.IsStraight())
             return new LinFloat64PlanarRotation3D(
                 basisVector1,
                 basisVector1.GetUnitNormal(),
@@ -184,7 +184,7 @@ public sealed class LinFloat64PlanarRotation3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64PlanarRotation3D CreateFromComplexEigenPair(double realValue, double imagValue, double[] realVector, double[] imagVector)
     {
-        var rotationAngle = LinFloat64PolarAngle.CreateFromVector(realValue, imagValue);
+        var rotationAngle = LinFloat64PolarAngle.FromVector(realValue, imagValue);
 
         //TODO: Why is this the correct one, but not the reverse??!!
         var basisVector1 = imagVector.ToLinVector3D(true);
@@ -249,13 +249,13 @@ public sealed class LinFloat64PlanarRotation3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override bool IsNearIdentity(double tolerance = 1e-12d)
     {
-        return RotationAngle.IsNearZeroOrFull(tolerance);
+        return RotationAngle.IsZeroOrFull(tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsNearReflection(double tolerance = 1e-12d)
     {
-        return RotationAngle.IsNearStraight(tolerance);
+        return RotationAngle.IsStraight(tolerance);
     }
 
 
@@ -272,7 +272,7 @@ public sealed class LinFloat64PlanarRotation3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Quaternion GetQuaternion(LinFloat64Angle rotationAngle)
+    public LinFloat64Quaternion GetQuaternion(ILinFloat64Angle rotationAngle)
     {
         return GetUnitNormal().RotationAxisAngleToQuaternion(rotationAngle);
     }
@@ -383,7 +383,7 @@ public sealed class LinFloat64PlanarRotation3D :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector3D MapBasisVector(int basisIndex, LinFloat64Angle rotationAngle)
+    public LinFloat64Vector3D MapBasisVector(int basisIndex, ILinFloat64Angle rotationAngle)
     {
         // Compute the projection components of the given vector on
         // the orthonormal basis vectors defining the plane of rotation
@@ -406,7 +406,7 @@ public sealed class LinFloat64PlanarRotation3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector3D MapVector(LinBasisVector vector, LinFloat64Angle rotationAngle)
+    public LinFloat64Vector3D MapVector(LinBasisVector vector, ILinFloat64Angle rotationAngle)
     {
         // Compute the projection components of the given vector on
         // the orthonormal basis vectors defining the plane of rotation
@@ -429,7 +429,7 @@ public sealed class LinFloat64PlanarRotation3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector3D MapVector(LinFloat64Vector3D vector, LinFloat64Angle rotationAngle)
+    public LinFloat64Vector3D MapVector(LinFloat64Vector3D vector, ILinFloat64Angle rotationAngle)
     {
         // Compute the projection components of the given vector on
         // the orthonormal basis vectors defining the plane of rotation
@@ -474,7 +474,7 @@ public sealed class LinFloat64PlanarRotation3D :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector3D MapBasisVector1(LinFloat64Angle rotationAngle)
+    public LinFloat64Vector3D MapBasisVector1(ILinFloat64Angle rotationAngle)
     {
         return LinFloat64Vector3DComposer
             .Create()
@@ -484,7 +484,7 @@ public sealed class LinFloat64PlanarRotation3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector3D MapBasisVector2(LinFloat64Angle rotationAngle)
+    public LinFloat64Vector3D MapBasisVector2(ILinFloat64Angle rotationAngle)
     {
         return LinFloat64Vector3DComposer
             .Create()
@@ -495,7 +495,7 @@ public sealed class LinFloat64PlanarRotation3D :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Pair<LinFloat64Vector3D> MapBasisVector1(LinFloat64Angle angle1, LinFloat64Angle angle2)
+    public Pair<LinFloat64Vector3D> MapBasisVector1(ILinFloat64Angle angle1, ILinFloat64Angle angle2)
     {
         return new Pair<LinFloat64Vector3D>(
             MapBasisVector1(angle1),
@@ -504,7 +504,7 @@ public sealed class LinFloat64PlanarRotation3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Pair<LinFloat64Vector3D> MapBasisVector2(LinFloat64Angle angle1, LinFloat64Angle angle2)
+    public Pair<LinFloat64Vector3D> MapBasisVector2(ILinFloat64Angle angle1, ILinFloat64Angle angle2)
     {
         return new Pair<LinFloat64Vector3D>(
             MapBasisVector2(angle1),
@@ -513,7 +513,7 @@ public sealed class LinFloat64PlanarRotation3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Pair<LinFloat64Vector3D> MapBasisVectors(LinFloat64Angle rotationAngle)
+    public Pair<LinFloat64Vector3D> MapBasisVectors(ILinFloat64Angle rotationAngle)
     {
         return new Pair<LinFloat64Vector3D>(
             MapBasisVector1(rotationAngle),
@@ -537,7 +537,7 @@ public sealed class LinFloat64PlanarRotation3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64PolarAngle GetVectorProjectionPolarAngle(LinFloat64Vector3D vector)
     {
-        return LinFloat64PolarAngle.CreateFromVector(
+        return LinFloat64PolarAngle.FromVector(
             BasisESp(vector)
         );
     }
@@ -573,7 +573,7 @@ public sealed class LinFloat64PlanarRotation3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Vector3D MapVectorProjection(LinFloat64Vector3D vector, LinFloat64Angle rotationAngle)
+    public LinFloat64Vector3D MapVectorProjection(LinFloat64Vector3D vector, ILinFloat64Angle rotationAngle)
     {
         var (vpx, vpy) = BasisESp(vector);
 
@@ -707,7 +707,7 @@ public sealed class LinFloat64PlanarRotation3D :
 
         var rotationAngle = tValue.Lerp(
             RotationAngle,
-            targetRotation.RotationAngle.AngleSubtract(angleDelta.RadiansValue)
+            targetRotation.RotationAngle.RadiansSubtract(angleDelta.RadiansValue)
         ).ToPolarAngle();
 
         return new LinFloat64PlanarRotation3D(
@@ -752,7 +752,7 @@ public sealed class LinFloat64PlanarRotation3D :
 
             var rotationAngle = tValue.Lerp(
                 RotationAngle,
-                targetRotation.RotationAngle.AngleSubtract(angleDelta.RadiansValue)
+                targetRotation.RotationAngle.RadiansSubtract(angleDelta.RadiansValue)
             ).ToPolarAngle();
 
             yield return new LinFloat64PlanarRotation3D(
@@ -843,7 +843,7 @@ public sealed class LinFloat64PlanarRotation3D :
     /// <param name="rotationAngle"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64PlanarRotation3D RotateBasisVectors(LinFloat64Angle rotationAngle)
+    public LinFloat64PlanarRotation3D RotateBasisVectors(ILinFloat64Angle rotationAngle)
     {
         var (basisVector1, basisVector2) =
             MapBasisVectors(rotationAngle);

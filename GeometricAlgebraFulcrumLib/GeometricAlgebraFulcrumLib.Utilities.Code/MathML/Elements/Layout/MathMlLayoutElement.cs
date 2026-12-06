@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Elements.Layout;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Elements.Layout;
 
 public abstract class MathMlLayoutElement
     : MathMlElement, IMathMlLayoutElement

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Rays;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 

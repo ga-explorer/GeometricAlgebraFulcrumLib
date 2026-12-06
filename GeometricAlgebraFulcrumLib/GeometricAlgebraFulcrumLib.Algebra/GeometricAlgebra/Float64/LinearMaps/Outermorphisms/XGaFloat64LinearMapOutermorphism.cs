@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND;
@@ -39,7 +39,7 @@ public sealed class XGaFloat64LinearMapOutermorphism
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override XGaFloat64Vector OmMapBasisVector(int index)
     {
-        return LinearMap.MapBasisVector(index).ToXGaFloat64Vector(Processor);
+        return LinearMap.MapBasisVector(index).ToXGaVector(Processor);
     }
         
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -130,7 +130,7 @@ public sealed class XGaFloat64LinearMapOutermorphism
     //        .Select(r => 
     //            new KeyValuePair<IndexSet, XGaFloat64Vector>(
     //                r.Key.ToUnitIndexSet(), 
-    //                r.Value.ToXGaFloat64Vector(Processor)
+    //                r.Value.ToXGaVector(Processor)
     //            )
     //        );
     //}

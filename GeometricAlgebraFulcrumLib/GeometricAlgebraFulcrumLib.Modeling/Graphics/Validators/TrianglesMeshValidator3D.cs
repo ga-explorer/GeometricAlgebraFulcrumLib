@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Validators;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Validators;
 
 public abstract class TrianglesMeshValidator3D
 {

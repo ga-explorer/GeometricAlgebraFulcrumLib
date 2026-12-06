@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
@@ -7,26 +7,23 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space2D.Curves;
 
-public sealed class GrVisualCircle2D :
-    GrVisualCurve2D
+public sealed class GrVisualCircle2D(
+    string name,
+    IGrVisualCurveStyle2D style,
+    ILinFloat64Vector2D center,
+    double radius)
+    :
+        GrVisualCurve2D(name, style)
 {
-    public ILinFloat64Vector2D Center { get; }
+    public ILinFloat64Vector2D Center { get; } = center;
 
-    public double Radius { get; }
-        
+    public double Radius { get; } = radius;
+
     public override int PathPointCount 
         => 360;
 
     public override double Length 
         => Math.Tau * Radius;
-
-
-    public GrVisualCircle2D(string name, IGrVisualCurveStyle2D style, ILinFloat64Vector2D center, double radius)
-        : base(name, style)
-    {
-        Center = center;
-        Radius = radius;
-    }
 
 
     public override bool IsValid()

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -6,6 +6,7 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
 
@@ -703,7 +704,7 @@ public partial class CGaFloat64GeometricSpace
             1,
             Encode.VGa.Vector(position),
             directionVectors
-                .Select(v => v.ToXGaFloat64Vector())
+                .Select(v => v.ToXGaVector())
                 .Op(Processor)
                 .EncodeVGaBlade(this)
         );
@@ -789,7 +790,7 @@ public partial class CGaFloat64GeometricSpace
             weight,
             Encode.VGa.Vector(position),
             directionVectors
-                .Select(v => v.ToXGaFloat64Vector())
+                .Select(v => v.ToXGaVector())
                 .Op(Processor)
                 .EncodeVGaBlade(this)
         );

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space4D.Reflection;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -22,7 +22,7 @@ public interface ILinFloat64SimpleVectorToVectorRotation4D :
 
     Pair<LinFloat64HyperPlaneNormalReflection4D> GetHyperPlaneReflectionPair();
 
-    LinFloat64Vector4D GetRotatedSourceVector(LinFloat64DirectedAngle angle1);
+    LinFloat64Vector4D GetRotatedSourceVector(ILinFloat64Angle angle1);
 
-    Pair<LinFloat64Vector4D> GetRotatedSourceVectorPair(LinFloat64DirectedAngle angle1, LinFloat64DirectedAngle angle2);
+    Pair<LinFloat64Vector4D> GetRotatedSourceVectorPair(ILinFloat64Angle angle1, ILinFloat64Angle angle2);
 }

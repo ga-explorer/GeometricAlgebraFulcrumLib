@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
@@ -41,7 +41,7 @@ public sealed class CGaPGaFlatBladeDecoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinVector3D<T> DecodePGaPoint3D()
     {
-        Debug.Assert(Blade.GeometricSpace.Is5D);
+        Blade.GeometricSpace.ValidateIs5D();
 
         var hgaPoint =
             Blade.PGaDual();
@@ -67,9 +67,9 @@ public sealed class CGaPGaFlatBladeDecoder<T> :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFlat<T> Element(CGaBlade<T> egaProbePoint)
+    public CGaFlat<T> Element(CGaBlade<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.Element(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.Element(vgaProbePoint);
     }
 
 
@@ -100,7 +100,7 @@ public sealed class CGaPGaFlatBladeDecoder<T> :
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaConformalParametricElement<T> Element<T>(this XGaConformalParametricBlade2D blade, IParametricCurve3D egaProbePoint)
+    //public XGaConformalParametricElement<T> Element<T>(this XGaConformalParametricBlade2D blade, IParametricCurve3D vgaProbePoint)
     //{
     //    if (!blade.Specs.IsPGaFlat)
     //        throw new InvalidOperationException();
@@ -109,13 +109,13 @@ public sealed class CGaPGaFlatBladeDecoder<T> :
     //        blade.Specs,
     //        blade.ParameterRange,
     //        t => blade.GetBlade(t).Element(
-    //            egaProbePoint.GetPoint(t).EncodeVGaVectorBlade(blade.ConformalSpace)
+    //            vgaProbePoint.GetPoint(t).EncodeVGaVectorBlade(blade.ConformalSpace)
     //        )
     //    );
     //}
 
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public XGaConformalParametricElement<T> Element<T>(this XGaConformalParametricBlade3D blade, IParametricCurve3D egaProbePoint)
+    //public XGaConformalParametricElement<T> Element<T>(this XGaConformalParametricBlade3D blade, IParametricCurve3D vgaProbePoint)
     //{
     //    if (!blade.Specs.IsPGaFlat)
     //        throw new InvalidOperationException();
@@ -124,7 +124,7 @@ public sealed class CGaPGaFlatBladeDecoder<T> :
     //        blade.Specs,
     //        blade.ParameterRange,
     //        t => blade.GetBlade(t).Element(
-    //            egaProbePoint.GetPoint(t).EncodeVGaVectorBlade(blade.ConformalSpace)
+    //            vgaProbePoint.GetPoint(t).EncodeVGaVectorBlade(blade.ConformalSpace)
     //        )
     //    );
     //}
@@ -137,33 +137,33 @@ public sealed class CGaPGaFlatBladeDecoder<T> :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(LinVector2D<T> egaProbePoint)
+    public Scalar<T> Weight(LinVector2D<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(vgaProbePoint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(LinVector3D<T> egaProbePoint)
+    public Scalar<T> Weight(LinVector3D<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(vgaProbePoint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(LinVector<T> egaProbePoint)
+    public Scalar<T> Weight(LinVector<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(vgaProbePoint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(XGaVector<T> egaProbePoint)
+    public Scalar<T> Weight(XGaVector<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(vgaProbePoint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Scalar<T> Weight(CGaBlade<T> egaProbePoint)
+    public Scalar<T> Weight(CGaBlade<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.Weight(vgaProbePoint);
     }
 
 
@@ -188,33 +188,33 @@ public sealed class CGaPGaFlatBladeDecoder<T> :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaBlade<T> VGaPosition(LinVector2D<T> egaProbePoint)
+    public CGaBlade<T> VGaPosition(LinVector2D<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(vgaProbePoint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaBlade<T> VGaPosition(LinVector3D<T> egaProbePoint)
+    public CGaBlade<T> VGaPosition(LinVector3D<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(vgaProbePoint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaBlade<T> VGaPosition(LinVector<T> egaProbePoint)
+    public CGaBlade<T> VGaPosition(LinVector<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(vgaProbePoint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaBlade<T> VGaPosition(XGaVector<T> egaProbePoint)
+    public CGaBlade<T> VGaPosition(XGaVector<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(vgaProbePoint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaBlade<T> VGaPosition(CGaBlade<T> egaProbePoint)
+    public CGaBlade<T> VGaPosition(CGaBlade<T> vgaProbePoint)
     {
-        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(egaProbePoint);
+        return Blade.PGaToIpns().Decode.IpnsFlat.VGaPosition(vgaProbePoint);
     }
 
 }

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLException;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLException;
 
 public class ParserException : CompilerException
 {

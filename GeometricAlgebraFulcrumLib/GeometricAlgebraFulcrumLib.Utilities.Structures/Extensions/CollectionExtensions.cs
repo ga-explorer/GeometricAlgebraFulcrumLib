@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions
 {
     public static class CollectionExtensions
     {
@@ -242,6 +242,8 @@
         public static bool IsSortedAscending<T>(this ICollection<T> sequence)
             where T : IComparable
         {
+            if (sequence.Count == 0) return true;
+
             var item1 = sequence.FirstItem();
             foreach (var item2 in sequence.Skip(1))
             {
@@ -257,6 +259,8 @@
         public static bool IsSortedDescending<T>(this ICollection<T> sequence)
             where T : IComparable
         {
+            if (sequence.Count == 0) return true;
+
             var item1 = sequence.FirstItem();
             foreach (var item2 in sequence.Skip(1))
             {

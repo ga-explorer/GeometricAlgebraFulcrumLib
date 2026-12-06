@@ -1,17 +1,17 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space2D.Styles;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space2D.Basic;
 
-public sealed class GrVisualPoint2D :
-    GrVisualElement2D,
+public sealed class GrVisualPoint2D(string name, ILinFloat64Vector2D position) :
+    GrVisualElement2D(name),
     ILinFloat64Vector2D
 {
         
     public IGrVisualElementStyle2D Style { get; init; }
 
-    public ILinFloat64Vector2D Position { get; }
+    public ILinFloat64Vector2D Position { get; } = position;
 
     public int VSpaceDimensions
         => 2;
@@ -35,13 +35,6 @@ public sealed class GrVisualPoint2D :
             1 => Y,
             _ => Float64Scalar.Zero
         };
-
-
-    public GrVisualPoint2D(string name, ILinFloat64Vector2D position)
-        : base(name)
-    {
-        Position = position;
-    }
 
 
     public override bool IsValid()

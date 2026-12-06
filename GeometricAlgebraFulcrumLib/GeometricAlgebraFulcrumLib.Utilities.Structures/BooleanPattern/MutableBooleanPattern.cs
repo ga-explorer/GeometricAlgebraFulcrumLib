@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.BooleanPattern;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.BooleanPattern;
 
 public sealed class MutableBooleanPattern : BooleanPattern
 {

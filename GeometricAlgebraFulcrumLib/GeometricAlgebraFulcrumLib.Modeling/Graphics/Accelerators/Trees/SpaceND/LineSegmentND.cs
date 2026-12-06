@@ -1,4 +1,4 @@
-﻿// SpatialTreeND.cs
+// SpatialTreeND.cs
 // Generalized n-dimensional space partition trees (HyperOctreeND, KDTreeND)
 // Extended with example n-D primitives: SphereND, AxisAlignedSimplexND, SimplexND, LineSegmentND
 

@@ -1,4 +1,4 @@
-﻿using SixLabors.ImageSharp.Drawing.Processing;
+using SixLabors.ImageSharp.Drawing.Processing;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp;
 

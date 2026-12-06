@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 using Wolfram.NETLink;
 using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures.ExprFactory;

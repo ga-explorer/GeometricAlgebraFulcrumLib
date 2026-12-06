@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 using SvgElement = GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements.SvgElement;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg;

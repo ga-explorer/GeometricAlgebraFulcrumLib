@@ -1,4 +1,3 @@
-﻿using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Reflection;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Rotation;
@@ -156,7 +155,7 @@ public static class LinFloat64UnilinearMapComposerUtils
         foreach (var vector in vectorList)
         {
             if (!vector.IsZero())
-                indexVectorDictionary.Add(i, vector.ToLinFloat64Vector());
+                indexVectorDictionary.Add(i, vector.ToVectorNd());
 
             i++;
         }
@@ -267,7 +266,7 @@ public static class LinFloat64UnilinearMapComposerUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IReadOnlyList<LinFloat64Vector> MapVectors(this ILinFloat64UnilinearMap map, params LinFloat64Vector[] vectorList)
     {
-        return vectorList.Select(map.MapVector).ToImmutableArray();
+        return [..vectorList.Select(map.MapVector)];
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

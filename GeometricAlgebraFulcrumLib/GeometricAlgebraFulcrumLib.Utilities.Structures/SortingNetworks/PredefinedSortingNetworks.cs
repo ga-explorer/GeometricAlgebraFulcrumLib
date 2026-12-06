@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SortingNetworks;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SortingNetworks;
 
 public static class PredefinedSortingNetworks
 {

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -71,7 +71,7 @@ public class PointDataSet2D<T> :
 
     public PointDataSet2D()
     {
-        _pointDataList = new List<PointData2D<T>>();
+        _pointDataList = [];
     }
 
     public PointDataSet2D(int capacity)

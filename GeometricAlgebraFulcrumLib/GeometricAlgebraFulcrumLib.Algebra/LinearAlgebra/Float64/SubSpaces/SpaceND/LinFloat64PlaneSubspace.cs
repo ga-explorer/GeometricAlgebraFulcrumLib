@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
@@ -134,7 +134,7 @@ public sealed class LinFloat64PlaneSubspace :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64PolarAngle GetVectorProjectionPolarAngle(LinFloat64Vector vector)
     {
-        return LinFloat64PolarAngle.CreateFromVector(
+        return LinFloat64PolarAngle.FromVector(
             vector.VectorDot(BasisVector1, BasisVector2)
         );
     }

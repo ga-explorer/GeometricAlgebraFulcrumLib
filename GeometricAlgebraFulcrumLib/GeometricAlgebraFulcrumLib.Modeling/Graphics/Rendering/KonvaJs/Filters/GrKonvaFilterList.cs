@@ -1,15 +1,15 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Styles;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Filters;
 
-public class GrKonvaFilterList :
-    GrKonvaShapeSubStyle,
+public class GrKonvaFilterList(GrKonvaShapeStyle parentStyle) :
+    GrKonvaShapeSubStyle(parentStyle),
     IReadOnlyList<GrKonvaFilter>
 {
     private readonly List<GrKonvaFilter> _filterList 
-        = new List<GrKonvaFilter>();
+        = [];
 
 
     public int Count 
@@ -17,12 +17,6 @@ public class GrKonvaFilterList :
 
     public GrKonvaFilter this[int index] 
         => _filterList[index];
-    
-
-    public GrKonvaFilterList(GrKonvaShapeStyle parentStyle) 
-        : base(parentStyle)
-    {
-    }
 
 
     public GrKonvaFilterList Clear()

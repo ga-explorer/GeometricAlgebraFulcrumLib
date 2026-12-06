@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators.SavitzkyGolay;
+namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators.SavitzkyGolay;
 
 /**
  * Eliminates zeros from data - starting from the first non-zero element, ending

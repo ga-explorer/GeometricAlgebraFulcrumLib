@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Files;
 using SixLabors.ImageSharp;
@@ -20,27 +20,26 @@ public class WclLaTeXImageComposer :
     //    = new ImageConverter();
 
     private readonly List<string> _errorsList = new List<string>();
-    private string _laTeXBinFolder = @"D:\texlive\2021\bin\win32";
 
 
     public double Resolution { get; set; } 
         = 300d;
-        
+
     /// <summary>
     /// Get or set the executable bin folder of pdflatex.exe
     /// </summary>
     public string LaTeXBinFolder
     {
-        get => _laTeXBinFolder;
+        get;
         set
         {
             if (Directory.Exists(value))
-                _laTeXBinFolder = value;
+                field = value;
 
             else
                 throw new DirectoryNotFoundException(value);
         }
-    }
+    } = @"D:\texlive\2021\bin\win32";
 
     public string PdfLaTeXFilePath
         => LaTeXBinFolder.GetFilePath("pdflatex", "exe");

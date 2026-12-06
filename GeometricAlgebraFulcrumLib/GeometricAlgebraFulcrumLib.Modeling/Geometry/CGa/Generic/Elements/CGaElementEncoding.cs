@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Elements;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Elements;
 
 public enum CGaElementEncoding
 {

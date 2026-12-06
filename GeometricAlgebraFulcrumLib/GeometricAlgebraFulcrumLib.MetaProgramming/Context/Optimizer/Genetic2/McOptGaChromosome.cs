@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeneticSharp;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;

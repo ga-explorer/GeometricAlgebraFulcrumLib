@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
 
@@ -18,16 +18,15 @@ public sealed class SvgEavPreserveAspectRatio<TParentElement>
         }
     }
 
-    private SvgConstants.Alignment _yAlignment = SvgConstants.Alignment.Mid;
     public SvgConstants.Alignment YAlignment
     {
-        get => _yAlignment;
+        get;
         set
         {
-            _yAlignment = value;
+            field = value;
             IsValueComputed = true;
         }
-    }
+    } = SvgConstants.Alignment.Mid;
 
     private bool _slice;
     public bool Slice

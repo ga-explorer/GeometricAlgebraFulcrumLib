@@ -1,4 +1,4 @@
-﻿using Wolfram.NETLink;
+using Wolfram.NETLink;
 
 namespace GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures;
 
@@ -38,8 +38,6 @@ public sealed class MathematicaInterface
     }
 
 
-    private MathematicaConstants _constants;
-
     /// <summary>
     /// The Mathematica connection object
     /// </summary>
@@ -54,7 +52,7 @@ public sealed class MathematicaInterface
     /// The constant expressions collection object
     /// </summary>
     public MathematicaConstants Constants
-        => _constants ??= new MathematicaConstants(this);
+        => field ??= new MathematicaConstants(this);
 
 
     /// <summary>

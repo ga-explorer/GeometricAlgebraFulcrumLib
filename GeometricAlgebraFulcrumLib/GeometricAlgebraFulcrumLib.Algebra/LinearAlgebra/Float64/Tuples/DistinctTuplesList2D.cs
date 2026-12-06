@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Dictionary;
@@ -42,7 +42,7 @@ public class DistinctTuplesList2D : IReadOnlyCollection<ILinFloat64Vector2D>
 
     public DistinctTuplesList2D()
     {
-        _tuplesList = new List<ILinFloat64Vector2D>();
+        _tuplesList = [];
     }
 
     public DistinctTuplesList2D(int capacity)
@@ -52,7 +52,7 @@ public class DistinctTuplesList2D : IReadOnlyCollection<ILinFloat64Vector2D>
 
     public DistinctTuplesList2D(ILinFloat64Vector2D tuple)
     {
-        _tuplesList = new List<ILinFloat64Vector2D>();
+        _tuplesList = [];
 
         AddTuple(tuple);
     }
@@ -66,7 +66,7 @@ public class DistinctTuplesList2D : IReadOnlyCollection<ILinFloat64Vector2D>
 
     public DistinctTuplesList2D(IEnumerable<ILinFloat64Vector2D> tuplesList)
     {
-        _tuplesList = new List<ILinFloat64Vector2D>();
+        _tuplesList = [];
 
         AddTuples(tuplesList);
     }

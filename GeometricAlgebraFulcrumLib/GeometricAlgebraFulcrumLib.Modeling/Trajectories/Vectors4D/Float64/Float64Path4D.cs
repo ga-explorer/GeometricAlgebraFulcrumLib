@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors4D.Float64.Basic;
@@ -305,7 +305,7 @@ public abstract class Float64Path4D(Float64ScalarRange timeRange, bool isPeriodi
 
     
     //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public Float64RotatedNormalsPath4D RotateNormals(Func<double, LinFloat64Angle> angleFunction)
+    //public Float64RotatedNormalsPath4D RotateNormals(Func<double, ILinFloat64Angle> angleFunction)
     //{
     //    return new Float64RotatedNormalsPath4D(
     //        this,

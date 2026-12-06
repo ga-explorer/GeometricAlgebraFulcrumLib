@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
@@ -8,13 +8,13 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Meshe
 /// <summary>
 /// https://doc.babylonjs.com/features/featuresDeepDive/mesh/copies/clones
 /// </summary>
-public sealed class GrBabylonJsMeshClone :
-    GrBabylonJsMesh
+public sealed class GrBabylonJsMeshClone(string constName, string parentMeshConstName) :
+    GrBabylonJsMesh(constName)
 {
     protected override string ConstructorName
         => "clone";
 
-    public string ParentMeshConstName { get; }
+    public string ParentMeshConstName { get; } = parentMeshConstName;
 
     public SparseCodeAttributeValue? NewParent { get; init; }
 
@@ -26,13 +26,6 @@ public sealed class GrBabylonJsMeshClone :
         => null;
 
 
-    public GrBabylonJsMeshClone(string constName, string parentMeshConstName)
-        : base(constName)
-    {
-        ParentMeshConstName = parentMeshConstName;
-    }
-    
-    
     public GrBabylonJsMeshClone SetProperties(GrBabylonJsMeshProperties properties)
     {
         Properties = properties;

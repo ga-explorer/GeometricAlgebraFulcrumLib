@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context;

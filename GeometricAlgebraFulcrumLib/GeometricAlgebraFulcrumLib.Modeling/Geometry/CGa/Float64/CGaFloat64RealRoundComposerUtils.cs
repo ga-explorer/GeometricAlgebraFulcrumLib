@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
@@ -6,6 +6,7 @@ using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
 using System.Runtime.CompilerServices;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
 
@@ -192,7 +193,7 @@ public partial class CGaFloat64GeometricSpace
     {
         var center = (point1 + point2) / 2;
         var direction = point2 - point1;
-        var radiusSquared = (point1 - center).NormSquared();
+        var radiusSquared = (point1 - center).MagnitudeSquared();
 
         return new CGaFloat64Round(
             this,
@@ -267,7 +268,7 @@ public partial class CGaFloat64GeometricSpace
     {
         var center = (point1 + point2) / 2;
         var direction = point2 - point1;
-        var radiusSquared = (point1 - center).NormSquared();
+        var radiusSquared = (point1 - center).MagnitudeSquared();
 
         return new CGaFloat64Round(
             this,
@@ -457,9 +458,9 @@ public partial class CGaFloat64GeometricSpace
     public CGaFloat64Round RealRoundCircleFromPoints(LinFloat64Vector point1, LinFloat64Vector point2, LinFloat64Vector point3)
     {
         var round = Encode.OpnsRound.Circle(
-            point1.ToXGaFloat64Vector(),
-            point2.ToXGaFloat64Vector(),
-            point3.ToXGaFloat64Vector()
+            point1.ToXGaVector(),
+            point2.ToXGaVector(),
+            point3.ToXGaVector()
         ).DecodeOpnsRound.Element();
 
         round.Weight = 1;
@@ -525,9 +526,9 @@ public partial class CGaFloat64GeometricSpace
     public CGaFloat64Round RealRoundCircleFromPoints(double weight, LinFloat64Vector point1, LinFloat64Vector point2, LinFloat64Vector point3)
     {
         var round = Encode.OpnsRound.Circle(
-            point1.ToXGaFloat64Vector(),
-            point2.ToXGaFloat64Vector(),
-            point3.ToXGaFloat64Vector()
+            point1.ToXGaVector(),
+            point2.ToXGaVector(),
+            point3.ToXGaVector()
         ).DecodeOpnsRound.Element();
 
         round.Weight = weight;
@@ -847,7 +848,7 @@ public partial class CGaFloat64GeometricSpace
             radius,
             Encode.VGa.Vector(position),
             directionVectors
-                .Select(v => v.ToXGaFloat64Vector())
+                .Select(v => v.ToXGaVector())
                 .Op(Processor)
                 .EncodeVGaBlade(this)
         );
@@ -940,7 +941,7 @@ public partial class CGaFloat64GeometricSpace
             radius,
             Encode.VGa.Vector(position),
             directionVectors
-                .Select(v => v.ToXGaFloat64Vector())
+                .Select(v => v.ToXGaVector())
                 .Op(Processor)
                 .EncodeVGaBlade(this)
         );

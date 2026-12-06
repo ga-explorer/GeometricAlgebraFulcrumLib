@@ -1,4 +1,4 @@
-﻿//using GeometricAlgebraFulcrumLib.Utilities.Text.Files;
+//using GeometricAlgebraFulcrumLib.Utilities.Text.Files;
 //using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
 
 //namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Composers;

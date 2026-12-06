@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 
@@ -789,27 +789,27 @@ public sealed partial class XGaFloat64Scalar
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Scalar DivideByENorm()
+    public override XGaFloat64Scalar DivideByEMagnitude()
     {
-        return Divide(ENorm());
+        return Divide(EMagnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Scalar DivideByENormSquared()
+    public override XGaFloat64Scalar DivideByEMagnitudeSquared()
     {
-        return Divide(ENormSquared());
+        return Divide(EMagnitudeSquared());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Scalar DivideByNorm()
+    public override XGaFloat64Scalar DivideByMagnitude()
     {
-        return Divide(Norm());
+        return Divide(Magnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Scalar DivideByNormSquared()
+    public override XGaFloat64Scalar DivideByMagnitudeSquared()
     {
-        return Divide(NormSquared());
+        return Divide(MagnitudeSquared());
     }
 
     
@@ -849,7 +849,7 @@ public sealed partial class XGaFloat64Scalar
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Scalar Conjugate()
+    public override XGaFloat64Scalar HermitianConjugate()
     {
         return this;
     }
@@ -873,7 +873,7 @@ public sealed partial class XGaFloat64Scalar
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Scalar VersorPseudoInverse()
+    public override XGaFloat64Scalar VersorHermitianInverse()
     {
         return new XGaFloat64Scalar(
             Processor,
@@ -883,7 +883,7 @@ public sealed partial class XGaFloat64Scalar
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override double ENormSquared()
+    public override double EMagnitudeSquared()
     {
         return IsZero
             ? Float64Scalar.Zero
@@ -891,7 +891,7 @@ public sealed partial class XGaFloat64Scalar
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override double NormSquared()
+    public override double MagnitudeSquared()
     {
         return IsZero
             ? Float64Scalar.Zero
@@ -899,7 +899,7 @@ public sealed partial class XGaFloat64Scalar
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override double ENorm()
+    public override double EMagnitude()
     {
         return IsZero
             ? Float64Scalar.Zero
@@ -907,7 +907,7 @@ public sealed partial class XGaFloat64Scalar
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override double Norm()
+    public override double Magnitude()
     {
         return IsZero
             ? Float64Scalar.Zero

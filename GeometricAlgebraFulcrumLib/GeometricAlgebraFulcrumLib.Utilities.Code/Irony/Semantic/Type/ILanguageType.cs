@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
 
 /// <summary>
 /// This interface is the main interface for all language types

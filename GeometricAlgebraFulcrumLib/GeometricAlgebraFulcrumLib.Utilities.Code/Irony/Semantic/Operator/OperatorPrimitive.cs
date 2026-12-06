@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Operator;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Operator;
 
 /// <summary>
 /// This class represents a primitive language operator

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Samples.Algebra.LinearAlgebra.Numerical
+namespace GeometricAlgebraFulcrumLib.Samples.Algebra.LinearAlgebra.Numerical
 {
     public static class Samples1
     {

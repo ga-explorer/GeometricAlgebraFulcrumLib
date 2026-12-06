@@ -1,9 +1,9 @@
-﻿using System.Collections;
+using System.Collections;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D;
 
-public sealed class GrVisualElementList3D :
-    GrVisualElement3D,
+public sealed class GrVisualElementList3D(string name) :
+    GrVisualElement3D(name),
     IGrVisualElementList3D
 {
     private readonly Dictionary<string, IGrVisualElement3D> _visualElementList
@@ -30,13 +30,6 @@ public sealed class GrVisualElementList3D :
 
             throw new IndexOutOfRangeException();
         }
-    }
-
-
-    public GrVisualElementList3D(string name)
-        : base(name)
-    {
-
     }
 
 

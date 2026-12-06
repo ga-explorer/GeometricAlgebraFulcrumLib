@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Integers;
@@ -12,7 +12,7 @@ using GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.KaTeX;
 using Humanizer;
 using Instances;
 using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Gif;
+using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.PixelFormats;
 // ReSharper disable InconsistentNaming
 
@@ -418,12 +418,12 @@ public abstract class GrVisualSceneSequenceComposer :
         //};
 
         // Create empty image.
-        using var animatedGif = new Image<Rgba32>(width, height, Color.Blue);
+        using var animatedGif = new Image<Rgba32>(width, height, Color.Blue.ToPixel<Rgba32>());
 
         // Set animation loop repeat count to 10.
         var gifMetaData = animatedGif.Metadata.GetGifMetadata();
         gifMetaData.RepeatCount = 10;
-        gifMetaData.ColorTableMode = GifColorTableMode.Global;
+        gifMetaData.ColorTableMode = FrameColorTableMode.Global;
 
         // Set the delay until the next image is displayed.
         var metadata = animatedGif.Frames.RootFrame.Metadata.GetGifMetadata();

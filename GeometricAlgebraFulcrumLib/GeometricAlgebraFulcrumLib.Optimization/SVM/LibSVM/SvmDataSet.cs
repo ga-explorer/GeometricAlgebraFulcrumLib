@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Globalization;
@@ -97,17 +97,16 @@ namespace GeometricAlgebraFulcrumLib.Optimization.SVM.LibSVM
         public int SampleCount 
             => OutputValueList.Count;
 
-        private int _featureCount = -1;
         public int FeatureCount
         {
             get
             {
-                if (_featureCount < 0)
-                    _featureCount = GetInputFeatureCountFromData();
+                if (field < 0)
+                    field = GetInputFeatureCountFromData();
 
-                return _featureCount;
+                return field;
             }
-        }
+        } = -1;
 
         public List<double> OutputValueList { get; } = [];
 
@@ -130,7 +129,7 @@ namespace GeometricAlgebraFulcrumLib.Optimization.SVM.LibSVM
             if (featureCount < 2)
                 throw new ArgumentOutOfRangeException(nameof(featureCount));
 
-            _featureCount = featureCount;
+            FeatureCount = featureCount;
         }
 
 

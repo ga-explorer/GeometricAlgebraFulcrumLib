@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.LinearMaps.Rotors;
@@ -65,7 +65,7 @@ public sealed class XGaPureVersorsSequence<T> :
     private XGaPureVersorsSequence(XGaProcessor<T> processor)
         : base(processor)
     {
-        _versorsList = new List<XGaPureVersor<T>>();
+        _versorsList = [];
     }
 
     private XGaPureVersorsSequence(List<XGaPureVersor<T>> versorsList)

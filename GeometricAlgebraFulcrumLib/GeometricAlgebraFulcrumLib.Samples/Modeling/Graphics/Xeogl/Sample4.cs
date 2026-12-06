@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Composers;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Composers;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PathsMesh;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Lines;

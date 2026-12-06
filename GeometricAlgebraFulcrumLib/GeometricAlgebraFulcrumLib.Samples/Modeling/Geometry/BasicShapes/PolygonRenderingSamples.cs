@@ -1,4 +1,5 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space2D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Polytopes.Space2D.Float64;
@@ -13,6 +14,7 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Drawing;
+using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.Formats.Png;
 using Path = System.IO.Path;
 
@@ -145,7 +147,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes
             const string workingFolder = @"D:\";
 
             using var drawingBoard = ImageSharpDrawingBoard.Create(
-                new WorldToScreenMap2D(
+                WorldToScreenMap2D.Create(
                     Float64BoundingBox2D.Around(
                         LinFloat64Vector2D.Zero,
                         (n + 1) / 0.75,
@@ -206,7 +208,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes
                     ColorType = PngColorType.RgbWithAlpha,
                     CompressionLevel = PngCompressionLevel.NoCompression,
                     FilterMethod = PngFilterMethod.None,
-                    TransparentColorMode = PngTransparentColorMode.Preserve
+                    TransparentColorMode = TransparentColorMode.Preserve
                 }
             );
         }
@@ -302,7 +304,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes
             }
 
             using var drawingBoard = ImageSharpDrawingBoard.Create(
-                new WorldToScreenMap2D(
+                WorldToScreenMap2D.Create(
                     Float64BoundingBox2D.Around(
                         LinFloat64Vector2D.Zero,
                         levelCount,
@@ -324,7 +326,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes
                 flatSegmentList.SelectMany(a => a),
                 new ImageSharpLineDrawingStyle(Color.Blue, 3)
                 {
-                    EndCapStyle = EndCapStyle.Round
+                    EndCapStyle = LineCap.Round
                 }
             );
 
@@ -355,7 +357,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes
                     ColorType = PngColorType.RgbWithAlpha,
                     CompressionLevel = PngCompressionLevel.NoCompression,
                     FilterMethod = PngFilterMethod.None,
-                    TransparentColorMode = PngTransparentColorMode.Preserve
+                    TransparentColorMode = TransparentColorMode.Preserve
                 }
             );
         }
@@ -371,12 +373,12 @@ namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes
 
             // Construct/Read PH Curve C2 Cache
             var c2Cache =
-                PhBernsteinCurveC2Cache2D.CreateOrRead(
+                PhBezierCurveC2Cache2D.CreateOrRead(
                     degree, 
                     1, 
                     Path.Combine(
                         workingFolder,
-                        $"PhBernsteinCurveC2Cache2D_{degree}-1.json.gz"
+                        $"PhBezierCurveC2Cache2D_{degree}-1.json.gz"
                     ), 
                     true
                 );
@@ -508,7 +510,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes
                     // Convert the path into a PH poly-curve trajectory
                     time1 = DateTime.Now;
                     var polyCurve =
-                        PhBernsteinPolyCurve2D.FromPolyline(randomPath, c2Cache, randGen);
+                        PhBezierPolyCurve2D.FromPolyline(randomPath, c2Cache, obstacles, 0.1, randGen);
                     time2 = DateTime.Now;
                     Console.WriteLine($"Poly-curve found in {time2 - time1} seconds");
 
@@ -562,7 +564,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Geometry.BasicShapes
                             obstacles,
                             new ImageSharpLineDrawingStyle(Color.Blue, 7)
                             {
-                                EndCapStyle = EndCapStyle.Round
+                                EndCapStyle = LineCap.Round
                             }
                         );
 

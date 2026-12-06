@@ -1,4 +1,4 @@
-﻿//namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64;
+//namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64;
 
 ///// <summary>
 ///// https://gery.casiez.net/1euro/

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic2D;

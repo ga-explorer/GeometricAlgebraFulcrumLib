@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Curves;
 
-public sealed class GrBabylonJsHermiteSpline :
-    GrBabylonJsCurve3Base
+public sealed class GrBabylonJsHermiteSpline(string constName) :
+    GrBabylonJsCurve3Base(constName)
 {
     protected override string ConstructorName 
         => "BABYLON.Curve3.CreateHermiteSpline";
@@ -26,11 +26,5 @@ public sealed class GrBabylonJsHermiteSpline :
         yield return Point2.GetAttributeValueCode();
         yield return Tangent2.GetAttributeValueCode();
         yield return PointNumber.GetAttributeValueCode();
-    }
-
-
-    public GrBabylonJsHermiteSpline(string constName) 
-        : base(constName)
-    {
     }
 }

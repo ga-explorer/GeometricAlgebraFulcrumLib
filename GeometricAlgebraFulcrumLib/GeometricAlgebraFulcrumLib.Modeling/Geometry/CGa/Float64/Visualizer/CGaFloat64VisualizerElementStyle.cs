@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Visualizer;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Visuals.Space3D.Styles;
 using SixLabors.ImageSharp;
@@ -18,44 +18,41 @@ public abstract record CGaFloat64VisualizerElementStyle :
     public bool DrawNormalDirection
         => NormalDirectionRadius > 0;
 
-    private double _directionRadius;
     public double DirectionRadius
     {
-        get => _directionRadius;
+        get;
         protected set
         {
             if (!value.IsValid() || value < 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _directionRadius = value;
+            field = value;
         }
     }
 
-    private double _normalDirectionRadius;
     public double NormalDirectionRadius
     {
-        get => _normalDirectionRadius;
+        get;
         protected set
         {
             if (!value.IsValid() || value < 0)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _normalDirectionRadius = value;
+            field = value;
         }
     }
 
-    private double _auxGeometryColorAlpha = 0.4;
     public double AuxGeometryColorAlpha
     {
-        get => _auxGeometryColorAlpha;
+        get;
         protected set
         {
             if (!value.IsValid() || value < 0 || value > 1)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _auxGeometryColorAlpha = value;
+            field = value;
         }
-    }
+    } = 0.4;
 
 
     protected CGaFloat64VisualizerElementStyle(CGaFloat64Visualizer visualizer, double thickness, bool drawPosition = false, double directionRadius = 0, double normalDirectionRadius = 0, double auxGeometryColorAlpha = 0.4)

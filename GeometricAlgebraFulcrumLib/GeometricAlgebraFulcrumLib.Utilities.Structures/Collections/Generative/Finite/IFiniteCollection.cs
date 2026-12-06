@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
 
 /// <summary>
 /// This interface represents a finite collection of elements. The elements

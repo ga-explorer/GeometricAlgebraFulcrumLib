@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Mathematica;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Mathematica;
 
 public static class CclMathematicaUtils
 {

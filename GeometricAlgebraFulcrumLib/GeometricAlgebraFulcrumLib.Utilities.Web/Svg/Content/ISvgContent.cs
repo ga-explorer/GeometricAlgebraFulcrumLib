@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Content;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Content;
 
 public interface ISvgContent
 {

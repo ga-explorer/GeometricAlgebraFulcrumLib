@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
@@ -166,27 +166,27 @@ public sealed partial class XGaFloat64GradedMultivector
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Multivector DivideByENorm()
+    public override XGaFloat64Multivector DivideByEMagnitude()
     {
-        return Divide(ENorm());
+        return Divide(EMagnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Multivector DivideByENormSquared()
+    public override XGaFloat64Multivector DivideByEMagnitudeSquared()
     {
-        return Divide(ENormSquared());
+        return Divide(EMagnitudeSquared());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Multivector DivideByNorm()
+    public override XGaFloat64Multivector DivideByMagnitude()
     {
-        return Divide(Norm());
+        return Divide(Magnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Multivector DivideByNormSquared()
+    public override XGaFloat64Multivector DivideByMagnitudeSquared()
     {
-        return Divide(NormSquared());
+        return Divide(MagnitudeSquared());
     }
     
 
@@ -249,21 +249,21 @@ public sealed partial class XGaFloat64GradedMultivector
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Multivector Conjugate()
+    public override XGaFloat64Multivector HermitianConjugate()
     {
         if (_gradeKVectorDictionary.Count == 1)
-            return _gradeKVectorDictionary.Values.First().Conjugate();
+            return _gradeKVectorDictionary.Values.First().HermitianConjugate();
 
         return IsZero
             ? Processor.ScalarZero
-            : MapKVectorsSimplify(kVector => kVector.Conjugate());
+            : MapKVectorsSimplify(kVector => kVector.HermitianConjugate());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override XGaFloat64Multivector EVersorInverse()
     {
         return Reverse().Divide(
-            ENormSquared()
+            EMagnitudeSquared()
         );
     }
 
@@ -271,14 +271,14 @@ public sealed partial class XGaFloat64GradedMultivector
     public override XGaFloat64Multivector VersorInverse()
     {
         return Reverse().Divide(
-            NormSquared()
+            MagnitudeSquared()
         );
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64Multivector VersorPseudoInverse()
+    public override XGaFloat64Multivector VersorHermitianInverse()
     {
-        var kVectorConjugate = Conjugate();
+        var kVectorConjugate = HermitianConjugate();
 
         return kVectorConjugate.Divide(
             kVectorConjugate.Sp(this)

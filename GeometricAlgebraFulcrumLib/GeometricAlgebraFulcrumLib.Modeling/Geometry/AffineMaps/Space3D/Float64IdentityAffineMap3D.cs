@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
@@ -45,7 +45,7 @@ public sealed record Float64IdentityAffineMap3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public SquareMatrix4 GetSquareMatrix4()
     {
-        return SquareMatrix4.CreateIdentityMatrix();
+        return SquareMatrix4.Identity();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

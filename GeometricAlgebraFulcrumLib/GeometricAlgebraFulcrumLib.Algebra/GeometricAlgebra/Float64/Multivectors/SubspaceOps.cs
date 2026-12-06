@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Frames;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
@@ -24,7 +24,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
             var subspaceInverse =
                 useSubspaceInverse
-                    ? subspace.VersorPseudoInverse()
+                    ? subspace.VersorHermitianInverse()
                     : subspace;
 
             return Fdp(subspaceInverse).Gp(subspace);
@@ -172,7 +172,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
             var subspaceInverse =
                 useSubspaceInverse
-                    ? subspace.VersorPseudoInverse()
+                    ? subspace.VersorHermitianInverse()
                     : subspace;
 
             return Fdp(subspaceInverse).Gp(subspace).GetKVectorPart(Grade);
@@ -226,7 +226,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
             var subspaceInverse =
                 useSubspaceInverse
-                    ? subspace.VersorPseudoInverse()
+                    ? subspace.VersorHermitianInverse()
                     : subspace;
 
             return Fdp(subspaceInverse).Gp(subspace).GetScalarPart();
@@ -542,7 +542,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
             var subspaceInverse =
                 useSubspaceInverse
-                    ? subspace.VersorPseudoInverse()
+                    ? subspace.VersorHermitianInverse()
                     : subspace;
 
             return Fdp(subspaceInverse).Gp(subspace).GetVectorPart();
@@ -553,7 +553,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public XGaFloat64Vector GetNormalVector()
         {
-            return ToLinVector().GetUnitNormal().ToXGaFloat64Vector(Processor);
+            return ToLinVector().GetUnitNormal().ToXGaVector(Processor);
         }
 
         public XGaFloat64Vector GetUnitNormalVector()
@@ -612,12 +612,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public LinFloat64Angle GetEuclideanAngle(XGaFloat64Vector vector2, bool assumeUnitVectors = false)
+        public ILinFloat64Angle GetEuclideanAngle(XGaFloat64Vector vector2, bool assumeUnitVectors = false)
         {
             var angleCos = ESp(vector2);
 
             if (!assumeUnitVectors)
-                angleCos /= ENorm() * vector2.ENorm();
+                angleCos /= EMagnitude() * vector2.EMagnitude();
 
             return angleCos.CosToPolarAngle();
         }
@@ -627,9 +627,9 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         {
             var v = assumeEqualNormVectors
                 ? this + vector2
-                : DivideByENorm() + vector2.DivideByENorm();
+                : DivideByEMagnitude() + vector2.DivideByEMagnitude();
 
-            return v.DivideByENorm();
+            return v.DivideByEMagnitude();
         }
 
 
@@ -712,7 +712,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var cosAngle =
                 assumeUnitVectors
                     ? targetVector.ESp(this)
-                    : targetVector.ESp(this) / (targetVector.ENormSquared() * ENormSquared()).Sqrt();
+                    : targetVector.ESp(this) / (targetVector.EMagnitudeSquared() * EMagnitudeSquared()).Sqrt();
 
             if (cosAngle.IsOne())
                 return Processor.IdentityRotor();
@@ -745,8 +745,8 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// <returns></returns>
         public XGaFloat64PureScalingRotor CreatePureScalingRotor(XGaFloat64Vector targetVector)
         {
-            var uNorm = ENorm();
-            var vNorm = targetVector.ENorm();
+            var uNorm = EMagnitude();
+            var vNorm = targetVector.EMagnitude();
             var scalingFactor = (vNorm / uNorm).Sqrt();
             var cosAngle = targetVector.ESp(this) / (uNorm * vNorm);
 
@@ -783,7 +783,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// <param name="targetVector"></param>
         /// <param name="angleTheta"></param>
         /// <returns></returns>
-        public XGaFloat64PureRotor CreateParametricPureRotor3D(XGaFloat64Vector targetVector, LinFloat64Angle angleTheta)
+        public XGaFloat64PureRotor CreateParametricPureRotor3D(XGaFloat64Vector targetVector, LinFloat64PolarAngle angleTheta)
         {
             // Compute inverse of 3D pseudo-scalar = -e123
             var pseudoScalarInverse =
@@ -812,7 +812,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
             // Define parametric angle of rotation
             var rotorAngle =
-                (1 + 2 * (cosAngle0 - 1) / (2 - sinAngleThetaSquare * (cosAngle0 + 1))).ArcCos();
+                (1 + 2 * (cosAngle0 - 1) / (2 - sinAngleThetaSquare * (cosAngle0 + 1))).ArcCos().RadiansToPolarAngle();
 
             // Math.Acos(1 + 2 * (cosAngle0 - 1) / (2 - Math.Pow(Math.Sin(angleTheta), 2) * (cosAngle0 + 1)));
 
@@ -821,7 +821,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public XGaFloat64PureScalingRotor CreateScaledParametricPureRotor3D(XGaFloat64Vector targetVector, LinFloat64Angle angleTheta, double scalingFactor)
+        public XGaFloat64PureScalingRotor CreateScaledParametricPureRotor3D(XGaFloat64Vector targetVector, LinFloat64PolarAngle angleTheta, double scalingFactor)
         {
             return CreateParametricPureRotor3D(targetVector, angleTheta)
                 .CreatePureScalingRotor(scalingFactor);
@@ -840,7 +840,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var k = sourceAxis.Index;
             var vNorm = assumeUnitVector
                 ? 1d
-                : ENorm();
+                : EMagnitude();
 
             var ek = Processor.VectorTerm(k);
 
@@ -866,12 +866,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var vNorm =
                 assumeUnitVector
                     ? 1d
-                    : ENorm();
+                    : EMagnitude();
 
             var vNorm2 =
                 assumeUnitVector
                     ? 2d
-                    : 2d * ENormSquared();
+                    : 2d * EMagnitudeSquared();
 
             var ek = Processor.VectorTerm(k);
 
@@ -898,7 +898,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var v =
                 assumeUnitVector
                     ? this
-                    : DivideByENorm();
+                    : DivideByEMagnitude();
 
             var ek = Processor.VectorTerm(k);
 
@@ -925,7 +925,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var v =
                 assumeUnitVector
                     ? this
-                    : DivideByENorm();
+                    : DivideByEMagnitude();
 
             var ek = Processor.VectorTerm(k);
 
@@ -952,7 +952,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var v =
                 assumeUnitVector
                     ? this
-                    : DivideByENorm();
+                    : DivideByEMagnitude();
 
             var ek = Processor.VectorTerm(k);
 
@@ -1071,7 +1071,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
                 assumeUnitVectors
                     ? targetVector.ESp(this)
                     : targetVector.ESp(this) /
-                      (targetVector.ENormSquared() * ENormSquared()).Sqrt();
+                      (targetVector.EMagnitudeSquared() * EMagnitudeSquared()).Sqrt();
 
             if (cosAngle.IsOne())
                 return Processor.IdentityPureScalingRotor();
@@ -1104,8 +1104,8 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
         /// <returns></returns>
         public XGaFloat64PureScalingRotor CreateEuclideanPureScalingRotor(XGaFloat64Vector targetVector)
         {
-            var uNorm = ENorm();
-            var vNorm = targetVector.ENorm();
+            var uNorm = EMagnitude();
+            var vNorm = targetVector.EMagnitude();
             var scalingFactor = (vNorm / uNorm).Sqrt();
             var cosAngle = targetVector.ESp(this) / (uNorm * vNorm);
 
@@ -1148,7 +1148,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var vNorm =
                 assumeUnitVector
                     ? 1d
-                    : ENorm();
+                    : EMagnitude();
 
             var v =
                 assumeUnitVector
@@ -1180,7 +1180,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
             var v =
                 assumeUnitVector
                     ? this
-                    : Divide(ENorm());
+                    : Divide(EMagnitude());
 
             var ek = processor.BasisVector(k).ToKVector();
 
@@ -1333,7 +1333,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
             var subspaceInverse =
                 useSubspaceInverse
-                    ? subspace.VersorPseudoInverse()
+                    ? subspace.VersorHermitianInverse()
                     : subspace;
 
             return Fdp(subspaceInverse).Gp(subspace).GetBivectorPart();
@@ -1406,7 +1406,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivecto
 
             var subspaceInverse =
                 useSubspaceInverse
-                    ? subspace.VersorPseudoInverse()
+                    ? subspace.VersorHermitianInverse()
                     : subspace;
 
             return Fdp(subspaceInverse).Gp(subspace).GetHigherKVectorPart(Grade);

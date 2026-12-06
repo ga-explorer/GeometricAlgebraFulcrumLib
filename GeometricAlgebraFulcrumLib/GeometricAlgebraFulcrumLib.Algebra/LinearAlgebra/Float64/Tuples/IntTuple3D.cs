@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Text;
 
@@ -7,7 +7,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 /// <summary>
 /// A 3-tuple of integer coordinates
 /// </summary>
-public sealed record IntTuple3D :
+public readonly record struct IntTuple3D :
     IEnumerable<int>
 {
     public static IntTuple3D operator -(IntTuple3D v1)

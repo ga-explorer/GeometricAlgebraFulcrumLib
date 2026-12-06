@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Objects;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Objects;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript.Obsolete;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 using SixLabors.ImageSharp;
@@ -31,7 +31,7 @@ public sealed class TjColor :
 
     public TjColor(double r, double g, double b)
     {
-        ColorValue = Color.FromRgb(
+        ColorValue = GrColorUtils.FromRgb(
             (byte) (r * 255d),
             (byte) (g * 255d),
             (byte) (b * 255d)
@@ -40,7 +40,7 @@ public sealed class TjColor :
 
     public TjColor(int r, int g, int b)
     {
-        ColorValue = Color.FromRgb(
+        ColorValue = GrColorUtils.FromRgb(
             (byte) r, 
             (byte) g, 
             (byte) b

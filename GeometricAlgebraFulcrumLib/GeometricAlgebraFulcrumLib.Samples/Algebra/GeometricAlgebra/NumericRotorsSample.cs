@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
@@ -80,7 +80,7 @@ public static class NumericRotorsSample
         // Compute angle between projected vectors, the result must equal
         // the original angle of rotation of the rotor
         var diff3 =
-            (pa.ESp(pb) / (pa.ENorm() * pb.ENorm())).CosToPolarAngle() - angle;
+            (pa.ESp(pb) / (pa.EMagnitude() * pb.EMagnitude())).CosToPolarAngle() - angle;
 
         // Make sure the projection of a on the rotation 2-blade is rotated
         // correctly into the projection of b on the rotation 2-blade
@@ -144,7 +144,7 @@ public static class NumericRotorsSample
         // Compute angle between projected vectors, the result must equal
         // the original angle of rotation of the rotor
         var diff3 =
-            (pa.ESp(pb) / (pa.ENorm() * pb.ENorm())).CosToPolarAngle() - angle;
+            (pa.ESp(pb) / (pa.EMagnitude() * pb.EMagnitude())).CosToPolarAngle() - angle;
 
         // Make sure the projection of a on the rotation 2-blade is rotated
         // correctly into the projection of b on the rotation 2-blade
@@ -214,7 +214,7 @@ public static class NumericRotorsSample
         // Compute angle between projected vectors, the result must equal
         // the original angle of rotation of the rotor
         var diff4 =
-            (pa.ESp(pb) / (pa.ENorm() * pb.ENorm())).ArcCos() - angle;
+            (pa.ESp(pb) / (pa.EMagnitude() * pb.EMagnitude())).ArcCos() - angle;
 
         // Make sure the projection of a on the rotation 2-blade is rotated
         // correctly into the projection of b on the rotation 2-blade
@@ -462,7 +462,7 @@ public static class NumericRotorsSample
         var e2 = GeometricProcessor.VectorTerm(1);
         var e3 = GeometricProcessor.VectorTerm(2);
 
-        var u = Random.GetVector(0, 10).DivideByENorm();
+        var u = Random.GetVector(0, 10).DivideByEMagnitude();
 
         var rotor = e1.CreatePureScalingRotor(u);
 
@@ -535,7 +535,7 @@ public static class NumericRotorsSample
         //    Random.GetVector(0, 10).DivideByENorm()
         //);
 
-        var u = Random.GetVector(0, 10).DivideByENorm() * vectorFrame1[0].ENorm();
+        var u = Random.GetVector(0, 10).DivideByEMagnitude() * vectorFrame1[0].EMagnitude();
         var rotor = vectorFrame1[0].CreatePureScalingRotor(u);
 
         var vectorFrame2 = vectorFrame1.MapUsing(rotor);
@@ -633,7 +633,7 @@ public static class NumericRotorsSample
     {
         var vectorFrame1 = GeometricProcessor.CreateBasisVectorFrame(VSpaceDimensions).MapAsBasisUsing(v => Random.GetScalarValue(1.1, 3) * v);
 
-        var u = Random.GetVector(0, 10).DivideByENorm() * vectorFrame1[0].ENorm();
+        var u = Random.GetVector(0, 10).DivideByEMagnitude() * vectorFrame1[0].EMagnitude();
         var rotor = vectorFrame1[0].CreatePureScalingRotor(u);
 
         var vectorFrame2 = vectorFrame1.MapUsing(rotor);

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
@@ -273,7 +273,7 @@ public sealed class XeoglQRotateScaleTranslateTransform : IXeoglNumericalTransfo
 
 
     public SquareMatrix4 GetMatrix()
-        => SquareMatrix4.CreateIdentityMatrix();
+        => SquareMatrix4.Identity();
 
     public LinFloat64Quaternion GetQuaternionTuple()
         => LinFloat64Quaternion.Create(QuaternionW, QuaternionX, QuaternionY, QuaternionZ);

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Elements;
+using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Attributes;
@@ -9,13 +9,12 @@ public sealed class HtmlEav<TValueType, TParentElement>
     where TValueType : IHtmlValue
 {
     //TODO: Implement default value computation based on parent element type
-    private TValueType _value;
     public TValueType Value
     {
-        get { return _value; }
+        get { return field; }
         set
         {
-            _value = value;
+            field = value;
             IsValueComputed = true;
         }
     }

@@ -1,11 +1,11 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Cameras;
 
-public abstract class GrPovRayCamera : 
+public abstract class GrPovRayCamera(string baseCameraName) :
     IGrPovRayCamera
 {
     public static GrPovRayOrthographicCamera Orthographic()
@@ -33,7 +33,7 @@ public abstract class GrPovRayCamera :
         return camera;
     }
 
-    public static GrPovRayOrthographicCamera ArcRotateOrthographic(LinFloat64Angle angleAlpha, LinFloat64Angle angleBeta, double cameraDistance, LinFloat64Vector3D lookAt, double width, double height)
+    public static GrPovRayOrthographicCamera ArcRotateOrthographic(LinFloat64PolarAngle angleAlpha, LinFloat64PolarAngle angleBeta, double cameraDistance, LinFloat64Vector3D lookAt, double width, double height)
     {
         var camera = new GrPovRayOrthographicCamera(
             GrPovRayFullCameraProperties.CreateOrthographic(width, height)
@@ -79,7 +79,7 @@ public abstract class GrPovRayCamera :
         return camera;
     }
     
-    public static GrPovRayPerspectiveCamera ArcRotatePerspective(LinFloat64Angle angleAlpha, LinFloat64Angle angleBeta, double cameraDistance, LinFloat64Vector3D lookAt, LinFloat64Angle angle, Float64Scalar aspectRatio)
+    public static GrPovRayPerspectiveCamera ArcRotatePerspective(LinFloat64PolarAngle angleAlpha, LinFloat64PolarAngle angleBeta, double cameraDistance, LinFloat64Vector3D lookAt, LinFloat64PolarAngle angle, Float64Scalar aspectRatio)
     {
         var camera = new GrPovRayPerspectiveCamera(
             GrPovRayFullCameraProperties.Create(angle, aspectRatio)
@@ -95,7 +95,7 @@ public abstract class GrPovRayCamera :
     }
 
 
-    public string BaseCameraName { get; }
+    public string BaseCameraName { get; } = baseCameraName;
 
     public abstract string CameraType { get; }
     
@@ -111,11 +111,7 @@ public abstract class GrPovRayCamera :
     //public GrPovRayTransformList Transforms { get; } 
 
 
-    protected GrPovRayCamera(string baseCameraName)
-    {
-        BaseCameraName = baseCameraName;
-        //Transforms = new GrPovRayTransformList().Affine(RigidMap);
-    }
+    //Transforms = new GrPovRayTransformList().Affine(RigidMap);
 
 
     public abstract bool IsEmptyCodeElement();

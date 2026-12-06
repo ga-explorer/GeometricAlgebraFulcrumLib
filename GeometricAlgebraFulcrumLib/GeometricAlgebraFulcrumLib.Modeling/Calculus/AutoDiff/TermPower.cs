@@ -1,24 +1,18 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
 #if DOTNET
     [Serializable]
 #endif
-public class TermPower : Term
+public class TermPower(Term baseTerm, Term exponent) : Term
 {
-    public TermPower(Term baseTerm, Term exponent)
-    {
-        Base = baseTerm;
-        Exponent = exponent;
-    }
-
     /// <summary>
     /// Gets the base term of the power function
     /// </summary>
-    public Term Base { get; }
+    public Term Base { get; } = baseTerm;
 
     /// <summary>
     /// Gets the exponent term of the power function.
     /// </summary>
-    public Term Exponent { get; }
+    public Term Exponent { get; } = exponent;
 
     /// <inheritdoc />
     public override void Accept(ITermVisitor visitor)

@@ -1,8 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Languages.CSharp;
-using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Composite;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Numbers;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Languages.CSharp;
+using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code.CSharp;
 
@@ -119,7 +120,7 @@ public sealed class MetaExpressionToCSharpScalarProcessorConverter :
             case "Log":
                 return SteExpression.CreateFunction(
                     $"{ScalarProcessorVariableName}.Log",
-                    argumentsArray.Length == 1 ? argumentsArray : argumentsArray.Reverse()
+                    argumentsArray.Length == 1 ? argumentsArray : argumentsArray.ArrayReverse()
                 );
 
             case "Log10":

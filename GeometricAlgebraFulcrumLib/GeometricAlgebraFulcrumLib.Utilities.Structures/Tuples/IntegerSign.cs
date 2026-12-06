@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
@@ -6,7 +6,7 @@ using MathNet.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
-public sealed record IntegerSign : 
+public readonly record struct IntegerSign : 
     IComparable<IntegerSign>
 {
     public static IntegerSign Positive { get; } 
@@ -41,11 +41,11 @@ public sealed record IntegerSign :
     //    };
     //}
 
-    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public static implicit operator int(IntegerSign sign)
-    //{
-    //    return sign.Value;
-    //}
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static implicit operator int(IntegerSign sign)
+    {
+        return sign.Value;
+    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -239,6 +239,17 @@ public sealed record IntegerSign :
         Value = value;
     }
 
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public IntegerSign GetNegative()
+    {
+        return Value switch
+        {
+            > 0 => Negative,
+            < 0 => Positive,
+            _ => Zero
+        };
+    }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ToInt32()

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Sampling;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Sampling;
 
 public static class SamplingUtils
 {

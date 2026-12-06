@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Compositions;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Compositions;
 
 public interface ISvgGeometryComposerIDs
 {

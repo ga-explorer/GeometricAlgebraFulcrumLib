@@ -1,4 +1,4 @@
-﻿//using System.Numerics;
+//using System.Numerics;
 //using SharpGLTF.Geometry;
 //using SharpGLTF.Materials;
 //using SharpGLTF.Schema2;

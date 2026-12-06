@@ -1,8 +1,9 @@
-﻿using System.Text;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
-using SixLabors.ImageSharp;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
+using SixLabors.ImageSharp;
+using System.Text;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Styles.Properties;
 
@@ -187,7 +188,7 @@ public sealed class SvgSpvPaint : SvgStylePropertyValue
     {
         PaintServer = string.Empty;
         ColorSpecs = SvgConstants.ColorSpecs.ColorValue;
-        ColorValue = Color.FromRgb(
+        ColorValue = GrColorUtils.FromRgb(
             (byte) Math.Round(red * 255),
             (byte) Math.Round(green * 255),
             (byte) Math.Round(blue * 255)
@@ -200,7 +201,7 @@ public sealed class SvgSpvPaint : SvgStylePropertyValue
     {
         PaintServer = paintServer;
         ColorSpecs = SvgConstants.ColorSpecs.ColorValue;
-        ColorValue = Color.FromRgb(
+        ColorValue = GrColorUtils.FromRgb(
             (byte) Math.Round(red * 255),
             (byte) Math.Round(green * 255),
             (byte) Math.Round(blue * 255)
@@ -213,7 +214,7 @@ public sealed class SvgSpvPaint : SvgStylePropertyValue
     {
         PaintServer = string.Empty;
         ColorSpecs = SvgConstants.ColorSpecs.ColorValue;
-        ColorValue = Color.FromRgb(
+        ColorValue = GrColorUtils.FromRgb(
             (byte) red, 
             (byte) green, 
             (byte) blue
@@ -226,7 +227,7 @@ public sealed class SvgSpvPaint : SvgStylePropertyValue
     {
         PaintServer = paintServer;
         ColorSpecs = SvgConstants.ColorSpecs.ColorValue;
-        ColorValue = Color.FromRgb(
+        ColorValue = GrColorUtils.FromRgb(
             (byte) red, 
             (byte) green, 
             (byte) blue

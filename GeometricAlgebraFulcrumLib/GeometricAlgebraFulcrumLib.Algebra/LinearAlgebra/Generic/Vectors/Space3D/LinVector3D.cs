@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.ComplexAlgebra;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
@@ -10,7 +10,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space
 /// <summary>
 /// A 3-tuple of double precision coordinates
 /// </summary>
-public sealed record LinVector3D<T> :
+public readonly record struct LinVector3D<T> :
     ILinVector3D<T>,
     ILinKVector3D<T>
 {

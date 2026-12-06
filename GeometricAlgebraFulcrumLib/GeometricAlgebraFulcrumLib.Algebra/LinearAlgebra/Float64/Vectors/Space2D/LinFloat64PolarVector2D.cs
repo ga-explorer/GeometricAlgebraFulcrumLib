@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -11,15 +11,15 @@ public sealed class LinFloat64PolarVector2D :
     public int VSpaceDimensions
         => 2;
 
-    public LinFloat64PolarAngle Theta { get; }
+    public LinFloat64PolarAngle PolarAngle { get; }
 
     public double R { get; }
 
     public double X
-        => R * Theta.CosValue;
+        => R * PolarAngle.CosValue;
 
     public double Y
-        => R * Theta.SinValue;
+        => R * PolarAngle.SinValue;
 
     public double Item1
         => X;
@@ -45,17 +45,17 @@ public sealed class LinFloat64PolarVector2D :
         if (r > 0)
         {
             R = r;
-            Theta = theta;
+            PolarAngle = theta;
         }
         else if (r < 0)
         {
             R = -r;
-            Theta = theta.OppositeAngle();
+            PolarAngle = theta.OppositeAngle();
         }
         else
         {
             R = 0;
-            Theta = LinFloat64PolarAngle.Angle0;
+            PolarAngle = LinFloat64PolarAngle.Angle0;
         }
     }
 
@@ -63,7 +63,7 @@ public sealed class LinFloat64PolarVector2D :
     public LinFloat64PolarVector2D(LinFloat64PolarAngle theta)
     {
         R = 1;
-        Theta = theta;
+        PolarAngle = theta;
     }
 
 
@@ -72,7 +72,7 @@ public sealed class LinFloat64PolarVector2D :
     {
         return R.IsValid() &&
                R >= 0 &&
-               Theta.IsValid();
+               PolarAngle.IsValid();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -94,7 +94,7 @@ public sealed class LinFloat64PolarVector2D :
             .Append("Polar Position< r: ")
             .Append(R.ToString("G"))
             .Append(", theta: ")
-            .Append(Theta)
+            .Append(PolarAngle)
             .Append(" >")
             .ToString();
     }

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -1540,7 +1540,7 @@ public readonly struct Float64Scalar :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64Scalar Coth()
     {
-        return new Float64Scalar(1d / Math.Tan(ScalarValue));
+        return new Float64Scalar(1d / Math.Tanh(ScalarValue));
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1746,31 +1746,31 @@ public readonly struct Float64Scalar :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64PolarAngle ArcTan2(double y)
     {
-        return LinFloat64PolarAngle.CreateFromVector(ScalarValue, y);
+        return LinFloat64PolarAngle.FromVector(ScalarValue, y);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64Scalar ArcCosOverPi()
     {
-        return ArcCos().ArcRatioValue;
+        return ArcCos().RadiansValue / LinFloat64AngleExtensions.PiTimes2;
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64Scalar ArcSinOverPi()
     {
-        return ArcSin().ArcRatioValue;
+        return ArcSin().RadiansValue / LinFloat64AngleExtensions.PiTimes2;
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64Scalar ArcTanOverPi()
     {
-        return 2 * ArcTan().ArcRatioValue;
+        return 2 * (ArcTan().RadiansValue / LinFloat64AngleExtensions.PiTimes2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64Scalar ArcTanOverTwoPi(double y)
     {
-        return ArcTan2(y).ArcRatioValue;
+        return ArcTan2(y).RadiansValue / LinFloat64AngleExtensions.PiTimes2;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2180,13 +2180,13 @@ public readonly struct Float64Scalar :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64PolarAngle DegreesToAngle()
     {
-        return LinFloat64PolarAngle.CreateFromDegrees(ScalarValue);
+        return LinFloat64PolarAngle.FromDegrees(ScalarValue);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64PolarAngle RadiansToAngle()
     {
-        return LinFloat64PolarAngle.CreateFromRadians(ScalarValue);
+        return LinFloat64PolarAngle.FromRadians(ScalarValue);
     }
 
 

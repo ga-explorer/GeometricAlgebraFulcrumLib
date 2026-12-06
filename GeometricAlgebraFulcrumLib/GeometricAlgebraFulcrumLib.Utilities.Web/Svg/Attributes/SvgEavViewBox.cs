@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 
@@ -7,46 +7,42 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
 public sealed class SvgEavViewBox<TParentElement> 
     : SvgElementAttributeValue<TParentElement> where TParentElement : SvgElement
 {
-    private double _minX;
     public double MinX
     {
-        get => _minX;
+        get;
         set
         {
-            _minX = value;
+            field = value;
             IsValueComputed = true;
         }
     }
 
-    private double _minY;
     public double MinY
     {
-        get => _minY;
+        get;
         set
         {
-            _minY = value;
+            field = value;
             IsValueComputed = true;
         }
     }
 
-    private double _width;
     public double Width
     {
-        get => _width;
+        get;
         set
         {
-            _width = value;
+            field = value;
             IsValueComputed = true;
         }
     }
 
-    private double _height;
     public double Height
     {
-        get => _height;
+        get;
         set
         {
-            _height = value;
+            field = value;
             IsValueComputed = true;
         }
     }

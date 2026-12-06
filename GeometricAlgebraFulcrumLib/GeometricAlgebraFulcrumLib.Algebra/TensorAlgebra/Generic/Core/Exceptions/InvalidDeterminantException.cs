@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.TensorAlgebra.Generic.Core.Exceptions;
 

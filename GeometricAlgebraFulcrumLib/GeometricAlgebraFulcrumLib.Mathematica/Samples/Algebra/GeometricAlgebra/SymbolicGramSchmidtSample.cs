@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Frames;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;

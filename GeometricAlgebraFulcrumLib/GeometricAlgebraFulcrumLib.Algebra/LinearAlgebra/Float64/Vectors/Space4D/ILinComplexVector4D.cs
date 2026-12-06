@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;

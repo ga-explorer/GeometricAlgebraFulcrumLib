@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Bezier.Optimizers
 {
@@ -42,7 +42,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Bez
             return;
 
             // Create a simple genome initializer
-            PhBernsteinPolyCurve2D GenomeToPolyCurve(double[] g) 
+            PhBezierPolyCurve2D GenomeToPolyCurve(double[] g) 
                 => PhGenomeMapper.GenomeToPolyCurve(g, segments, degree, enforceG2: true);
         }
     }

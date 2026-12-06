@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PathsMesh.Space2D;
@@ -6,10 +6,9 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
 
-public sealed class LerpPointsPath2D
-    : IPointsPath2D
+public sealed class LerpPointsPath2D(LerpPathsMesh2D baseMesh, double paramValue) : IPointsPath2D
 {
-    public LerpPathsMesh2D BaseMesh { get; }
+    public LerpPathsMesh2D BaseMesh { get; } = baseMesh;
 
     public IPointsPath2D Path1
         => BaseMesh.Path1;
@@ -17,7 +16,7 @@ public sealed class LerpPointsPath2D
     public IPointsPath2D Path2
         => BaseMesh.Path2;
 
-    public double ParamValue { get; set; }
+    public double ParamValue { get; set; } = paramValue;
 
     public int Count
         => Path1.Count;
@@ -41,13 +40,6 @@ public sealed class LerpPointsPath2D
         => false;
 
 
-    public LerpPointsPath2D(LerpPathsMesh2D baseMesh, double paramValue)
-    {
-        BaseMesh = baseMesh;
-        ParamValue = paramValue;
-    }
-
-        
     public bool IsValid()
     {
         return ParamValue.IsValid() && 

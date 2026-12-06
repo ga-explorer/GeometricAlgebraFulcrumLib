@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Vertices;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -41,7 +41,7 @@ public sealed class GrPointGeometry3D
     public int VertexCount 
         => _vertexPoints.Count;
 
-    private readonly List<int> _vertexIndicesList = new List<int>();
+    private readonly List<int> _vertexIndicesList = [];
     public IEnumerable<int> GeometryIndices
         => _vertexIndicesList;
 

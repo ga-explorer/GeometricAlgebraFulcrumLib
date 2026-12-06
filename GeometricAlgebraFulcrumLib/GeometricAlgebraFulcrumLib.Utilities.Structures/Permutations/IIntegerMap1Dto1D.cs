@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Permutations;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Permutations;
 
 public interface IIntegerMap1Dto1D
 {

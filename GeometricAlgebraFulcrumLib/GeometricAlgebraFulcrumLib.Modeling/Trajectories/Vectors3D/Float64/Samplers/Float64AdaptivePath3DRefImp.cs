@@ -1,4 +1,4 @@
-﻿//using System.Collections;
+//using System.Collections;
 //using System.Diagnostics;
 //using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -30,7 +30,7 @@
 //            = ParametricCurveLocalFrameSamplingMethod.SimpleRotation;
 
 
-//        public SamplingOptions(LinFloat64Angle maxAngleError, int minLevelCount, int maxLevelCount)
+//        public SamplingOptions(ILinFloat64Angle maxAngleError, int minLevelCount, int maxLevelCount)
 //        {
 //            FrameAngleDifference = maxAngleError;
 //            MinDepth = minLevelCount;

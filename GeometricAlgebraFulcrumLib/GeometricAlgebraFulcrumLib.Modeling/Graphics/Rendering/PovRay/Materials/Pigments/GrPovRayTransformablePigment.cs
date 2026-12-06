@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Materials.Pigments;
 
-public abstract class GrPovRayTransformablePigment : 
-    GrPovRayPigment,
+public abstract class GrPovRayTransformablePigment(string basePigmentName) :
+    GrPovRayPigment(basePigmentName),
     IGrPovRayTransformableCodeElement
 {
     public Float64InvertibleAffineMap3D AffineMap { get; } 
@@ -14,10 +14,4 @@ public abstract class GrPovRayTransformablePigment :
 
     //public GrPovRayTransformList Transforms { get; }
     //    = new GrPovRayTransformList();
-
-
-    protected GrPovRayTransformablePigment(string basePigmentName) 
-        : base(basePigmentName)
-    {
-    }
 }

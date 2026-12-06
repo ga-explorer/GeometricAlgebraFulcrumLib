@@ -1,4 +1,4 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Scalars;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Tuples.Mutable;

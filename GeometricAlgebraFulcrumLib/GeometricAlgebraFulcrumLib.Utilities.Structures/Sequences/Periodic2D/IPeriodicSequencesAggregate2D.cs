@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic2D;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic2D;
 
 /// <summary>
 /// This interface represents a 2D periodic sequence of values of finite size.

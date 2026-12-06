@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Double;
@@ -452,7 +452,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space4D
             var tx = Translate.X; var ty = Translate.Y; var tz = Translate.Z; var tw = Translate.W;
 
             // Inverse translation: -L^{-1} * t
-            var tvec = MathNet.Numerics.LinearAlgebra.Vector<double>.Build.DenseOfArray(new[] { tx, ty, tz, tw });
+            var tvec = MathNet.Numerics.LinearAlgebra.Vector<double>.Build.DenseOfArray([tx, ty, tz, tw]);
             var it = Linv.Multiply(tvec).Multiply(-1.0);
 
             return DenseMatrix.OfArray(new[,]

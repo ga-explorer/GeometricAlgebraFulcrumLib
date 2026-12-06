@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Generative.Finite;
 
 /// <summary>
 /// A collection based on two lists of elements one holding positive indices from 0

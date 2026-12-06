@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.Scalars.Fixed128;
 #nullable enable

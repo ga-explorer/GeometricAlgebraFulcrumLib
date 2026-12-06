@@ -1,15 +1,9 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.Space3D;
 
-public readonly struct Ray
+public readonly struct Ray(Vector3 origin, Vector3 direction)
 {
-    public Vector3 Origin { get; }
-    public Vector3 Direction { get; } // assumed normalized
-
-    public Ray(Vector3 origin, Vector3 direction)
-    {
-        Origin = origin;
-        Direction = Vector3.Normalize(direction);
-    }
+    public Vector3 Origin { get; } = origin;
+    public Vector3 Direction { get; } = Vector3.Normalize(direction); // assumed normalized
 }

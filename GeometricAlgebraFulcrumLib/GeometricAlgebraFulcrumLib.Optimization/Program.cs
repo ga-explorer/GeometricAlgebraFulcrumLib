@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Optimization.Samples;
+using GeometricAlgebraFulcrumLib.Optimization.Samples;
 
 namespace GeometricAlgebraFulcrumLib.Optimization
 {

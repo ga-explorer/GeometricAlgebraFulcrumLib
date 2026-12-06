@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic2D;
@@ -6,12 +6,12 @@ using SixLabors.ImageSharp;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Textures;
 
-public abstract class GraphicsColorsGrid
+public abstract class GraphicsColorsGrid(IReadOnlyList<Color> colorRange1, IReadOnlyList<Color> colorRange2)
     : IPeriodicSequence2D<Color>
 {
-    public IReadOnlyList<Color> ColorRange1 { get; }
+    public IReadOnlyList<Color> ColorRange1 { get; } = colorRange1 ?? throw new ArgumentNullException(nameof(colorRange1));
 
-    public IReadOnlyList<Color> ColorRange2 { get; }
+    public IReadOnlyList<Color> ColorRange2 { get; } = colorRange2 ?? throw new ArgumentNullException(nameof(colorRange2));
 
     public abstract Color MappingFunction(Color color1, Color color2);
 
@@ -48,13 +48,6 @@ public abstract class GraphicsColorsGrid
 
     public bool IsOperator 
         => false;
-
-
-    public GraphicsColorsGrid(IReadOnlyList<Color> colorRange1, IReadOnlyList<Color> colorRange2)
-    {
-        ColorRange1 = colorRange1 ?? throw new ArgumentNullException(nameof(colorRange1));
-        ColorRange2 = colorRange2 ?? throw new ArgumentNullException(nameof(colorRange2));
-    }
 
 
     public PSeqSlice1D<Color> GetSliceAt(int dimension, int index)

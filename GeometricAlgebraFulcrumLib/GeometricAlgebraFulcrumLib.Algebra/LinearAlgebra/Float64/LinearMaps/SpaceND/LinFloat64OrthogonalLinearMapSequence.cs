@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Composers;
@@ -6,6 +6,7 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceN
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.SubSpaces.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using MathNet.Numerics.LinearAlgebra;
@@ -50,7 +51,7 @@ public sealed class LinFloat64OrthogonalLinearMapSequence :
             {
                 var angle = subspace.EigenValue.GetPhaseAsPolarAngle();
 
-                if (angle.IsNearZero())
+                if (angle.IsZero())
                     continue;
 
                 var planeSubspace =
@@ -100,7 +101,7 @@ public sealed class LinFloat64OrthogonalLinearMapSequence :
         var mapSequence = Create(dimensions);
 
         var vectorList =
-            random.GetOrthonormalVectors(dimensions, count);
+            random.GetMathNetOrthonormalVectors(dimensions, count);
 
         for (var i = 0; i < count / 2; i++)
         {

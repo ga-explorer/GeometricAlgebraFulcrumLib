@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree;
 
 /// <summary>
 /// A simple tree branch. A branch is attached to a single child node and holds more information about this

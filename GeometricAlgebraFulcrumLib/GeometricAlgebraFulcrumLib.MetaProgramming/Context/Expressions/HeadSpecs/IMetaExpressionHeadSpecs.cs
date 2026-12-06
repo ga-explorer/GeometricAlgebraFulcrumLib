@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;
 
 /// <summary>
 /// Any expression header must be an immutable class that implements this interface

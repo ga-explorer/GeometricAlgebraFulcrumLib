@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Elements;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Attributes;
@@ -6,46 +6,42 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Attributes;
 public sealed class HtmlEavViewBox<TParentElement> 
     : HtmlElementAttributeValue<TParentElement> where TParentElement : HtmlElement
 {
-    private double _minX;
     public double MinX
     {
-        get { return _minX; }
+        get { return field; }
         set
         {
-            _minX = value;
+            field = value;
             IsValueComputed = true;
         }
     }
 
-    private double _minY;
     public double MinY
     {
-        get { return _minY; }
+        get { return field; }
         set
         {
-            _minY = value;
+            field = value;
             IsValueComputed = true;
         }
     }
 
-    private double _width;
     public double Width
     {
-        get { return _width; }
+        get { return field; }
         set
         {
-            _width = value;
+            field = value;
             IsValueComputed = true;
         }
     }
 
-    private double _height;
     public double Height
     {
-        get { return _height; }
+        get { return field; }
         set
         {
-            _height = value;
+            field = value;
             IsValueComputed = true;
         }
     }

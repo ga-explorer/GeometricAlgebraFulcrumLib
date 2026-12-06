@@ -1,4 +1,4 @@
-﻿//using System;
+//using System;
 //using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Algebra.Scalars;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.Basic;

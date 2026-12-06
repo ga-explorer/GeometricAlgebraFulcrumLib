@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Chebyshev;
+namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Chebyshev;
 
 public sealed class ChebyshevPolynomial2DMixed
 {

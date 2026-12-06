@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
 
 public interface IMetaExpressionElement
 {

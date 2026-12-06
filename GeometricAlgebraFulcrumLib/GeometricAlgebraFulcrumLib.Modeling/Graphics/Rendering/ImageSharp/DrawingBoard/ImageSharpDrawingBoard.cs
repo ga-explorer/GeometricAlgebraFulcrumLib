@@ -1,12 +1,14 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space2D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Polytopes.Space2D.Float64;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Rays;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.DrawingStyles;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using SixLabors.Fonts;
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
@@ -22,7 +24,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Draw
                 ColorType = PngColorType.RgbWithAlpha,
                 CompressionLevel = PngCompressionLevel.NoCompression,
                 FilterMethod = PngFilterMethod.None,
-                TransparentColorMode = PngTransparentColorMode.Preserve
+                TransparentColorMode = TransparentColorMode.Preserve
             };
 
 
@@ -30,6 +32,23 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Draw
         {
             return new ImageSharpDrawingBoard(worldToScreen, backgroundColor);
         }
+
+        public static ImageSharpDrawingBoard FromScreenWidth(Float64BoundingBox2D worldBox, int screenWidth, int screenMargin, Color backgroundColor)
+        {
+            return new ImageSharpDrawingBoard(
+                WorldToScreenMap2D.FromScreenWidth(worldBox, screenWidth, screenMargin), 
+                backgroundColor
+            );
+        }
+
+        public static ImageSharpDrawingBoard FromScreenHeight(Float64BoundingBox2D worldBox, int screenHeight, int screenMargin, Color backgroundColor)
+        {
+            return new ImageSharpDrawingBoard(
+                WorldToScreenMap2D.FromScreenHeight(worldBox, screenHeight, screenMargin),
+                backgroundColor
+            );
+        }
+
 
 
         private readonly FontCollection _fonts = new FontCollection();
@@ -69,7 +88,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Draw
         }
 
         
-        public virtual void Dispose()
+        public void Dispose()
         {
             Image.Dispose();
         }
@@ -165,6 +184,15 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Draw
         {
             Image.Mutate(ctx => 
                 ctx.DrawLines(WorldToScreen, pointPairs, style)
+            );
+            
+            return this;
+        }
+        
+        public ImageSharpDrawingBoard DrawRays(IEnumerable<Float64Ray2D> rays, ImageSharpLineDrawingStyle style)
+        {
+            Image.Mutate(ctx => 
+                ctx.DrawRays(WorldToScreen, rays, style)
             );
             
             return this;

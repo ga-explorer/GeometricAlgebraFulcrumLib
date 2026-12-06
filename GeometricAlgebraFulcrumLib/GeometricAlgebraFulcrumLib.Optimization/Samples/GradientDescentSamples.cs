@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Optimization.GradientDescent;
 
 namespace GeometricAlgebraFulcrumLib.Optimization.Samples

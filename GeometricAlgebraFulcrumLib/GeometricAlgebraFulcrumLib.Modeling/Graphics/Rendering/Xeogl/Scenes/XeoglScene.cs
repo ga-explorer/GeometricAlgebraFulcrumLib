@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Objects;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
@@ -12,7 +12,7 @@ public class XeoglScene :
     IReadOnlyCollection<XeoglObject>
 {
     private readonly List<XeoglObject> _objectsList 
-        = new List<XeoglObject>();
+        = [];
 
 
     public bool Transparent { get; set; }

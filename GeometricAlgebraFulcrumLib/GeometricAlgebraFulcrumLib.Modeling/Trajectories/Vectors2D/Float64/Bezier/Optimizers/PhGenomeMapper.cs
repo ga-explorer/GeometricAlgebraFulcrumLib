@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.Bernstein;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Bezier.Optimizers;
@@ -10,7 +10,7 @@ public static class PhGenomeMapper
     /// Expects genome length = segments * 3 * (degree + 1)
     /// If enforceG2=true will call PhGenomeG2Repair.EnforceG2 before mapping.
     /// </summary>
-    public static PhBernsteinPolyCurve2D GenomeToPolyCurve(double[] genome, int segments, int degree, bool enforceG2 = true)
+    public static PhBezierPolyCurve2D GenomeToPolyCurve(double[] genome, int segments, int degree, bool enforceG2 = true)
     {
         if (genome == null) 
             throw new ArgumentNullException(nameof(genome));
@@ -32,7 +32,7 @@ public static class PhGenomeMapper
                 );
         }
 
-        var multi = new List<PhBernsteinCurve2D>(segments);
+        var multi = new List<PhBezierCurve2D>(segments);
 
         for (var s = 0; s < segments; s++)
         {
@@ -52,7 +52,7 @@ public static class PhGenomeMapper
             var v = BernsteinPolynomial.Create(vCoeffs);
             var w = BernsteinPolynomial.Create(wCoeffs);
 
-            var generators = new PhBernsteinCurve2D.GeneratorData
+            var generators = new PhBezierCurve2D.GeneratorData
             {
                 U = u,
                 V = v,
@@ -61,10 +61,10 @@ public static class PhGenomeMapper
                 S0 = 0
             };
 
-            var seg = new PhBernsteinCurve2D(generators, false);
+            var seg = new PhBezierCurve2D(generators, false);
             multi.Add(seg);
         }
 
-        return new PhBernsteinPolyCurve2D(multi, false);
+        return new PhBezierPolyCurve2D(multi, false);
     }
 }

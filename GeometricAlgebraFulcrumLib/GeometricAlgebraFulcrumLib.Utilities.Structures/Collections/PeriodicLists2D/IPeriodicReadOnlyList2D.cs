@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.PeriodicLists;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.PeriodicLists;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.PeriodicLists2D;
 

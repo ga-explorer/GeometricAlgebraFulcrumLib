@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Models;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Models;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing.Processors;
@@ -6,36 +6,29 @@ using SixLabors.ImageSharp.Processing.Processors;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop;
 
-internal sealed class AnalysisProcessor : IImageProcessor
+internal sealed class AnalysisProcessor(IAutoCropSettings settings) : IImageProcessor
 {
-    private readonly IAutoCropSettings _settings;
-
     public ICropAnalysis CropAnalysis { get; set; }
 
     public IWeightAnalysis WeightAnalysis { get; set; }
 
 
-    public AnalysisProcessor(IAutoCropSettings settings)
-    {
-        _settings = settings;
-    }
-
     public IImageProcessor<TPixel> CreatePixelSpecificProcessor<TPixel>(Configuration configuration, Image<TPixel> source, Rectangle sourceRectangle) where TPixel : unmanaged, IPixel<TPixel>
     {
         if (source is Image<Rgb24> rgbSource)
         {
-            var processor = new RgbAnalysisProcessor(configuration, _settings, rgbSource);
+            var processor = new RgbAnalysisProcessor(configuration, settings, rgbSource);
 
             CropAnalysis = processor.GetCropAnalysis();
 
-            if (_settings.AnalyzeWeights)
+            if (settings.AnalyzeWeights)
                 WeightAnalysis = processor.GetWeightAnalysis(CropAnalysis);
 
             return processor as IImageProcessor<TPixel>;
         }
         else if (source is Image<Rgba32> rgbaSource)
         {
-            var processor = new RgbaAnalysisProcessor(configuration, _settings, rgbaSource);
+            var processor = new RgbaAnalysisProcessor(configuration, settings, rgbaSource);
 
             CropAnalysis = processor.GetCropAnalysis();
 
@@ -46,20 +39,18 @@ internal sealed class AnalysisProcessor : IImageProcessor
     }
 }
 
-public abstract class AnalysisProcessor<TPixel> : IImageProcessor<TPixel> where TPixel : unmanaged, IPixel<TPixel>
+public abstract class AnalysisProcessor<TPixel>(
+    Configuration configuration,
+    IAutoCropSettings settings,
+    Image<TPixel> source)
+    : IImageProcessor<TPixel>
+    where TPixel : unmanaged, IPixel<TPixel>
 {
-    protected readonly Configuration Configuration;
-    protected readonly IAutoCropSettings Settings;
-    protected readonly Image<TPixel> Source;
+    protected readonly Configuration Configuration = configuration;
+    protected readonly IAutoCropSettings Settings = settings;
+    protected readonly Image<TPixel> Source = source;
 
     public ICropAnalysis Analysis { get; }
-
-    protected AnalysisProcessor(Configuration configuration, IAutoCropSettings settings, Image<TPixel> source)
-    {
-        Configuration = configuration;
-        Source = source;
-        Settings = settings;
-    }
 
     public void Execute()
     {

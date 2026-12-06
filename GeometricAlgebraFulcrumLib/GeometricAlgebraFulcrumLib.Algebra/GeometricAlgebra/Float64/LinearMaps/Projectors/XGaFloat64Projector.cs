@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -23,7 +23,7 @@ public sealed class XGaFloat64Projector :
     internal XGaFloat64Projector(XGaFloat64KVector blade, bool useBladeInverse)
     {
         Blade = blade;
-        BladePseudoInverse = useBladeInverse ? blade.VersorPseudoInverse() : blade;
+        BladePseudoInverse = useBladeInverse ? blade.VersorHermitianInverse() : blade;
     }
 
 
@@ -51,7 +51,7 @@ public sealed class XGaFloat64Projector :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override XGaFloat64Bivector OmMapBasisBivector(int index1, int index2)
     {
-        var id = IndexSet.CreatePair(index1, index2);
+        var id = IndexSet.Pair(index1, index2);
 
         return OmMapBasisBlade(id).GetBivectorPart();
     }

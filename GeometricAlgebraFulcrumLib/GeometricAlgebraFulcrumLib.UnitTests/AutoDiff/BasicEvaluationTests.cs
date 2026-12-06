@@ -1,4 +1,4 @@
-﻿//using System;
+//using System;
 //using NumericalGeometryLib.Calculus.AutoDiff;
 //using NUnit.Framework;
 //using Xunit;

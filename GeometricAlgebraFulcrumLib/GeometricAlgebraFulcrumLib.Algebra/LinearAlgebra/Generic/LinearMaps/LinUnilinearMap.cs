@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.LinearMaps.Outermorphisms;
@@ -581,109 +581,109 @@ public class LinUnilinearMap<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> AbsScalars()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Abs(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Abs(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Sqrt()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Sqrt(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Sqrt(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> SqrtOfAbs()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.SqrtOfAbs(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.SqrtOfAbs(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Exp()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Exp(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Exp(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> LogE()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.LogE(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.LogE(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Log2()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Log2(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Log2(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Log10()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Log10(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Log10(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Log(T scalar)
     {
-        return this.MapScalars(s => this.ScalarProcessor.Log(s, scalar).ScalarValue);
+        return MapScalars(s => ScalarProcessor.Log(s, scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Power(T scalar)
     {
-        return this.MapScalars(s => this.ScalarProcessor.Power(s, scalar).ScalarValue);
+        return MapScalars(s => ScalarProcessor.Power(s, scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Cos()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Cos(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Cos(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Sin()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Sin(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Sin(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Tan()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Tan(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Tan(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> ArcCos()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.ArcCos(scalar).RadiansValue);
+        return MapScalars(scalar => ScalarProcessor.ArcCos(scalar).RadiansValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> ArcSin()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.ArcSin(scalar).RadiansValue);
+        return MapScalars(scalar => ScalarProcessor.ArcSin(scalar).RadiansValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> ArcTan()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.ArcTan(scalar).RadiansValue);
+        return MapScalars(scalar => ScalarProcessor.ArcTan(scalar).RadiansValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Cosh()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Cosh(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Cosh(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Sinh()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Sinh(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Sinh(scalar).ScalarValue);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinUnilinearMap<T> Tanh()
     {
-        return this.MapScalars(scalar => this.ScalarProcessor.Tanh(scalar).ScalarValue);
+        return MapScalars(scalar => ScalarProcessor.Tanh(scalar).ScalarValue);
     }
 
 

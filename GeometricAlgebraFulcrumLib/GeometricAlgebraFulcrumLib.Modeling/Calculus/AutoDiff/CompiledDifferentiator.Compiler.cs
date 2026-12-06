@@ -1,4 +1,4 @@
-﻿using InputEdge = GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled.InputEdge;
+using InputEdge = GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled.InputEdge;
 using InputEdges = GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled.InputEdges;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;

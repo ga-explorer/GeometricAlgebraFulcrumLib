@@ -1,11 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Geometry;
 
 public sealed class XeoglGeometryBuilder : IReadOnlyList<XeoglGeometry>
 {
-    private readonly List<XeoglGeometry> _geometryItems = 
-        new List<XeoglGeometry>();
+    private readonly List<XeoglGeometry> _geometryItems =
+        [];
 
 
     public int Count 

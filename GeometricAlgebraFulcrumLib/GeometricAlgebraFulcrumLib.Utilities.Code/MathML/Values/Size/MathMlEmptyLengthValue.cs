@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Size;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Size;
 
 public sealed class MathMlEmptyLengthValue : MathMlLengthValue
 {

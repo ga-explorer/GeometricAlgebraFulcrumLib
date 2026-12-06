@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Scope;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Scope;
 
 /// <summary>
 /// This class represents a root scope. There can be one root scope per parent Irony DSL

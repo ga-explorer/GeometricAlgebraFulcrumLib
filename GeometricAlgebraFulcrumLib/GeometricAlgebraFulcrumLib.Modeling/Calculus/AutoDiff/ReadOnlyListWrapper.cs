@@ -1,14 +1,13 @@
-﻿using System.Collections;
+using System.Collections;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff;
 #if (!NETSTANDARD1_0 && !NETSTANDARD1_1 && !NETSTANDARD1_2 && !NETSTANDARD1_3 && !NETSTANDARD1_4 && !NETSTANDARD1_5 && !NETSTANDARD1_6)
 [Serializable]
 #endif
-internal class ReadOnlyListWrapper<T> : IReadOnlyList<T>
+internal class ReadOnlyListWrapper<T>(IReadOnlyList<T> list) : IReadOnlyList<T>
 {
-    private readonly IReadOnlyList<T> _list;
+    private readonly IReadOnlyList<T> _list = list;
 
-    public ReadOnlyListWrapper(IReadOnlyList<T> list) { _list = list; }
     public IEnumerator<T> GetEnumerator() => _list.GetEnumerator();
     IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable)_list).GetEnumerator();
     public int Count => _list.Count;

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Triangles;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Triangles;
 
 public enum GrVertexNormalComputationMethod
 {

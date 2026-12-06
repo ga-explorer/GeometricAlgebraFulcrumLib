@@ -1,9 +1,10 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Composers;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Reflection;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using MathNet.Numerics.LinearAlgebra;
 
@@ -25,7 +26,7 @@ public sealed class LinFloat64MatrixRotation :
     public static LinFloat64MatrixRotation CreateForwardClarkeRotation(int size)
     {
         var rotationArray =
-            NumericalLinearAlgebraUtils.ClarkeRotationMatrix(size);
+            MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(size);
 
         return new LinFloat64MatrixRotation(rotationArray);
     }
@@ -34,7 +35,7 @@ public sealed class LinFloat64MatrixRotation :
     public static LinFloat64MatrixRotation CreateInverseClarkeRotation(int size)
     {
         var rotationArray =
-            NumericalLinearAlgebraUtils.ClarkeRotationMatrix(size).Transpose();
+            MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(size).Transpose();
 
         return new LinFloat64MatrixRotation(rotationArray);
     }
@@ -82,7 +83,7 @@ public sealed class LinFloat64MatrixRotation :
     {
         Debug.Assert(basisIndex >= 0);
 
-        return _rotationArray.Column(basisIndex).ToLinFloat64Vector();
+        return _rotationArray.Column(basisIndex).ToVectorNd();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -90,7 +91,7 @@ public sealed class LinFloat64MatrixRotation :
     {
         return _rotationArray.Multiply(
             vector.ToMathNetSparseVector(_rotationArray.ColumnCount)
-        ).ToLinFloat64Vector();
+        ).ToVectorNd();
     }
 
 

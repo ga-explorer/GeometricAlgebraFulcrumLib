@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
 
 public partial class XFastTrie<T> : SortedDictionaryBase<T>
 {

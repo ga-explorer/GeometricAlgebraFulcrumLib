@@ -1,4 +1,4 @@
-﻿using AngouriMath;
+using AngouriMath;
 using AngouriMath.Core;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using GeometricAlgebraFulcrumLib.Utilities.Structures;

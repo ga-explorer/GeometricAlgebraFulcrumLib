@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Circles;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Circles;
 
 public interface IFloat64Circle3D : 
     IFloat64BoundedShape3D

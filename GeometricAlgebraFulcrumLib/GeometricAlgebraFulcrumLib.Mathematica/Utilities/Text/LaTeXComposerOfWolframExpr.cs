@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using Wolfram.NETLink;
 using GeometricAlgebraFulcrumLib.Algebra.Utilities.Text;
@@ -22,7 +22,7 @@ public sealed class LaTeXComposerOfWolframExpr
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override string GetAngleText(LinFloat64Angle angle)
+    public override string GetAngleText(ILinFloat64Angle angle)
     {
         return $@"{GetScalarText(angle.DegreesValue.ToExpr())} \degree";
     }

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3D;
@@ -23,10 +23,10 @@ public class  GrTriangleGeometryComposer3D :
         = new Dictionary<Triplet<double>, IGraphicsVertex3D>();
 
     private readonly List<IGraphicsVertex3D> _verticesList 
-        = new List<IGraphicsVertex3D>();
+        = [];
 
     private readonly List<int> _indicesList
-        = new List<int>();
+        = [];
 
 
     public double DistanceEpsilon { get; set; }

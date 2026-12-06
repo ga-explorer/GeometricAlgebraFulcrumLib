@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
 
 public enum WclHtmlImageMediaType
 {

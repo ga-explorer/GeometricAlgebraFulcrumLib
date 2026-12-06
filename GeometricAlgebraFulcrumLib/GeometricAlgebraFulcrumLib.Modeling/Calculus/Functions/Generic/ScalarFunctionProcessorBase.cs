@@ -1,19 +1,13 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Generic;
 
-public abstract class ScalarFunctionProcessorBase<T> :
-    ScalarProcessorContainer<T>,
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public abstract class ScalarFunctionProcessorBase<T>(IScalarProcessor<T> scalarProcessor) :
+    ScalarProcessorContainer<T>(scalarProcessor),
     IScalarFunctionProcessor<T>
 {
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    protected ScalarFunctionProcessorBase(IScalarProcessor<T> scalarProcessor)
-        : base(scalarProcessor)
-    {
-    }
-
-
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Func<T, T> Negative(Func<T, T> f1)
     {

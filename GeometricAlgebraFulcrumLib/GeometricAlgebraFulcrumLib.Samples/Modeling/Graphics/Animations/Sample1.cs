@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Graphics.Animations;
+namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Graphics.Animations;
 
 public static class Sample1
 {

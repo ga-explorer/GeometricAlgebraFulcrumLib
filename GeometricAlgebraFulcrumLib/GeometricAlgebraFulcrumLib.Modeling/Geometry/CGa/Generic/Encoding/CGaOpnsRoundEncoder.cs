@@ -1,4 +1,3 @@
-﻿using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
@@ -58,7 +57,7 @@ public sealed class CGaOpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> PointPair(LinVector2D<T> egaPoint1, LinVector2D<T> egaPoint2)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return PointPair(
             egaPoint1.ToXGaVector(GeometricSpace.EuclideanProcessor),
@@ -69,7 +68,7 @@ public sealed class CGaOpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Circle(LinVector2D<T> egaPoint1, LinVector2D<T> egaPoint2, LinVector2D<T> egaPoint3)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return Circle(
             egaPoint1.ToXGaVector(GeometricSpace.EuclideanProcessor),
@@ -81,7 +80,7 @@ public sealed class CGaOpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Sphere(LinVector2D<T> egaPoint1, LinVector2D<T> egaPoint2, LinVector2D<T> egaPoint3, LinVector2D<T> egaPoint4)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return Blade(
             egaPoint1.ToXGaVector(GeometricSpace.EuclideanProcessor),
@@ -95,7 +94,7 @@ public sealed class CGaOpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> PointPair(LinVector3D<T> egaPoint1, LinVector3D<T> egaPoint2)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return PointPair(
             egaPoint1.ToXGaVector(GeometricSpace.EuclideanProcessor),
@@ -106,7 +105,7 @@ public sealed class CGaOpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Circle(LinVector3D<T> egaPoint1, LinVector3D<T> egaPoint2, LinVector3D<T> egaPoint3)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return Circle(
             egaPoint1.ToXGaVector(GeometricSpace.EuclideanProcessor),
@@ -118,7 +117,7 @@ public sealed class CGaOpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Sphere(LinVector3D<T> egaPoint1, LinVector3D<T> egaPoint2, LinVector3D<T> egaPoint3, LinVector3D<T> egaPoint4)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return Blade(
             egaPoint1.ToXGaVector(GeometricSpace.EuclideanProcessor),
@@ -131,7 +130,7 @@ public sealed class CGaOpnsRoundEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Sphere(XGaVector<T> egaPoint1, XGaVector<T> egaPoint2, XGaVector<T> egaPoint3, XGaVector<T> egaPoint4)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return Blade(
             egaPoint1,

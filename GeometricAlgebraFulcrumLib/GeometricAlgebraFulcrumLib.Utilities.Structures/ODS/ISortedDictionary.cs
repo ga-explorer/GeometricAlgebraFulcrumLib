@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
 
 public interface ISortedDictionary<TKey, TValue> : IDictionary<TKey, TValue>
 {

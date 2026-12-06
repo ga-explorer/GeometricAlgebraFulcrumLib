@@ -1,4 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;

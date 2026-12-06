@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -6,7 +6,7 @@ using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
-public sealed record LinFloat64Trivector3D :
+public readonly record struct LinFloat64Trivector3D :
     ILinFloat64KVector3D
 {
     public static LinFloat64Trivector3D Zero { get; }
@@ -104,28 +104,28 @@ public sealed record LinFloat64Trivector3D :
     public int Grade
         => 3;
 
-    public Float64Scalar Scalar
+    public double Scalar
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar1
+    public double Scalar1
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar2
+    public double Scalar2
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar3
+    public double Scalar3
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar12
+    public double Scalar12
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar13
+    public double Scalar13
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar23
+    public double Scalar23
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar123 { get; }
+    public double Scalar123 { get; }
 
     public int Count
         => 8;
@@ -229,7 +229,7 @@ public sealed record LinFloat64Trivector3D :
         if (Scalar123.IsZero())
             return LinFloat64Scalar3D.E0;
 
-        return LinFloat64Scalar3D.Create(1d / Scalar123.ScalarValue);
+        return LinFloat64Scalar3D.Create(1d / Scalar123);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -238,7 +238,7 @@ public sealed record LinFloat64Trivector3D :
         if (Scalar123.IsZero())
             return LinFloat64Scalar3D.E0;
 
-        return LinFloat64Scalar3D.Create(scalingFactor / Scalar123.ScalarValue);
+        return LinFloat64Scalar3D.Create(scalingFactor / Scalar123);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -258,7 +258,7 @@ public sealed record LinFloat64Trivector3D :
         if (Scalar123.IsZero())
             return LinFloat64Scalar3D.E0;
 
-        return LinFloat64Scalar3D.Create(1d / Scalar123.ScalarValue);
+        return LinFloat64Scalar3D.Create(1d / Scalar123);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -267,7 +267,7 @@ public sealed record LinFloat64Trivector3D :
         if (Scalar123.IsZero())
             return LinFloat64Scalar3D.E0;
 
-        return LinFloat64Scalar3D.Create(scalingFactor / Scalar123.ScalarValue);
+        return LinFloat64Scalar3D.Create(scalingFactor / Scalar123);
     }
 
 
@@ -371,7 +371,7 @@ public sealed record LinFloat64Trivector3D :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64HigherKVector ToXGaFloat64Trivector(XGaFloat64Processor processor)
+    public XGaFloat64HigherKVector ToXGaTrivector(XGaFloat64Processor processor)
     {
         return processor
             .CreateTrivectorComposer()
@@ -380,7 +380,7 @@ public sealed record LinFloat64Trivector3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64HigherKVector ToXGaFloat64Trivector()
+    public XGaFloat64HigherKVector ToXGaTrivector()
     {
         return XGaFloat64Processor
             .Euclidean

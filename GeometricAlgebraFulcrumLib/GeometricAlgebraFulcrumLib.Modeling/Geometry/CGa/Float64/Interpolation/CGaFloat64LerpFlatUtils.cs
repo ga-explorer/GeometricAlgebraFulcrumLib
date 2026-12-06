@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -68,7 +68,7 @@ public static class CGaFloat64LerpFlatUtils
         var directionVector1 = line1.DirectionToVector2D();
         var directionVector2 = line2.DirectionToVector2D();
 
-        var angle = directionVector1.GetAngleWithUnit(directionVector2).AngleTimes(t);
+        var angle = directionVector1.GetAngleWithUnit(directionVector2).RadiansTimes(t);
 
         var directionVector =
             directionVector1.RotateToUnitVector(directionVector2, angle);
@@ -98,7 +98,7 @@ public static class CGaFloat64LerpFlatUtils
         var directionVector1 = line1.DirectionToVector3D();
         var directionVector2 = line2.DirectionToVector3D();
 
-        var angle = directionVector1.GetAngleWithUnit(directionVector2).AngleTimes(t);
+        var angle = directionVector1.GetAngleWithUnit(directionVector2).RadiansTimes(t);
 
         var directionVector =
             directionVector1.RotateToUnitVector(directionVector2, angle);
@@ -128,7 +128,7 @@ public static class CGaFloat64LerpFlatUtils
         var normal1 = plane1.NormalDirectionToVector3D();
         var normal2 = plane2.NormalDirectionToVector3D();
 
-        var angle = normal1.GetAngleWithUnit(normal2).AngleTimes(t);
+        var angle = normal1.GetAngleWithUnit(normal2).RadiansTimes(t);
 
         var directionBivector =
             normal1.RotateToUnitVector(normal2, angle).NormalToUnitDirection3D();

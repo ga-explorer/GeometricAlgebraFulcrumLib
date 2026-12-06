@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -166,23 +166,6 @@ public static class LinFloat64Vector4DUtils
         var vW = v2.Item4 - v1.Item4;
 
         return Math.Sqrt(vX * vX + vY * vY + vZ * vZ + vW * vW);
-    }
-
-    /// <summary>
-    /// The Euclidean distance between the given vectors
-    /// </summary>
-    /// <param name="v1"></param>
-    /// <param name="v2"></param>
-    /// <returns></returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static double GetDistanceSquaredToPoint(this IQuad<double> v1, IQuad<double> v2)
-    {
-        var vX = v2.Item1 - v1.Item1;
-        var vY = v2.Item2 - v1.Item2;
-        var vZ = v2.Item3 - v1.Item3;
-        var vW = v2.Item4 - v1.Item4;
-
-        return vX * vX + vY * vY + vZ * vZ + vW * vW;
     }
 
     /// <summary>
@@ -395,7 +378,7 @@ public static class LinFloat64Vector4DUtils
     /// <param name="v3"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector2D VectorESp(this IQuad<double> v1, IQuad<double> v2, IQuad<double> v3)
+    public static LinFloat64Vector2D VectorDot(this IQuad<double> v1, IQuad<double> v2, IQuad<double> v3)
     {
         return LinFloat64Vector2D.Create(
             v1.Item1 * v2.Item1 + v1.Item2 * v2.Item2 + v1.Item3 * v2.Item3 + v1.Item4 * v2.Item4,
@@ -410,7 +393,7 @@ public static class LinFloat64Vector4DUtils
     /// <param name="v2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorESp(this IQuad<double> v1, IQuad<double> v2)
+    public static double VectorDot(this IQuad<double> v1, IQuad<double> v2)
     {
         return v1.Item1 * v2.Item1 + v1.Item2 * v2.Item2 + v1.Item3 * v2.Item3 + v1.Item4 * v2.Item4;
     }
@@ -422,22 +405,9 @@ public static class LinFloat64Vector4DUtils
     /// <param name="v2"></param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64Scalar VectorESpAbs(this IQuad<double> v1, IQuad<double> v2)
+    public static double VectorDotAbs(this IQuad<double> v1, IQuad<double> v2)
     {
         return Math.Abs(v1.Item1 * v2.Item1 + v1.Item2 * v2.Item2 + v1.Item3 * v2.Item3 + v1.Item4 * v2.Item4);
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector4D RejectOnUnitVector(this IQuad<double> v, IQuad<double> u)
-    {
-        var s = v.Item1 * u.Item1 + v.Item2 * u.Item2 + v.Item3 * u.Item3 + v.Item4 * u.Item4;
-
-        return LinFloat64Vector4D.Create(
-            v.Item1 - u.Item1 * s,
-            v.Item2 - u.Item2 * s,
-            v.Item3 - u.Item3 * s,
-            v.Item4 - u.Item4 * s
-        );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -486,7 +456,7 @@ public static class LinFloat64Vector4DUtils
     {
         return vector1.IsNearUnit(tolerance) &&
                vector2.IsNearUnit(tolerance) &&
-               vector1.VectorESp(vector2).IsNearZero(tolerance);
+               vector1.VectorDot(vector2).IsNearZero(tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -497,7 +467,7 @@ public static class LinFloat64Vector4DUtils
         );
 
         return vector1.IsNearUnit(tolerance) &&
-               vector1.VectorESp(vector2).IsNearZero(tolerance);
+               vector1.VectorDot(vector2).IsNearZero(tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -515,7 +485,7 @@ public static class LinFloat64Vector4DUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsNearOrthogonalTo(this IQuad<double> vector1, IQuad<double> vector2, double tolerance = Float64Utils.DefaultTolerance)
     {
-        return vector1.VectorESp(vector2).IsNearZero(tolerance);
+        return vector1.VectorDot(vector2).IsNearZero(tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -579,22 +549,22 @@ public static class LinFloat64Vector4DUtils
         );
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector4D Lerp(this double t, IQuad<double> v1, IQuad<double> v2)
-    {
-        var s = 1.0d - t;
+    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
+    //public static LinFloat64Vector4D Lerp(this double t, IQuad<double> v1, IQuad<double> v2)
+    //{
+    //    var s = 1.0d - t;
 
-        return LinFloat64Vector4D.Create(s * v1.Item1 + t * v2.Item1,
-            s * v1.Item2 + t * v2.Item2,
-            s * v1.Item3 + t * v2.Item3,
-            s * v1.Item4 + t * v2.Item4);
-    }
+    //    return LinFloat64Vector4D.Create(s * v1.Item1 + t * v2.Item1,
+    //        s * v1.Item2 + t * v2.Item2,
+    //        s * v1.Item3 + t * v2.Item3,
+    //        s * v1.Item4 + t * v2.Item4);
+    //}
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static IEnumerable<LinFloat64Vector4D> Lerp(this IEnumerable<double> tList, IQuad<double> v1, IQuad<double> v2)
-    {
-        return tList.Select(t => t.Lerp(v1, v2));
-    }
+    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
+    //public static IEnumerable<LinFloat64Vector4D> Lerp(this IEnumerable<double> tList, IQuad<double> v1, IQuad<double> v2)
+    //{
+    //    return tList.Select(t => t.Lerp(v1, v2));
+    //}
 
     /// <summary>
     /// The index of the largest absolute component in this tuple
@@ -1065,7 +1035,7 @@ public static class LinFloat64Vector4DUtils
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector4D RotateToUnitLinVector4D(this IQuad<double> vector1, IQuad<double> unitVector, LinFloat64Angle angle)
+    public static LinFloat64Vector4D RotateToUnitLinVector4D(this IQuad<double> vector1, IQuad<double> unitVector, ILinFloat64Angle angle)
     {
         Debug.Assert(
             vector1.IsNearUnit() &&
@@ -1073,7 +1043,7 @@ public static class LinFloat64Vector4DUtils
         );
 
         // Create a unit normal to u in the u-v rotational plane
-        var v1 = unitVector.VectorSubtract(vector1.VectorTimes(unitVector.VectorESp(vector1)));
+        var v1 = unitVector.VectorSubtract(vector1.VectorTimes(unitVector.VectorDot(vector1)));
         var v1Length = L2Norm(v1);
 
         Debug.Assert(

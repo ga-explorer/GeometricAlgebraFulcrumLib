@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Size;
+using GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Size;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Elements.Tokens;
 

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript.Obsolete;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript.Obsolete;
 
 public abstract class JsCodeComponent
 {

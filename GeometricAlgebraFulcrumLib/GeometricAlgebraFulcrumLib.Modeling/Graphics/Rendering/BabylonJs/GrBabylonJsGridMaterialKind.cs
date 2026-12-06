@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs;
 
 public enum GrBabylonJsGridMaterialKind
 {

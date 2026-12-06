@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
@@ -7,7 +7,7 @@ public interface ILinFloat64PolarVector2D :
 {
     double R { get; }
 
-    LinFloat64PolarAngle Theta { get; }
+    LinFloat64PolarAngle PolarAngle { get; }
 
     bool IsUnitVector();
 

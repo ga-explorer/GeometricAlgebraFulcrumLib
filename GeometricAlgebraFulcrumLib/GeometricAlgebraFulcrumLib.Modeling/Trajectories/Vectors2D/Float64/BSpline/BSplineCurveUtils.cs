@@ -1,4 +1,4 @@
-﻿using MathNet.Numerics;
+using MathNet.Numerics;
 using MathNet.Numerics.LinearAlgebra.Double;
 using System.Runtime.CompilerServices;
 

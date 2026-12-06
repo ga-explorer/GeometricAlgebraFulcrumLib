@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -103,7 +103,7 @@ public sealed class LinFloat64VectorToAxisRotation4D :
 
     public override LinFloat64Vector4D ProjectOnRotationPlane(LinFloat64Vector4D vector)
     {
-        var xuDot = vector.VectorESp(SourceVector);
+        var xuDot = vector.VectorDot(SourceVector);
         var xvDot = vector.VectorESp(TargetAxis);
         var bivectorNormSquaredInv = 1d / (1d - AngleCos * AngleCos);
 
@@ -145,7 +145,7 @@ public sealed class LinFloat64VectorToAxisRotation4D :
 
         //return vector - (r + s) * SourceVector - (r - s) * TargetVector;
 
-        var (r, s) = vector.VectorESp(TargetOrthogonalVector, SourceVector);
+        var (r, s) = vector.VectorDot(TargetOrthogonalVector, SourceVector);
         var rsPlus = r + s;
         var rsMinus = r - s;
 
@@ -159,7 +159,7 @@ public sealed class LinFloat64VectorToAxisRotation4D :
 
     public override LinFloat64Vector4D MapVectorProjection(LinFloat64Vector4D vector)
     {
-        var (r, s) = vector.VectorESp(TargetOrthogonalVector, SourceVector);
+        var (r, s) = vector.VectorDot(TargetOrthogonalVector, SourceVector);
 
         var uScalar = r / (AngleCos - 1d);
         var vScalar = s - uScalar * AngleCos;

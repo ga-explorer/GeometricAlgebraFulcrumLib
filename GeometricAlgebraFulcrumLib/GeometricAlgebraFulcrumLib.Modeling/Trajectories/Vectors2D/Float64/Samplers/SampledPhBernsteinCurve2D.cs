@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Bezier;
 using System.Numerics;
@@ -9,9 +9,9 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Sam
     /// Specialized adaptive sampler for Pythagorean Hodograph
     /// Bernstein curves
     /// </summary>
-    public sealed class SampledPhBernsteinCurve2D(
+    public sealed class SampledPhBezierCurve2D(
         bool isPeriodic,
-        SampledPhBernsteinCurve2D.SamplingOptions? options = null
+        SampledPhBezierCurve2D.SamplingOptions? options = null
         ) : Float64SampledPath2D(Float64ScalarRange.ZeroToOne, isPeriodic, options ?? new SamplingOptions())
     {
         /// <summary>
@@ -51,7 +51,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Sam
         public new SamplingOptions Options { get; } = options ?? new SamplingOptions();
 
         
-        private int GetOrAddCornerInteger(PhBernsteinCurve2D curve, int level, int segmentCount)
+        private int GetOrAddCornerInteger(PhBezierCurve2D curve, int level, int segmentCount)
         {
             var key = EncodeCornerKeyInteger(level, segmentCount);
             if (CornerIndex.TryGetValue(key, out var idx)) 
@@ -73,7 +73,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Sam
         }
 
         private void SubdivideRecursive(
-            PhBernsteinCurve2D curve,
+            PhBezierCurve2D curve,
             int level,
             int segmentCount0,
             int segmentCount1,
@@ -129,7 +129,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Sam
                     var leftChord = (pm - corner0.Point).L2Norm();
                     var rightChord = (corner1.Point - pm).L2Norm();
                     var totalChildChord = leftChord + rightChord;
-                    double improvement = totalChildChord - chord;
+                    var improvement = totalChildChord - chord;
                     var relativeImprovement = chord > 1e-14 ? improvement / chord : 0.0;
 
                     if (!angleBad && relativeImprovement < Options.RelativeChordImprovement)
@@ -156,9 +156,9 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Sam
 
 
         /// <summary>
-        /// Generation similar to original PhBernstein implementation 
+        /// Generation similar to original PhBezier implementation 
         /// </summary>
-        public SampledPhBernsteinCurve2D Generate(PhBernsteinCurve2D curve)
+        public SampledPhBezierCurve2D Generate(PhBezierCurve2D curve)
         {
             ResetStorage();
 

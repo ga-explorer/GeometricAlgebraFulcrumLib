@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
@@ -205,7 +205,7 @@ public sealed class LinFloat64HyperPlaneNormalReflectionSequence :
         var rotationSequence = new LinFloat64HyperPlaneNormalReflectionSequence(dimensions);
 
         var vectorList =
-            random.GetOrthonormalVectors(dimensions, count);
+            random.GetMathNetOrthonormalVectors(dimensions, count);
 
         for (var i = 0; i < count; i++)
         {
@@ -221,7 +221,7 @@ public sealed class LinFloat64HyperPlaneNormalReflectionSequence :
 
 
     private readonly List<LinFloat64HyperPlaneNormalReflection> _mapList
-        = new List<LinFloat64HyperPlaneNormalReflection>();
+        = [];
 
 
     public int Count

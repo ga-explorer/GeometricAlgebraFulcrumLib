@@ -1,4 +1,4 @@
-﻿using SixLabors.ImageSharp.Processing;
+using SixLabors.ImageSharp.Processing;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop.Models;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop.Extensions;

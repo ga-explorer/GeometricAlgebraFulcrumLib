@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -367,7 +367,7 @@ public static class GrPovRayUtils
         return ((float) value.ScalarValue).ToString("G");
     }
     
-    public static string GetPovRayCode(this LinFloat64Angle value)
+    public static string GetPovRayCode(this ILinFloat64Angle value)
     {
         return ((float) value.DegreesValue).ToString("G");
     }

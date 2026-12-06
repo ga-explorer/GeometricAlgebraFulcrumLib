@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Evaluators;
+using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Evaluators;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
 
 /// <summary>
 /// https://github.com/vosen/kora

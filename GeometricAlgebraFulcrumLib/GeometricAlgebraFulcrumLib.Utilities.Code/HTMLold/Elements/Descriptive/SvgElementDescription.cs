@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Attributes;
+using GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Attributes;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Elements.Descriptive;
 

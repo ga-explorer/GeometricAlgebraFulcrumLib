@@ -1,25 +1,18 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors3D.Float64.Mapped;
 
-public class Float64RouletteMappedPath3D :
-    Float64ArcLengthPath3D
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public class Float64RouletteMappedPath3D(Float64ArcLengthPath3D baseCurve, Float64RouletteAffineMap3D rouletteMap)
+    :
+        Float64ArcLengthPath3D(baseCurve.TimeRange, baseCurve.IsPeriodic)
 {
-    public Float64ArcLengthPath3D BaseCurve { get; }
+    public Float64ArcLengthPath3D BaseCurve { get; } = baseCurve;
 
-    public Float64RouletteAffineMap3D RouletteMap { get; }
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RouletteMappedPath3D(Float64ArcLengthPath3D baseCurve, Float64RouletteAffineMap3D rouletteMap)
-        : base(baseCurve.TimeRange, baseCurve.IsPeriodic)
-    {
-        BaseCurve = baseCurve;
-        RouletteMap = rouletteMap;
-    }
+    public Float64RouletteAffineMap3D RouletteMap { get; } = rouletteMap;
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

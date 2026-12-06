@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Constants;
+using GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Constants;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values.Size;
 

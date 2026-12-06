@@ -1,6 +1,9 @@
-﻿using System.Globalization;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
+using System.Globalization;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Algebra.Matlab.GeometricAlgebra
 {
@@ -38,7 +41,6 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.Matlab.GeometricAlgebra
             var u12a = u12.BivectorToMathNetVector();
             Console.WriteLine(DateTime.Now - t);
         }
-
         
         public static void Example2()
         {
@@ -123,5 +125,29 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.Matlab.GeometricAlgebra
             //composer.SetTerm([1, 4, 2], 1.2);
         }
 
+        public static void Example3()
+        {
+            // Create a CGA geometry processor
+            var cgaGeo = CGaFloat64GeometricSpace.Space5D;
+
+            // Encode some flats and rounds as CGA blades
+            var ipnsPlane = cgaGeo.EncodeIpnsFlat.Plane3D(10, 1, 1, 1);
+            var ipnsSphere = cgaGeo.EncodeIpnsRound.RealSphere3D(15, [0, 0, 0]);
+
+            Console.WriteLine("IPNS plane: " + ipnsPlane);
+            Console.WriteLine("IPNS sphere: " + ipnsSphere);
+            
+            // Intersect the blades of the encoded objects
+            var ipnsCircle = ipnsPlane.MeetIpns(ipnsSphere);
+
+            Console.WriteLine("IPNS intersection circle: " + ipnsCircle);
+            
+            var circle = ipnsCircle.DecodeIpnsRound.Element();
+
+            Console.WriteLine(circle.CenterToVector3D());
+            Console.WriteLine(circle.NormalDirectionToVector3D());
+            Console.WriteLine(circle.RadiusSquared.Sqrt());
+            Console.WriteLine(circle.Weight);
+        }
     }
 }

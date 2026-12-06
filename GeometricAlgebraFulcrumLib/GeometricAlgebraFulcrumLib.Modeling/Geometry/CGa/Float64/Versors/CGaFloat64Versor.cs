@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -7,6 +7,7 @@ using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Versors;
 
@@ -153,13 +154,13 @@ public sealed record CGaFloat64Versor
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double NormSquared()
     {
-        return InternalMultivector.NormSquared();
+        return InternalMultivector.MagnitudeSquared();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double Norm()
     {
-        return InternalMultivector.NormSquared().SqrtOfAbs();
+        return InternalMultivector.MagnitudeSquared().SqrtOfAbs();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -228,7 +229,7 @@ public sealed record CGaFloat64Versor
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Versor DivideByNorm()
     {
-        var norm = InternalMultivector.Norm();
+        var norm = InternalMultivector.Magnitude();
 
         return norm.IsNearZero()
             ? this
@@ -615,6 +616,6 @@ public sealed record CGaFloat64Versor
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override string ToString()
     {
-        return ToLaTeX();
+        return BasisSpecs.ToText(InternalMultivector);
     }
 }

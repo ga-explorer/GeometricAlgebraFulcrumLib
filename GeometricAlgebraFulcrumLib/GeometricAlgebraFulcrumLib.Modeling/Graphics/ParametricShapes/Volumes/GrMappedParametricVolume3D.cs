@@ -1,22 +1,16 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.ParametricShapes.Volumes;
 
-public class GrMappedParametricVolume3D :
-    IGraphicsParametricVolume3D
+public class GrMappedParametricVolume3D(IGraphicsParametricVolume3D baseVolume, IFloat64AffineMap3D map)
+    :
+        IGraphicsParametricVolume3D
 {
-    public IGraphicsParametricVolume3D BaseVolume { get; }
+    public IGraphicsParametricVolume3D BaseVolume { get; } = baseVolume;
 
-    public IFloat64AffineMap3D Map { get; }
-
-
-    public GrMappedParametricVolume3D(IGraphicsParametricVolume3D baseVolume, IFloat64AffineMap3D map)
-    {
-        BaseVolume = baseVolume;
-        Map = map;
-    }
+    public IFloat64AffineMap3D Map { get; } = map;
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

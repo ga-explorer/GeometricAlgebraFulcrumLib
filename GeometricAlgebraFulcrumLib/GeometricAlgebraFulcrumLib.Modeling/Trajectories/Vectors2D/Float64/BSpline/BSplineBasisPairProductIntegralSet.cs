@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.CurveBasis;
 using MathNet.Numerics.LinearAlgebra;
@@ -20,8 +20,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
         public int BasisCount => BasisPairProductSet.BasisCount;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static BSplineBasisPairProductIntegralSet Create(BSplineBasisPairProductSet basisPairProductSet)
-            => new(basisPairProductSet);
+        public static BSplineBasisPairProductIntegralSet Create(BSplineBasisPairProductSet basisPairProductSet) =>
+            new BSplineBasisPairProductIntegralSet(basisPairProductSet);
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static BSplineBasisPairProductIntegralSet Create(BSplineKnotVector knotVector, int degree)

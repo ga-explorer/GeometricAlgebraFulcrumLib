@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
@@ -71,7 +71,7 @@ public sealed class SquareMatrix2 //: IAffineMap2D
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix2 CreateRotationMatrix2D(LinFloat64Angle angle)
+    public static SquareMatrix2 CreateRotationMatrix2D(ILinFloat64Angle angle)
     {
         var m = new SquareMatrix2();
 

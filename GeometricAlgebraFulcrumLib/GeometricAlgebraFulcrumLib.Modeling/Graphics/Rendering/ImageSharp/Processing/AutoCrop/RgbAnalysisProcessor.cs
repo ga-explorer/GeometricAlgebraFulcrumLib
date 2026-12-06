@@ -1,20 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Analyzers;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Analyzers;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Models;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop;
 
-public sealed class RgbAnalysisProcessor : AnalysisProcessor<Rgb24>
+public sealed class RgbAnalysisProcessor(Configuration configuration, IAutoCropSettings settings, Image<Rgb24> source)
+    : AnalysisProcessor<Rgb24>(configuration, settings, source)
 {
-    private readonly IWeightAnalyzer<Rgb24> _weightAnalyzer;
-    private readonly ICropAnalyzer<Rgb24> _cropAnalyzer;
-
-    public RgbAnalysisProcessor(Configuration configuration, IAutoCropSettings settings, Image<Rgb24> source) : base(configuration, settings, source)
-    {
-        _cropAnalyzer = new RgbThresholdAnalyzer();
-        _weightAnalyzer = new RgbWeightAnalyzer();
-    }
+    private readonly IWeightAnalyzer<Rgb24> _weightAnalyzer = new RgbWeightAnalyzer();
+    private readonly ICropAnalyzer<Rgb24> _cropAnalyzer = new RgbThresholdAnalyzer();
 
     public override ICropAnalysis GetCropAnalysis()
     {

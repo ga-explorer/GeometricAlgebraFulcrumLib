@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Calculus.Curves;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Cameras;
@@ -348,7 +348,7 @@ public class GrBabylonJsPowerSignalVisualizer :
                     IsVertical = true,
                     Spacing = 10,
                     //Color = Color.Blue,
-                    BackgroundColor = Color.FromRgba(208, 206, 226, 24),
+                    BackgroundColor = GrColorUtils.FromRgba(208, 206, 226, 24),
                     PaddingLeftInPixels = 10,
                     PaddingTopInPixels = 10,
                     PaddingBottomInPixels = 10,
@@ -424,7 +424,7 @@ public class GrBabylonJsPowerSignalVisualizer :
                     IsVertical = true,
                     Spacing = 10,
                     //Color = Color.Blue,
-                    BackgroundColor = Color.FromRgba(208, 206, 226, 24),
+                    BackgroundColor = GrColorUtils.FromRgba(208, 206, 226, 24),
                     PaddingLeftInPixels = 10,
                     PaddingTopInPixels = 10,
                     PaddingBottomInPixels = 10,

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
 
 /// <summary>
 /// Built-in type names

@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Shapes;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
@@ -39,7 +39,7 @@ public class GrKonvaJsLayer :
         => LayerObjects;
 
     protected List<IGrKonvaJsLayerObject> LayerObjects { get; }
-        = new List<IGrKonvaJsLayerObject>();
+        = [];
     
 
     public GrKonvaJsLayer(string constName)

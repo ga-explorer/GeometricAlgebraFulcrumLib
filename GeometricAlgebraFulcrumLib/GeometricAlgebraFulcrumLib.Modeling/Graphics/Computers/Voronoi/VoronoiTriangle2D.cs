@@ -48,11 +48,11 @@ public sealed class VoronoiTriangle2D : IFloat64Triangle2D
 
     public LinFloat64Vector2D Point3 => PointsList[PointIndex3];
 
-    public VoronoiEdge2D Edge12 => new(PointsList, PointIndex1, PointIndex2);
+    public VoronoiEdge2D Edge12 => new VoronoiEdge2D(PointsList, PointIndex1, PointIndex2);
 
-    public VoronoiEdge2D Edge23 => new(PointsList, PointIndex2, PointIndex3);
+    public VoronoiEdge2D Edge23 => new VoronoiEdge2D(PointsList, PointIndex2, PointIndex3);
 
-    public VoronoiEdge2D Edge31 => new(PointsList, PointIndex3, PointIndex1);
+    public VoronoiEdge2D Edge31 => new VoronoiEdge2D(PointsList, PointIndex3, PointIndex1);
 
     public IEnumerable<VoronoiEdge2D> Edges
     {

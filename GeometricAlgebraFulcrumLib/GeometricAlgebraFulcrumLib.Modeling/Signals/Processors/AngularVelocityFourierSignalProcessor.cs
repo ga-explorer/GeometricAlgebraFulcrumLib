@@ -1,23 +1,17 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Interpolators;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Processors;
 
-public class AngularVelocityFourierSignalProcessor :
+public class AngularVelocityFourierSignalProcessor(DfFourierSignalInterpolatorOptions interpolationOptions) :
     AngularVelocitySignalProcessor
 {
-    public DfFourierSignalInterpolatorOptions InterpolationOptions { get; }
+    public DfFourierSignalInterpolatorOptions InterpolationOptions { get; } = interpolationOptions;
 
     public IReadOnlyList<Float64ComplexSignalSpectrum> VectorSignalSpectrum { get; private set; }
 
 
-    public AngularVelocityFourierSignalProcessor(DfFourierSignalInterpolatorOptions interpolationOptions) 
-    {
-        InterpolationOptions = interpolationOptions;
-    }
-
-    
     protected override void ClearData()
     {
         base.ClearData();

@@ -1,5 +1,6 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
 {
@@ -135,7 +136,7 @@ public static class MultivectorInverseSamples
 
             var mv = ga.Multivector(
                 randGen.GetFloat64Array1D(1 << n, -1, 1)
-            ).DivideByNorm();
+            ).DivideByMagnitude();
 
             var mvRev = mv.Reverse();
 
@@ -144,13 +145,13 @@ public static class MultivectorInverseSamples
             
             while (!err.IsNearZero(epsilon))
             {
-                Console.WriteLine(err.ENorm());
+                Console.WriteLine(err.EMagnitude());
 
                 mvInv = 2 * mvInv - mvInv.Gp(mv).Gp(mvInv);
                 err = mv.Gp(mvInv) - 1;
             }
 
-            Console.WriteLine(err.ENorm());
+            Console.WriteLine(err.EMagnitude());
             Console.WriteLine();
 
             var d = mvInv.Gp(mv).RemoveSmallTerms();

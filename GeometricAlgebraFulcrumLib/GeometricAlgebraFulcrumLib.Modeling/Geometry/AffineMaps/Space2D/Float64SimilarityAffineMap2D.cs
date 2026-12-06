@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -39,7 +39,7 @@ public sealed record Float64SimilarityAffineMap2D :
             ScalingFactor = 1
         };
     
-    public static Float64SimilarityAffineMap2D Rotation(LinFloat64Angle angle)
+    public static Float64SimilarityAffineMap2D Rotation(LinFloat64PolarAngle angle)
         => new Float64SimilarityAffineMap2D
         {
             Translate = LinFloat64Vector2D.Zero,
@@ -47,8 +47,17 @@ public sealed record Float64SimilarityAffineMap2D :
             RotationAngle = angle,
             ScalingFactor = 1
         };
+    
+    public static Float64SimilarityAffineMap2D ScalingTranslation(double scalingFactor, double tx, double ty)
+        => new Float64SimilarityAffineMap2D
+        {
+            Translate = LinFloat64Vector2D.Create(tx, ty),
+            HasReflection = false,
+            RotationAngle = LinFloat64PolarAngle.Angle0,
+            ScalingFactor = scalingFactor
+        };
 
-    public static Float64SimilarityAffineMap2D Create(double scalingFactor, LinFloat64Angle angle, double tx = 0d, double ty = 0d)
+    public static Float64SimilarityAffineMap2D Create(double scalingFactor, LinFloat64PolarAngle angle, double tx = 0d, double ty = 0d)
     {
         return new Float64SimilarityAffineMap2D()
         {
@@ -59,7 +68,7 @@ public sealed record Float64SimilarityAffineMap2D :
         };
     }
     
-    public static Float64SimilarityAffineMap2D Create(double scalingFactor, LinFloat64Angle angle, LinFloat64Vector2D translation)
+    public static Float64SimilarityAffineMap2D Create(double scalingFactor, LinFloat64PolarAngle angle, LinFloat64Vector2D translation)
     {
         return new Float64SimilarityAffineMap2D()
         {
@@ -70,7 +79,7 @@ public sealed record Float64SimilarityAffineMap2D :
         };
     }
 
-    public static Float64SimilarityAffineMap2D CreateFromLineSegments(Float64LineSegment2D lineSegment1, Float64LineSegment2D lineSegment2, double tolerance = Float64Utils.DefaultTolerance)
+    public static Float64SimilarityAffineMap2D FromLineSegments(Float64LineSegment2D lineSegment1, Float64LineSegment2D lineSegment2, double tolerance = Float64Utils.DefaultTolerance)
     {
         var (p1, q1) = lineSegment1;
         var (p2, q2) = lineSegment2;
@@ -97,7 +106,7 @@ public sealed record Float64SimilarityAffineMap2D :
         var cosA = u1.X * u2.X + u1.Y * u2.Y;
         var sinA = u1.X * u2.Y - u1.Y * u2.X;
 
-        var rotationAngle = LinFloat64PolarAngle.CreateFromCosSin(cosA, sinA);
+        var rotationAngle = LinFloat64PolarAngle.FromCosSin(cosA, sinA);
 
         //var angle1 = LinFloat64PolarAngle.CreateFromCosSin(v1.X / len1, v1.Y / len1);
         //var angle2 = LinFloat64PolarAngle.CreateFromCosSin(v2.X / len2, v2.Y / len2);
@@ -117,11 +126,721 @@ public sealed record Float64SimilarityAffineMap2D :
         {
             HasReflection = false,
             ScalingFactor = scalingFactor,
-            RotationAngle = rotationAngle.RadiansToDirectedAngle(),
+            RotationAngle = rotationAngle,
             Translate = LinFloat64Vector2D.Create(tx, ty)
         };
     }
 
+    ///// <summary>
+    ///// Creates a similarity map that best aligns the source points to the
+    ///// destination points using Linear Least Squares (Procrustes Analysis).
+    ///// </summary>
+    ///// <param name="sourcePoints">The list of source points P.</param>
+    ///// <param name="destinationPoints">The list of destination points Q.</param>
+    ///// <param name="tryReflection">If true, checks if a reflection provides a better fit.</param>
+    ///// <returns>The optimal Float64SimilarityAffineMap2D.</returns>
+    //public static Float64SimilarityAffineMap2D FromLeastSquares(IEnumerable<LinFloat64Vector2D> sourcePoints, IEnumerable<LinFloat64Vector2D> destinationPoints, bool tryReflection = true)
+    //{
+    //    var srcList = sourcePoints as IList<LinFloat64Vector2D> ?? sourcePoints.ToList();
+    //    var dstList = destinationPoints as IList<LinFloat64Vector2D> ?? destinationPoints.ToList();
+
+    //    if (srcList.Count != dstList.Count)
+    //        throw new ArgumentException("Source and destination point sets must have the same number of points.");
+
+    //    if (srcList.Count < 2)
+    //        throw new InvalidOperationException("At least two points are required to compute a unique similarity transform.");
+
+    //    // 1. Compute Centroids
+    //    var count = srcList.Count;
+    //    var centerP = LinFloat64Vector2D.Zero;
+    //    var centerQ = LinFloat64Vector2D.Zero;
+
+    //    for (var i = 0; i < count; i++)
+    //    {
+    //        centerP += srcList[i];
+    //        centerQ += dstList[i];
+    //    }
+
+    //    centerP /= count;
+    //    centerQ /= count;
+
+    //    // 2. Accumulate Cross-Covariance Sums
+    //    // We need: Sxx + Syy (lambda), and cross terms for both reflection/no-reflection cases
+    //    double lambda = 0; // Sum(px^2 + py^2)
+    //    double sumPdotQ = 0; // Sum(px*qx + py*qy)
+    //    double sumPcrossQ = 0; // Sum(px*qy - py*qx)
+        
+    //    // For reflection case specific terms:
+    //    // We need Sum(px*qx - py*qy) and Sum(px*qy + py*qx)
+    //    double sumRefA = 0; 
+    //    double sumRefB = 0;
+
+    //    for (var i = 0; i < count; i++)
+    //    {
+    //        var p = srcList[i] - centerP;
+    //        var q = dstList[i] - centerQ;
+
+    //        lambda += p.X * p.X + p.Y * p.Y;
+            
+    //        // Terms for No-Reflection
+    //        sumPdotQ += p.X * q.X + p.Y * q.Y;
+    //        sumPcrossQ += p.X * q.Y - p.Y * q.X;
+
+    //        if (tryReflection)
+    //        {
+    //            // Terms for Reflection
+    //            sumRefA += p.X * q.X - p.Y * q.Y;
+    //            sumRefB += p.X * q.Y + p.Y * q.X;
+    //        }
+    //    }
+
+    //    if (lambda <= Float64Utils.DefaultTolerance)
+    //        throw new InvalidOperationException("Source points are degenerate (variance is zero).");
+
+    //    // 3. Solve Linear Systems
+    //    // Case 1: No Reflection
+    //    var a1 = sumPdotQ / lambda;
+    //    var b1 = sumPcrossQ / lambda;
+    //    var score1 = a1 * a1 + b1 * b1; // Proportional to variance explained
+
+    //    // Case 2: Reflection
+    //    var score2 = -1.0;
+    //    var a2 = 0.0;
+    //    var b2 = 0.0;
+
+    //    if (tryReflection)
+    //    {
+    //        a2 = sumRefA / lambda;
+    //        b2 = sumRefB / lambda;
+    //        score2 = a2 * a2 + b2 * b2;
+    //    }
+
+    //    // 4. Select Best Fit
+    //    bool useReflection;
+    //    double a, b;
+
+    //    if (score2 > score1)
+    //    {
+    //        useReflection = true;
+    //        a = a2;
+    //        b = b2;
+    //    }
+    //    else
+    //    {
+    //        useReflection = false;
+    //        a = a1;
+    //        b = b1;
+    //    }
+
+    //    // 5. Extract Parameters
+    //    var scalingFactor = Math.Sqrt(a * a + b * b);
+        
+    //    // If scale is near zero, return identity or degenerate map
+    //    if (scalingFactor <= Float64Utils.DefaultTolerance)
+    //        return Identity;
+
+    //    // Angle: atan2(b, a) handles the signs correctly for both cases
+    //    var rotationAngle = LinFloat64PolarAngle.CreateFromCosSin(a / scalingFactor, b / scalingFactor);
+
+    //    // 6. Compute Translation
+    //    // t = centerQ - M * centerP
+    //    // We can compute M * centerP manually to avoid creating the object prematurely
+    //    double mapPx, mapPy;
+
+    //    if (useReflection)
+    //    {
+    //        // Reflection Matrix part: [a  b]
+    //        //                       [b -a]
+    //        mapPx = a * centerP.X + b * centerP.Y;
+    //        mapPy = b * centerP.X - a * centerP.Y;
+    //    }
+    //    else
+    //    {
+    //        // Rotation Matrix part:  [a -b]
+    //        //                       [b  a]
+    //        mapPx = a * centerP.X - b * centerP.Y;
+    //        mapPy = b * centerP.X + a * centerP.Y;
+    //    }
+
+    //    var tx = centerQ.X - mapPx;
+    //    var ty = centerQ.Y - mapPy;
+
+    //    return new Float64SimilarityAffineMap2D
+    //    {
+    //        ScalingFactor = scalingFactor,
+    //        RotationAngle = rotationAngle.RadiansToDirectedAngle(),
+    //        HasReflection = useReflection,
+    //        Translate = LinFloat64Vector2D.Create(tx, ty)
+    //    };
+    //}
+
+    public static Float64SimilarityAffineMap2D FromLeastSquares(IEnumerable<LinFloat64Vector2D> sourcePoints, LinFloat64Vector2D sourceCentroid, IEnumerable<LinFloat64Vector2D> destinationPoints, LinFloat64Vector2D destinationCentroid, bool tryReflection = false)
+    {
+        var srcList = sourcePoints as IList<LinFloat64Vector2D> ?? sourcePoints.ToList();
+        var dstList = destinationPoints as IList<LinFloat64Vector2D> ?? destinationPoints.ToList();
+
+        if (srcList.Count != dstList.Count)
+            throw new ArgumentException("Source and destination point sets must have the same number of points.");
+
+        var count = srcList.Count;
+
+        if (count < 2)
+            throw new InvalidOperationException("At least two points are required to compute a unique similarity transform.");
+
+        // --- 1. Compute Centroids (Normalization Step 1: Centering) ---
+        var centerP = sourceCentroid;
+        var centerQ = destinationCentroid;
+
+        // --- 2. Calculate Isotropic Scale Factor (Sigma) for Normalization ---
+        var sigmaSq = 0.0;
+        var centeredP = new LinFloat64Vector2D[count];
+        var centeredQ = new LinFloat64Vector2D[count];
+
+        for (var i = 0; i < count; i++)
+        {
+            centeredP[i] = srcList[i] - centerP;
+            centeredQ[i] = dstList[i] - centerQ;
+
+            // Sum of squared distances from the origin for both P and Q
+            sigmaSq += centeredP[i].L2NormSquared() + centeredQ[i].L2NormSquared();
+        }
+
+        // Sigma is proportional to the root-mean-square distance of all points from their centroids
+        var sigma = Math.Sqrt(sigmaSq / (2.0 * count));
+
+        // Guard against degenerate point clouds (all points at the centroid)
+        if (sigma <= Float64Utils.DefaultTolerance)
+            return Identity; 
+
+        // --- 3. Accumulate Cross-Covariance Sums using Normalized Points ---
+        double lambda = 0; // Sum(p'x^2 + p'y^2) - Denominator
+        double sumPdotQ = 0;   // Sum(p'x*q'x + p'y*q'y) - Numerator for 'a' (No Reflection)
+        double sumPcrossQ = 0; // Sum(p'x*q'y - p'y*q'x) - Numerator for 'b' (No Reflection)
+        
+        // Reflection case specific terms:
+        double sumRefA = 0; // Sum(p'x*q'x - p'y*q'y) - Numerator for 'a' (Reflection)
+        double sumRefB = 0; // Sum(p'x*q'y + p'y*q'x) - Numerator for 'b' (Reflection)
+
+        for (var i = 0; i < count; i++)
+        {
+            // Normalized centered points
+            var p = centeredP[i] / sigma;
+            var q = centeredQ[i] / sigma;
+
+            lambda += p.X * p.X + p.Y * p.Y;
+            
+            // Terms for No-Reflection
+            sumPdotQ += p.X * q.X + p.Y * q.Y;
+            sumPcrossQ += p.X * q.Y - p.Y * q.X;
+
+            if (tryReflection)
+            {
+                // Terms for Reflection
+                sumRefA += p.X * q.X - p.Y * q.Y;
+                sumRefB += p.X * q.Y + p.Y * q.X;
+            }
+        }
+        
+        // Check denominator again for safety, though it should be positive if sigma > 0
+        if (lambda <= Float64Utils.DefaultTolerance)
+            return Identity;
+
+        // --- 4. Solve Linear Systems and Select Best Fit ---
+
+        // Case 1: No Reflection
+        var a1 = sumPdotQ / lambda;
+        var b1 = sumPcrossQ / lambda;
+        var score1 = a1 * a1 + b1 * b1; // Scale squared (variance explained)
+
+        // Case 2: Reflection
+        var score2 = -1.0;
+        var a2 = 0.0;
+        var b2 = 0.0;
+
+        if (tryReflection)
+        {
+            a2 = sumRefA / lambda;
+            b2 = sumRefB / lambda;
+            score2 = a2 * a2 + b2 * b2;
+        }
+
+        bool useReflection;
+        double a, b; // Optimal linear coefficients in normalized space
+
+        if (score2 > score1)
+        {
+            useReflection = true;
+            a = a2;
+            b = b2;
+        }
+        else
+        {
+            useReflection = false;
+            a = a1;
+            b = b1;
+        }
+
+        // --- 5. Extract Final Transformation Parameters ---
+
+        // The scale factor is correct since P and Q were normalized by the same sigma.
+        var scalingFactor = Math.Sqrt(a * a + b * b);
+        
+        if (scalingFactor <= Float64Utils.DefaultTolerance)
+            return Identity;
+
+        // Angle: atan2(b, a)
+        var rotationAngle = LinFloat64PolarAngle.FromCosSin(a / scalingFactor, b / scalingFactor);
+
+        // 6. Compute Translation using original centroids
+        // The transformation M in the original space is M = T * S * R * F
+        // T = centerQ - (S*R*F) * centerP
+        // The coefficients a and b already include the optimal scale and rotation/reflection
+        double mapPx, mapPy;
+
+        if (useReflection)
+        {
+            // Linear part is [a  b]
+            //               [b -a]
+            mapPx = a * centerP.X + b * centerP.Y;
+            mapPy = b * centerP.X - a * centerP.Y;
+        }
+        else
+        {
+            // Linear part is [a -b]
+            //               [b  a]
+            mapPx = a * centerP.X - b * centerP.Y;
+            mapPy = b * centerP.X + a * centerP.Y;
+        }
+
+        var tx = centerQ.X - mapPx;
+        var ty = centerQ.Y - mapPy;
+
+        // 7. Return the final map
+        return new Float64SimilarityAffineMap2D
+        {
+            ScalingFactor = scalingFactor,
+            RotationAngle = rotationAngle,
+            HasReflection = useReflection,
+            Translate = LinFloat64Vector2D.Create(tx, ty)
+        };
+    }
+
+    /// <summary>
+    /// Creates a similarity map that best aligns the source points to the destination points
+    /// using Linear Least Squares (Procrustes Analysis). This method incorporates data
+    /// normalization (centering and scaling) to improve numerical stability when 
+    /// coordinate ranges are highly disparate.
+    /// </summary>
+    /// <param name="sourcePoints">The list of source points P.</param>
+    /// <param name="destinationPoints">The list of destination points Q.</param>
+    /// <param name="tryReflection">If true, checks if a reflection provides a better fit.</param>
+    /// <returns>The optimal Float64SimilarityAffineMap2D.</returns>
+    public static Float64SimilarityAffineMap2D FromLeastSquares(IEnumerable<LinFloat64Vector2D> sourcePoints, IEnumerable<LinFloat64Vector2D> destinationPoints, bool tryReflection = false)
+    {
+        var srcList = sourcePoints as IList<LinFloat64Vector2D> ?? sourcePoints.ToList();
+        var dstList = destinationPoints as IList<LinFloat64Vector2D> ?? destinationPoints.ToList();
+
+        if (srcList.Count != dstList.Count)
+            throw new ArgumentException("Source and destination point sets must have the same number of points.");
+
+        var count = srcList.Count;
+
+        if (count < 2)
+            throw new InvalidOperationException("At least two points are required to compute a unique similarity transform.");
+
+        // --- 1. Compute Centroids (Normalization Step 1: Centering) ---
+        var centerP = LinFloat64Vector2D.Zero;
+        var centerQ = LinFloat64Vector2D.Zero;
+
+        for (var i = 0; i < count; i++)
+        {
+            centerP += srcList[i];
+            centerQ += dstList[i];
+        }
+
+        centerP /= count;
+        centerQ /= count;
+
+        Console.WriteLine("Point centroids");
+        Console.WriteLine(centerP);
+        Console.WriteLine(centerQ);
+        Console.WriteLine();
+
+        // --- 2. Calculate Isotropic Scale Factor (Sigma) for Normalization ---
+        var sigmaSq = 0.0;
+        var centeredP = new LinFloat64Vector2D[count];
+        var centeredQ = new LinFloat64Vector2D[count];
+
+        for (var i = 0; i < count; i++)
+        {
+            centeredP[i] = srcList[i] - centerP;
+            centeredQ[i] = dstList[i] - centerQ;
+
+            // Sum of squared distances from the origin for both P and Q
+            sigmaSq += centeredP[i].L2NormSquared() + centeredQ[i].L2NormSquared();
+        }
+
+        // Sigma is proportional to the root-mean-square distance of all points from their centroids
+        var sigma = Math.Sqrt(sigmaSq / (2.0 * count));
+
+        // Guard against degenerate point clouds (all points at the centroid)
+        if (sigma <= Float64Utils.DefaultTolerance)
+            return Identity; 
+
+        // --- 3. Accumulate Cross-Covariance Sums using Normalized Points ---
+        double lambda = 0; // Sum(p'x^2 + p'y^2) - Denominator
+        double sumPdotQ = 0;   // Sum(p'x*q'x + p'y*q'y) - Numerator for 'a' (No Reflection)
+        double sumPcrossQ = 0; // Sum(p'x*q'y - p'y*q'x) - Numerator for 'b' (No Reflection)
+        
+        // Reflection case specific terms:
+        double sumRefA = 0; // Sum(p'x*q'x - p'y*q'y) - Numerator for 'a' (Reflection)
+        double sumRefB = 0; // Sum(p'x*q'y + p'y*q'x) - Numerator for 'b' (Reflection)
+
+        for (var i = 0; i < count; i++)
+        {
+            // Normalized centered points
+            var p = centeredP[i] / sigma;
+            var q = centeredQ[i] / sigma;
+
+            lambda += p.X * p.X + p.Y * p.Y;
+            
+            // Terms for No-Reflection
+            sumPdotQ += p.X * q.X + p.Y * q.Y;
+            sumPcrossQ += p.X * q.Y - p.Y * q.X;
+
+            if (tryReflection)
+            {
+                // Terms for Reflection
+                sumRefA += p.X * q.X - p.Y * q.Y;
+                sumRefB += p.X * q.Y + p.Y * q.X;
+            }
+        }
+        
+        // Check denominator again for safety, though it should be positive if sigma > 0
+        if (lambda <= Float64Utils.DefaultTolerance)
+            return Identity;
+
+        // --- 4. Solve Linear Systems and Select Best Fit ---
+
+        // Case 1: No Reflection
+        var a1 = sumPdotQ / lambda;
+        var b1 = sumPcrossQ / lambda;
+        var score1 = a1 * a1 + b1 * b1; // Scale squared (variance explained)
+
+        // Case 2: Reflection
+        var score2 = -1.0;
+        var a2 = 0.0;
+        var b2 = 0.0;
+
+        if (tryReflection)
+        {
+            a2 = sumRefA / lambda;
+            b2 = sumRefB / lambda;
+            score2 = a2 * a2 + b2 * b2;
+        }
+
+        bool useReflection;
+        double a, b; // Optimal linear coefficients in normalized space
+
+        if (score2 > score1)
+        {
+            useReflection = true;
+            a = a2;
+            b = b2;
+        }
+        else
+        {
+            useReflection = false;
+            a = a1;
+            b = b1;
+        }
+
+        // --- 5. Extract Final Transformation Parameters ---
+
+        // The scale factor is correct since P and Q were normalized by the same sigma.
+        var scalingFactor = Math.Sqrt(a * a + b * b);
+        
+        if (scalingFactor <= Float64Utils.DefaultTolerance)
+            return Identity;
+
+        // Angle: atan2(b, a)
+        var rotationAngle = LinFloat64PolarAngle.FromCosSin(a / scalingFactor, b / scalingFactor);
+
+        // 6. Compute Translation using original centroids
+        // The transformation M in the original space is M = T * S * R * F
+        // T = centerQ - (S*R*F) * centerP
+        // The coefficients a and b already include the optimal scale and rotation/reflection
+        double mapPx, mapPy;
+
+        if (useReflection)
+        {
+            // Linear part is [a  b]
+            //               [b -a]
+            mapPx = a * centerP.X + b * centerP.Y;
+            mapPy = b * centerP.X - a * centerP.Y;
+        }
+        else
+        {
+            // Linear part is [a -b]
+            //               [b  a]
+            mapPx = a * centerP.X - b * centerP.Y;
+            mapPy = b * centerP.X + a * centerP.Y;
+        }
+
+        var tx = centerQ.X - mapPx;
+        var ty = centerQ.Y - mapPy;
+
+        // 7. Return the final map
+        return new Float64SimilarityAffineMap2D
+        {
+            ScalingFactor = scalingFactor,
+            RotationAngle = rotationAngle,
+            HasReflection = useReflection,
+            Translate = LinFloat64Vector2D.Create(tx, ty)
+        };
+    }
+    
+    /// <summary>
+    /// Computes the best-fitting similarity transformation (The Least Squares) that maps 
+    /// sourcePoints to targetPoints. Handles both rotation and reflection cases.
+    /// </summary>
+    /// <param name="sourcePoints">The source points (P)</param>
+    /// <param name="targetPoints">The target points (Q)</param>
+    /// <returns>A Float64SimilarityAffineMap2D that minimizes the squared error.</returns>
+    public static Float64SimilarityAffineMap2D FromLeastSquares1(IReadOnlyList<LinFloat64Vector2D> sourcePoints, LinFloat64Vector2D sourceCentroid, IReadOnlyList<LinFloat64Vector2D> targetPoints, LinFloat64Vector2D targetCentroid)
+    {
+        // 1. Compute Centroids
+        var meanX = sourceCentroid.X;
+        var meanY = sourceCentroid.Y;
+        var meanU = targetCentroid.X;
+        var meanV = targetCentroid.Y;
+
+        // 2. Compute Centered Covariance Terms
+        // We use a second pass for stability, though one-pass is possible.
+        // Terms: S_xx_yy (source variance), S_xu, S_yv, S_xv, S_yu
+        double sig2P = 0; // Sum(x^2 + y^2)
+        double sXU = 0;   // Sum(x * u)
+        double sYV = 0;   // Sum(y * v)
+        double sXV = 0;   // Sum(x * v)
+        double sYU = 0;   // Sum(y * u)
+
+        using (var r1 = sourcePoints.GetEnumerator())
+        using (var r2 = targetPoints.GetEnumerator())
+        {
+            while (r1.MoveNext() && r2.MoveNext())
+            {
+                var p = r1.Current;
+                var q = r2.Current;
+
+                // Centered coordinates
+                var x = p.X - meanX;
+                var y = p.Y - meanY;
+                var u = q.X - meanU;
+                var v = q.Y - meanV;
+
+                sig2P += x * x + y * y;
+                sXU += x * u;
+                sYV += y * v;
+                sXV += x * v;
+                sYU += y * u;
+            }
+        }
+
+        if (sig2P <= Float64Utils.DefaultTolerance)
+            throw new InvalidOperationException("Source points are degenerate (variance is zero). Cannot compute scale.");
+
+        // 3. Determine best mode (Rotation vs Reflection)
+        // We compare the magnitude of the resulting vector (which correlates to Scale^2)
+        // Rotation Terms: a = s*c, b = s*s
+        // Reflection Terms: a = s*c, b = s*s (but different signs in matrix)
+        
+        // Rotation metric: |Sum(q * Rot(p))|^2
+        var numerRotA = sXU + sYV;
+        var numerRotB = sXV - sYU;
+        var scoreRot = numerRotA * numerRotA + numerRotB * numerRotB;
+
+        // Reflection metric: |Sum(q * Ref(p))|^2
+        var numerRefA = sXU - sYV;
+        var numerRefB = sXV + sYU;
+        var scoreRef = numerRefA * numerRefA + numerRefB * numerRefB;
+
+        double a, b;
+        bool isReflection;
+
+        if (scoreRot >= scoreRef)
+        {
+            isReflection = false;
+            a = numerRotA / sig2P;
+            b = numerRotB / sig2P;
+        }
+        else
+        {
+            isReflection = true;
+            a = numerRefA / sig2P;
+            b = numerRefB / sig2P;
+        }
+
+        // 4. Construct Matrix and Decompose
+        // We construct the full 3x3 matrix and let the existing Decompose method
+        // handle the extraction of angle, scale, etc., to ensure consistency.
+        
+        // Linear part M
+        // If Rotation:   [ a  -b ]
+        //                [ b   a ]
+        // If Reflection: [ a   b ]
+        //                [ b  -a ]
+        
+        var m00 = a;
+        var m01 = isReflection ? b : -b;
+        var m10 = b;
+        var m11 = isReflection ? -a : a;
+
+        // Translation t = meanQ - M * meanP
+        var tx = meanU - (m00 * meanX + m01 * meanY);
+        var ty = meanV - (m10 * meanX + m11 * meanY);
+
+        var matrix = DenseMatrix.OfArray(new[,]
+        {
+            { m00, m01, tx },
+            { m10, m11, ty },
+            { 0.0, 0.0, 1.0 }
+        });
+
+        return Decompose(matrix);
+    }
+
+    /// <summary>
+    /// Computes the best-fitting similarity transformation (The Least Squares) that maps 
+    /// sourcePoints to targetPoints. Handles both rotation and reflection cases.
+    /// </summary>
+    /// <param name="sourcePoints">The source points (P)</param>
+    /// <param name="targetPoints">The target points (Q)</param>
+    /// <returns>A Float64SimilarityAffineMap2D that minimizes the squared error.</returns>
+    public static Float64SimilarityAffineMap2D FromLeastSquares1(IReadOnlyList<LinFloat64Vector2D> sourcePoints, IReadOnlyList<LinFloat64Vector2D> targetPoints)
+    {
+        // 1. Compute Centroids
+        double sumX = 0, sumY = 0;
+        double sumU = 0, sumV = 0;
+        var n = 0;
+
+        using var e1 = sourcePoints.GetEnumerator();
+        using var e2 = targetPoints.GetEnumerator();
+
+        while (e1.MoveNext() && e2.MoveNext())
+        {
+            var p = e1.Current;
+            var q = e2.Current;
+            sumX += p.X;
+            sumY += p.Y;
+            sumU += q.X;
+            sumV += q.Y;
+            n++;
+        }
+
+        if (n < 2)
+            throw new InvalidOperationException("At least 2 pairs of points are required to determine a similarity transformation.");
+        
+        if (e1.MoveNext() || e2.MoveNext())
+            throw new ArgumentException("Input collections must have the same number of points.");
+
+        var meanX = sumX / n;
+        var meanY = sumY / n;
+        var meanU = sumU / n;
+        var meanV = sumV / n;
+
+        // 2. Compute Centered Covariance Terms
+        // We use a second pass for stability, though one-pass is possible.
+        // Terms: S_xx_yy (source variance), S_xu, S_yv, S_xv, S_yu
+        double sig2P = 0; // Sum(x^2 + y^2)
+        double sXU = 0;   // Sum(x * u)
+        double sYV = 0;   // Sum(y * v)
+        double sXV = 0;   // Sum(x * v)
+        double sYU = 0;   // Sum(y * u)
+
+        using (var r1 = sourcePoints.GetEnumerator())
+        using (var r2 = targetPoints.GetEnumerator())
+        {
+            while (r1.MoveNext() && r2.MoveNext())
+            {
+                var p = r1.Current;
+                var q = r2.Current;
+
+                // Centered coordinates
+                var x = p.X - meanX;
+                var y = p.Y - meanY;
+                var u = q.X - meanU;
+                var v = q.Y - meanV;
+
+                sig2P += x * x + y * y;
+                sXU += x * u;
+                sYV += y * v;
+                sXV += x * v;
+                sYU += y * u;
+            }
+        }
+
+        if (sig2P <= Float64Utils.DefaultTolerance)
+            throw new InvalidOperationException("Source points are degenerate (variance is zero). Cannot compute scale.");
+
+        // 3. Determine best mode (Rotation vs Reflection)
+        // We compare the magnitude of the resulting vector (which correlates to Scale^2)
+        // Rotation Terms: a = s*c, b = s*s
+        // Reflection Terms: a = s*c, b = s*s (but different signs in matrix)
+        
+        // Rotation metric: |Sum(q * Rot(p))|^2
+        var numerRotA = sXU + sYV;
+        var numerRotB = sXV - sYU;
+        var scoreRot = numerRotA * numerRotA + numerRotB * numerRotB;
+
+        // Reflection metric: |Sum(q * Ref(p))|^2
+        var numerRefA = sXU - sYV;
+        var numerRefB = sXV + sYU;
+        var scoreRef = numerRefA * numerRefA + numerRefB * numerRefB;
+
+        double a, b;
+        bool isReflection;
+
+        if (scoreRot >= scoreRef)
+        {
+            isReflection = false;
+            a = numerRotA / sig2P;
+            b = numerRotB / sig2P;
+        }
+        else
+        {
+            isReflection = true;
+            a = numerRefA / sig2P;
+            b = numerRefB / sig2P;
+        }
+
+        // 4. Construct Matrix and Decompose
+        // We construct the full 3x3 matrix and let the existing Decompose method
+        // handle the extraction of angle, scale, etc., to ensure consistency.
+        
+        // Linear part M
+        // If Rotation:   [ a  -b ]
+        //                [ b   a ]
+        // If Reflection: [ a   b ]
+        //                [ b  -a ]
+        
+        var m00 = a;
+        var m01 = isReflection ? b : -b;
+        var m10 = b;
+        var m11 = isReflection ? -a : a;
+
+        // Translation t = meanQ - M * meanP
+        var tx = meanU - (m00 * meanX + m01 * meanY);
+        var ty = meanV - (m10 * meanX + m11 * meanY);
+
+        var matrix = DenseMatrix.OfArray(new[,]
+        {
+            { m00, m01, tx },
+            { m10, m11, ty },
+            { 0.0, 0.0, 1.0 }
+        });
+
+        return Decompose(matrix);
+    }
 
     /// <summary>
     /// Decompose a 3x3 homogeneous similarity matrix into the product
@@ -199,7 +918,7 @@ public sealed record Float64SimilarityAffineMap2D :
         if (c1 > epsOrtho) { r11 /= c1; r21 /= c1; }
 
         // Angle from the rotation matrix
-        var theta = LinFloat64PolarAngle.CreateFromCosSin(r11, r21);
+        var theta = LinFloat64PolarAngle.FromCosSin(r11, r21);
 
         return new Float64SimilarityAffineMap2D
         {
@@ -213,7 +932,7 @@ public sealed record Float64SimilarityAffineMap2D :
 
     public required bool HasReflection { get; init; }
 
-    public required LinFloat64Angle RotationAngle { get; init; }
+    public required LinFloat64PolarAngle RotationAngle { get; init; }
 
     public required double ScalingFactor { get; init; }
 
@@ -519,7 +1238,7 @@ public sealed record Float64SimilarityAffineMap2D :
 
         var n = Math.Sqrt(x * x + y * y);
 
-        return LinFloat64PolarAngle.CreateFromCosSin(x / n, y / n);
+        return LinFloat64PolarAngle.FromCosSin(x / n, y / n);
     }
 
 

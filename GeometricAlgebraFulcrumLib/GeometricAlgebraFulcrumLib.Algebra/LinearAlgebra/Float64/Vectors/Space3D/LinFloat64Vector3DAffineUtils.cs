@@ -1,9 +1,9 @@
-﻿using System.Diagnostics;
-using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
@@ -104,7 +104,7 @@ public static class LinFloat64Vector3DAffineUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector3D XRotateBy(this ITriplet<double> vector, LinFloat64Angle angle)
+    public static LinFloat64Vector3D XRotateBy(this ITriplet<double> vector, ILinFloat64Angle angle)
     {
         var cosAngle = angle.CosValue;
         var sinAngle = angle.SinValue;
@@ -117,7 +117,7 @@ public static class LinFloat64Vector3DAffineUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector3D YRotateBy(this ITriplet<double> vector, LinFloat64Angle angle)
+    public static LinFloat64Vector3D YRotateBy(this ITriplet<double> vector, ILinFloat64Angle angle)
     {
         var cosAngle = angle.CosValue;
         var sinAngle = angle.SinValue;
@@ -130,7 +130,7 @@ public static class LinFloat64Vector3DAffineUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector3D ZRotateBy(this ITriplet<double> vector, LinFloat64Angle angle)
+    public static LinFloat64Vector3D ZRotateBy(this ITriplet<double> vector, ILinFloat64Angle angle)
     {
         var cosAngle = angle.CosValue;
         var sinAngle = angle.SinValue;
@@ -160,7 +160,7 @@ public static class LinFloat64Vector3DAffineUtils
         return vector.ZRotateBy(angle.DegreesToPolarAngle());
     }
 
-    public static LinFloat64Vector3D RotateToUnitVector(this ITriplet<double> vector1, ITriplet<double> unitVector, LinFloat64Angle angle)
+    public static LinFloat64Vector3D RotateToUnitVector(this ITriplet<double> vector1, ITriplet<double> unitVector, ILinFloat64Angle angle)
     {
         Debug.Assert(
             vector1.IsNearUnit() &&
@@ -523,6 +523,29 @@ public static class LinFloat64Vector3DAffineUtils
         return LinFloat64Vector3D.Create(p.Item1 + t * v.Item1,
             p.Item2 + t * v.Item2,
             p.Item3 + t * v.Item3);
+    }
+    
+    /// <summary>
+    /// Get a point on the line segment pq at given distance from p
+    /// </summary>
+    /// <param name="p"></param>
+    /// <param name="q"></param>
+    /// <param name="distance"></param>
+    /// <returns></returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Vector3D GetPointAtDistance(this LinFloat64Vector3D p, LinFloat64Vector3D q, double distance)
+    {
+        if (distance.IsZero()) 
+            return p;
+
+        var pqVector = q - p;
+
+        var length = pqVector.L2Norm();
+
+        if (length.IsZero()) 
+            return p + LinFloat64Vector3D.Create(distance, 0, 0);
+
+        return p + distance / length * pqVector;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

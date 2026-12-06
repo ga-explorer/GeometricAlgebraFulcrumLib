@@ -1,17 +1,11 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.Space3D;
 
-public readonly struct Bounds3
+public readonly struct Bounds3(Vector3 min, Vector3 max)
 {
-    public Vector3 Min { get; }
-    public Vector3 Max { get; }
-
-    public Bounds3(Vector3 min, Vector3 max)
-    {
-        Min = min;
-        Max = max;
-    }
+    public Vector3 Min { get; } = min;
+    public Vector3 Max { get; } = max;
 
     public Vector3 Center => (Min + Max) * 0.5f;
     public Vector3 Extents => (Max - Min) * 0.5f;

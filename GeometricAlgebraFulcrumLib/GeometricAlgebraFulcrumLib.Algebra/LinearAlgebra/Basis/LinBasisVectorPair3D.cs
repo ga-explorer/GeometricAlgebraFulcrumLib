@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -6,7 +6,7 @@ using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 
-public sealed record LinBasisVectorPair3D :
+public readonly record struct LinBasisVectorPair3D :
     IPair<LinBasisVector>
 {
     public static LinBasisVectorPair3D PxPy { get; }

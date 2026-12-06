@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using SixLabors.ImageSharp;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images;

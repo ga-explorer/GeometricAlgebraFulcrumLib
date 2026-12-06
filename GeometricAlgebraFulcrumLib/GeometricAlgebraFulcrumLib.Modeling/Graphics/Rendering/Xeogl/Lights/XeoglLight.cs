@@ -1,14 +1,14 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 using SixLabors.ImageSharp;
-using GrColorUtils = GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Colors.GrColorUtils;
+using ColorUtils = GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Colors.ColorUtils;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Lights;
 
 public abstract class XeoglLight : XeoglComponent
 {
     public static Color DefaultLightColor { get; }
-        = GrColorUtils.ToSystemColor(0.7, 0.7, 0.8);
+        = ColorUtils.ToSystemColor(0.7, 0.7, 0.8);
 
 
     public Color LightColor { get; set; }

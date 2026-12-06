@@ -1,10 +1,10 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs;
 
 /// <summary>
 /// https://konvajs.org/api/Konva.Node.html
 /// </summary>
-public abstract class GrKonvaJsNode :
-    GrKonvaJsObject
+public abstract class GrKonvaJsNode(string constName) :
+    GrKonvaJsObject(constName)
 {
     private static ulong _nodeIdCounter;
 
@@ -23,14 +23,7 @@ public abstract class GrKonvaJsNode :
     public override GrKonvaJsObjectProperties? ObjectProperties 
         => NodeProperties;
 
-    public string NodeId { get; }
+    public string NodeId { get; } = CreateNodeId();
 
     public bool DrawAfterCreation { get; set; } = false;
-
-
-    protected GrKonvaJsNode(string constName) 
-        : base(constName)
-    {
-        NodeId = CreateNodeId();
-    }
 }

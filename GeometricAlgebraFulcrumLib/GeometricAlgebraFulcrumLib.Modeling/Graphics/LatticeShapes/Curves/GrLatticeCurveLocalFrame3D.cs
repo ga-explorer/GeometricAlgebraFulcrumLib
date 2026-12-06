@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -21,7 +21,7 @@ public sealed class GrLatticeCurveLocalFrame3D :
     public int Index { get; internal set; } = -1;
 
     public HashSet<int> LatticeIndexSet { get; }
-        = new HashSet<int>();
+        = [];
 
     private LinFloat64Vector3D _point;
     public LinFloat64Vector3D Point

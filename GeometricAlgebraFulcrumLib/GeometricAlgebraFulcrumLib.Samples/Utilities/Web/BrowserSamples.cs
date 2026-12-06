@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
+using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 

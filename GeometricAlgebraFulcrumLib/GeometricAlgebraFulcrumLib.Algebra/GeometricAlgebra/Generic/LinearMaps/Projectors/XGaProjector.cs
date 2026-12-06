@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
@@ -51,7 +51,7 @@ public sealed class XGaProjector<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override XGaBivector<T> OmMapBasisBivector(int index1, int index2)
     {
-        var id = IndexSet.CreatePair(index1, index2);
+        var id = IndexSet.Pair(index1, index2);
 
         return OmMapBasisBlade(id).GetBivectorPart();
     }

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -7,6 +7,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering;
 
 public sealed class WorldToScreenMap2D
 {
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static WorldToScreenMap2D FromScreenWidth(Float64BoundingBox2D worldBox, int screenWidth, int screenMargin = 16)
     {
         var screenHeight = (int)Math.Ceiling(screenWidth * worldBox.HeightToWidthRatio);
@@ -19,6 +20,7 @@ public sealed class WorldToScreenMap2D
         );
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static WorldToScreenMap2D FromScreenHeight(Float64BoundingBox2D worldBox, int screenHeight, int screenMargin = 16)
     {
         var screenWidth = (int)Math.Ceiling(screenHeight * worldBox.WidthToHeightRatio);
@@ -29,6 +31,12 @@ public sealed class WorldToScreenMap2D
             screenHeight, 
             screenMargin
         );
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static WorldToScreenMap2D Create(Float64BoundingBox2D worldBox, int screenWidth, int screenHeight, int screenMargin = 16)
+    {
+        return new WorldToScreenMap2D(worldBox, screenWidth, screenHeight, screenMargin);
     }
 
 
@@ -54,7 +62,7 @@ public sealed class WorldToScreenMap2D
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public WorldToScreenMap2D(Float64BoundingBox2D worldBox, int screenWidth, int screenHeight, int screenMargin = 16)
+    private WorldToScreenMap2D(Float64BoundingBox2D worldBox, int screenWidth, int screenHeight, int screenMargin = 16)
     {
         if (screenWidth < 1 || 
             screenHeight < 1 || 

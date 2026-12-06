@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Color;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label;
@@ -7,7 +7,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.La
 /// This is the base class for HTML tags in the dot language
 /// See http://www.graphviz.org/content/node-shapes#html for more details
 /// </summary>
-public abstract class DotHtmlTag : IDotHtmlTag
+public abstract class DotHtmlTag(string tagName) : IDotHtmlTag
 {
     /// <summary>
     /// Create an italic formatting tag
@@ -176,7 +176,7 @@ public abstract class DotHtmlTag : IDotHtmlTag
     }
 
 
-    public string TagName { get; }
+    public string TagName { get; } = tagName;
 
     public abstract IEnumerable<KeyValuePair<string, string>> Attributes { get; }
 
@@ -229,11 +229,5 @@ public abstract class DotHtmlTag : IDotHtmlTag
                 s.Append("/>")
                     .ToString();
         }
-    }
-
-
-    protected DotHtmlTag(string tagName)
-    {
-        TagName = tagName;
     }
 }

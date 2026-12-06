@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Operator;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Operator;
 
 /// <summary>
 /// This interface is used for defining language operators

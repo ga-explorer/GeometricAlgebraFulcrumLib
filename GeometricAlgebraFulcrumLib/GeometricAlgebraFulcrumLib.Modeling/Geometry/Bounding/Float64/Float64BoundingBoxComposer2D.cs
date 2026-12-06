@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
 
@@ -342,11 +342,11 @@ public sealed class Float64BoundingBoxComposer2D
 
     internal Float64BoundingBoxComposer2D()
     {
-        MinX = double.NegativeInfinity;
-        MinY = double.NegativeInfinity;
+        MinX = 0; // double.NegativeInfinity;
+        MinY = 0; // double.NegativeInfinity;
 
-        MaxX = double.PositiveInfinity;
-        MaxY = double.PositiveInfinity;
+        MaxX = 0; // double.PositiveInfinity;
+        MaxY = 0; // double.PositiveInfinity;
     }
 
     internal Float64BoundingBoxComposer2D(double x, double y)

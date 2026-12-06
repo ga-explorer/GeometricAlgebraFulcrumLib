@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -67,7 +67,7 @@ public sealed class XGaFloat64DiagonalOutermorphism :
         return !DiagonalVector.TryGetBasisBladeScalarValue(id2, out var scalar2)
             ? Processor.BivectorZero
             : Processor.BivectorTerm(
-                IndexSet.CreatePair(index1, index2), 
+                IndexSet.Pair(index1, index2), 
                 scalar1 * scalar2
             );
     }

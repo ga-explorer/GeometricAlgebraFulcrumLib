@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsMesh;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
@@ -8,10 +8,9 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PathsMesh.Space2D;
 /// <summary>
 /// This class represents a paths mesh composed from a base 2D points mesh
 /// </summary>
-public sealed class PointsMeshAsPathsMesh2D
-    : IPathsMesh2D
+public sealed class PointsMeshAsPathsMesh2D(IPointsMesh2D basePointsMesh) : IPathsMesh2D
 {
-    public IPointsMesh2D BasePointsMesh { get; }
+    public IPointsMesh2D BasePointsMesh { get; } = basePointsMesh;
 
     public int Count
         => BasePointsMesh.Count2;
@@ -30,12 +29,6 @@ public sealed class PointsMeshAsPathsMesh2D
 
     public bool IsOperator
         => false;
-
-
-    public PointsMeshAsPathsMesh2D(IPointsMesh2D basePointsMesh)
-    {
-        BasePointsMesh = basePointsMesh;
-    }
 
 
     public IEnumerator<IPointsPath2D> GetEnumerator()

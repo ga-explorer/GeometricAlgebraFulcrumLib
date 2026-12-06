@@ -1,22 +1,16 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3D.Surfaces;
 
-public class GrMappedParametricSurface3D :
-    IGraphicsParametricSurface3D
+public class GrMappedParametricSurface3D(IGraphicsParametricSurface3D baseSurface, IFloat64AffineMap3D map)
+    :
+        IGraphicsParametricSurface3D
 {
-    public IGraphicsParametricSurface3D BaseSurface { get; }
+    public IGraphicsParametricSurface3D BaseSurface { get; } = baseSurface;
 
-    public IFloat64AffineMap3D Map { get; }
-
-
-    public GrMappedParametricSurface3D(IGraphicsParametricSurface3D baseSurface, IFloat64AffineMap3D map)
-    {
-        BaseSurface = baseSurface;
-        Map = map;
-    }
+    public IFloat64AffineMap3D Map { get; } = map;
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

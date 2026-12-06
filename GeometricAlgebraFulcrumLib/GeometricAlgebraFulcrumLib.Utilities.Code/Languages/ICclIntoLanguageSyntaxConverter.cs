@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree;
+using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree;
 using GeometricAlgebraFulcrumLib.Utilities.Structures;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages;

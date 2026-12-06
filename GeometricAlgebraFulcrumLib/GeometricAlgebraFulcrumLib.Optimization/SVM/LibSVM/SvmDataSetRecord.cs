@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Optimization.SVM.LibSVM;
+namespace GeometricAlgebraFulcrumLib.Optimization.SVM.LibSVM;
 
 public sealed record SvmDataSetRecord
 {

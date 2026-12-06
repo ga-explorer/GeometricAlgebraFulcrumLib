@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs;
@@ -316,7 +316,7 @@ public static class Sample1
                 true
             ).CreateAdaptiveCurve3D(
                 new SampledCurve3D.SamplingOptions{
-                    FrameAngleDifference = LinFloat64PolarAngle.CreateFromDegrees(5),
+                    FrameAngleDifference = LinFloat64PolarAngle.FromDegrees(5),
                     MinDepth = 1,
                     MaxDepth = 10
                 }

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.BitManipulation;
@@ -59,10 +59,10 @@ public static class RegularSimplexSample
             // Projecting the average vector onto the hyperplane gives a radius of
             // the inner sphere
             var innerSphereRadius =
-                hyperSpace.Project(avgVector).Norm();
+                hyperSpace.Project(avgVector).Magnitude();
 
             var outerSphereRadius =
-                simplexVertices[0].Norm();
+                simplexVertices[0].Magnitude();
 
             // The radius ratio of outer to inner spheres is equal to n
             var sphereRatio =

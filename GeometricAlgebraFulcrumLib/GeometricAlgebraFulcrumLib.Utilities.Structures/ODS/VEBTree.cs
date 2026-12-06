@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ODS;
 
 // TODO: add version increment to all mutating operations and check to enumerator
 public partial class VebTree<T> : SortedDictionaryBase<T>

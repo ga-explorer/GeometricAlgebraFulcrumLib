@@ -1,59 +1,49 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Decoding;
 
 public sealed class CGaFloat64BladeDecoder :
     CGaFloat64BladeDecoderBase
 {
-    private CGaFloat64VGaDirectionBladeDecoder? _vgaDirectionDecoder;
     public CGaFloat64VGaDirectionBladeDecoder VGaDirection 
-        => _vgaDirectionDecoder ??= new CGaFloat64VGaDirectionBladeDecoder(Blade);
-    
-    private CGaFloat64PGaFlatBladeDecoder? _pgaFlatDecoder;
+        => field ??= new CGaFloat64VGaDirectionBladeDecoder(Blade);
+
     public CGaFloat64PGaFlatBladeDecoder PGaFlat 
-        => _pgaFlatDecoder ??= new CGaFloat64PGaFlatBladeDecoder(Blade);
-    
-    private CGaFloat64IpnsDirectionBladeDecoder? _ipnsDirectionDecoder;
+        => field ??= new CGaFloat64PGaFlatBladeDecoder(Blade);
+
     public CGaFloat64IpnsDirectionBladeDecoder IpnsDirection 
-        => _ipnsDirectionDecoder ??= new CGaFloat64IpnsDirectionBladeDecoder(Blade);
-    
-    private CGaFloat64IpnsTangentBladeDecoder? _ipnsTangentDecoder;
+        => field ??= new CGaFloat64IpnsDirectionBladeDecoder(Blade);
+
     public CGaFloat64IpnsTangentBladeDecoder IpnsTangent 
-        => _ipnsTangentDecoder ??= new CGaFloat64IpnsTangentBladeDecoder(Blade);
-    
-    private CGaFloat64IpnsFlatBladeDecoder? _ipnsFlatDecoder;
+        => field ??= new CGaFloat64IpnsTangentBladeDecoder(Blade);
+
     public CGaFloat64IpnsFlatBladeDecoder IpnsFlat 
-        => _ipnsFlatDecoder ??= new CGaFloat64IpnsFlatBladeDecoder(Blade);
+        => field ??= new CGaFloat64IpnsFlatBladeDecoder(Blade);
 
-    private CGaFloat64IpnsRoundBladeDecoder? _ipnsRoundDecoder;
     public CGaFloat64IpnsRoundBladeDecoder IpnsRound 
-        => _ipnsRoundDecoder ??= new CGaFloat64IpnsRoundBladeDecoder(Blade);
-    
-    private CGaFloat64OpnsDirectionBladeDecoder? _opnsDirectionDecoder;
-    public CGaFloat64OpnsDirectionBladeDecoder OpnsDirection 
-        => _opnsDirectionDecoder ??= new CGaFloat64OpnsDirectionBladeDecoder(Blade);
-    
-    private CGaFloat64OpnsTangentBladeDecoder? _opnsTangentDecoder;
-    public CGaFloat64OpnsTangentBladeDecoder OpnsTangent 
-        => _opnsTangentDecoder ??= new CGaFloat64OpnsTangentBladeDecoder(Blade);
-    
-    private CGaFloat64OpnsFlatBladeDecoder? _opnsFlatDecoder;
-    public CGaFloat64OpnsFlatBladeDecoder OpnsFlat 
-        => _opnsFlatDecoder ??= new CGaFloat64OpnsFlatBladeDecoder(Blade);
+        => field ??= new CGaFloat64IpnsRoundBladeDecoder(Blade);
 
-    private CGaFloat64OpnsRoundBladeDecoder? _opnsRoundDecoder;
+    public CGaFloat64OpnsDirectionBladeDecoder OpnsDirection 
+        => field ??= new CGaFloat64OpnsDirectionBladeDecoder(Blade);
+
+    public CGaFloat64OpnsTangentBladeDecoder OpnsTangent 
+        => field ??= new CGaFloat64OpnsTangentBladeDecoder(Blade);
+
+    public CGaFloat64OpnsFlatBladeDecoder OpnsFlat 
+        => field ??= new CGaFloat64OpnsFlatBladeDecoder(Blade);
+
     public CGaFloat64OpnsRoundBladeDecoder OpnsRound 
-        => _opnsRoundDecoder ??= new CGaFloat64OpnsRoundBladeDecoder(Blade);
+        => field ??= new CGaFloat64OpnsRoundBladeDecoder(Blade);
 
 
     internal CGaFloat64BladeDecoder(CGaFloat64Blade blade) 
         : base(blade)
     {
     }
-
-
+    
     
     public CGaFloat64Element Element(CGaFloat64ElementSpecs specs)
     {
@@ -63,7 +53,7 @@ public sealed class CGaFloat64BladeDecoder :
         );
     }
 
-    public CGaFloat64Element Element(CGaFloat64Blade egaProbePoint, CGaFloat64ElementSpecs specs)
+    public CGaFloat64Element Element(CGaFloat64Blade vgaProbePoint, CGaFloat64ElementSpecs specs)
     {
         if (specs.Encoding == CGaFloat64ElementEncoding.VGa)
             return specs.Kind switch
@@ -78,7 +68,7 @@ public sealed class CGaFloat64BladeDecoder :
             return specs.Kind switch
             {
                 CGaFloat64ElementKind.Flat =>
-                    Blade.DecodePGaFlat.Element(egaProbePoint),
+                    Blade.DecodePGaFlat.Element(vgaProbePoint),
 
                 _ => throw new InvalidOperationException()
             };
@@ -87,16 +77,16 @@ public sealed class CGaFloat64BladeDecoder :
             return specs.Kind switch
             {
                 CGaFloat64ElementKind.Direction =>
-                    Blade.DecodeOpnsDirection.Element(egaProbePoint),
+                    Blade.DecodeOpnsDirection.Element(vgaProbePoint),
 
                 CGaFloat64ElementKind.Tangent =>
-                    Blade.DecodeOpnsTangent.Element(egaProbePoint),
+                    Blade.DecodeOpnsTangent.Element(vgaProbePoint),
 
                 CGaFloat64ElementKind.Flat =>
-                    Blade.DecodeOpnsFlat.Element(egaProbePoint),
+                    Blade.DecodeOpnsFlat.Element(vgaProbePoint),
 
                 CGaFloat64ElementKind.Round =>
-                    Blade.DecodeOpnsRound.Element(egaProbePoint),
+                    Blade.DecodeOpnsRound.Element(vgaProbePoint),
 
                 _ => throw new InvalidOperationException()
             };
@@ -105,16 +95,16 @@ public sealed class CGaFloat64BladeDecoder :
             return specs.Kind switch
             {
                 CGaFloat64ElementKind.Direction =>
-                    Blade.DecodeIpnsDirection.Element(egaProbePoint),
+                    Blade.DecodeIpnsDirection.Element(vgaProbePoint),
 
                 CGaFloat64ElementKind.Tangent =>
-                    Blade.DecodeIpnsTangent.Element(egaProbePoint),
+                    Blade.DecodeIpnsTangent.Element(vgaProbePoint),
 
                 CGaFloat64ElementKind.Flat =>
-                    Blade.DecodeIpnsFlat.Element(egaProbePoint),
+                    Blade.DecodeIpnsFlat.Element(vgaProbePoint),
 
                 CGaFloat64ElementKind.Round =>
-                    Blade.DecodeIpnsRound.Element(egaProbePoint),
+                    Blade.DecodeIpnsRound.Element(vgaProbePoint),
 
                 _ => throw new InvalidOperationException()
             };

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming
+namespace GeometricAlgebraFulcrumLib.MetaProgramming
 {
     internal class Program
     {

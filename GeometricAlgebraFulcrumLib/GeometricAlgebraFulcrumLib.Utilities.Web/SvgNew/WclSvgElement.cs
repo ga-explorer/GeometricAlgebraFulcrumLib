@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.SvgNew;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.SvgNew;
 
 public abstract class WclSvgElement :
     IWclSvgCodeElement

@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs;
 
-public sealed class GrBabylonJsFreeCode :
-    GrBabylonJsObject
+public sealed class GrBabylonJsFreeCode(string code) :
+    GrBabylonJsObject(GetCodeBlockName())
 {
     private static int CodeBlockId { get; set; }
 
@@ -13,7 +13,7 @@ public sealed class GrBabylonJsFreeCode :
     }
 
 
-    public GrBabylonJsCodeValue Code { get; }
+    public GrBabylonJsCodeValue Code { get; } = code;
 
     protected override string ConstructorName 
         => string.Empty;
@@ -24,12 +24,6 @@ public sealed class GrBabylonJsFreeCode :
     public override GrBabylonJsObjectProperties? ObjectProperties 
         => null;
 
-
-    public GrBabylonJsFreeCode(string code) 
-        : base(GetCodeBlockName())
-    {
-        Code = code;
-    }
 
     protected override IEnumerable<string> GetConstructorArguments()
     {

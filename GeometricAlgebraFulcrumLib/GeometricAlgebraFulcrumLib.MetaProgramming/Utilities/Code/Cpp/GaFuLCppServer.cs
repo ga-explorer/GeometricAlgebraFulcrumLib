@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Cpp;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code.Cpp;

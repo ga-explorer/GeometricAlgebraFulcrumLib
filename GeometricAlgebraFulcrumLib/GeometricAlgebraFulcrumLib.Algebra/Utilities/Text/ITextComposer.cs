@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -24,7 +24,7 @@ public interface ITextComposer<T>
 
     string GetBasisBladeText(XGaBasisBlade basisBlade);
 
-    string GetAngleText(LinFloat64Angle angle);
+    string GetAngleText(ILinFloat64Angle angle);
 
     string GetAngleText(LinAngle<T> angle);
 

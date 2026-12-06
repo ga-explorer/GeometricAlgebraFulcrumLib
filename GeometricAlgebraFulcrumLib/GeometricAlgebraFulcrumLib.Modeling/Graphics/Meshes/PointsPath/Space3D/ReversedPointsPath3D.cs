@@ -1,20 +1,13 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space3D;
 
-public class ReversedPointsPath3D : 
-    PSeqReverse1D<LinFloat64Vector3D>, 
+public class ReversedPointsPath3D(IPointsPath3D basePath) :
+    PSeqReverse1D<LinFloat64Vector3D>(basePath),
     IPointsPath3D
 {
-    public IPointsPath3D BasePath { get; }
-
-
-    public ReversedPointsPath3D(IPointsPath3D basePath)
-        : base(basePath)
-    {
-        BasePath = basePath;
-    }
+    public IPointsPath3D BasePath { get; } = basePath;
 
 
     public bool IsValid()

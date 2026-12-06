@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GraphViz.Dot.Label.Text;
@@ -34,7 +34,7 @@ public abstract class DotHtmlText : IDotHtmlLabel
     /// <returns></returns>
     public static DotHtmlTextItemsList ItemsList()
     {
-        return new DotHtmlTextItemsList();
+        return [];
     }
 
     /// <summary>

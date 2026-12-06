@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
@@ -13,7 +13,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 /// <summary>
 /// This represents a basis blade of arbitrary grade for an extended GA
 /// </summary>
-public sealed record XGaBasisBlade : 
+public readonly record struct XGaBasisBlade : 
     IXGaSignedBasisBlade
 {
     public XGaMetric Metric { get; }
@@ -914,7 +914,7 @@ public sealed record XGaBasisBlade :
         if (ReferenceEquals(null, other)) return false;
         if (ReferenceEquals(this, other)) return true;
 
-        return Equals(Id, other.Id);
+        return Equals(Id, other.Value.Id);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

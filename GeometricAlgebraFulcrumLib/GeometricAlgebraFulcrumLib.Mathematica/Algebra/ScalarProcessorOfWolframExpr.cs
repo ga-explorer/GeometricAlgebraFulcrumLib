@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -20,18 +20,17 @@ public sealed class ScalarProcessorOfWolframExpr
         = new ScalarProcessorOfWolframExpr();
 
 
-    private double _zeroEpsilon = 1e-12;
     public double DefaultTolerance
     {
-        get => _zeroEpsilon;
+        get;
         set
         {
             if (value.IsNaN() || value.Abs() > 1)
                 throw new ArgumentException(nameof(value));
 
-            _zeroEpsilon = value.Abs();
+            field = value.Abs();
         }
-    }
+    } = 1e-12;
 
 
     public Func<Expr, Expr> SimplificationFunc { get; set; }

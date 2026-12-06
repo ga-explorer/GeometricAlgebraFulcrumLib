@@ -1,4 +1,4 @@
-﻿//using ImageMagick;
+//using ImageMagick;
 //using SixLabors.ImageSharp;
 //using GeometricAlgebraFulcrumLib.Utilities.Text;
 //using SixLabors.ImageSharp.PixelFormats;

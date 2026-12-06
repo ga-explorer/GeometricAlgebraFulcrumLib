@@ -1,4 +1,3 @@
-﻿using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space3D.Reflection;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space3D.Rotation;
@@ -211,7 +210,7 @@ public static class LinFloat64UnilinearMap3DComposerUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IReadOnlyList<LinFloat64Vector3D> MapVectors(this ILinFloat64UnilinearMap3D map, params LinFloat64Vector3D[] vectorList)
     {
-        return vectorList.Select(map.MapVector).ToImmutableArray();
+        return [..vectorList.Select(map.MapVector)];
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

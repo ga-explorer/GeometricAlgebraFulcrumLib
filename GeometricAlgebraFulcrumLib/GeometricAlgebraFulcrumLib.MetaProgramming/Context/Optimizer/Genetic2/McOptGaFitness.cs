@@ -1,4 +1,4 @@
-﻿using GeneticSharp;
+using GeneticSharp;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic2

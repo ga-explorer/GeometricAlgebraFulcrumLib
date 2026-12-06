@@ -1,4 +1,4 @@
-﻿//using GraphicsComposerLib.Rendering.KonvaJs.Containers;
+//using GraphicsComposerLib.Rendering.KonvaJs.Containers;
 //using GeometricAlgebraFulcrumLib.Utilities.Text;
 //using GeometricAlgebraFulcrumLib.Utilities.Text.Files;
 //using GeometricAlgebraFulcrumLib.Utilities.Text.Text;

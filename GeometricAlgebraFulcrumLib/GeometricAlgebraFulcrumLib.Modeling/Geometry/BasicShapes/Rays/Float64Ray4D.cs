@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Rays;

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ThreeJs.Obsolete.Objects;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 using JsCodeComponentUtils = GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript.Obsolete.JsCodeComponentUtils;

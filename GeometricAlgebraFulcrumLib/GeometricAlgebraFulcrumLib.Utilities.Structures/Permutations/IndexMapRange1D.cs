@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 

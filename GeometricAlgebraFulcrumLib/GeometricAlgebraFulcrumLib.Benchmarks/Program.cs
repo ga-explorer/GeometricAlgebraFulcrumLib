@@ -1,5 +1,5 @@
-﻿using BenchmarkDotNet.Running;
-using GeometricAlgebraFulcrumLib.Benchmarks.GeometricAlgebra;
+using BenchmarkDotNet.Running;
+using GeometricAlgebraFulcrumLib.Benchmarks.LinearAlgebra.Numerical;
 
 namespace GeometricAlgebraFulcrumLib.Benchmarks;
 
@@ -24,10 +24,13 @@ class Program
         //BenchmarkRunner.Run<ScalarOperationsBenchmarks>();
         //BenchmarkRunner.Run<GaalopComparisonsBenchmarks>();
         //BenchmarkRunner.Run<IndexSetBenchmarks>();
-        BenchmarkRunner.Run<BasisBilinearProductsBenchmarks>();
+        //BenchmarkRunner.Run<BasisBilinearProductsBenchmarks>();
         //BenchmarkRunner.Run<BilinearProductsBenchmarks>();
         //BenchmarkRunner.Run<MetricBenchmarks>();
-        
+        //BenchmarkRunner.Run<MathNetCloningBenchmarks>();
+        //BenchmarkRunner.Run<InverseProjectionBenchmark>();
+        BenchmarkRunner.Run<IndexSetBenchmarks>();
+
         //MetricBenchmarks.Validate();
         //IndexSetBenchmarks.Validate();
         //UnaryOperationsBenchmarks.Validate();

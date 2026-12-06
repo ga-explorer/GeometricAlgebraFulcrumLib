@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lights;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lights;
 
 public sealed class GrPovRayPointLightProperties :
     GrPovRayLightProperties

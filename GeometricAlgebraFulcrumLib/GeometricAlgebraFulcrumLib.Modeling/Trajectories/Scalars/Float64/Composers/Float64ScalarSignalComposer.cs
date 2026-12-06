@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64.Mapped;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64.Composers
@@ -7,7 +7,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Scalars.Float64.Compo
         IReadOnlyList<Float64ScalarSignal>
     {
         private readonly List<Float64ScalarSignal> _scalarList
-            = new List<Float64ScalarSignal>();
+            = [];
 
 
         public int Count

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Structured;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Structured;
 
 public interface IStructuredTextComposer
 {

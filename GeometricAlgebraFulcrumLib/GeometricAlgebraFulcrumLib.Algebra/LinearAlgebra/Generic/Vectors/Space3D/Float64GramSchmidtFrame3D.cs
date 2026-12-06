@@ -1,4 +1,4 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Core.Algebra.Scalars;
 //using MathNet.Numerics.LinearAlgebra;
 

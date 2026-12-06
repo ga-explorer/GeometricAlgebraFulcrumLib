@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.GeometricAlgebra;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.GeometricAlgebra;
 
 public enum MultivectorNullSpaceKind
 {

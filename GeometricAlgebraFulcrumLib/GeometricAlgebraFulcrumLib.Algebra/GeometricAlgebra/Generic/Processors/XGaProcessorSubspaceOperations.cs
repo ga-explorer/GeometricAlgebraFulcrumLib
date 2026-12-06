@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Subspaces;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
@@ -41,7 +41,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors
         public XGaSubspace<T> CreateBivectorSubspace(int index1, int index2)
         {
             var id =
-                IndexSet.CreatePair(index1, index2);
+                IndexSet.Pair(index1, index2);
 
             return new XGaSubspace<T>(
                 KVectorTerm(

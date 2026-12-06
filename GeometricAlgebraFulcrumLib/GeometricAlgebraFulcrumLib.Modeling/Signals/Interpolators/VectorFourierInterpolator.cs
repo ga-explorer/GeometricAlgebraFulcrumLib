@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -289,7 +289,7 @@ public class VectorFourierInterpolator
     internal static VectorFourierInterpolator Create(IReadOnlyList<XGaFloat64Vector> signalSamples, double samplingRate, double energyThreshold = 0.998d)
     {
         var frequencyIndexSet = GetDominantFrequencyIndexSet(
-            signalSamples.Select(v => v.Norm()),
+            signalSamples.Select(v => v.Magnitude()),
             energyThreshold
         );
 
@@ -443,10 +443,10 @@ public class VectorFourierInterpolator
 
         // Apply GS process
         var u1 = vDt1;
-        var e1 = u1.DivideByNorm();
+        var e1 = u1.DivideByMagnitude();
             
         var u2 = vDt2 - vDt2.ProjectOn(u1.ToSubspace());
-        var e2 = u2.DivideByNorm();
+        var e2 = u2.DivideByMagnitude();
 
         return new Pair<XGaFloat64Vector>(e1, e2);
     }
@@ -459,13 +459,13 @@ public class VectorFourierInterpolator
 
         // Apply GS process
         var u1 = vDt1;
-        var e1 = u1.DivideByNorm();
+        var e1 = u1.DivideByMagnitude();
             
         var u2 = vDt2 - vDt2.ProjectOn(u1.ToSubspace());
-        var e2 = u2.DivideByNorm();
+        var e2 = u2.DivideByMagnitude();
                 
         var u3 = vDt3 - vDt3.ProjectOn(u1.ToSubspace()) - vDt3.ProjectOn(u2.ToSubspace());
-        var e3 = u3.DivideByNorm();
+        var e3 = u3.DivideByMagnitude();
 
         return new Triplet<XGaFloat64Vector>(e1, e2, e3);
     }
@@ -479,16 +479,16 @@ public class VectorFourierInterpolator
 
         // Apply GS process
         var u1 = vDt1;
-        var e1 = u1.DivideByNorm();
+        var e1 = u1.DivideByMagnitude();
             
         var u2 = vDt2 - vDt2.ProjectOn(u1.ToSubspace());
-        var e2 = u2.DivideByNorm();
+        var e2 = u2.DivideByMagnitude();
                 
         var u3 = vDt3 - vDt3.ProjectOn(u1.ToSubspace()) - vDt3.ProjectOn(u2.ToSubspace());
-        var e3 = u3.DivideByNorm();
+        var e3 = u3.DivideByMagnitude();
                 
         var u4 = vDt4 - vDt4.ProjectOn(u1.ToSubspace()) - vDt4.ProjectOn(u2.ToSubspace()) - vDt4.ProjectOn(u3.ToSubspace());
-        var e4 = u4.DivideByNorm();
+        var e4 = u4.DivideByMagnitude();
 
         return new Quad<XGaFloat64Vector>(e1, e2, e3, e4);
     }

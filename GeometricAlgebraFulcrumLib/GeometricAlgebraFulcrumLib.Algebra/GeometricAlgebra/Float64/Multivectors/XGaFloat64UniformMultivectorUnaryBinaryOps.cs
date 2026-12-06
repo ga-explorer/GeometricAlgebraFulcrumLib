@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.IndexSets;
 
@@ -97,27 +97,27 @@ public sealed partial class XGaFloat64UniformMultivector
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64UniformMultivector DivideByENorm()
+    public override XGaFloat64UniformMultivector DivideByEMagnitude()
     {
-        return Divide(ENorm());
+        return Divide(EMagnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64UniformMultivector DivideByENormSquared()
+    public override XGaFloat64UniformMultivector DivideByEMagnitudeSquared()
     {
-        return Divide(ENormSquared());
+        return Divide(EMagnitudeSquared());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64UniformMultivector DivideByNorm()
+    public override XGaFloat64UniformMultivector DivideByMagnitude()
     {
-        return Divide(Norm());
+        return Divide(Magnitude());
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64UniformMultivector DivideByNormSquared()
+    public override XGaFloat64UniformMultivector DivideByMagnitudeSquared()
     {
-        return Divide(NormSquared());
+        return Divide(MagnitudeSquared());
     }
 
     
@@ -168,7 +168,7 @@ public sealed partial class XGaFloat64UniformMultivector
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64UniformMultivector Conjugate()
+    public override XGaFloat64UniformMultivector HermitianConjugate()
     {
         return MapScalars((basis, scalar) =>
             Metric.HermitianConjugateSign(basis) * scalar
@@ -179,7 +179,7 @@ public sealed partial class XGaFloat64UniformMultivector
     public override XGaFloat64UniformMultivector EVersorInverse()
     {
         return Reverse().Divide(
-            ENormSquared()
+            EMagnitudeSquared()
         );
     }
 
@@ -187,14 +187,14 @@ public sealed partial class XGaFloat64UniformMultivector
     public override XGaFloat64UniformMultivector VersorInverse()
     {
         return Reverse().Divide(
-            NormSquared()
+            MagnitudeSquared()
         );
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override XGaFloat64UniformMultivector VersorPseudoInverse()
+    public override XGaFloat64UniformMultivector VersorHermitianInverse()
     {
-        var kVectorConjugate = Conjugate();
+        var kVectorConjugate = HermitianConjugate();
 
         return kVectorConjugate.Divide(
             kVectorConjugate.Sp(this)

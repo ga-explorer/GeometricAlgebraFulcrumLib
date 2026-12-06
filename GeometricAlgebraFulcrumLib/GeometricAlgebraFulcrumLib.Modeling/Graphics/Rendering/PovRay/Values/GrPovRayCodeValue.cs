@@ -1,17 +1,11 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 
-public class GrPovRayCodeValue :
-    GrPovRayValue
+public class GrPovRayCodeValue(string valueText) :
+    GrPovRayValue(valueText)
 {
     public static implicit operator GrPovRayCodeValue(string valueText)
     {
         return new GrPovRayCodeValue(valueText);
-    }
-
-    
-    public GrPovRayCodeValue(string valueText) 
-        : base(valueText)
-    {
     }
 
 

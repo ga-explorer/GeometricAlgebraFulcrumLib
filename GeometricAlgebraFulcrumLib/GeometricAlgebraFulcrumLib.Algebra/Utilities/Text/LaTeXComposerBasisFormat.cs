@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Utilities.Text;
+namespace GeometricAlgebraFulcrumLib.Algebra.Utilities.Text;
 
 public enum LaTeXComposerBasisFormat
 {

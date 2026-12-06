@@ -1,8 +1,9 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Rotation;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using MathNet.Numerics.LinearAlgebra;
 
@@ -33,7 +34,7 @@ public sealed class LinFloat64MatrixReflection :
     public static LinFloat64MatrixReflection CreateForwardClarkeRotation(int size)
     {
         var rotationArray =
-            NumericalLinearAlgebraUtils.ClarkeRotationMatrix(size);
+            MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(size);
 
         return new LinFloat64MatrixReflection(rotationArray);
     }
@@ -42,7 +43,7 @@ public sealed class LinFloat64MatrixReflection :
     public static LinFloat64MatrixReflection CreateInverseClarkeRotation(int size)
     {
         var rotationArray =
-            NumericalLinearAlgebraUtils.ClarkeRotationMatrix(size).Transpose();
+            MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(size).Transpose();
 
         return new LinFloat64MatrixReflection(rotationArray);
     }
@@ -95,7 +96,7 @@ public sealed class LinFloat64MatrixReflection :
         );
 
         return basisIndex < _reflectionMatrix.ColumnCount
-            ? _reflectionMatrix.Column(basisIndex).ToLinFloat64Vector()
+            ? _reflectionMatrix.Column(basisIndex).ToVectorNd()
             : LinFloat64Vector.Zero;
     }
 

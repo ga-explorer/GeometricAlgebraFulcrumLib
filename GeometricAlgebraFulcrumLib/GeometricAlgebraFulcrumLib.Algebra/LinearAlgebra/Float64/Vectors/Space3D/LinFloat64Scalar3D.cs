@@ -1,25 +1,28 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
-public sealed record LinFloat64Scalar3D :
+public readonly record struct LinFloat64Scalar3D :
     ILinFloat64KVector3D,
     IFloat64Scalar
 {
     public static LinFloat64Scalar3D Zero { get; }
         = new LinFloat64Scalar3D(Float64Scalar.Zero);
 
+    public static LinFloat64Scalar3D One { get; }
+        = new LinFloat64Scalar3D(1d);
+
     public static LinFloat64Scalar3D E0 { get; }
-        = new LinFloat64Scalar3D(Float64Scalar.One);
+        = new LinFloat64Scalar3D(1d);
 
     public static LinFloat64Scalar3D NegativeE0 { get; }
-        = new LinFloat64Scalar3D(Float64Scalar.NegativeOne);
+        = new LinFloat64Scalar3D(-1d);
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Scalar3D Create(Float64Scalar scalar)
+    public static LinFloat64Scalar3D Create(double scalar)
     {
         if (scalar.IsZero())
             return Zero;
@@ -125,27 +128,27 @@ public sealed record LinFloat64Scalar3D :
     public int Grade
         => 0;
 
-    public Float64Scalar Scalar { get; }
+    public double Scalar { get; }
 
-    public Float64Scalar Scalar1
+    public double Scalar1
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar2
+    public double Scalar2
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar3
+    public double Scalar3
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar12
+    public double Scalar12
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar13
+    public double Scalar13
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar23
+    public double Scalar23
         => Float64Scalar.Zero;
 
-    public Float64Scalar Scalar123
+    public double Scalar123
         => Float64Scalar.Zero;
 
     public int Count
@@ -165,11 +168,11 @@ public sealed record LinFloat64Scalar3D :
     }
 
     public double ScalarValue 
-        => Scalar.ScalarValue;
+        => Scalar;
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private LinFloat64Scalar3D(Float64Scalar scalar)
+    private LinFloat64Scalar3D(double scalar)
     {
         Scalar = scalar;
     }
@@ -267,7 +270,7 @@ public sealed record LinFloat64Scalar3D :
         if (Scalar.IsZero())
             return LinFloat64Trivector3D.E123;
 
-        return LinFloat64Trivector3D.Create(1d / Scalar.ScalarValue);
+        return LinFloat64Trivector3D.Create(1d / Scalar);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -276,7 +279,7 @@ public sealed record LinFloat64Scalar3D :
         if (Scalar.IsZero())
             return LinFloat64Trivector3D.E123;
 
-        return LinFloat64Trivector3D.Create(scalingFactor / Scalar.ScalarValue);
+        return LinFloat64Trivector3D.Create(scalingFactor / Scalar);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -296,7 +299,7 @@ public sealed record LinFloat64Scalar3D :
         if (Scalar.IsZero())
             return LinFloat64Trivector3D.E123;
 
-        return LinFloat64Trivector3D.Create(1d / Scalar.ScalarValue);
+        return LinFloat64Trivector3D.Create(1d / Scalar);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -305,7 +308,7 @@ public sealed record LinFloat64Scalar3D :
         if (Scalar.IsZero())
             return LinFloat64Trivector3D.E123;
 
-        return LinFloat64Trivector3D.Create(scalingFactor / Scalar.ScalarValue);
+        return LinFloat64Trivector3D.Create(scalingFactor / Scalar);
     }
 
 
@@ -379,9 +382,9 @@ public sealed record LinFloat64Scalar3D :
     public LinFloat64Bivector3D Op(LinFloat64Bivector3D mv2)
     {
         return LinFloat64Bivector3D.Create(
-            Scalar * mv2.Scalar12,
-            Scalar * mv2.Scalar13,
-            Scalar * mv2.Scalar23
+            Scalar * mv2.Xy,
+            Scalar * mv2.Xz,
+            Scalar * mv2.Yz
         );
     }
 

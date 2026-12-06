@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -477,7 +477,7 @@ public sealed class GrLatticeSurface3D :
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrLatticeSurface3D XRotatePointsBy(LinFloat64Angle angle)
+    public GrLatticeSurface3D XRotatePointsBy(ILinFloat64Angle angle)
     {
         return MapPoints(p => 
             p.XRotateBy(angle)
@@ -485,7 +485,7 @@ public sealed class GrLatticeSurface3D :
     }
         
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrLatticeSurface3D YRotatePointsBy(LinFloat64Angle angle)
+    public GrLatticeSurface3D YRotatePointsBy(ILinFloat64Angle angle)
     {
         return MapPoints(p => 
             p.YRotateBy(angle)
@@ -493,7 +493,7 @@ public sealed class GrLatticeSurface3D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public GrLatticeSurface3D ZRotatePointsBy(LinFloat64Angle angle)
+    public GrLatticeSurface3D ZRotatePointsBy(ILinFloat64Angle angle)
     {
         return MapPoints(p => 
             p.ZRotateBy(angle)

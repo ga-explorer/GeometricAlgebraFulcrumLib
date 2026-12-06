@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Values;
 
 public interface IMathMlValue
 {

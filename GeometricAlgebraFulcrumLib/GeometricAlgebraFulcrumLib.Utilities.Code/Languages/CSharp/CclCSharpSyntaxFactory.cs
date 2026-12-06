@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.CSharp;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Languages.CSharp;
 
 public class CclCSharpSyntaxFactory : CclLanguageSyntaxFactory
 {

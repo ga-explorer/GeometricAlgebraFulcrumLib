@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
 
@@ -25,7 +25,7 @@ public static class CGa5DProjectionSamples
 
         // Encode a, IPNS flat line
         var ipnsFlatLineBlade =
-            CGa.Encode.IpnsFlat.Line3D(
+            CGa.Encode.IpnsFlat.Line(
                 LinFloat64Vector3D.Create(3, 3, 3),
                 LinFloat64Vector3D.Create(1, 2, -1)
             );

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Markdown.Tables;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Markdown.Tables;
 
 public enum MarkdownTableColumnAlignment
 {

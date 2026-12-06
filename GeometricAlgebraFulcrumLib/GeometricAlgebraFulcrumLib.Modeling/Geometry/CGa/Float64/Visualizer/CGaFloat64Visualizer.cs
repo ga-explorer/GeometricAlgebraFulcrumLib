@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
@@ -1157,13 +1157,16 @@ public class CGaFloat64Visualizer
                 _ => this
             };
 
-        return element.Direction.Grade switch
-        {
-            0 => DrawDirectionPoint3D(color, element.PositionToVector3D()),
-            1 => DrawDirectionLine3D(color, element.PositionToVector3D(), element.DirectionToVector3D()),
-            2 => DrawDirectionPlane3D(color, element.PositionToVector3D(), element.DirectionToBivector3D()),
-            _ => this
-        };
+        if (GeometricSpace.Is5D)
+            return element.Direction.Grade switch
+            {
+                0 => DrawDirectionPoint3D(color, element.PositionToVector3D()),
+                1 => DrawDirectionLine3D(color, element.PositionToVector3D(), element.DirectionToVector3D()),
+                2 => DrawDirectionPlane3D(color, element.PositionToVector3D(), element.DirectionToBivector3D()),
+                _ => this
+            };
+
+        throw new InvalidOperationException();
     }
 
 
@@ -1965,13 +1968,16 @@ public class CGaFloat64Visualizer
                 _ => this
             };
 
-        return element.Direction.Grade switch
-        {
-            0 => DrawTangentPoint3D(color, element.PositionToVector3D()),
-            1 => DrawTangentLine3D(color, element.PositionToVector3D(), element.DirectionToVector3D()),
-            2 => DrawTangentPlane3D(color, element.PositionToVector3D(), element.DirectionToBivector3D()),
-            _ => this
-        };
+        if (GeometricSpace.Is5D)
+            return element.Direction.Grade switch
+            {
+                0 => DrawTangentPoint3D(color, element.PositionToVector3D()),
+                1 => DrawTangentLine3D(color, element.PositionToVector3D(), element.DirectionToVector3D()),
+                2 => DrawTangentPlane3D(color, element.PositionToVector3D(), element.DirectionToBivector3D()),
+                _ => this
+            };
+
+        throw new InvalidOperationException();
     }
 
 
@@ -2924,14 +2930,17 @@ public class CGaFloat64Visualizer
                 2 => DrawFlatPlane2D(color, element.PositionToVector2D(), element.DirectionToBivector2D()),
                 _ => this
             };
+        
+        if (GeometricSpace.Is5D)
+            return element.Direction.Grade switch
+            {
+                0 => DrawFlatPoint3D(color, element.PositionToVector3D()),
+                1 => DrawFlatLine3D(color, element.PositionToVector3D(), element.DirectionToVector3D()),
+                2 => DrawFlatPlane3D(color, element.PositionToVector3D(), element.DirectionToBivector3D()),
+                _ => this
+            };
 
-        return element.Direction.Grade switch
-        {
-            0 => DrawFlatPoint3D(color, element.PositionToVector3D()),
-            1 => DrawFlatLine3D(color, element.PositionToVector3D(), element.DirectionToVector3D()),
-            2 => DrawFlatPlane3D(color, element.PositionToVector3D(), element.DirectionToBivector3D()),
-            _ => this
-        };
+        throw new InvalidOperationException();
     }
 
 
@@ -4384,14 +4393,17 @@ public class CGaFloat64Visualizer
                 _ => this
             };
 
-        return element.Direction.Grade switch
-        {
-            0 => DrawRoundPoint3D(color, element.PositionToVector3D()),
-            1 => DrawRoundPointPair3D(color, element.PositionToVector3D(), element.DirectionToVector3D(), element.RealRadius),
-            2 => DrawRoundCircle3D(color, element.PositionToVector3D(), element.DirectionToBivector3D(), element.RealRadius),
-            3 => DrawRoundSphere3D(color, element.PositionToVector3D(), element.DirectionToTrivector3D(), element.RealRadius),
-            _ => this
-        };
+        if (GeometricSpace.Is5D)
+            return element.Direction.Grade switch
+            {
+                0 => DrawRoundPoint3D(color, element.PositionToVector3D()),
+                1 => DrawRoundPointPair3D(color, element.PositionToVector3D(), element.DirectionToVector3D(), element.RealRadius),
+                2 => DrawRoundCircle3D(color, element.PositionToVector3D(), element.DirectionToBivector3D(), element.RealRadius),
+                3 => DrawRoundSphere3D(color, element.PositionToVector3D(), element.DirectionToTrivector3D(), element.RealRadius),
+                _ => this
+            };
+
+        throw new InvalidOperationException();
     }
 
 

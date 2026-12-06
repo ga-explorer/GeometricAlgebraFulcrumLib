@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
@@ -14,7 +14,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic
         IReadOnlyList<Func<T, T>>
     {
         private readonly List<Func<T, T>> _mapFunctionList
-            = new List<Func<T, T>>();
+            = [];
 
 
         public int Count

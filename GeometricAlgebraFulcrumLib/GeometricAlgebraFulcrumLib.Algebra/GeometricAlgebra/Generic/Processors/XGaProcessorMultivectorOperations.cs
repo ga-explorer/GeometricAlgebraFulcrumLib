@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
@@ -791,7 +791,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors
                 this,
 
                 new SingleItemDictionary<IndexSet, T>(
-                    IndexSet.CreatePair(index1, index2),
+                    IndexSet.Pair(index1, index2),
                     ScalarProcessor.OneValue
                 )
             );
@@ -810,7 +810,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors
                 this,
 
                 new SingleItemDictionary<IndexSet, T>(
-                    IndexSet.CreatePair(index1, index2),
+                    IndexSet.Pair(index1, index2),
                     scalar
                 )
             );

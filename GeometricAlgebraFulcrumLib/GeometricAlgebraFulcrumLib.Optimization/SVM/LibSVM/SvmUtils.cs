@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Runtime.InteropServices;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 using OpenQA.Selenium;

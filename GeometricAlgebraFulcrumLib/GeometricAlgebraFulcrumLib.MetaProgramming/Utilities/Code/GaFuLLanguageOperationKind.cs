@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
 
 public enum GaFuLLanguageOperationKind
 {

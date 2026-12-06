@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Statistics.Discrete;
+using GeometricAlgebraFulcrumLib.Modeling.Statistics.Discrete;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Statistics

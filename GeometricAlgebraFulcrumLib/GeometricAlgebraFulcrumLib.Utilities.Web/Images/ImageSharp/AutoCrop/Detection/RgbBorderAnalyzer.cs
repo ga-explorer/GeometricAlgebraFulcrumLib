@@ -1,7 +1,8 @@
-﻿using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop.Extensions;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop.Models;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop.Detection;
 
@@ -22,7 +23,7 @@ public sealed class RgbBorderAnalyzer : BorderAnalyzer<Rgb24>
         for (var y = 0; y < h; y++)
         {
             // Get the color value
-            var c = image[0, y];
+            var c = image[0, y].ToColor();
             var ce = colors.ContainsKey(c);
 
             if (ce)
@@ -51,7 +52,7 @@ public sealed class RgbBorderAnalyzer : BorderAnalyzer<Rgb24>
         // A loop of pixels along the right edge from top to bottom
         for (var y = 0; y < h; y++)
         {
-            var c = image[rectangle.Right - 1, y];
+            var c = image[rectangle.Right - 1, y].ToColor();
             var ce = colors.ContainsKey(c);
 
             if (ce)
@@ -84,7 +85,7 @@ public sealed class RgbBorderAnalyzer : BorderAnalyzer<Rgb24>
 
             for (var x = 0; x < w; x++)
             {
-                var c = row[x];
+                var c = row[x].ToColor();
                 var ce = colors.ContainsKey(c);
 
                 if (ce)
@@ -115,7 +116,7 @@ public sealed class RgbBorderAnalyzer : BorderAnalyzer<Rgb24>
 
             for (var x = 0; x < w; x++)
             {
-                var c = row[x];
+                var c = row[x].ToColor();
                 var ce = colors.ContainsKey(c);
 
                 if (ce)

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Geometry;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Materials;
@@ -17,7 +17,7 @@ public class XeoglObjectsGroup
     : XeoglObject, IReadOnlyCollection<XeoglObject>
 {
     private readonly List<XeoglObject> _childObjects 
-        = new List<XeoglObject>();
+        = [];
 
 
     public override string JavaScriptClassName => "Group";

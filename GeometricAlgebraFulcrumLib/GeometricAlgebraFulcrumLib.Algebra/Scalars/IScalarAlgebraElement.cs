@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Algebra.Scalars;
+namespace GeometricAlgebraFulcrumLib.Algebra.Scalars;
 
 public interface IScalarAlgebraElement :
     IAlgebraicElement

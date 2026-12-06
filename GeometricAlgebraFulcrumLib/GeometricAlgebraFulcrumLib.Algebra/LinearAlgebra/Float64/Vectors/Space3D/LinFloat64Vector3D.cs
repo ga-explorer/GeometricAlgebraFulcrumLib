@@ -1,9 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using MathNet.Numerics.LinearAlgebra.Double;
 
@@ -17,7 +18,7 @@ public readonly record struct LinFloat64Vector3D :
     ILinFloat64Vector3D,
     ILinFloat64KVector3D
 {
-    public sealed record ToleranceComparer :
+    public readonly record struct ToleranceComparer :
         IEqualityComparer<LinFloat64Vector3D>
     {
         public int DecimalPlaces { get; }
@@ -78,50 +79,50 @@ public readonly record struct LinFloat64Vector3D :
 
     public static LinFloat64Vector3D Zero { get; }
         = new LinFloat64Vector3D(
-            Float64Scalar.Zero,
-            Float64Scalar.Zero,
-            Float64Scalar.Zero
+            0d,
+            0d,
+            0d
         );
 
     public static LinFloat64Vector3D E1 { get; }
         = new LinFloat64Vector3D(
             Float64Scalar.One,
-            Float64Scalar.Zero,
-            Float64Scalar.Zero
+            0d,
+            0d
         );
 
     public static LinFloat64Vector3D E2 { get; }
         = new LinFloat64Vector3D(
-            Float64Scalar.Zero,
+            0d,
             Float64Scalar.One,
-            Float64Scalar.Zero
+            0d
         );
 
     public static LinFloat64Vector3D E3 { get; }
         = new LinFloat64Vector3D(
-            Float64Scalar.Zero,
-            Float64Scalar.Zero,
+            0d,
+            0d,
             Float64Scalar.One
         );
 
     public static LinFloat64Vector3D NegativeE1 { get; }
         = new LinFloat64Vector3D(
             Float64Scalar.NegativeOne,
-            Float64Scalar.Zero,
-            Float64Scalar.Zero
+            0d,
+            0d
         );
 
     public static LinFloat64Vector3D NegativeE2 { get; }
         = new LinFloat64Vector3D(
-            Float64Scalar.Zero,
+            0d,
             Float64Scalar.NegativeOne,
-            Float64Scalar.Zero
+            0d
         );
 
     public static LinFloat64Vector3D NegativeE3 { get; }
         = new LinFloat64Vector3D(
-            Float64Scalar.Zero,
-            Float64Scalar.Zero,
+            0d,
+            0d,
             Float64Scalar.NegativeOne
         );
 
@@ -198,13 +199,19 @@ public readonly record struct LinFloat64Vector3D :
     public static IReadOnlyList<LinFloat64Vector3D> BasisVectors { get; }
         = [E1, E2, E3];
 
-    
-    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
-    //public static LinFloat64Vector3D ForMatlab(double x, double y, double z)
-    //{
-    //    return new LinFloat64Vector3D(x, y, z);
-    //}
-    
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Vector3D Create(double[] scalars)
+    {
+        scalars.ValidateLength(3);
+
+        return new LinFloat64Vector3D(
+            scalars[0],
+            scalars[1],
+            scalars[2]
+        );
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64Vector3D Create(double x, double y, double z)
     {
@@ -521,26 +528,26 @@ public readonly record struct LinFloat64Vector3D :
     public double Item3
         => Z;
 
-    public Float64Scalar Scalar
-        => Float64Scalar.Zero;
+    public double Scalar
+        => 0d;
 
-    public Float64Scalar Scalar1 => X;
+    public double Scalar1 => X;
 
-    public Float64Scalar Scalar2 => Y;
+    public double Scalar2 => Y;
 
-    public Float64Scalar Scalar3 => Z;
+    public double Scalar3 => Z;
 
-    public Float64Scalar Scalar12
-        => Float64Scalar.Zero;
+    public double Scalar12
+        => 0d;
 
-    public Float64Scalar Scalar13
-        => Float64Scalar.Zero;
+    public double Scalar13
+        => 0d;
 
-    public Float64Scalar Scalar23
-        => Float64Scalar.Zero;
+    public double Scalar23
+        => 0d;
 
-    public Float64Scalar Scalar123
-        => Float64Scalar.Zero;
+    public double Scalar123
+        => 0d;
 
     public int Count
         => 8;
@@ -551,7 +558,7 @@ public readonly record struct LinFloat64Vector3D :
             0 => Scalar1,
             1 => Scalar2,
             2 => Scalar3,
-            _ => Float64Scalar.Zero
+            _ => 0d
         };
     
     Float64Scalar IReadOnlyList<Float64Scalar>.this[int index] 
@@ -816,7 +823,7 @@ public readonly record struct LinFloat64Vector3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64Scalar Sp(LinFloat64Scalar3D mv2)
     {
-        return Float64Scalar.Zero;
+        return 0d;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -830,13 +837,13 @@ public readonly record struct LinFloat64Vector3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64Scalar Sp(LinFloat64Bivector3D mv2)
     {
-        return Float64Scalar.Zero;
+        return 0d;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Float64Scalar Sp(LinFloat64Trivector3D mv2)
     {
-        return Float64Scalar.Zero;
+        return 0d;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -875,9 +882,7 @@ public readonly record struct LinFloat64Vector3D :
     public LinFloat64Trivector3D Op(LinFloat64Bivector3D mv2)
     {
         return LinFloat64Trivector3D.Create(
-            Scalar1 * mv2.Scalar23 -
-            Scalar2 * mv2.Scalar13 +
-            Scalar3 * mv2.Scalar12
+            X * mv2.Yz + Y * mv2.Zx + Z * mv2.Xy
         );
     }
 
@@ -907,17 +912,9 @@ public readonly record struct LinFloat64Vector3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Vector3D Lcp(LinFloat64Bivector3D mv2)
     {
-        var s1 =
-            -Scalar2 * mv2.Scalar12 -
-            Scalar3 * mv2.Scalar13;
-
-        var s2 =
-            Scalar1 * mv2.Scalar12 -
-            Scalar3 * mv2.Scalar23;
-
-        var s3 =
-            Scalar1 * mv2.Scalar13 +
-            Scalar2 * mv2.Scalar23;
+        var s1 = Y * mv2.Yx + Z * mv2.Zx;
+        var s2 = X * mv2.Xy + Z * mv2.Zy;
+        var s3 = X * mv2.Xz + Y * mv2.Yz;
 
         return Create(s1, s2, s3);
     }
@@ -932,22 +929,11 @@ public readonly record struct LinFloat64Vector3D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public LinFloat64Multivector3D Gp(LinFloat64Bivector3D mv2)
     {
-        var s1 =
-            -Scalar2 * mv2.Scalar12 -
-            Scalar3 * mv2.Scalar13;
+        var s1 = Y * mv2.Yx + Z * mv2.Zx;
+        var s2 = X * mv2.Xy + Z * mv2.Zy;
+        var s3 = X * mv2.Xz + Y * mv2.Yz;
 
-        var s2 =
-            Scalar1 * mv2.Scalar12 -
-            Scalar3 * mv2.Scalar23;
-
-        var s3 =
-            Scalar1 * mv2.Scalar13 +
-            Scalar2 * mv2.Scalar23;
-
-        var s123 =
-            Scalar1 * mv2.Scalar23 -
-            Scalar2 * mv2.Scalar13 +
-            Scalar3 * mv2.Scalar12;
+        var s123 = X * mv2.Yz + Y * mv2.Zx + Z * mv2.Xy;
 
         return LinFloat64Multivector3D.Create(
             LinFloat64Scalar3D.Zero,

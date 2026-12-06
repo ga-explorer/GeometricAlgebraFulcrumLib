@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using SixLabors.ImageSharp;
@@ -89,7 +89,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp
             var unitDirection = 
                 direction.VectorDivideByENorm();
 
-            return LinFloat64PolarAngle.CreateFromCosSin(
+            return LinFloat64PolarAngle.FromCosSin(
                 unitDirection.Item1, 
                 unitDirection.Item2
             );

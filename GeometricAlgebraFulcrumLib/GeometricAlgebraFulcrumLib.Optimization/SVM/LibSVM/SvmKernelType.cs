@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Optimization.SVM.LibSVM;
+namespace GeometricAlgebraFulcrumLib.Optimization.SVM.LibSVM;
 
 //enum { LINEAR, POLY, RBF, SIGMOID, PRECOMPUTED }; /* kernel_type * /
 public enum SvmKernelType

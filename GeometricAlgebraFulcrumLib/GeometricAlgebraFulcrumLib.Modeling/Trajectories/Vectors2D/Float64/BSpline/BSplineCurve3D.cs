@@ -1,4 +1,5 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSpline
 {
@@ -15,8 +16,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
 
         protected override LinFloat64Vector3D CreateFromComponents(double[] components)
         {
-            if (components.Length != 3)
-                throw new ArgumentException("3D vector requires exactly 3 components");
+            components.ValidateLength(3);
+            
             return LinFloat64Vector3D.Create(components[0], components[1], components[2]);
         }
 
@@ -27,7 +28,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
             => LinFloat64Vector3D.Create(vector.X * scalar, vector.Y * scalar, vector.Z * scalar);
 
         protected override double[] GetVectorComponents(LinFloat64Vector3D vector)
-            => new[] { vector.X, vector.Y, vector.Z };
+            => [vector.X, vector.Y, vector.Z];
 
         #endregion
 
@@ -103,7 +104,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                 dataPoints,
                 parameters,
                 degree,
-                p => new[] { p.X, p.Y, p.Z },
+                p => [p.X, p.Y, p.Z],
                 comp => LinFloat64Vector3D.Create(comp[0], comp[1], comp[2]));
 
             return new BSplineCurve3D(basisSet, controlPoints);
@@ -143,7 +144,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                 parameters,
                 degree,
                 actualControlPointCount,
-                p => new[] { p.X, p.Y, p.Z },
+                p => [p.X, p.Y, p.Z],
                 comp => LinFloat64Vector3D.Create(comp[0], comp[1], comp[2]),
                 clampEndpoints);
 

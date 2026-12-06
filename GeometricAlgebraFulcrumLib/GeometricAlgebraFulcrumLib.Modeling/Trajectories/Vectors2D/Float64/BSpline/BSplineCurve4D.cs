@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSpline
@@ -32,7 +32,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
             => LinFloat64Vector4D.Create(vector.X * scalar, vector.Y * scalar, vector.Z * scalar, vector.W * scalar);
 
         protected override double[] GetVectorComponents(LinFloat64Vector4D vector)
-            => new[] { vector.X, vector.Y, vector.Z, vector.W };
+            => [vector.X, vector.Y, vector.Z, vector.W];
 
         #endregion
 
@@ -87,7 +87,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                 dataPoints,
                 parameters,
                 degree,
-                p => new[] { p.X, p.Y, p.Z, p.W },
+                p => [p.X, p.Y, p.Z, p.W],
                 comp => LinFloat64Vector4D.Create(comp[0], comp[1], comp[2], comp[3]));
 
             return new BSplineCurve4D(basisSet, controlPoints);
@@ -128,7 +128,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
                 parameters,
                 degree,
                 actualControlPointCount,
-                p => new[] { p.X, p.Y, p.Z, p.W },
+                p => [p.X, p.Y, p.Z, p.W],
                 comp => LinFloat64Vector4D.Create(comp[0], comp[1], comp[2], comp[3]),
                 clampEndpoints);
 

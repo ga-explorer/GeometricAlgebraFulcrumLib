@@ -1,4 +1,4 @@
-﻿//using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 //using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
 //using GeometricAlgebraFulcrumLib.Core.Algebra.LinearAlgebra.Float64;
 

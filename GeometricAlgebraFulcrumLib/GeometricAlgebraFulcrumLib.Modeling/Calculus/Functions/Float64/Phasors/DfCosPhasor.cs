@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -19,7 +19,7 @@ public sealed class DfCosPhasor :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static DfCosPhasor Create(double magnitude, double frequency, LinFloat64Angle phase)
+    public static DfCosPhasor Create(double magnitude, double frequency, ILinFloat64Angle phase)
     {
         return new DfCosPhasor(
             magnitude,
@@ -67,11 +67,11 @@ public sealed class DfCosPhasor :
 
     public double Frequency { get; }
 
-    public LinFloat64Angle Phase { get; }
+    public ILinFloat64Angle Phase { get; }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private DfCosPhasor(double magnitude, double frequency, LinFloat64Angle phase)
+    private DfCosPhasor(double magnitude, double frequency, ILinFloat64Angle phase)
         : base(false)
     {
         Debug.Assert(

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
@@ -9,7 +9,7 @@ public abstract class GrPovRayCodeElementList<T> :
     where T : IGrPovRayCodeElement
 {
     protected readonly List<T> CodeElementList
-        = new List<T>();
+        = [];
  
     public abstract string Separator { get; }
 

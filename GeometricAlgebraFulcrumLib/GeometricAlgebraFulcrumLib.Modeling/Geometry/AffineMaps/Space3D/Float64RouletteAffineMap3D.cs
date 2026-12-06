@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
@@ -8,15 +8,14 @@ using MathNet.Numerics.LinearAlgebra;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
-public sealed record Float64RouletteAffineMap3D :
-    IFloat64AffineMap3D
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public sealed record Float64RouletteAffineMap3D(
+    LinFloat64Vector3D FixedFrameOrigin,
+    LinFloat64Vector3D MovingFrameOrigin,
+    LinFloat64Quaternion RotationQuaternion)
+    :
+        IFloat64AffineMap3D
 {
-    public LinFloat64Vector3D FixedFrameOrigin { get; }
-
-    public LinFloat64Vector3D MovingFrameOrigin { get; }
-
-    public LinFloat64Quaternion RotationQuaternion { get; }
-
     public bool SwapsHandedness
         => false;
 
@@ -29,15 +28,6 @@ public sealed record Float64RouletteAffineMap3D :
     public bool IsNearIdentity(double tolerance = Float64Utils.DefaultTolerance)
     {
         throw new NotImplementedException();
-    }
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64RouletteAffineMap3D(LinFloat64Vector3D fixedFrameOrigin, LinFloat64Vector3D movingFrameOrigin, LinFloat64Quaternion rotationQuaternion)
-    {
-        FixedFrameOrigin = fixedFrameOrigin;
-        MovingFrameOrigin = movingFrameOrigin;
-        RotationQuaternion = rotationQuaternion;
     }
 
 

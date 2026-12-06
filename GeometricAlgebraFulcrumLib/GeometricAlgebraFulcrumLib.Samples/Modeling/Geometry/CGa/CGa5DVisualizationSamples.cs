@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Elements;
@@ -87,7 +87,7 @@ public static class CGa5DVisualizationSamples
             LinFloat64Vector3D.Create(1, 1, 1).GetNormal()
         );
 
-        var flatPlane = CGa.Encode.OpnsFlat.Plane(
+        var flatPlane = CGa.Encode.OpnsFlat.Plane3D(
             3,
             LinFloat64Vector3D.Create(1, 1, 1).Negative()
         );

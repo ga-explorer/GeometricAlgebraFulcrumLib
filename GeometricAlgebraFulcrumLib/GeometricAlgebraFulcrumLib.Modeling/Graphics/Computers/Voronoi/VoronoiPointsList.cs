@@ -9,7 +9,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers.Voronoi;
 public sealed class VoronoiPointsList : IReadOnlyList<LinFloat64Vector2D>
 {
     private readonly List<LinFloat64Vector2D> _pointsList
-        = new List<LinFloat64Vector2D>();
+        = [];
 
 
     public int Count => _pointsList.Count;

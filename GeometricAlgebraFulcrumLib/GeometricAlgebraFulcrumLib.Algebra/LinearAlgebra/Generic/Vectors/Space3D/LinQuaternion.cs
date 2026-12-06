@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Immutable;
+using System.Collections;
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -18,7 +17,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space
 /// This class can represent a 3D quaternion
 /// https://en.wikipedia.org/wiki/Quaternion
 /// </summary>
-public sealed record LinQuaternion<T> :
+public readonly record struct LinQuaternion<T> :
     ILinMultivector3D<T>
 {
     public static LinQuaternion<T> Identity(IScalarProcessor<T> scalarProcessor)
@@ -1004,9 +1003,10 @@ public sealed record LinQuaternion<T> :
         var rotationMatrix =
             ToSquareMatrix3();
 
-        return vectorArray
-            .Select(vector => rotationMatrix * vector)
-            .ToImmutableArray();
+        return [
+            ..vectorArray
+                .Select(vector => rotationMatrix * vector)
+        ];
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

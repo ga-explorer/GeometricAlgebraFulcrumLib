@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic;
 
 public interface IIronyAstObject
 {

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Mapped;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Mapped;
 
 /// <summary>
 /// The marking method for a marked mapping composer segment

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
@@ -43,6 +43,15 @@ public sealed partial class XGaFloat64Bivector :
 
     public override IEnumerable<KeyValuePair<IndexSet, double>> IdScalarPairs
         => _idScalarDictionary;
+
+    public IEnumerable<(int i, int j, double scalar)> IndexScalarTuples
+        => _idScalarDictionary.Select(pair =>
+        {
+            var (i, j) = pair.Key.FirstIndexPair;
+            var scalar = pair.Value;
+
+            return (i, j, scalar);
+        });
 
     public override IEnumerable<XGaBasisBlade> BasisBlades
         => _idScalarDictionary.Keys.Select(Metric.BasisBlade);
@@ -101,7 +110,7 @@ public sealed partial class XGaFloat64Bivector :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Pair<XGaFloat64Vector> GetVectorBasis(XGaFloat64Vector closestVector)
     {
-        var e1 = closestVector.Lcp(this).DivideByNorm();
+        var e1 = closestVector.Lcp(this).DivideByMagnitude();
         var e2 = e1.Lcp(this);
 
         Debug.Assert((e1.Op(e2) - this).IsNearZero());

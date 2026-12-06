@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -47,7 +47,7 @@ public sealed class LinFloat64SphericalUnitVector3D :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64SphericalUnitVector3D(LinFloat64Angle theta, LinFloat64PolarAngle phi)
+    public LinFloat64SphericalUnitVector3D(ILinFloat64Angle theta, LinFloat64PolarAngle phi)
     {
         Theta = theta.ToPolarAngleInPeriodicRange(Math.PI);
         Phi = phi;

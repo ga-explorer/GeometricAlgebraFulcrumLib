@@ -1,8 +1,8 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 
-public sealed record LinDirectedArea3D<T>(LinVector3D<T> Direction1, LinVector3D<T> Direction2) :
+public readonly record struct LinDirectedArea3D<T>(LinVector3D<T> Direction1, LinVector3D<T> Direction2) :
     IAlgebraicElement
 {
     public LinPolarAngle<T> Angle

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements.Containers;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Styles.SubStyles;
 

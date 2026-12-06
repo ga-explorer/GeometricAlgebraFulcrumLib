@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
 namespace GeometricAlgebraFulcrumLib.Applications.Robotics;
@@ -33,7 +33,7 @@ public static class SnelliusPothenotProblem
     }
 
         
-    public static Tuple<LinFloat64Angle, LinFloat64Angle, int> GetAngles(LinFloat64Vector2D pointA, LinFloat64Vector2D pointB, LinFloat64Vector2D pointC, LinFloat64Vector2D pointP)
+    public static Tuple<ILinFloat64Angle, ILinFloat64Angle, int> GetAngles(LinFloat64Vector2D pointA, LinFloat64Vector2D pointB, LinFloat64Vector2D pointC, LinFloat64Vector2D pointP)
     {
         var ua = pointA - pointP;
         var ub = pointB - pointP;
@@ -44,21 +44,21 @@ public static class SnelliusPothenotProblem
         var theta_ub = ub.GetPolarAngle();
         var theta_uc = uc.GetPolarAngle();
 
-        var alpha = theta_ua.AngleSubtract(theta_ub.ScalarValue);
-        var beta = theta_ub.AngleSubtract(theta_uc.ScalarValue);
+        var alpha = theta_ua.RadiansSubtract(theta_ub.RadiansValue);
+        var beta = theta_ub.RadiansSubtract(theta_uc.RadiansValue);
         var originIndex = 2; //2 = B
 
         // If beta or alpha are null we must change the origin
         if (beta.IsNearZero())
         {
-            alpha = theta_ub.AngleSubtract(theta_ua.ScalarValue);
-            beta = theta_ua.AngleSubtract(theta_uc.ScalarValue);
+            alpha = theta_ub.RadiansSubtract(theta_ua.ScalarValue);
+            beta = theta_ua.RadiansSubtract(theta_uc.ScalarValue);
             originIndex = 1; //1 = A
         }
         else if (alpha.IsNearZero())
         {
-            alpha = theta_ua.AngleSubtract(theta_uc.ScalarValue);
-            beta = theta_uc.AngleSubtract(theta_ub.ScalarValue);
+            alpha = theta_ua.RadiansSubtract(theta_uc.ScalarValue);
+            beta = theta_uc.RadiansSubtract(theta_ub.ScalarValue);
             originIndex = 3; //3 = C
         }
             
@@ -69,14 +69,14 @@ public static class SnelliusPothenotProblem
         //Console.WriteLine($"origin: {origin}");
         //Console.WriteLine();
 
-        return new Tuple<LinFloat64Angle, LinFloat64Angle, int>(
+        return new Tuple<ILinFloat64Angle, ILinFloat64Angle, int>(
             alpha,
             beta,
             originIndex
         );
     }
 
-    public static Tuple<bool, LinFloat64Vector2D> Solve(LinFloat64Vector2D pointA, LinFloat64Vector2D pointB, LinFloat64Vector2D pointC, int originIndex, LinFloat64Angle angleAlpha, LinFloat64Angle angleBeta)
+    public static Tuple<bool, LinFloat64Vector2D> Solve(LinFloat64Vector2D pointA, LinFloat64Vector2D pointB, LinFloat64Vector2D pointC, int originIndex, ILinFloat64Angle angleAlpha, ILinFloat64Angle angleBeta)
     {
         //select the central beacon depending on the origin
         LinFloat64Vector2D center, v1, v2;

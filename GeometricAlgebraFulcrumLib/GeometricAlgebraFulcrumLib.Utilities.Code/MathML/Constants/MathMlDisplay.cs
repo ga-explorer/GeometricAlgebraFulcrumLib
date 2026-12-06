@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Constants;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.MathML.Constants;
 
 public enum MathMlDisplay
 {

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Materials;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Materials;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.DrawingSpace;
 

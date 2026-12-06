@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -64,10 +64,10 @@ public static class Sample2
         = GeometricProcessor.Vector(Vb * Vc, Va * Vc, Va * Vb);
 
     public static double KNorm { get; }
-        = K.Norm();
+        = K.Magnitude();
 
     public static XGaFloat64Vector KUnit { get; }
-        = K.DivideByNorm();
+        = K.DivideByMagnitude();
 
     public static XGaFloat64Bivector KDual { get; }
         = K.Dual(VSpaceDimensions).GetBivectorPart();
@@ -174,13 +174,13 @@ public static class Sample2
 
         // Apply GS process
         var u1 = vDt1;
-        var e1 = u1.DivideByNorm();
+        var e1 = u1.DivideByMagnitude();
 
         var u2 = vDt2 - vDt2.ProjectOn(u1.ToSubspace());
-        var e2 = u2.DivideByNorm();
+        var e2 = u2.DivideByMagnitude();
 
         var u3 = vDt3 - vDt3.ProjectOn(u1.ToSubspace()) - vDt3.ProjectOn(u2.ToSubspace());
-        var e3 = u3.DivideByNorm();
+        var e3 = u3.DivideByMagnitude();
 
         return new Triplet<XGaFloat64Vector>(e1, e2, e3);
     }
@@ -328,7 +328,7 @@ public static class Sample2
         PlotKappa1(@"D:\Projects\Study\Geometric Frequency\Kappa1.pdf");
 
         {
-            var tAxis = LinFloat64PolarAngle.CreateFromVector(ConstA / ConstD, ConstB / ConstD).RadiansValue / (2 * Freq);
+            var tAxis = LinFloat64PolarAngle.FromVector(ConstA / ConstD, ConstB / ConstD).RadiansValue / (2 * Freq);
 
             var (a1, a2, _) = CurveFrameDt(tAxis);
 

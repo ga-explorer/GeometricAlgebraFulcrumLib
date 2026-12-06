@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
@@ -236,9 +236,8 @@ public sealed record CGaBlade<T>
         => InternalKVector.Grade == GeometricSpace.VSpaceDimensions;
 
 
-    private CGaBladeDecoder<T>? _decoder;
     public CGaBladeDecoder<T> Decode 
-        => _decoder ??= new CGaBladeDecoder<T>(this);
+        => field ??= new CGaBladeDecoder<T>(this);
 
     public CGaVGaDirectionBladeDecoder<T> DecodeVGaDirection 
         => Decode.VGaDirection;

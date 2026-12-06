@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
@@ -49,8 +49,6 @@ public sealed class TextFilesComposer
 
     private readonly List<string> _activeFolderPathList = new List<string>();
 
-    private Encoding _filesEncoding = Encoding.Unicode;
-
     private readonly LinearTextComposer _log = new LinearTextComposer();
 
 
@@ -59,9 +57,9 @@ public sealed class TextFilesComposer
     /// </summary>
     public Encoding FilesEncoding
     {
-        get => _filesEncoding;
-        set => _filesEncoding = value ?? Encoding.Unicode;
-    }
+        get;
+        set => field = value ?? Encoding.Unicode;
+    } = Encoding.Unicode;
 
     /// <summary>
     /// The main root folder of this composer

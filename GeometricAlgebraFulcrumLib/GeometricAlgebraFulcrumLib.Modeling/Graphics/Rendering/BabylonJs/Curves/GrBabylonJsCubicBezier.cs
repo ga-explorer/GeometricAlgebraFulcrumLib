@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Curves;
 
-public sealed class GrBabylonJsCubicBezier :
-    GrBabylonJsCurve3Base
+public sealed class GrBabylonJsCubicBezier(string constName) :
+    GrBabylonJsCurve3Base(constName)
 {
     protected override string ConstructorName 
         => "BABYLON.Curve3.CreateCubicBezier";
@@ -17,12 +17,6 @@ public sealed class GrBabylonJsCubicBezier :
     public GrBabylonJsVector3Value Point4 { get; set; }
 
     public GrBabylonJsVector3Value PointNumber { get; set; }
-    
-
-    public GrBabylonJsCubicBezier(string constName) 
-        : base(constName)
-    {
-    }
 
 
     protected override IEnumerable<string> GetConstructorArguments()

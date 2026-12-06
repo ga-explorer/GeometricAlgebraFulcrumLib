@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Double;
@@ -54,8 +54,8 @@ public sealed class XGaFloat64BivectorAlignment
     public static Result ComputeGeodesicRotation(XGaFloat64Bivector b1, XGaFloat64Bivector b2)
     {
         // Step 1: Normalize bivectors
-        var b1Norm = b1.DivideByNorm().RemoveSmallTerms();
-        var b2Norm = b2.DivideByNorm().RemoveSmallTerms();
+        var b1Norm = b1.DivideByMagnitude().RemoveSmallTerms();
+        var b2Norm = b2.DivideByMagnitude().RemoveSmallTerms();
         
         // Step 2: Compute the rotor that rotates B1 to B2
         // R = (B2 * B1^(-1) + 1) / |B2 * B1^(-1) + 1|
@@ -63,7 +63,7 @@ public sealed class XGaFloat64BivectorAlignment
             b1Norm.Negative(); // For unit bivectors, inverse is negative
         
         var rotor = 
-            (b2Norm.Gp(b1NormInv) + 1).DivideByNorm();
+            (b2Norm.Gp(b1NormInv) + 1).DivideByMagnitude();
        
         //var rotorBiv = b2Norm.Gp(b1Inv).RemoveSmallTerms();
         
@@ -148,10 +148,10 @@ public sealed class XGaFloat64BivectorAlignment
                 plane2Coeffs[5]
             );
         
-        var angle1 = biv1.Norm();
-        var angle2 = biv2.Norm();
+        var angle1 = biv1.Magnitude();
+        var angle2 = biv2.Magnitude();
         
-        return (biv1.DivideByNorm(), biv2.DivideByNorm(), angle1, angle2);
+        return (biv1.DivideByMagnitude(), biv2.DivideByMagnitude(), angle1, angle2);
     }
     
     private static (Vector<double> plane1, Vector<double> plane2) FindOrthogonalSimpleBivectors(Vector<double> coeffs)

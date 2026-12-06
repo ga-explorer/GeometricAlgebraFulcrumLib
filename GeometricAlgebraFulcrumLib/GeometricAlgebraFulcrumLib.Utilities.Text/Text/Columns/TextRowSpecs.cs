@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Columns;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Columns;
 
 public enum TextRowAlignment
 {

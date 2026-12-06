@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Permutations;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Permutations;
 
 public sealed class IndexMapIdentity1D
     : IIndexMap1D

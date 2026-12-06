@@ -1,6 +1,7 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Subspaces;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
 {
@@ -14,49 +15,49 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
 
             var bv = ga.Bivector(
                 rg.GetFloat64Array1D(n * (n - 1) / 2, -1, 1)
-            ).DivideByNorm() * 0.5;
+            ).DivideByMagnitude() * 0.5;
 
             var bvExp = 
-                bv.ExpByTaylor(1e-16).DivideByNorm();
+                bv.ExpByTaylor(1e-16).DivideByMagnitude();
             
             var dExp = 
                 (bvExp.Gp(bv).Gp(bvExp.Reverse()) - bv).RemoveSmallTerms();
 
             Console.WriteLine("Exp:");
             Console.WriteLine(bv);
-            Console.WriteLine(bv.Norm());
+            Console.WriteLine(bv.Magnitude());
             Console.WriteLine(bvExp);
-            Console.WriteLine(bvExp.Norm());
+            Console.WriteLine(bvExp.Magnitude());
             Console.WriteLine(dExp);
             Console.WriteLine();
 
             Console.WriteLine("Sin:");
             var bvSin = bv.SinByTaylor(1e-16);
             Console.WriteLine(bvSin);
-            Console.WriteLine(bvSin.Norm());
+            Console.WriteLine(bvSin.Magnitude());
             Console.WriteLine();
 
             Console.WriteLine("Cos:");
             var bvCos = bv.CosByTaylor(1e-16);
             Console.WriteLine(bvCos);
-            Console.WriteLine(bvCos.Norm());
+            Console.WriteLine(bvCos.Magnitude());
             Console.WriteLine();
             
             Console.WriteLine("Sinh:");
             var bvSinh = bv.SinhByTaylor(1e-16);
             Console.WriteLine(bvSinh);
-            Console.WriteLine(bvSinh.Norm());
+            Console.WriteLine(bvSinh.Magnitude());
             Console.WriteLine();
 
             Console.WriteLine("Cosh:");
             var bvCosh = bv.CoshByTaylor(1e-16);
             Console.WriteLine(bvCosh);
-            Console.WriteLine(bvCosh.Norm());
+            Console.WriteLine(bvCosh.Magnitude());
             Console.WriteLine();
 
             var mv = ga.Multivector(
                 rg.GetFloat64Array1D(1 << n, -1, 1)
-            ).DivideByNorm() * 0.5 + 3;
+            ).DivideByMagnitude() * 0.5 + 3;
 
             //var bvInv = 
             //    ga.Multivector(
@@ -71,9 +72,9 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
 
             Console.WriteLine("Inverse:");
             Console.WriteLine(mv);
-            Console.WriteLine(mv.Norm());
+            Console.WriteLine(mv.Magnitude());
             Console.WriteLine(mvInv);
-            Console.WriteLine(mvInv.Norm());
+            Console.WriteLine(mvInv.Magnitude());
             Console.WriteLine(dInv);
             Console.WriteLine();
         }
@@ -114,8 +115,8 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
             Console.WriteLine($"B2 - (B2+ + B2-) = {b2 - (b2P + b2N)}");
             Console.WriteLine();
             
-            var rP = (1 - b2P.DivideByNorm().Gp(b1P.DivideByNorm())).RemoveSmallTerms().DivideByNorm();
-            var rN = (1 - b2N.DivideByNorm().Gp(b1N.DivideByNorm())).RemoveSmallTerms().DivideByNorm();
+            var rP = (1 - b2P.DivideByMagnitude().Gp(b1P.DivideByMagnitude())).RemoveSmallTerms().DivideByMagnitude();
+            var rN = (1 - b2N.DivideByMagnitude().Gp(b1N.DivideByMagnitude())).RemoveSmallTerms().DivideByMagnitude();
             var r = rP.Gp(rN);
 
             Console.WriteLine($"R+ = {rP}");
@@ -149,7 +150,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
                 randGen.GetFloat64Array1D(n, -1, 1)
             );
 
-            var u = u1.Op(u2).DivideByNorm();
+            var u = u1.Op(u2).DivideByMagnitude();
 
             var v1 = ga.Vector(
                 randGen.GetFloat64Array1D(n, -1, 1)
@@ -159,7 +160,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
                 randGen.GetFloat64Array1D(n, -1, 1)
             );
 
-            var v = v1.Op(v2).DivideByNorm();
+            var v = v1.Op(v2).DivideByMagnitude();
 
             // Find common basis for the minimal space containing the two 2-blades
             var composer = new XGaFloat64VectorListOrthonormalizer();
@@ -181,7 +182,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
                 u2.GetMetricProjectionCoefficients(result.OrthonormalBasis)
             ).RemoveSmallTerms();
 
-            var cu = cu1.Op(cu2).RemoveSmallTerms().DivideByNorm();
+            var cu = cu1.Op(cu2).RemoveSmallTerms().DivideByMagnitude();
 
             var cv1 = ga.Vector(
                 v1.GetMetricProjectionCoefficients(result.OrthonormalBasis)
@@ -191,7 +192,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
                 v2.GetMetricProjectionCoefficients(result.OrthonormalBasis)
             ).RemoveSmallTerms();
             
-            var cv = cv1.Op(cv2).RemoveSmallTerms().DivideByNorm();
+            var cv = cv1.Op(cv2).RemoveSmallTerms().DivideByMagnitude();
 
             Console.WriteLine($"Reduced 4D vectors:");
             Console.WriteLine($"   cu1 = {cu1}");
@@ -200,17 +201,17 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
             Console.WriteLine($"   cv2 = {cv2}");
             Console.WriteLine();
 
-            Console.WriteLine($"norm(cu) = {cu.Norm()}");
-            Console.WriteLine($"norm(cv) = {cv.Norm()}");
+            Console.WriteLine($"norm(cu) = {cu.Magnitude()}");
+            Console.WriteLine($"norm(cv) = {cv.Magnitude()}");
             Console.WriteLine();
             
             var i4 = ga.PseudoScalar(4);
 
-            var cuP = (cu + cu.Gp(i4)).RemoveSmallTerms().DivideByNorm();
-            var cuN = (cu - cu.Gp(i4)).RemoveSmallTerms().DivideByNorm();
+            var cuP = (cu + cu.Gp(i4)).RemoveSmallTerms().DivideByMagnitude();
+            var cuN = (cu - cu.Gp(i4)).RemoveSmallTerms().DivideByMagnitude();
             
-            var cvP = (cv + cv.Gp(i4)).RemoveSmallTerms().DivideByNorm();
-            var cvN = (cv - cv.Gp(i4)).RemoveSmallTerms().DivideByNorm();
+            var cvP = (cv + cv.Gp(i4)).RemoveSmallTerms().DivideByMagnitude();
+            var cvN = (cv - cv.Gp(i4)).RemoveSmallTerms().DivideByMagnitude();
             
             Console.WriteLine($"cu+ = {cuP}");
             Console.WriteLine($"cu- = {cuN}");
@@ -220,8 +221,8 @@ namespace GeometricAlgebraFulcrumLib.Samples.Algebra.GeometricAlgebra
             Console.WriteLine($"cv- = {cvN}");
             Console.WriteLine();
 
-            var rP = (1 - cvP.Gp(cuP)).RemoveSmallTerms().DivideByNorm();
-            var rN = (1 - cvN.Gp(cuN)).RemoveSmallTerms().DivideByNorm();
+            var rP = (1 - cvP.Gp(cuP)).RemoveSmallTerms().DivideByMagnitude();
+            var rN = (1 - cvN.Gp(cuN)).RemoveSmallTerms().DivideByMagnitude();
             var r = rP.Gp(rN);
 
             Console.WriteLine($"R+ = {rP}");

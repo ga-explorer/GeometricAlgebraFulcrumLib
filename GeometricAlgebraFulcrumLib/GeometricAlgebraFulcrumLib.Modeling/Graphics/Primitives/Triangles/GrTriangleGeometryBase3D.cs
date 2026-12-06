@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Frames.Space3D;
@@ -11,13 +11,13 @@ using SixLabors.ImageSharp;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Triangles;
 
-public abstract class GrTriangleGeometryBase3D 
+public abstract class GrTriangleGeometryBase3D(IReadOnlyList<LinFloat64Vector3D> pointsList)
     : IGraphicsTriangleGeometry3D
 {
     public abstract GraphicsPrimitiveType3D PrimitiveType { get; }
 
     public int VertexCount 
-        => _vertexPoints.Count;
+        => pointsList.Count;
 
     public IEnumerable<IGraphicsVertex3D> GeometryVertices
     {
@@ -55,11 +55,10 @@ public abstract class GrTriangleGeometryBase3D
             }
         }
     }
-            
 
-    private readonly IReadOnlyList<LinFloat64Vector3D> _vertexPoints;
+
     public IEnumerable<LinFloat64Vector3D> GeometryPoints 
-        => _vertexPoints;
+        => pointsList;
 
     public abstract IEnumerable<int> GeometryIndices { get; }
 
@@ -103,15 +102,9 @@ public abstract class GrTriangleGeometryBase3D
     public bool AutoVertexNormals { get; set; }
 
 
-    protected GrTriangleGeometryBase3D(IReadOnlyList<LinFloat64Vector3D> pointsList)
-    {
-        _vertexPoints = pointsList;
-    }
-
-        
     public LinFloat64Vector3D GetGeometryPoint(int index)
     {
-        return _vertexPoints[index];
+        return pointsList[index];
     }
 
     public void ClearVertexNormals()
@@ -138,7 +131,7 @@ public abstract class GrTriangleGeometryBase3D
 
     public void SetVertexNormals(LinFloat64Normal3D[] vertexNormals)
     {
-        if (vertexNormals.Length != _vertexPoints.Count)
+        if (vertexNormals.Length != pointsList.Count)
             throw new InvalidOperationException();
 
         _vertexNormals = vertexNormals;
@@ -146,7 +139,7 @@ public abstract class GrTriangleGeometryBase3D
 
     public void SetVertexUVs(LinFloat64Vector2D[] vertexUVs)
     {
-        if (vertexUVs.Length != _vertexPoints.Count)
+        if (vertexUVs.Length != pointsList.Count)
             throw new InvalidOperationException();
 
         _vertexUVs = vertexUVs;
@@ -154,7 +147,7 @@ public abstract class GrTriangleGeometryBase3D
 
     public void SetVertexColors(Color[] vertexColors)
     {
-        if (vertexColors.Length != _vertexPoints.Count)
+        if (vertexColors.Length != pointsList.Count)
             throw new InvalidOperationException();
 
         _vertexColors = vertexColors;
@@ -172,9 +165,9 @@ public abstract class GrTriangleGeometryBase3D
         
     private void UpdateVertexNormals(int vertexIndex1, int vertexIndex2, int vertexIndex3)
     {
-        var vertex1 = _vertexPoints[vertexIndex1];
-        var vertex2 = _vertexPoints[vertexIndex2];
-        var vertex3 = _vertexPoints[vertexIndex3];
+        var vertex1 = pointsList[vertexIndex1];
+        var vertex2 = pointsList[vertexIndex2];
+        var vertex3 = pointsList[vertexIndex3];
 
         var normal1 = GetVertexNormal(vertexIndex1);
         var normal2 = GetVertexNormal(vertexIndex2);
@@ -244,7 +237,7 @@ public abstract class GrTriangleGeometryBase3D
 
     public void ComputeVertexNormals(bool reverseNormals)
     {
-        _vertexNormals = new LinFloat64Normal3D[_vertexPoints.Count];
+        _vertexNormals = new LinFloat64Normal3D[pointsList.Count];
 
         foreach (var (index1, index2, index3) in TriangleVertexIndices)
             UpdateVertexNormals(index1, index2, index3);

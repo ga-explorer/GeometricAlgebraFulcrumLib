@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND;
 
@@ -21,7 +21,7 @@ public static class Euclidean3DNumericSample
             randGen.NextDouble()
         );
 
-        v = v.DivideByENorm();
+        v = v.DivideByEMagnitude();
 
         var u = processor.Vector(
             randGen.NextDouble(),
@@ -29,7 +29,7 @@ public static class Euclidean3DNumericSample
             randGen.NextDouble()
         );
 
-        u = u.DivideByENorm();
+        u = u.DivideByEMagnitude();
 
 
         var rotor =

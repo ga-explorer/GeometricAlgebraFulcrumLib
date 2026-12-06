@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -58,7 +58,7 @@ public sealed class LinFloat64VectorDirectionalScaling4D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override LinFloat64Vector4D MapVector(ILinFloat64Vector4D vector)
     {
-        var s = (ScalingFactor - 1d) * vector.VectorESp(ScalingVector);
+        var s = (ScalingFactor - 1d) * vector.VectorDot(ScalingVector);
 
         return LinFloat64Vector4DComposer
             .Create()

@@ -1,10 +1,10 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64;
+using GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Curves;
 
-public class DifferentialCurve
+public class DifferentialCurve(IReadOnlyList<DifferentialFunction> scalarFunctions)
 {
-    public IReadOnlyList<DifferentialFunction> ScalarFunctions { get; }
+    public IReadOnlyList<DifferentialFunction> ScalarFunctions { get; } = scalarFunctions;
 
 
     public int Dimensions 
@@ -12,13 +12,4 @@ public class DifferentialCurve
 
     public DifferentialFunction this[int index] 
         => ScalarFunctions[index];
-
-
-    public DifferentialCurve(IReadOnlyList<DifferentialFunction> scalarFunctions)
-    {
-        ScalarFunctions = scalarFunctions;
-    }
-
-
-
 }

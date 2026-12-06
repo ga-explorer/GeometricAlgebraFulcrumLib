@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.PeriodicLists;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.PeriodicLists;
 
 public static class PeriodicListsUtils
 {

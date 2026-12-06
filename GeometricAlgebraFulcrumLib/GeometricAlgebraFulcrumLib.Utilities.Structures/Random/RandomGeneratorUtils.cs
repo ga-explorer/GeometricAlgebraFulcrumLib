@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
@@ -240,7 +240,9 @@ public static class RandomGeneratorUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double GetFloat64(this System.Random randomGenerator, double minValue, double maxValue)
     {
-        return (maxValue - minValue) * randomGenerator.NextDouble() + minValue;
+        return minValue.Equals(maxValue) 
+            ? minValue 
+            : (maxValue - minValue) * randomGenerator.NextDouble() + minValue;
     }
 
 
@@ -1128,11 +1130,9 @@ public static class RandomGeneratorUtils
     {
         private static readonly DateTime SeedTime = DateTime.UtcNow;
 
-        [ThreadStatic]
-        private static ThreadLocalRandom _currentInstance;
-
+        [field: ThreadStatic]
         public static ThreadLocalRandom Current 
-            => _currentInstance ??= new ThreadLocalRandom();
+            => field ??= new ThreadLocalRandom();
 
         private ThreadLocalRandom()
             : base(Seed: HashCombine(HashCombine(SeedTime.GetHashCode(), Thread.CurrentThread.ManagedThreadId), Environment.TickCount))

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.KaTeX;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.KaTeX;
 
 public static class WclKaTeXUtils
 {

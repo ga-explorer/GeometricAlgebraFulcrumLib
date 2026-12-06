@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using MathNet.Numerics.LinearAlgebra;
@@ -255,7 +255,7 @@ public static class CharacteristicPolynomialFromMinimalPoly
         }
 
         // Check if ||result|| < tolerance
-        var norm = result.ENormSquared().Sqrt();
+        var norm = result.EMagnitudeSquared().Sqrt();
 
         return norm < tolerance;
     }

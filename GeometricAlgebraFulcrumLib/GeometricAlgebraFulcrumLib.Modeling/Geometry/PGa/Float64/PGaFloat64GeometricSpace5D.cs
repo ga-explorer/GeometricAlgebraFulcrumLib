@@ -1,4 +1,4 @@
-﻿//using GeometricAlgebraFulcrumLib.Core.Algebra.GeometricAlgebra.Restricted.Float64.Multivectors.Composers;
+//using GeometricAlgebraFulcrumLib.Core.Algebra.GeometricAlgebra.Restricted.Float64.Multivectors.Composers;
 //using GeometricAlgebraFulcrumLib.Core.Modeling.Geometry.PGa.Blades;
 
 //namespace GeometricAlgebraFulcrumLib.Core.Modeling.Geometry.PGa;

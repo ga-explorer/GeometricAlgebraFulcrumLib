@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;

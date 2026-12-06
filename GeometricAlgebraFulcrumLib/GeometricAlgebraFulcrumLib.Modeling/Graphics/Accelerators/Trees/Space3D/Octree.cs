@@ -1,4 +1,4 @@
-﻿using System.Buffers;
+using System.Buffers;
 using System.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.Space3D;
@@ -193,26 +193,13 @@ public sealed class Octree<T> where T : class, ISpatialPrimitive
 
     #region Internal Node
 
-    sealed class OctreeNode
+    sealed class OctreeNode(Bounds3 bounds, int capacity, int depth, int maxDepth)
     {
-        public Bounds3 Bounds { get; }
-        public readonly List<T> Items;
+        public Bounds3 Bounds { get; } = bounds;
+        public readonly List<T> Items = new List<T>(capacity);
 
         public OctreeNode[] Children;
         public bool HasChildren => Children != null;
-
-        readonly int _capacity;
-        readonly int _depth;
-        readonly int _maxDepth;
-
-        public OctreeNode(Bounds3 bounds, int capacity, int depth, int maxDepth)
-        {
-            Bounds = bounds;
-            _capacity = capacity;
-            _depth = depth;
-            _maxDepth = maxDepth;
-            Items = new List<T>(capacity);
-        }
 
         public bool Insert(T item)
         {
@@ -226,7 +213,7 @@ public sealed class Octree<T> where T : class, ISpatialPrimitive
 
             Items.Add(item);
 
-            if (Items.Count > _capacity && _depth < _maxDepth)
+            if (Items.Count > capacity && depth < maxDepth)
             {
                 if (!HasChildren) Subdivide();
 
@@ -366,7 +353,7 @@ public sealed class Octree<T> where T : class, ISpatialPrimitive
                     z == 0 ? c.Z : max.Z);
 
                 var idx = z << 2 | y << 1 | x;
-                Children[idx] = new OctreeNode(new Bounds3(childMin, childMax), _capacity, _depth + 1, _maxDepth);
+                Children[idx] = new OctreeNode(new Bounds3(childMin, childMax), capacity, depth + 1, maxDepth);
             }
         }
     }
@@ -383,16 +370,10 @@ public sealed class Octree<T> where T : class, ISpatialPrimitive
     }
 
     // Min-heap specialized for OctreeNode
-    sealed class BinaryMinHeap<U>
+    sealed class BinaryMinHeap<U>(HeapNode<U>[] backing)
     {
-        HeapNode<U>[] _arr;
-        int _count;
-
-        public BinaryMinHeap(HeapNode<U>[] backing)
-        {
-            _arr = backing ?? throw new ArgumentNullException(nameof(backing));
-            _count = 0;
-        }
+        HeapNode<U>[] _arr = backing ?? throw new ArgumentNullException(nameof(backing));
+        int _count = 0;
 
         public int Count => _count;
 
@@ -451,16 +432,10 @@ public sealed class Octree<T> where T : class, ISpatialPrimitive
     }
 
     // Max-heap specialized for primitives (bounded by k)
-    sealed class BinaryMaxHeap<U>
+    sealed class BinaryMaxHeap<U>(HeapNode<U>[] backing)
     {
-        HeapNode<U>[] _arr;
-        int _count;
-
-        public BinaryMaxHeap(HeapNode<U>[] backing)
-        {
-            _arr = backing ?? throw new ArgumentNullException(nameof(backing));
-            _count = 0;
-        }
+        HeapNode<U>[] _arr = backing ?? throw new ArgumentNullException(nameof(backing));
+        int _count = 0;
 
         public int Count => _count;
 

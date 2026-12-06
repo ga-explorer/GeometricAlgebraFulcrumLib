@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.PhCurves;
@@ -66,7 +66,7 @@ public static class NumericPhCurveSamples
 
         var thetaRange =
             (-89d).GetLinearRange(89d, 7)
-            .Select(LinFloat64PolarAngle.CreateFromDegrees)
+            .Select(LinFloat64PolarAngle.FromDegrees)
             .ToArray();
 
         var lengthArray = new double[thetaRange.Length, thetaRange.Length];
@@ -255,7 +255,7 @@ public static class NumericPhCurveSamples
 
         var thetaRange =
             (-89d).GetLinearRange(89d, 7)
-            .Select(LinFloat64PolarAngle.CreateFromDegrees)
+            .Select(LinFloat64PolarAngle.FromDegrees)
             .ToArray();
 
         var lengthArray = new double[thetaRange.Length, thetaRange.Length];

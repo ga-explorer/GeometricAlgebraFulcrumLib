@@ -1,19 +1,13 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Interpolators;
 
-public abstract class DifferentialInterpolatorFunction :
-    DifferentialCustomFunction
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public abstract class DifferentialInterpolatorFunction() :
+    DifferentialCustomFunction(false)
 {
     public override bool IsConstant
         => false;
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    protected DifferentialInterpolatorFunction()
-        : base(false)
-    {
-    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

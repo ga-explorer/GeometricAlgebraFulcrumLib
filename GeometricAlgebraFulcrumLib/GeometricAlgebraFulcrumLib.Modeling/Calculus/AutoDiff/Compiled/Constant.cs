@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled;
+namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.AutoDiff.Compiled;
 
 internal sealed class Constant : TapeElement
 {

@@ -1,4 +1,4 @@
-﻿using AngouriMath;
+using AngouriMath;
 
 namespace GeometricAlgebraFulcrumLib.Samples.MetaProgramming.Algebra.AngouriMath;
 

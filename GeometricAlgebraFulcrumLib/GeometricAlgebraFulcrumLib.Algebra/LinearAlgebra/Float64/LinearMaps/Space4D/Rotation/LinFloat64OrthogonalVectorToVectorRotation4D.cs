@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
@@ -61,7 +61,7 @@ public sealed class LinFloat64OrthogonalVectorToVectorRotation4D :
     public override LinFloat64Vector4D ProjectOnRotationPlane(LinFloat64Vector4D vector)
     {
         var (xuDot, xvDot) =
-            vector.VectorESp(SourceVector, TargetVector);
+            vector.VectorDot(SourceVector, TargetVector);
 
         return LinFloat64Vector4DComposer
             .Create()
@@ -93,7 +93,7 @@ public sealed class LinFloat64OrthogonalVectorToVectorRotation4D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override LinFloat64Vector4D MapVector(ILinFloat64Vector4D vector)
     {
-        var (r, s) = vector.VectorESp(TargetVector, SourceVector);
+        var (r, s) = vector.VectorDot(TargetVector, SourceVector);
         var rsPlus = r + s;
         var rsMinus = r - s;
 
@@ -108,7 +108,7 @@ public sealed class LinFloat64OrthogonalVectorToVectorRotation4D :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override LinFloat64Vector4D MapVectorProjection(LinFloat64Vector4D vector)
     {
-        var (r, s) = vector.VectorESp(TargetOrthogonalVector, SourceVector);
+        var (r, s) = vector.VectorDot(TargetOrthogonalVector, SourceVector);
 
         return LinFloat64Vector4DComposer
             .Create()

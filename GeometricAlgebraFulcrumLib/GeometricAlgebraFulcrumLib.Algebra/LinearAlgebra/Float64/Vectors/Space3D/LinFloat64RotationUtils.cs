@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
@@ -17,7 +17,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
         /// <param name="angle"></param>
         /// <returns></returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static LinFloat64Quaternion RotationAxisAngleToQuaternion(this ILinFloat64Vector3D axis, LinFloat64Angle angle)
+        public static LinFloat64Quaternion RotationAxisAngleToQuaternion(this ILinFloat64Vector3D axis, ILinFloat64Angle angle)
         {
             return LinFloat64Quaternion.CreateFromAxisAngle(axis, angle);
         }
@@ -53,7 +53,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
         {
             var trace = matrix.M11 + matrix.M22 + matrix.M33;
 
-            if (trace > 0.0f)
+            if (trace > 0.0)
             {
                 var s = Math.Sqrt(trace + 1d);
                 var invS = 0.5d / s;
@@ -149,25 +149,25 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
         }
 
 
-        public static Tuple<LinFloat64Vector3D, LinFloat64Angle> VectorToVectorRotationAxisAngle(this ILinFloat64Vector3D srcVector, ILinFloat64Vector3D dstVector)
+        public static (LinFloat64Vector3D, LinFloat64PolarAngle) VectorToVectorRotationAxisAngle(this ILinFloat64Vector3D srcVector, ILinFloat64Vector3D dstVector)
         {
             Debug.Assert(
                 (srcVector.L2NormSquared() - 1).IsNearZero() &&
                 (dstVector.L2NormSquared() - 1).IsNearZero()
             );
 
-            var angleCos = srcVector.VectorDot(dstVector);
+            var angleCos = srcVector.VectorDot(dstVector).Clamp(-1, 1);
 
             // The case where the two vectors are almost identical
             if ((angleCos - 1d).IsNearZero())
-                return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(
+                return (
                     srcVector.GetUnitNormal(),
                     LinFloat64PolarAngle.Angle0
                 );
 
             // The case where the two vectors are almost opposite
             if ((angleCos + 1d).IsNearZero())
-                return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(
+                return (
                     srcVector.GetUnitNormal(),
                     LinFloat64PolarAngle.Angle180
                 );
@@ -175,7 +175,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
             Debug.Assert(angleCos.Abs() < 1);
 
             // The general case
-            return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(
+            return (
                 srcVector.VectorUnitCross(dstVector),
                 angleCos.CosToPolarAngle()
             );
@@ -190,7 +190,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
         /// <param name="rotationAxis"></param>
         /// <returns></returns>
         /// <exception cref="InvalidOperationException"></exception>
-        public static Tuple<LinFloat64Vector3D, LinFloat64Angle> VectorToVectorRotationAxisAngle(this ILinFloat64Vector3D srcVector, LinBasisVector dstVector, LinBasisVector rotationAxis)
+        public static (LinFloat64Vector3D, ILinFloat64Angle) VectorToVectorRotationAxisAngle(this ILinFloat64Vector3D srcVector, LinBasisVector dstVector, LinBasisVector rotationAxis)
         {
             return srcVector.VectorToVectorRotationAxisAngle(
                 dstVector.ToLinVector3D(),
@@ -207,7 +207,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
         /// <param name="rotationAxis"></param>
         /// <returns></returns>
         /// <exception cref="InvalidOperationException"></exception>
-        public static Tuple<LinFloat64Vector3D, LinFloat64Angle> VectorToVectorRotationAxisAngle(this ILinFloat64Vector3D srcVector, ILinFloat64Vector3D dstVector, ILinFloat64Vector3D rotationAxis)
+        public static (LinFloat64Vector3D, ILinFloat64Angle) VectorToVectorRotationAxisAngle(this ILinFloat64Vector3D srcVector, ILinFloat64Vector3D dstVector, ILinFloat64Vector3D rotationAxis)
         {
             if (rotationAxis.IsNearZero())
                 return VectorToVectorRotationAxisAngle(srcVector, dstVector);
@@ -221,7 +221,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
             var cosAngle12 = srcVector.GetAngleCos(dstVector);
 
             if (cosAngle1.IsNearOne() || cosAngle2.IsNearOne() || cosAngle12.IsNearOne())
-                return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(
+                return (
                     rotationAxis.ToUnitLinVector3D(),
                     LinFloat64PolarAngle.Angle0
                 );
@@ -232,12 +232,12 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
             var (axis, angle) = v1.VectorToVectorRotationAxisAngle(v2);
 
             if (axis.IsNearOppositeTo(rotationAxis))
-                return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(
+                return (
                     axis.VectorNegative(), 
                     angle.NegativeAngle()
                 );
 
-            return new Tuple<LinFloat64Vector3D, LinFloat64Angle>(axis, angle);
+            return (axis, angle);
         }
         
 
@@ -293,7 +293,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
             return u.RotationAxisAngleToQuaternion(a);
         }
 
-        public static Tuple<LinBasisVector, LinFloat64Quaternion> NearestBasisToVectorRotationQuaternion(this ILinFloat64Vector3D dstVector)
+        public static (LinBasisVector, LinFloat64Quaternion) NearestBasisToVectorRotationQuaternion(this ILinFloat64Vector3D dstVector)
         {
             Debug.Assert(
                 (dstVector.L2NormSquared() - 1).IsNearZero()
@@ -368,7 +368,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
 
             var quaternion = LinFloat64Quaternion.Create(w, x, y, z);
 
-            return Tuple.Create(axis, quaternion);
+            return (axis, quaternion);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -380,7 +380,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
         
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static LinFloat64Vector3D RotateVectorUsingAxisAngle(this ILinFloat64Vector3D vector, ILinFloat64Vector3D axis, LinFloat64Angle angle)
+        public static LinFloat64Vector3D RotateVectorUsingAxisAngle(this ILinFloat64Vector3D vector, ILinFloat64Vector3D axis, ILinFloat64Angle angle)
         {
             var quaternion = LinFloat64Quaternion.CreateFromAxisAngle(axis, angle);
 
@@ -437,51 +437,9 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
         /// <param name="v2"></param>
         /// <param name="t"></param>
         /// <returns></returns>
-        public static LinFloat64Quaternion Slerp(this double t, LinFloat64Quaternion v1, LinFloat64Quaternion v2)
+        public static LinFloat64Quaternion Slerp(this double t, LinFloat64Quaternion v1, LinFloat64Quaternion v2, double tolerance = Float64Utils.DefaultTolerance)
         {
-            //Compute the cosine of the angle between the two vectors.
-            var s = 1.0d - t;
-            var cosTheta = v1.ESp(v2);
-
-            if (cosTheta > 0.9995d)
-            {
-                //If the inputs are too close for comfort, linearly interpolate and normalize the result.
-                var x = s * v1.ScalarI + t * v2.ScalarI;
-                var y = s * v1.ScalarJ + t * v2.ScalarJ;
-                var z = s * v1.ScalarK + t * v2.ScalarK;
-                var w = s * v1.Scalar + t * v2.Scalar;
-
-                var d = 1.0d / Math.Sqrt(x * x + y * y + z * z + w * w);
-
-                return LinFloat64Quaternion.Create(w * d, x * d, y * d, z * d);
-            }
-
-            //If the dot product is negative, the quaternions have opposite handedness
-            //and slerp won't take the shorter path. Fix by reversing one quaternion.
-            if (cosTheta < 0.0d)
-            {
-                v1 = -v1;
-                cosTheta = -cosTheta;
-            }
-
-            //Robustness: Stay within domain of acos()
-            // theta = angle between input quaternions, interpreted as vectors
-            var theta = cosTheta.Clamp(-1.0d, 1.0d).ArcCos();
-
-            //thetaP = angle between value1 and result quaternion, interpreted as vectors
-            var thetaP = theta.AngleTimes(t);
-            var cosThetaP = thetaP.Cos();
-            var sinThetaP = thetaP.Sin();
-
-            //Make { value1, qPerp } an orthogonal basis in quaternion vector space
-            var qPerpX = v2.ScalarI - v1.ScalarI * cosTheta;
-            var qPerpY = v2.ScalarJ - v1.ScalarJ * cosTheta;
-            var qPerpZ = v2.ScalarK - v1.ScalarK * cosTheta;
-            var qPerpW = v2.Scalar - v1.Scalar * cosTheta;
-            var qPerpInvLength = 1.0d / Math.Sqrt(qPerpX * qPerpX + qPerpY * qPerpY + qPerpZ * qPerpZ + qPerpW * qPerpW);
-
-            //Final result
-            return LinFloat64Quaternion.Create(v1.Scalar * cosThetaP + qPerpW * qPerpInvLength * sinThetaP, v1.ScalarI * cosThetaP + qPerpX * qPerpInvLength * sinThetaP, v1.ScalarJ * cosThetaP + qPerpY * qPerpInvLength * sinThetaP, v1.ScalarK * cosThetaP + qPerpZ * qPerpInvLength * sinThetaP);
+            return v1.Slerp(v2, t, tolerance);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

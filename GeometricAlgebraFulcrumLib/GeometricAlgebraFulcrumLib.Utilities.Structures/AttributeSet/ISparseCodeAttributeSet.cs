@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
 
 /// <summary>
 /// This interface represents a set of attributes for code generation

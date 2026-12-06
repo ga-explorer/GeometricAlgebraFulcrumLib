@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree.Visitor;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.SimpleTree.Visitor;
 
 public abstract class SimpleTreeVisitor<TLeaf>
 {

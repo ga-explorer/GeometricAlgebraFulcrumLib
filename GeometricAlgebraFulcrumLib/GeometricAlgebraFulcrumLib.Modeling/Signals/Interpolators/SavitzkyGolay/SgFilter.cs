@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Double;
 
@@ -218,13 +218,13 @@ public class SgFilter
             outputArray[i] = inputArray[i];
     }
 
-    private readonly List<ISgDataFilter> _dataFilters = new List<ISgDataFilter>();
+    private readonly List<ISgDataFilter> _dataFilters = [];
 
     private int _nl;
 
     private int _nr;
 
-    private readonly List<ISgPreprocessor> _preprocessors = new List<ISgPreprocessor>();
+    private readonly List<ISgPreprocessor> _preprocessors = [];
 
     /**
      * Constructs Savitzky-Golay filter which uses specified numebr of

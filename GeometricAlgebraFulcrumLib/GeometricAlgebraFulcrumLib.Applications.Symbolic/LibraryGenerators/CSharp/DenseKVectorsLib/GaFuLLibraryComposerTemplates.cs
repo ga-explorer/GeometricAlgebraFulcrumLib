@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.LibraryGenerators.CSharp.DenseKVectorsLib;
+namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.LibraryGenerators.CSharp.DenseKVectorsLib;
 
 public sealed partial class GaFuLLibraryComposer
 {

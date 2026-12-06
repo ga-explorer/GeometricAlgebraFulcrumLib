@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 
 public static class EFloatExtensions
 {

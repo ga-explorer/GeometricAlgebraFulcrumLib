@@ -1,4 +1,4 @@
-﻿//namespace GeometricAlgebraFulcrumLib.Utilities.Web.Html;
+//namespace GeometricAlgebraFulcrumLib.Utilities.Web.Html;
 
 //public interface IWclHtmlDataUrlCache
 //{

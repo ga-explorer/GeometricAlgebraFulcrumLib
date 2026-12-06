@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -15,7 +15,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
         /// <summary>
         /// Create an empty knot vector to be filled later.
         /// </summary>
-        public static BSplineKnotVector Create() => new();
+        public static BSplineKnotVector Create() => new BSplineKnotVector();
 
         /// <summary>
         /// Create uniform knot values spanning [t0, t1] with multiplicities as provided.
@@ -124,8 +124,8 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
         }
 
         // internal representation
-        private readonly List<BSplineKnot> _knotList = new();
-        private readonly List<double> _valuesFlat = new(); // repeated knot values
+        private readonly List<BSplineKnot> _knotList = [];
+        private readonly List<double> _valuesFlat = []; // repeated knot values
         private double[]? _cachedDistinctKnots;
 
         private BSplineKnotVector() { }
@@ -498,7 +498,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.BSp
         }
 
         /// <summary>Return pair of knot values at flat indices index1,index2.</summary>
-        public Pair<double> GetKnotValueRange(int index1, int index2) => new(this[index1], this[index2]);
+        public Pair<double> GetKnotValueRange(int index1, int index2) => new Pair<double>(this[index1], this[index2]);
 
         /// <summary>Difference of knot values at flat indices index1 and index2.</summary>
         public double GetKnotValueDifference(int index1, int index2) => this[index2] - this[index1];

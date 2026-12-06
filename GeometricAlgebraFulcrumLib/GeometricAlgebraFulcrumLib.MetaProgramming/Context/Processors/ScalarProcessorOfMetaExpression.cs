@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
@@ -20,18 +20,17 @@ public class ScalarProcessorOfMetaExpression :
     public IScalarProcessor<IMetaExpressionAtomic> ScalarProcessor 
         => Context.ScalarProcessor;
 
-    private double _zeroEpsilon = 1e-12;
     public double DefaultTolerance
     {
-        get => _zeroEpsilon;
+        get;
         set
         {
             if (value.IsNaN() || value.Abs() > 1)
                 throw new ArgumentException(nameof(value));
 
-            _zeroEpsilon = value.Abs();
+            field = value.Abs();
         }
-    }
+    } = 1e-12;
 
     public bool IsNumeric 
         => false;

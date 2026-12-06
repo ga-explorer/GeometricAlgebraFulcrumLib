@@ -1,9 +1,10 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Euclidean.Space3D.Objects;
 
-public sealed record E3DPoint<T>
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public sealed record E3DPoint<T>(IScalarProcessor<T> ScalarProcessor, T X, T Y, T Z)
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static E3DPoint<T> operator -(E3DPoint<T> v1)
@@ -426,14 +427,6 @@ public sealed record E3DPoint<T>
     }
 
 
-    public IScalarProcessor<T> ScalarProcessor { get; }
-
-    public T X { get; }
-
-    public T Y { get; }
-
-    public T Z { get; }
-
     public Scalar<T> XScalar
         => ScalarProcessor.ScalarFromValue(X);
 
@@ -445,21 +438,8 @@ public sealed record E3DPoint<T>
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public E3DPoint(IScalarProcessor<T> scalarProcessor, T x, T y, T z)
+    public E3DPoint(IScalar<T> x, IScalar<T> y, IScalar<T> z) : this(x.ScalarProcessor, x.ScalarValue, y.ScalarValue, z.ScalarValue)
     {
-        ScalarProcessor = scalarProcessor;
-        X = x;
-        Y = y;
-        Z = z;
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public E3DPoint(IScalar<T> x, IScalar<T> y, IScalar<T> z)
-    {
-        ScalarProcessor = x.ScalarProcessor;
-        X = x.ScalarValue;
-        Y = y.ScalarValue;
-        Z = z.ScalarValue;
     }
 
 

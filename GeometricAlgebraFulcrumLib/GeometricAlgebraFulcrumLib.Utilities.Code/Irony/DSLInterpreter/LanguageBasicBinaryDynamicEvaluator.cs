@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Expression.Value;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Expression.Value;
 using Microsoft.CSharp.RuntimeBinder;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLInterpreter;

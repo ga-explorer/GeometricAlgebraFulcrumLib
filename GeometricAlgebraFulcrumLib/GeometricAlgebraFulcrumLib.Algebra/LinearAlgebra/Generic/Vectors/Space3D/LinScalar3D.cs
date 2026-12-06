@@ -1,10 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space3D;
 
-public sealed record LinScalar3D<T> :
+public readonly record struct LinScalar3D<T> :
     ILinKVector3D<T>,
     IScalar<T>
 {

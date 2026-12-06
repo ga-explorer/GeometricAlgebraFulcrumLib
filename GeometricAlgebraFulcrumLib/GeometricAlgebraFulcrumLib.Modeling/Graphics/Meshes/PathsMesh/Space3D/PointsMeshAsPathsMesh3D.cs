@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsMesh;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space3D;
@@ -8,10 +8,9 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PathsMesh.Space3D;
 /// <summary>
 /// This class represents a paths mesh composed from a base 3D points mesh
 /// </summary>
-public sealed class PointsMeshAsPathsMesh3D
-    : IPathsMesh3D
+public sealed class PointsMeshAsPathsMesh3D(IPointsMesh3D basePointsMesh) : IPathsMesh3D
 {
-    public IPointsMesh3D BasePointsMesh { get; }
+    public IPointsMesh3D BasePointsMesh { get; } = basePointsMesh;
 
     public int Count 
         => BasePointsMesh.Count2;
@@ -30,12 +29,6 @@ public sealed class PointsMeshAsPathsMesh3D
 
     public bool IsOperator
         => false;
-
-
-    public PointsMeshAsPathsMesh3D(IPointsMesh3D basePointsMesh)
-    {
-        BasePointsMesh = basePointsMesh;
-    }
 
 
     public IEnumerator<IPointsPath3D> GetEnumerator()

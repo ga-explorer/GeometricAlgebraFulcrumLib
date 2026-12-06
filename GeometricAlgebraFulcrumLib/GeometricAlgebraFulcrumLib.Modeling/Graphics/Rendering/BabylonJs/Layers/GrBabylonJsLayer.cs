@@ -1,9 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Layers;
 
-public sealed class GrBabylonJsLayer :
-    GrBabylonJsObject
+public sealed class GrBabylonJsLayer(string constName) :
+    GrBabylonJsObject(constName)
 {
     protected override string ConstructorName
         => "new BABYLON.Layer";
@@ -24,12 +24,6 @@ public sealed class GrBabylonJsLayer :
 
     public override GrBabylonJsObjectProperties ObjectProperties
         => Properties;
-
-
-    public GrBabylonJsLayer(string constName)
-        : base(constName)
-    {
-    }
 
 
     public GrBabylonJsLayer SetProperties(GrBabylonJsLayerProperties properties)

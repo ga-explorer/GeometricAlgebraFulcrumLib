@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64;
@@ -127,7 +127,7 @@ public class LinFloat64Trivector3DComputedTrajectory :
     {
         return Float64ScalarComputedSignal.Finite(
             TimeRange,
-            t => GetValue(t).Dual3D().Scalar.ScalarValue
+            t => GetValue(t).Dual3D().Scalar
         );
     }
 }

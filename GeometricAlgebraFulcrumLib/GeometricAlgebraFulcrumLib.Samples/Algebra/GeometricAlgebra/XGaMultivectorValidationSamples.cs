@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -17,8 +17,8 @@ public static class XGaMultivectorValidationSamples
     {
         var metric = XGaFloat64Processor.Euclidean;
 
-        var set1 = IndexSet.CreateTriplet(3, 7, 9);
-        var set2 = IndexSet.CreateTriplet(3, 6, 9);
+        var set1 = IndexSet.Triplet(3, 7, 9);
+        var set2 = IndexSet.Triplet(3, 6, 9);
 
         var kv1 = metric.BasisBlade(set1);
         var kv2 = metric.BasisBlade(set2);
@@ -1595,13 +1595,13 @@ public static class XGaMultivectorValidationSamples
             );
 
             ValidateDifference(
-                mv11.Conjugate(),
-                mv12.Conjugate()
+                mv11.HermitianConjugate(),
+                mv12.HermitianConjugate()
             );
 
             ValidateDifference(
-                mv11.Conjugate(),
-                mv12.Conjugate()
+                mv11.HermitianConjugate(),
+                mv12.HermitianConjugate()
             );
 
             // Validate binary operations
@@ -1793,13 +1793,13 @@ public static class XGaMultivectorValidationSamples
             );
 
             ValidateDifference(
-                mv11.Conjugate(),
-                mv12.Conjugate()
+                mv11.HermitianConjugate(),
+                mv12.HermitianConjugate()
             );
 
             ValidateDifference(
-                mv11.Conjugate(),
-                mv12.Conjugate()
+                mv11.HermitianConjugate(),
+                mv12.HermitianConjugate()
             );
 
             // Validate binary operations
@@ -1994,13 +1994,13 @@ public static class XGaMultivectorValidationSamples
             );
 
             ValidateDifference(
-                mv11.Conjugate(),
-                mv12.Conjugate()
+                mv11.HermitianConjugate(),
+                mv12.HermitianConjugate()
             );
 
             ValidateDifference(
-                mv11.Conjugate(),
-                mv12.Conjugate()
+                mv11.HermitianConjugate(),
+                mv12.HermitianConjugate()
             );
 
             // Validate binary operations

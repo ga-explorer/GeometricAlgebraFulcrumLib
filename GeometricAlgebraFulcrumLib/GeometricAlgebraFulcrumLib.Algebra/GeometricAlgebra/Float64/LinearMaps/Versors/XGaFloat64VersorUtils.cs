@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
@@ -142,14 +142,14 @@ public static class XGaFloat64VersorUtils
         for (var i = 0; i < count; i++)
         {
             var x = mappedBasisVectors[i];
-            var xNorm = x.ENorm();
+            var xNorm = x.EMagnitude();
 
             var unitVector = x - metric.VectorTerm(i, xNorm);
 
             var reflectionVectorFound = !unitVector.IsZero;
             if (reflectionVectorFound)
             {
-                unitVector /= unitVector.ENorm();
+                unitVector /= unitVector.EMagnitude();
                 unitVectorsList.Add(unitVector);
             }
 

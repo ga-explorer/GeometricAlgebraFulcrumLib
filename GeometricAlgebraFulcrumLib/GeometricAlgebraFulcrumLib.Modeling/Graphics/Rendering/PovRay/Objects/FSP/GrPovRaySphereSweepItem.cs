@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 
@@ -10,7 +10,7 @@ public class GrPovRaySphereList :
     IReadOnlyList<GrPovRaySphereListItem>
 {
     private readonly List<GrPovRaySphereListItem> _itemList 
-        = new List<GrPovRaySphereListItem>();
+        = [];
 
     public int Count 
         => _itemList.Count;

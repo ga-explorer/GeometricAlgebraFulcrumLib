@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -17,15 +17,15 @@ public class Float64SymmetricalComponentsSignal3D :
         var sqrt2Inv = 1d / 2d.Sqrt();
 
         // First component signal
-        var cosFunc1 = DfCosPhasor.Create(phasor1.R, frequency, phasor1.Theta);
+        var cosFunc1 = DfCosPhasor.Create(phasor1.R, frequency, phasor1.PolarAngle);
         
         // Second component signal
-        var cosFunc2 = DfCosPhasor.Create(phasor2.R * sqrt2Inv, frequency, phasor2.Theta);
-        var sinFunc2 = DfSinPhasor.Create(-phasor2.R * sqrt2Inv, frequency, phasor2.Theta);
+        var cosFunc2 = DfCosPhasor.Create(phasor2.R * sqrt2Inv, frequency, phasor2.PolarAngle);
+        var sinFunc2 = DfSinPhasor.Create(-phasor2.R * sqrt2Inv, frequency, phasor2.PolarAngle);
         
         // Third component signal
-        var cosFunc3 = DfCosPhasor.Create(phasor3.R * sqrt2Inv, frequency, phasor3.Theta);
-        var sinFunc3 = DfSinPhasor.Create(phasor3.R * sqrt2Inv, frequency, phasor3.Theta);
+        var cosFunc3 = DfCosPhasor.Create(phasor3.R * sqrt2Inv, frequency, phasor3.PolarAngle);
+        var sinFunc3 = DfSinPhasor.Create(phasor3.R * sqrt2Inv, frequency, phasor3.PolarAngle);
 
         // (x,y,z) functions of final signal curve
         var scalarFuncX = cosFunc2 + cosFunc3;

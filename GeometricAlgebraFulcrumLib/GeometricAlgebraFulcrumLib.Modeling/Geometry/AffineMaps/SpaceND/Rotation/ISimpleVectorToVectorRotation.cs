@@ -1,4 +1,4 @@
-﻿//using GeometricAlgebraFulcrumLib.Utilities.Structures.Basic;
+//using GeometricAlgebraFulcrumLib.Utilities.Structures.Basic;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Maps.SpaceND.Reflection;
 //using GeometricAlgebraFulcrumLib.Algebra.BasicMath.Tuples.Mutable;
 

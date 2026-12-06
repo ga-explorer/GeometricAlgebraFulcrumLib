@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures;
+using GeometricAlgebraFulcrumLib.Utilities.Structures;
 using Microsoft.CSharp.RuntimeBinder;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Calculus.Functions.Float64.Visitors;

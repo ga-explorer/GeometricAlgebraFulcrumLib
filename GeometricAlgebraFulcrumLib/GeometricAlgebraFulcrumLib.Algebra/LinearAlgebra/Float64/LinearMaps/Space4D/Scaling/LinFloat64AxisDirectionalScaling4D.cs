@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
@@ -45,7 +45,7 @@ public sealed class LinFloat64AxisDirectionalScaling4D :
         );
 
         ScalingFactor = factor;
-        ScalingAxis = basisIndex.ToAxis4D(false);
+        ScalingAxis = basisIndex.ToAxis4D();
     }
 
 

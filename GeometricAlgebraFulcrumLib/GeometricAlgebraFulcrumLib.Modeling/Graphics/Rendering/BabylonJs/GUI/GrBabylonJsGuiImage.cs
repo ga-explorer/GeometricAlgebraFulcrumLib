@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
@@ -6,8 +6,9 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.GUI;
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.GUI.Image
 /// </summary>
-public sealed class GrBabylonJsGuiImage :
-    GrBabylonJsGuiControl
+public sealed class GrBabylonJsGuiImage(string constName, IGrBabylonJsGuiControlContainer parentContainer)
+    :
+        GrBabylonJsGuiControl(constName, parentContainer)
 {
     protected override string ConstructorName
         => "new BABYLON.GUI.Image";
@@ -19,12 +20,6 @@ public sealed class GrBabylonJsGuiImage :
         => Properties;
 
     public GrBabylonJsStringValue Url { get; set; }
-
-
-    public GrBabylonJsGuiImage(string constName, IGrBabylonJsGuiControlContainer parentContainer)
-        : base(constName, parentContainer)
-    {
-    }
 
 
     protected override IEnumerable<string> GetConstructorArguments()

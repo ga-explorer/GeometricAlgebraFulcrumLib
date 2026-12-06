@@ -1,4 +1,4 @@
-﻿using Size = SixLabors.ImageSharp.Size;
+using Size = SixLabors.ImageSharp.Size;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Images.ImageSharp.AutoCrop.Extensions;
 

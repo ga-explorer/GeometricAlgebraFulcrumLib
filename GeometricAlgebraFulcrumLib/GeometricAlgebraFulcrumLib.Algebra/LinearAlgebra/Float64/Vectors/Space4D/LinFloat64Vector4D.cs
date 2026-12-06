@@ -1,9 +1,10 @@
-﻿using System.Collections;
-using System.Diagnostics;
-using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using MathNet.Numerics.LinearAlgebra.Double;
+using System.Collections;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space4D;
 
@@ -11,7 +12,7 @@ public readonly record struct LinFloat64Vector4D :
     ILinFloat64Vector4D,
     ILinFloat64Multivector4D
 {
-    public sealed record ToleranceComparer :
+    public readonly record struct ToleranceComparer :
         IEqualityComparer<LinFloat64Vector4D>
     {
         public int DecimalPlaces { get; }
@@ -109,6 +110,19 @@ public readonly record struct LinFloat64Vector4D :
         = [E1, E2, E3, E4];
 
     
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Vector4D Create(double[] scalars)
+    {
+        scalars.ValidateLength(4);
+
+        return new LinFloat64Vector4D(
+            scalars[0],
+            scalars[1],
+            scalars[2],
+            scalars[3]
+        );
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64Vector4D Create(double x, double y, double z, double w)
     {

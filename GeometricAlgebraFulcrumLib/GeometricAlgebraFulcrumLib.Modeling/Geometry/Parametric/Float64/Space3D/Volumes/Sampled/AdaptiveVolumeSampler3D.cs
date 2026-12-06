@@ -1,4 +1,4 @@
-﻿// File: AdaptiveVolumeSampler3D.cs
+// File: AdaptiveVolumeSampler3D.cs
 
 using System.Collections.Concurrent;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
@@ -12,18 +12,21 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
         private readonly AdaptiveVolumeSamplingOptions _options;
 
         // canonical set for positions
-        private readonly HashSet<SampledVolume3D.CornerPosition3D> _cornerPositionSet = new HashSet<SampledVolume3D.CornerPosition3D>();
+        private readonly HashSet<SampledVolume3D.CornerPosition3D> _cornerPositionSet = [];
 
         // tuple type alias (8-corner tuple)
-        internal struct CornerTupleKey : IEquatable<CornerTupleKey>
+        internal struct CornerTupleKey(
+            SampledVolume3D.CornerPosition3D a,
+            SampledVolume3D.CornerPosition3D b,
+            SampledVolume3D.CornerPosition3D c,
+            SampledVolume3D.CornerPosition3D d,
+            SampledVolume3D.CornerPosition3D e,
+            SampledVolume3D.CornerPosition3D f,
+            SampledVolume3D.CornerPosition3D g,
+            SampledVolume3D.CornerPosition3D h)
+            : IEquatable<CornerTupleKey>
         {
-            public readonly SampledVolume3D.CornerPosition3D A, B, C, D, E, F, G, H;
-            public CornerTupleKey(
-                SampledVolume3D.CornerPosition3D a, SampledVolume3D.CornerPosition3D b, SampledVolume3D.CornerPosition3D c, SampledVolume3D.CornerPosition3D d,
-                SampledVolume3D.CornerPosition3D e, SampledVolume3D.CornerPosition3D f, SampledVolume3D.CornerPosition3D g, SampledVolume3D.CornerPosition3D h)
-            {
-                A = a; B = b; C = c; D = d; E = e; F = f; G = g; H = h;
-            }
+            public readonly SampledVolume3D.CornerPosition3D A = a, B = b, C = c, D = d, E = e, F = f, G = g, H = h;
 
             public bool Equals(CornerTupleKey other) =>
                 A.Equals(other.A) && B.Equals(other.B) && C.Equals(other.C) && D.Equals(other.D) &&
@@ -37,23 +40,23 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Parametric.Float64.Space3
             = new ConcurrentDictionary<CornerTupleKey, int>();
 
         // SoA frame storage
-        private readonly List<double> _frameU = new List<double>();
-        private readonly List<double> _frameV = new List<double>();
-        private readonly List<double> _frameW = new List<double>();
-        private readonly List<LinFloat64Vector3D> _framePoints = new List<LinFloat64Vector3D>();
-        private readonly List<LinFloat64Vector3D> _frameGradients = new List<LinFloat64Vector3D>();
-        private readonly List<double> _frameValues = new List<double>();
+        private readonly List<double> _frameU = [];
+        private readonly List<double> _frameV = [];
+        private readonly List<double> _frameW = [];
+        private readonly List<LinFloat64Vector3D> _framePoints = [];
+        private readonly List<LinFloat64Vector3D> _frameGradients = [];
+        private readonly List<double> _frameValues = [];
 
         // Map from single canonical corner (represented as 8-tuple where all elements equal) -> frame index
         private readonly ConcurrentDictionary<CornerTupleKey, int> _frameIndexMap = new ConcurrentDictionary<CornerTupleKey, int>();
 
         private readonly object _frameLock = new object();
 
-        private readonly List<SampledVolume3D.Corner> _cornerList = new List<SampledVolume3D.Corner>();
+        private readonly List<SampledVolume3D.Corner> _cornerList = [];
         private int _cornerListCount = 0;
 
-        private readonly List<CornerTupleKey> _cornerTupleList = new List<CornerTupleKey>();
-        private readonly List<SampledVolume3D.LeafDescriptor> _leafDescriptors = new List<SampledVolume3D.LeafDescriptor>();
+        private readonly List<CornerTupleKey> _cornerTupleList = [];
+        private readonly List<SampledVolume3D.LeafDescriptor> _leafDescriptors = [];
 
         private readonly double _cosMaxGradientAngle;
 

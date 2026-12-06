@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
@@ -45,7 +45,7 @@ public class XGaOutermorphismSequence<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private XGaOutermorphismSequence(XGaProcessor<T> processor)
     {
-        _outermorphismList = new List<IXGaOutermorphism<T>>();
+        _outermorphismList = [];
 
         Processor = processor;
     }

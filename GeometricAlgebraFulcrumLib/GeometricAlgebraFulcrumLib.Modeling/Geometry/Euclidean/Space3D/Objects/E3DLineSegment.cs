@@ -1,9 +1,10 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Euclidean.Space3D.Objects;
 
-public sealed class E3DLineSegment<T> :
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public sealed class E3DLineSegment<T>(E3DPoint<T> point1, E3DPoint<T> point2) :
     E3DLine<T>
 {
     public override IScalarProcessor<T> ScalarProcessor
@@ -15,23 +16,15 @@ public sealed class E3DLineSegment<T> :
     public override bool IsTangent
         => false;
 
-    public override E3DPoint<T> Point1 { get; }
+    public override E3DPoint<T> Point1 { get; } = point1;
 
-    public override E3DPoint<T> Point2 { get; }
+    public override E3DPoint<T> Point2 { get; } = point2;
 
     public override E3DVector<T> Direction12
         => Point2 - Point1;
 
     public override E3DVector<T> Direction21
         => Point1 - Point2;
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public E3DLineSegment(E3DPoint<T> point1, E3DPoint<T> point2)
-    {
-        Point1 = point1;
-        Point2 = point2;
-    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

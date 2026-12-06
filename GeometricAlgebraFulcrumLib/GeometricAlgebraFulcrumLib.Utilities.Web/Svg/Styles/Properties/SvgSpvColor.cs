@@ -1,7 +1,8 @@
-﻿using System.Text;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
-using SixLabors.ImageSharp;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Attributes;
+using SixLabors.ImageSharp;
+using System.Text;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Styles.Properties;
 
@@ -95,7 +96,7 @@ public sealed class SvgSpvColor : SvgStylePropertyValue
 
     public SvgStyle SetToRgbPercent(double red, double green, double blue)
     {
-        ColorValue = Color.FromRgb(
+        ColorValue = GrColorUtils.FromRgb(
             (byte) Math.Round(red * 255),
             (byte) Math.Round(green * 255),
             (byte) Math.Round(blue * 255)
@@ -106,7 +107,7 @@ public sealed class SvgSpvColor : SvgStylePropertyValue
         
     public SvgStyle SetToRgbaPercent(double red, double green, double blue, double alpha)
     {
-        ColorValue = Color.FromRgba(
+        ColorValue = GrColorUtils.FromRgba(
             (byte) Math.Round(red * 255),
             (byte) Math.Round(green * 255),
             (byte) Math.Round(blue * 255),
@@ -118,7 +119,7 @@ public sealed class SvgSpvColor : SvgStylePropertyValue
 
     public SvgStyle SetToRgb(int red, int green, int blue)
     {
-        ColorValue = Color.FromRgb(
+        ColorValue = GrColorUtils.FromRgb(
             (byte) red, 
             (byte) green,
             (byte) blue
@@ -129,7 +130,7 @@ public sealed class SvgSpvColor : SvgStylePropertyValue
         
     public SvgStyle SetToRgba(int red, int green, int blue, int alpha)
     {
-        ColorValue = Color.FromRgba(
+        ColorValue = GrColorUtils.FromRgba(
             (byte) red, 
             (byte) green,
             (byte) blue,

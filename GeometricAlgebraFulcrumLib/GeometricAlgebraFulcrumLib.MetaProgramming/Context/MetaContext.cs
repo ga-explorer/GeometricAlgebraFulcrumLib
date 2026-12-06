@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
@@ -139,11 +139,10 @@ public sealed class MetaContext :
 
     public AngouriMathMetaExpressionEvaluator DefaultEvaluator { get; }
 
-    private IMetaExpressionEvaluator _symbolicEvaluator;
     public IMetaExpressionEvaluator SymbolicEvaluator
     {
-        get => _symbolicEvaluator ?? DefaultEvaluator;
-        set => _symbolicEvaluator = value;
+        get => field ?? DefaultEvaluator;
+        set;
     }
 
     public MetaContextOptions ContextOptions { get; }

@@ -1,24 +1,18 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Bezier.Old;
 
-public sealed class Float64BezierNPath2D :
-    Float64Path2D
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public sealed class Float64BezierNPath2D(Float64ScalarRange timeRange, bool isPeriodic) :
+    Float64Path2D(timeRange, isPeriodic)
 {
     public List<LinFloat64Vector2D> ControlPoints { get; }
-        = new List<LinFloat64Vector2D>();
+        = [];
 
     public int Degree
         => ControlPoints.Count - 1;
-
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Float64BezierNPath2D(Float64ScalarRange timeRange, bool isPeriodic)
-        : base(timeRange, isPeriodic)
-    {
-    }
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

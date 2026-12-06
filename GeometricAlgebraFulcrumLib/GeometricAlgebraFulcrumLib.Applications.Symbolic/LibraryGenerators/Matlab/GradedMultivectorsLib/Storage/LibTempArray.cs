@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.LibraryGenerators.Matlab.GradedMultivectorsLib.Storage;
+namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.LibraryGenerators.Matlab.GradedMultivectorsLib.Storage;
 
 public sealed class LibTempArray :
     LibTempStorage

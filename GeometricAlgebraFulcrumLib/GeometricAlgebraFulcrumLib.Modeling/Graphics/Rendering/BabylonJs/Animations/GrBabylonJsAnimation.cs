@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Constants;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Constants;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 using Newtonsoft.Json.Linq;
 
@@ -7,8 +7,14 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Anima
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/classes/BABYLON.Animation
 /// </summary>
-public abstract class GrBabylonJsAnimation :
-    GrBabylonJsObject
+public abstract class GrBabylonJsAnimation(
+    string constName,
+    string targetPropertyName,
+    GrBabylonJsAnimationSpecs samplingSpecs,
+    GrBabylonJsKeyFrameDictionaryCache keyFramesCache,
+    int keyFramesCacheIndex)
+    :
+        GrBabylonJsObject(constName)
 {
     protected override string ConstructorName
         => "new BABYLON.Animation";
@@ -16,13 +22,13 @@ public abstract class GrBabylonJsAnimation :
     public override GrBabylonJsObjectOptions? ObjectOptions 
         => null;
 
-    public string TargetPropertyName { get; }
-    
+    public string TargetPropertyName { get; } = targetPropertyName;
+
     public abstract GrBabylonJsAnimationType TargetPropertyDataType { get; }
 
-    public GrBabylonJsKeyFrameDictionaryCache KeyFramesCache { get; }
+    public GrBabylonJsKeyFrameDictionaryCache KeyFramesCache { get; } = keyFramesCache;
 
-    public int KeyFramesIndex { get; }
+    public int KeyFramesIndex { get; } = keyFramesCacheIndex;
 
     public string KeyFramesName 
         => GrBabylonJsKeyFrameDictionaryCache.GetNameFromIndex(
@@ -30,22 +36,12 @@ public abstract class GrBabylonJsAnimation :
             TargetPropertyDataType
         );
 
-    public GrBabylonJsAnimationSpecs SamplingSpecs { get; }
-    
+    public GrBabylonJsAnimationSpecs SamplingSpecs { get; } = samplingSpecs;
+
     public override GrBabylonJsObjectProperties? ObjectProperties
         => null;
 
     public abstract bool IsConstant { get; }
-
-    
-    protected GrBabylonJsAnimation(string constName, string targetPropertyName, GrBabylonJsAnimationSpecs samplingSpecs, GrBabylonJsKeyFrameDictionaryCache keyFramesCache, int keyFramesCacheIndex)
-        : base(constName)
-    {
-        TargetPropertyName = targetPropertyName;
-        SamplingSpecs = samplingSpecs;
-        KeyFramesCache = keyFramesCache;
-        KeyFramesIndex = keyFramesCacheIndex;
-    }
 
 
     public abstract JArray GetKeyFramesJson();

@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 using GeometricAlgebraFulcrumLib.Utilities.Structures;

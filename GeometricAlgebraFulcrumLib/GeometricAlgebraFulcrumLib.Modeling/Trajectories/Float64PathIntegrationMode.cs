@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories;
+namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories;
 
 public enum Float64IntegrationMode
 {

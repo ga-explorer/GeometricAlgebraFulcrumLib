@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Numerics;
 using System.Text;
@@ -10,7 +10,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space
 /// <summary>
 /// An immutable 2-tuple of double precision numbers
 /// </summary>
-public sealed record LinComplexVector2D :
+public readonly record struct LinComplexVector2D :
     ILinComplexVector2D,
     IEnumerable<Complex>
 {

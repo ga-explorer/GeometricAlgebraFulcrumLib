@@ -1,11 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
 
-public sealed record LinScalar2D<T> :
+public readonly record struct LinScalar2D<T> :
     ILinMultivector2D<T>,
     IScalar<T>
 {

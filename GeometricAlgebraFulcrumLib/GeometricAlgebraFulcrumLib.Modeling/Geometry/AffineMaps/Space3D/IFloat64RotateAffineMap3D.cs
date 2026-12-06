@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.AffineMaps.Space3D;
 
 public interface IFloat64RotateAffineMap3D :
     IFloat64AffineMap3D

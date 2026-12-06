@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.HTMLold.Values;
 
 /// <summary>
 /// Units of length in SVG attributes and styles. See these pages for details:

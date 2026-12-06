@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -333,6 +333,33 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
 
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public XGaFloat64Vector Vector(double x, double y)
+        {
+            return new XGaFloat64Vector(
+                this,
+                new[]{x, y}.ToValidXGaVectorDictionary()
+            );
+        }
+        
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public XGaFloat64Vector Vector(double x, double y, double z)
+        {
+            return new XGaFloat64Vector(
+                this,
+                new[]{x, y, z}.ToValidXGaVectorDictionary()
+            );
+        }
+        
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public XGaFloat64Vector Vector(double x, double y, double z, double w)
+        {
+            return new XGaFloat64Vector(
+                this,
+                new[]{x, y, z, w}.ToValidXGaVectorDictionary()
+            );
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public XGaFloat64Vector Vector(params double[] scalarArray)
         {
             return new XGaFloat64Vector(
@@ -481,7 +508,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
             return new XGaFloat64Bivector(
                 this,
                 new SingleItemDictionary<IndexSet, double>(
-                    IndexSet.CreatePair(index1, index2),
+                    IndexSet.Pair(index1, index2),
                     1d
                 )
             );
@@ -499,7 +526,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
             return new XGaFloat64Bivector(
                 this,
                 new SingleItemDictionary<IndexSet, double>(
-                    IndexSet.CreatePair(index1, index2),
+                    IndexSet.Pair(index1, index2),
                     scalar
                 )
             );
@@ -648,6 +675,42 @@ namespace GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Processors
         }
 
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public XGaFloat64HigherKVector TrivectorTerm(int index1, int index2, int index3)
+        {
+            if (index1 < 0 || index2 <= index1 || index3 <= index2)
+                throw new InvalidOperationException();
+
+            return new XGaFloat64HigherKVector(
+                this,
+                3,
+                new SingleItemDictionary<IndexSet, double>(
+                    IndexSet.Triplet(index1, index2, index3),
+                    1d
+                )
+            );
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public XGaFloat64HigherKVector TrivectorTerm(int index1, int index2, int index3, double scalar)
+        {
+            if (index1 < 0 || index2 <= index1 || index3 <= index2)
+                throw new InvalidOperationException();
+
+            if (scalar.IsZero())
+                return new XGaFloat64HigherKVector(this, 3);
+            
+            return new XGaFloat64HigherKVector(
+                this,
+                3,
+                new SingleItemDictionary<IndexSet, double>(
+                    IndexSet.Triplet(index1, index2, index3),
+                    scalar
+                )
+            );
+        }
+
+        
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public XGaFloat64HigherKVector HigherKVectorZero(int grade)
         {

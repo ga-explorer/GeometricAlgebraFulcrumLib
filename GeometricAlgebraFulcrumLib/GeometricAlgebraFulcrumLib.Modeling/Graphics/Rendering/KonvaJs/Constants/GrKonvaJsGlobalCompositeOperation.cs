@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Constants;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Constants;
 
 /// <summary>
 /// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation

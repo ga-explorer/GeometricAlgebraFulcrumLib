@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
@@ -376,6 +376,31 @@ public class CGaGeometricSpace<T> :
             .ColumnsToLinVectors(ScalarProcessor)
             .ToLinUnilinearMap(ScalarProcessor)
             .ToOutermorphism(Processor);
+    }
+
+    
+    public void ValidateIs4D()
+    {
+        if (VSpaceDimensions != 4) 
+            throw new InvalidOperationException("Conformal space must be 5-dimensional");
+    }
+
+    public void ValidateIs5D()
+    {
+        if (VSpaceDimensions != 5) 
+            throw new InvalidOperationException("Conformal space must be 5-dimensional");
+    }
+    
+    public void ValidateIs4DOrMore()
+    {
+        if (VSpaceDimensions < 4) 
+            throw new InvalidOperationException("Conformal space must be 5-dimensional");
+    }
+
+    public void ValidateIs5DOrMore()
+    {
+        if (VSpaceDimensions < 5) 
+            throw new InvalidOperationException("Conformal space must be 5-dimensional");
     }
 
 

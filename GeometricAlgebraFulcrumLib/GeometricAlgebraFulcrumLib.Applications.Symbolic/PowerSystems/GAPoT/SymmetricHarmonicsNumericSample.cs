@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.ComplexAlgebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Outermorphisms;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.LinearMaps.Rotors;
@@ -36,8 +36,8 @@ public static class SymmetricHarmonicsNumericSample
         for (var i = 0; i < n; i++)
         {
             var angle = i == 0
-                ? theta.AngleTimes(k)
-                : theta.AngleTimes(k).AngleSubtract(LinFloat64Angle.Angle360Radians * i / n);
+                ? theta.RadiansTimes(k)
+                : theta.RadiansTimes(k).RadiansSubtract(LinFloat64AngleExtensions.Angle360Radians * i / n);
 
             composer.SetVectorTerm(i, angle.RadiansValue);
         }
@@ -76,8 +76,8 @@ public static class SymmetricHarmonicsNumericSample
         //    GeoEuclideanVector<double>.Create(muStorage);
 
         var angle = i == 0
-            ? theta.AngleTimes(k)
-            : theta.AngleTimes(k).AngleSubtract(LinFloat64Angle.Angle360Radians * i / n);
+            ? theta.RadiansTimes(k)
+            : theta.RadiansTimes(k).RadiansSubtract(LinFloat64AngleExtensions.Angle360Radians * i / n);
 
         var rotor = GeometricProcessor.GivensRotor(
             i, n, angle
@@ -173,7 +173,7 @@ public static class SymmetricHarmonicsNumericSample
 
             var (_, mv1) = GetPhasorsTuple(1, n, LinFloat64PolarAngle.Angle0);
 
-            var v1 = mv1 / mv1.ENorm();
+            var v1 = mv1 / mv1.EMagnitude();
 
             Console.WriteLine(
                 TextComposer.GetMultivectorText(v1)
@@ -182,7 +182,7 @@ public static class SymmetricHarmonicsNumericSample
 
             var (_, mv2) = GetPhasorsTuple(1, n, LinFloat64PolarAngle.Angle90);
 
-            var v2 = mv2 / mv2.ENorm();
+            var v2 = mv2 / mv2.EMagnitude();
 
             Console.WriteLine(
                 TextComposer.GetMultivectorText(v2)

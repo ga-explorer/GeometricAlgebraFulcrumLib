@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Points;
+namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Points;
 
 public interface IFloat64PointPair2D : 
     IFloat64BoundedShape2D

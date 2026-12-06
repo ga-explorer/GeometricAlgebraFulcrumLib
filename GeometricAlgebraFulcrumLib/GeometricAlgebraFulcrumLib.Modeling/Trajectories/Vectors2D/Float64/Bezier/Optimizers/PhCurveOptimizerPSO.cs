@@ -1,8 +1,12 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Trajectories.Vectors2D.Float64.Bezier.Optimizers;
 
-public class PhCurveOptimizerPSO
+public class PhCurveOptimizerPSO(
+    int dim,
+    Func<double[], PhBezierPolyCurve2D> map,
+    PhOptimizerOptions opts,
+    List<LinFloat64Vector2D> wps)
 {
     public int SwarmSize { get; set; } = 100;
     
@@ -14,7 +18,7 @@ public class PhCurveOptimizerPSO
     
     public double Social { get; set; } = 1.4;
     
-    public List<double[]> SeedGenomes { get; set; } = new List<double[]>(); // NEW
+    public List<double[]> SeedGenomes { get; set; } = []; // NEW
 
     public bool EnableHybridInjection { get; set; } = false;
     
@@ -23,19 +27,10 @@ public class PhCurveOptimizerPSO
     public double InjectionStd { get; set; } = 0.05;
 
 
-    private readonly int _dim;
-    private readonly Func<double[], PhBernsteinPolyCurve2D> _map;
-    private readonly PhOptimizerOptions _opts;
-    private readonly List<LinFloat64Vector2D> _wps;
     private readonly Random _rng = new Random(0);
 
 
-    public PhCurveOptimizerPSO(int dim, Func<double[], PhBernsteinPolyCurve2D> map, PhOptimizerOptions opts, List<LinFloat64Vector2D> wps)
-    {
-        _dim = dim; _map = map; _opts = opts; _wps = wps;
-    }
-
-    public (double[] best, double bestF, PhBernsteinPolyCurve2D bestC) Run()
+    public (double[] best, double bestF, PhBezierPolyCurve2D bestC) Run()
     {
         var n = SwarmSize;
         var pos = new double[n][];
@@ -52,7 +47,7 @@ public class PhCurveOptimizerPSO
             if (idx < n)
             {
                 pos[idx] = (double[])g.Clone();
-                vel[idx] = new double[_dim];
+                vel[idx] = new double[dim];
                 
                 pbest[idx] = (double[])pos[idx].Clone();
                 pbestF[idx] = EvalFitness(pos[idx]);
@@ -69,9 +64,9 @@ public class PhCurveOptimizerPSO
         // Fill remainder with random
         for (; idx < n; idx++)
         {
-            pos[idx] = new double[_dim];
-            vel[idx] = new double[_dim];
-            for (var d=0; d<_dim; d++)
+            pos[idx] = new double[dim];
+            vel[idx] = new double[dim];
+            for (var d=0; d<dim; d++)
                 pos[idx][d] = _rng.NextDouble()*2.0 - 1.0;
                 
             pbest[idx] = (double[])pos[idx].Clone();
@@ -88,7 +83,7 @@ public class PhCurveOptimizerPSO
         {
             for (var i = 0; i < n; i++)
             {
-                for (var d = 0; d < _dim; d++)
+                for (var d = 0; d < dim; d++)
                 {
                     double r1 = _rng.NextDouble(), r2 = _rng.NextDouble();
                     vel[i][d] = Inertia * vel[i][d] + Cognitive * r1 * (pbest[i][d] - pos[i][d]) + Social * r2 * (gbest[d] - pos[i][d]);
@@ -114,7 +109,7 @@ public class PhCurveOptimizerPSO
                     {
                         var replaceIdx = _rng.Next(n);
                         pos[replaceIdx] = g;
-                        vel[replaceIdx] = new double[_dim]; // reset velocity
+                        vel[replaceIdx] = new double[dim]; // reset velocity
                     }
                 }
             }
@@ -122,18 +117,18 @@ public class PhCurveOptimizerPSO
 
         
 
-        var bestCurve = _map(gbest);
+        var bestCurve = map(gbest);
 
         return (gbest, gbestF, bestCurve);
     }
 
     private double EvalFitness(double[] genome)
     {
-        var curve = _map(genome);
-        var dev = PhOptimizerHelpers.WaypointProximityEnergy(curve, _wps, _opts);
-        var (maxK, energy) = PhOptimizerHelpers.SampleCurvatureAndEnergy(curve, _opts);
-        var penalty = maxK > _opts.KappaMax ? _opts.CurvaturePenaltyWeight * (maxK - _opts.KappaMax) : 0.0;
-        return _opts.WaypointWeight * dev + _opts.EnergyWeight * energy + penalty + 1e-8 * GenomeNorm(genome);
+        var curve = map(genome);
+        var dev = PhOptimizerHelpers.WaypointProximityEnergy(curve, wps, opts);
+        var (maxK, energy) = PhOptimizerHelpers.SampleCurvatureAndEnergy(curve, opts);
+        var penalty = maxK > opts.KappaMax ? opts.CurvaturePenaltyWeight * (maxK - opts.KappaMax) : 0.0;
+        return opts.WaypointWeight * dev + opts.EnergyWeight * energy + penalty + 1e-8 * GenomeNorm(genome);
     }
 
     private double GenomeNorm(double[] g) { double s = 0; foreach (var v in g) s += v * v; return Math.Sqrt(s); }

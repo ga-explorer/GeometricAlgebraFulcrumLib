@@ -1,11 +1,11 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.SubSpaces.Space3D;
 
-public sealed record LinFloat64NullSubspace3D :
+public readonly record struct LinFloat64NullSubspace3D :
     ILinFloat64Subspace3D
 {
     public static LinFloat64NullSubspace3D Instance { get; }
@@ -23,7 +23,7 @@ public sealed record LinFloat64NullSubspace3D :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private LinFloat64NullSubspace3D()
+    public LinFloat64NullSubspace3D()
     {
     }
 

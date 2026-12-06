@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Values;
 
 public sealed class SvgValueAnimationCalcMode : SvgStoredValue
 {

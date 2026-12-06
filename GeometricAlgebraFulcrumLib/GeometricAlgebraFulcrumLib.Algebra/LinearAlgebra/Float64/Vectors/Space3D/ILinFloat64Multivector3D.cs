@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
@@ -6,21 +6,21 @@ public interface ILinFloat64Multivector3D :
     IFloat64LinearAlgebraElement,
     IReadOnlyList<Float64Scalar>
 {
-    Float64Scalar Scalar { get; }
+    double Scalar { get; }
 
-    Float64Scalar Scalar1 { get; }
+    double Scalar1 { get; }
 
-    Float64Scalar Scalar2 { get; }
+    double Scalar2 { get; }
 
-    Float64Scalar Scalar3 { get; }
+    double Scalar3 { get; }
 
-    Float64Scalar Scalar12 { get; }
+    double Scalar12 { get; }
 
-    Float64Scalar Scalar13 { get; }
+    double Scalar13 { get; }
 
-    Float64Scalar Scalar23 { get; }
+    double Scalar23 { get; }
 
-    Float64Scalar Scalar123 { get; }
+    double Scalar123 { get; }
 
     bool IsZero();
 

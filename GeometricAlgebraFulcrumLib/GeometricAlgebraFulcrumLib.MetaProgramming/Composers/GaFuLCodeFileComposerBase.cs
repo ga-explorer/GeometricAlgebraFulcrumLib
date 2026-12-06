@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code;
+using GeometricAlgebraFulcrumLib.Utilities.Code;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic;
 using GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context;

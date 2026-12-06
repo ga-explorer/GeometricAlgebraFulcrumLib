@@ -1,17 +1,11 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Blades;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Blades;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Decoding;
 
-public abstract class CGaBladeDecoderBase<T>
+public abstract class CGaBladeDecoderBase<T>(CGaBlade<T> blade)
 {
-    public CGaBlade<T> Blade { get; }
+    public CGaBlade<T> Blade { get; } = blade;
 
     public CGaGeometricSpace<T> GeometricSpace 
         => Blade.GeometricSpace;
-
-
-    protected CGaBladeDecoderBase(CGaBlade<T> blade)
-    {
-        Blade = blade;
-    }
 }

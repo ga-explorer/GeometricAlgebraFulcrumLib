@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Combinations;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.Polynomials.Float64.CurveBasis;

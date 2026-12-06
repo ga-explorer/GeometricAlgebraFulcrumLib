@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Constants;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Constants;
 
 public enum GrKonvaJsTextAlign
 {

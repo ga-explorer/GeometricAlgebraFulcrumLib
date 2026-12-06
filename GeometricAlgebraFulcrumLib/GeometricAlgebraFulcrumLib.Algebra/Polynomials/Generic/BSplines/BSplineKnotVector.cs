@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
@@ -8,7 +8,7 @@ public sealed class BSplineKnotVector<T> :
     IReadOnlyList<BSplineKnot<T>>
 {
     private readonly List<BSplineKnot<T>> _knotList
-        = new List<BSplineKnot<T>>();
+        = [];
 
 
     public IScalarProcessor<T> ScalarProcessor { get; }

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian;
+namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian;
 
 public enum CGpEvolutionaryStrategy
 {

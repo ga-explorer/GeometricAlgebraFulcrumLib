@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -34,65 +34,63 @@ public class AutoDiffBenchmarks
        
     static void RunBenchmark(TextWriter resultWriter, TextWriter logWriter)
     {
-        var fac = new CsvHelper.Factory();
-        using (var csvWriter = fac.CreateWriter(resultWriter, CultureInfo.InvariantCulture))
+        //var fac = new CsvHelper.Factory();
+        using var csvWriter = CsvHelper.CsvWriter.Create(resultWriter);
+        csvWriter.WriteHeader<BenchmarkResult>();
+
+        int[] sizes = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000];
+        foreach (int sz in sizes)
         {
-            csvWriter.WriteHeader<BenchmarkResult>();
+            var row = new BenchmarkResult();
 
-            int[] sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000 };
-            foreach (int sz in sizes)
-            {
-                var row = new BenchmarkResult();
-
-                var termsCount = sz; row.NumberOfTerms = termsCount;
-                var varsCount = sz; row.NumberOfVars = varsCount;
-                var grad = new double[sz];
+            var termsCount = sz; row.NumberOfTerms = termsCount;
+            var varsCount = sz; row.NumberOfVars = varsCount;
+            var grad = new double[sz];
 
 
-                logWriter.WriteLine("Benchmark for {0} terms and {1} variables", termsCount, varsCount);
+            logWriter.WriteLine("Benchmark for {0} terms and {1} variables", termsCount, varsCount);
 
-                logWriter.Write("\tConstructing coefficients ...");
-                var coefficients = GenerateCoefficients(termsCount, varsCount);
-                logWriter.WriteLine(" done");
+            logWriter.Write("\tConstructing coefficients ...");
+            var coefficients = GenerateCoefficients(termsCount, varsCount);
+            logWriter.WriteLine(" done");
 
-                // generate variables
-                var vars = new Variable[varsCount];
-                for (var j = 0; j < sz; ++j)
-                    vars[j] = new Variable();
-
-
-                logWriter.Write("\tGenerating input data ...");
-                var inputData = new double[1000][];
-                for (var j = 0; j < inputData.Length; ++j)
-                    inputData[j] = RandomDoubles(varsCount);
-                logWriter.WriteLine(" done");
-                GC.Collect(GC.MaxGeneration, GCCollectionMode.Default, true);
+            // generate variables
+            var vars = new Variable[varsCount];
+            for (var j = 0; j < sz; ++j)
+                vars[j] = new Variable();
 
 
-                ICompiledTerm compiledTerm = null;
-                row.CompileMilliseconds = MeasureMsec("Constructing compiled term", logWriter, 
-                    () => compiledTerm = ConstructTerm(coefficients, vars));
+            logWriter.Write("\tGenerating input data ...");
+            var inputData = new double[1000][];
+            for (var j = 0; j < inputData.Length; ++j)
+                inputData[j] = RandomDoubles(varsCount);
+            logWriter.WriteLine(" done");
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Default, true);
 
-                row.MillisecondsPerManualEval = MeasureMsecPerOp("manual evaluation", 
-                    logWriter, inputData.Length, () => inputData.Sum(array => NativeEvaluate(coefficients, array)));
 
-                row.MillisecondsPerCompiledEval = MeasureMsecPerOp("AutoDiff compiled evaluation",
-                    logWriter, inputData.Length, () => inputData.Sum(array => compiledTerm.Evaluate(array)));
+            ICompiledTerm compiledTerm = null;
+            row.CompileMilliseconds = MeasureMsec("Constructing compiled term", logWriter, 
+                () => compiledTerm = ConstructTerm(coefficients, vars));
 
-                row.MillisecondsPerCompiledDiff = MeasureMsecPerOp("compiled differentiation",
-                    logWriter, inputData.Length, () =>
+            row.MillisecondsPerManualEval = MeasureMsecPerOp("manual evaluation", 
+                logWriter, inputData.Length, () => inputData.Sum(array => NativeEvaluate(coefficients, array)));
+
+            row.MillisecondsPerCompiledEval = MeasureMsecPerOp("AutoDiff compiled evaluation",
+                logWriter, inputData.Length, () => inputData.Sum(array => compiledTerm.Evaluate(array)));
+
+            row.MillisecondsPerCompiledDiff = MeasureMsecPerOp("compiled differentiation",
+                logWriter, inputData.Length, () =>
+                {
+                    var sum = 0.0;
+                    foreach (var array in inputData)
                     {
-                        var sum = 0.0;
-                        foreach (var array in inputData)
-                        {
-                            var val = compiledTerm.Differentiate(array, grad);
-                            sum += val + grad.Sum();
-                        }
-                        return sum;
-                    });
+                        var val = compiledTerm.Differentiate(array, grad);
+                        sum += val + grad.Sum();
+                    }
+                    return sum;
+                });
 
-                csvWriter.WriteRecord(row);
-            }
+            csvWriter.WriteRecord(row);
         }
     }
 

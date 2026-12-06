@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Angles;
@@ -22,7 +22,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Point(Scalar<T> pointX, Scalar<T> pointY)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return Point(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(pointX, pointY)
@@ -32,7 +32,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Point(LinVector2D<T> point)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return Point(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(point)
@@ -42,7 +42,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> LineFromPoints(LinVector2D<T> point1, LinVector2D<T> point2)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return LineFromPoints(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(point1),
@@ -53,7 +53,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> PlaneFromPoints(LinVector2D<T> point1, LinVector2D<T> point2, LinVector2D<T> point3)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return PlaneFromPoints(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(point1),
@@ -66,7 +66,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Point(Scalar<T> pointX, Scalar<T> pointY, Scalar<T> pointZ)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return Point(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(pointX, pointY, pointZ)
@@ -76,7 +76,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Point(LinVector3D<T> point)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return Point(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(point)
@@ -86,7 +86,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Line(LinVector2D<T> egaPoint, LinVector2D<T> egaDirection)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return Line(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(egaPoint),
@@ -97,7 +97,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> Line(LinVector3D<T> egaPoint, LinVector3D<T> egaDirection)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return Line(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(egaPoint),
@@ -108,7 +108,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> LineFromPoints(LinVector3D<T> point1, LinVector3D<T> point2)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return LineFromPoints(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(point1),
@@ -119,7 +119,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> PlaneFromPoints(LinVector3D<T> point1, LinVector3D<T> point2, LinVector3D<T> point3)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return PlaneFromPoints(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(point1),
@@ -169,7 +169,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaBlade<T> BisectorLine(LinVector2D<T> point1, LinVector2D<T> point2)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return BisectorLine(
             GeometricSpace.EncodeVGa.VectorAsXGaVector(point1),
@@ -254,7 +254,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Rotation(LinAngle<T> angle, LinVector2D<T> egaAxisPoint)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 
@@ -270,7 +270,7 @@ public sealed class CGaPGaEncoder<T> :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaVersor<T> Rotation(LinAngle<T> angle, LinVector3D<T> egaAxisPoint, LinVector3D<T> egaAxisDirection)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var (halfAngleCos, halfAngleSin) = angle.HalfPolarAngle();
 

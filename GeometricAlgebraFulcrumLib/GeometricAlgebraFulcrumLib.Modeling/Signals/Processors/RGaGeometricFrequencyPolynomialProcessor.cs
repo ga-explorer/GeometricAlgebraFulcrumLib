@@ -1,4 +1,4 @@
-﻿
+
 //using GeometricAlgebraFulcrumLib.Modeling.Signals.Interpolators;
 
 //namespace GeometricAlgebraFulcrumLib.Modeling.Signals.Processors;

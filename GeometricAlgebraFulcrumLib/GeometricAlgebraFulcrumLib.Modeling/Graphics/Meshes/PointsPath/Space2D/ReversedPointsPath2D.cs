@@ -1,22 +1,15 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
 
-public class ReversedPointsPath2D : 
-    PSeqReverse1D<LinFloat64Vector2D>, 
+public class ReversedPointsPath2D(IPointsPath2D basePath) :
+    PSeqReverse1D<LinFloat64Vector2D>(basePath),
     IPointsPath2D
 {
-    public IPointsPath2D BasePath { get; }
+    public IPointsPath2D BasePath { get; } = basePath;
 
 
-    public ReversedPointsPath2D(IPointsPath2D basePath)
-        : base(basePath)
-    {
-        BasePath = basePath;
-    }
-
-        
     public bool IsValid()
     {
         return this.All(p => p.IsValid());

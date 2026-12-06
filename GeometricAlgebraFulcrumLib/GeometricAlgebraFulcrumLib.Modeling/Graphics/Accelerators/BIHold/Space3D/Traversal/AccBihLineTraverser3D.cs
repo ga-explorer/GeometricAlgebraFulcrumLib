@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Computers;
@@ -37,7 +37,7 @@ public sealed class AccBihLineTraverser3D<T>
 
 
     private readonly List<AccBihLineTraversalState3D> _statesList =
-        new List<AccBihLineTraversalState3D>();
+        [];
 
 
     public IAccBih3D<T> Bih { get; }

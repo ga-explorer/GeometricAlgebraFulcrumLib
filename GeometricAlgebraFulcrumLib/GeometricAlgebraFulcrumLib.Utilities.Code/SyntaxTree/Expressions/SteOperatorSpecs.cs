@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 
 public enum SteOperatorPosition { Infix = 0, Prefix = 1, Suffix = 2 }
 

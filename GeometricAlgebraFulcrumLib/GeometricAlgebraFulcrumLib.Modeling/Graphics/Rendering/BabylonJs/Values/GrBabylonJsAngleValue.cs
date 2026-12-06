@@ -1,17 +1,22 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.AttributeSet;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs.Values;
 
 public sealed class GrBabylonJsAngleValue :
-    SparseCodeAttributeValue<LinFloat64Angle>
+    SparseCodeAttributeValue<ILinFloat64Angle>
 {
     public static implicit operator GrBabylonJsAngleValue(string valueText)
     {
         return new GrBabylonJsAngleValue(valueText);
     }
 
-    public static implicit operator GrBabylonJsAngleValue(LinFloat64Angle value)
+    public static implicit operator GrBabylonJsAngleValue(LinFloat64PolarAngle value)
+    {
+        return new GrBabylonJsAngleValue(value);
+    }
+
+    public static implicit operator GrBabylonJsAngleValue(LinFloat64TurnAngle value)
     {
         return new GrBabylonJsAngleValue(value);
     }
@@ -27,7 +32,7 @@ public sealed class GrBabylonJsAngleValue :
     {
     }
 
-    private GrBabylonJsAngleValue(LinFloat64Angle value)
+    private GrBabylonJsAngleValue(ILinFloat64Angle value)
         : base(value)
     {
     }

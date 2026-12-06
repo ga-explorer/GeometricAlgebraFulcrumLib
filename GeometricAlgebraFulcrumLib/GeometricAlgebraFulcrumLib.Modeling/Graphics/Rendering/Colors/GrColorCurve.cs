@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -23,7 +23,7 @@ public class GrColorCurve
                 .CreateAdaptiveCurve3D(
                     new SampledCurve3D.SamplingOptions
                     {
-                        FrameAngleDifference = LinFloat64PolarAngle.CreateFromDegrees(5),
+                        FrameAngleDifference = LinFloat64PolarAngle.FromDegrees(5),
                         MinDepth = 3,
                         MaxDepth = 16
                     }

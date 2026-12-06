@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
@@ -13,7 +13,7 @@ public sealed class XeoglMatrixTransform : IXeoglNumericalTransform
 
 
     public SquareMatrix4 Matrix { get; }
-        = SquareMatrix4.CreateIdentityMatrix();
+        = SquareMatrix4.Identity();
 
 
     public bool ContainsMatrix => Matrix.IsIdentity();
@@ -41,7 +41,7 @@ public sealed class XeoglMatrixTransform : IXeoglNumericalTransform
         => Matrix;
 
     public LinFloat64Quaternion GetQuaternionTuple()
-        => LinFloat64Quaternion.Create(1, 0, 0, 0);
+        => LinFloat64Quaternion.FromScalar(1);
 
     public LinFloat64Vector3D GetRotateTuple()
         => LinFloat64Vector3D.Zero;

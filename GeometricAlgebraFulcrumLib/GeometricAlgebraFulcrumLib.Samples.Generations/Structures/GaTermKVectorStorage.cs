@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Samples.Generations.Structures;
+namespace GeometricAlgebraFulcrumLib.Samples.Generations.Structures;
 
 public sealed record GaTermKVectorStorage(int VSpaceDimensions, ulong Id, double Scalar) :
     IGaKVectorStorage

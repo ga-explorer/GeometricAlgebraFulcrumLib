@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Elements;
 using System.Runtime.CompilerServices;
@@ -8,45 +8,35 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Decoding;
 public sealed class CGaBladeDecoder<T> :
     CGaBladeDecoderBase<T>
 {
-    private CGaVGaDirectionBladeDecoder<T>? _vgaDirectionDecoder;
     public CGaVGaDirectionBladeDecoder<T> VGaDirection 
-        => _vgaDirectionDecoder ??= new CGaVGaDirectionBladeDecoder<T>(Blade);
-    
-    private CGaPGaFlatBladeDecoder<T>? _pgaFlatDecoder;
+        => field ??= new CGaVGaDirectionBladeDecoder<T>(Blade);
+
     public CGaPGaFlatBladeDecoder<T> PGaFlat 
-        => _pgaFlatDecoder ??= new CGaPGaFlatBladeDecoder<T>(Blade);
-    
-    private CGaIpnsDirectionBladeDecoder<T>? _ipnsDirectionDecoder;
+        => field ??= new CGaPGaFlatBladeDecoder<T>(Blade);
+
     public CGaIpnsDirectionBladeDecoder<T> IpnsDirection 
-        => _ipnsDirectionDecoder ??= new CGaIpnsDirectionBladeDecoder<T>(Blade);
-    
-    private CGaIpnsTangentBladeDecoder<T>? _ipnsTangentDecoder;
+        => field ??= new CGaIpnsDirectionBladeDecoder<T>(Blade);
+
     public CGaIpnsTangentBladeDecoder<T> IpnsTangent 
-        => _ipnsTangentDecoder ??= new CGaIpnsTangentBladeDecoder<T>(Blade);
-    
-    private CGaIpnsFlatBladeDecoder<T>? _ipnsFlatDecoder;
+        => field ??= new CGaIpnsTangentBladeDecoder<T>(Blade);
+
     public CGaIpnsFlatBladeDecoder<T> IpnsFlat 
-        => _ipnsFlatDecoder ??= new CGaIpnsFlatBladeDecoder<T>(Blade);
+        => field ??= new CGaIpnsFlatBladeDecoder<T>(Blade);
 
-    private CGaIpnsRoundBladeDecoder<T>? _ipnsRoundDecoder;
     public CGaIpnsRoundBladeDecoder<T> IpnsRound 
-        => _ipnsRoundDecoder ??= new CGaIpnsRoundBladeDecoder<T>(Blade);
-    
-    private CGaOpnsDirectionBladeDecoder<T>? _opnsDirectionDecoder;
-    public CGaOpnsDirectionBladeDecoder<T> OpnsDirection 
-        => _opnsDirectionDecoder ??= new CGaOpnsDirectionBladeDecoder<T>(Blade);
-    
-    private CGaOpnsTangentBladeDecoder<T>? _opnsTangentDecoder;
-    public CGaOpnsTangentBladeDecoder<T> OpnsTangent 
-        => _opnsTangentDecoder ??= new CGaOpnsTangentBladeDecoder<T>(Blade);
-    
-    private CGaOpnsFlatBladeDecoder<T>? _opnsFlatDecoder;
-    public CGaOpnsFlatBladeDecoder<T> OpnsFlat 
-        => _opnsFlatDecoder ??= new CGaOpnsFlatBladeDecoder<T>(Blade);
+        => field ??= new CGaIpnsRoundBladeDecoder<T>(Blade);
 
-    private CGaOpnsRoundBladeDecoder<T>? _opnsRoundDecoder;
+    public CGaOpnsDirectionBladeDecoder<T> OpnsDirection 
+        => field ??= new CGaOpnsDirectionBladeDecoder<T>(Blade);
+
+    public CGaOpnsTangentBladeDecoder<T> OpnsTangent 
+        => field ??= new CGaOpnsTangentBladeDecoder<T>(Blade);
+
+    public CGaOpnsFlatBladeDecoder<T> OpnsFlat 
+        => field ??= new CGaOpnsFlatBladeDecoder<T>(Blade);
+
     public CGaOpnsRoundBladeDecoder<T> OpnsRound 
-        => _opnsRoundDecoder ??= new CGaOpnsRoundBladeDecoder<T>(Blade);
+        => field ??= new CGaOpnsRoundBladeDecoder<T>(Blade);
 
 
     internal CGaBladeDecoder(CGaBlade<T> blade) 
@@ -64,7 +54,7 @@ public sealed class CGaBladeDecoder<T> :
         );
     }
 
-    public CGaElement<T> Element(CGaBlade<T> egaProbePoint, CGaElementSpecs<T> specs)
+    public CGaElement<T> Element(CGaBlade<T> vgaProbePoint, CGaElementSpecs<T> specs)
     {
         if (specs.Encoding == CGaElementEncoding.VGa)
             return specs.Kind switch
@@ -79,7 +69,7 @@ public sealed class CGaBladeDecoder<T> :
             return specs.Kind switch
             {
                 CGaElementKind.Flat =>
-                    Blade.Decode.PGaFlat.Element(egaProbePoint),
+                    Blade.Decode.PGaFlat.Element(vgaProbePoint),
 
                 _ => throw new InvalidOperationException()
             };
@@ -88,16 +78,16 @@ public sealed class CGaBladeDecoder<T> :
             return specs.Kind switch
             {
                 CGaElementKind.Direction =>
-                    Blade.Decode.OpnsDirection.Element(egaProbePoint),
+                    Blade.Decode.OpnsDirection.Element(vgaProbePoint),
 
                 CGaElementKind.Tangent =>
-                    Blade.Decode.OpnsTangent.Element(egaProbePoint),
+                    Blade.Decode.OpnsTangent.Element(vgaProbePoint),
 
                 CGaElementKind.Flat =>
-                    Blade.Decode.OpnsFlat.Element(egaProbePoint),
+                    Blade.Decode.OpnsFlat.Element(vgaProbePoint),
 
                 CGaElementKind.Round =>
-                    Blade.Decode.OpnsRound.Element(egaProbePoint),
+                    Blade.Decode.OpnsRound.Element(vgaProbePoint),
 
                 _ => throw new InvalidOperationException()
             };
@@ -106,16 +96,16 @@ public sealed class CGaBladeDecoder<T> :
             return specs.Kind switch
             {
                 CGaElementKind.Direction =>
-                    Blade.Decode.IpnsDirection.Element(egaProbePoint),
+                    Blade.Decode.IpnsDirection.Element(vgaProbePoint),
 
                 CGaElementKind.Tangent =>
-                    Blade.Decode.IpnsTangent.Element(egaProbePoint),
+                    Blade.Decode.IpnsTangent.Element(vgaProbePoint),
 
                 CGaElementKind.Flat =>
-                    Blade.Decode.IpnsFlat.Element(egaProbePoint),
+                    Blade.Decode.IpnsFlat.Element(vgaProbePoint),
 
                 CGaElementKind.Round =>
-                    Blade.Decode.IpnsRound.Element(egaProbePoint),
+                    Blade.Decode.IpnsRound.Element(vgaProbePoint),
 
                 _ => throw new InvalidOperationException()
             };

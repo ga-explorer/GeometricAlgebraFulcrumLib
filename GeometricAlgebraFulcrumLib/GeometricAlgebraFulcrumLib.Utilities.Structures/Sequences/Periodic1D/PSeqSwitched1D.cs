@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
@@ -8,11 +8,10 @@ public class PSeqSwitched1D<T>
 {
     public IReadOnlyList<IPeriodicSequence1D<T>> BaseSequences { get; }
 
-    private int _selectedSequenceIndex;
     public int SelectedSequenceIndex
     {
-        get => _selectedSequenceIndex;
-        set => _selectedSequenceIndex = value.Mod(BaseSequences.Count);
+        get;
+        set => field = value.Mod(BaseSequences.Count);
     }
 
     public int Count 

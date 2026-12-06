@@ -1,5 +1,6 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using System.Runtime.CompilerServices;
 
@@ -84,7 +85,7 @@ public static class LinFloat64Vector3DComposerUtils
 
         return new LinFloat64SphericalVector3D(
             (r / position.Item3).CosToPolarAngle(),
-            LinFloat64PolarAngle.CreateFromVector(position.Item1, position.Item2),
+            LinFloat64PolarAngle.FromVector(position.Item1, position.Item2),
             r
         );
     }
@@ -100,7 +101,7 @@ public static class LinFloat64Vector3DComposerUtils
 
         return new LinFloat64SphericalUnitVector3D(
             (r / position.Item3).CosToPolarAngle(),
-            LinFloat64PolarAngle.CreateFromVector(position.Item1, position.Item2)
+            LinFloat64PolarAngle.FromVector(position.Item1, position.Item2)
         );
     }
 
@@ -138,7 +139,7 @@ public static class LinFloat64Vector3DComposerUtils
         var sinTheta = Math.Sqrt(1 - cosTheta * cosTheta);
 
         var (cosPhi, sinPhi) = 
-            LinFloat64PolarAngle.CreateFromVector(vector.Item1, vector.Item2);
+            LinFloat64PolarAngle.FromVector(vector.Item1, vector.Item2);
 
         return LinFloat64Vector3D.Create(
             sinTheta * cosPhi,
@@ -170,7 +171,7 @@ public static class LinFloat64Vector3DComposerUtils
         var sinTheta = (1 - cosTheta * cosTheta).Sqrt();
         
         var (cosPhi, sinPhi) = 
-            LinFloat64PolarAngle.CreateFromVector(vector.Item1, vector.Item2);
+            LinFloat64PolarAngle.FromVector(vector.Item1, vector.Item2);
 
         return LinFloat64Vector3D.Create(
             cosTheta * cosPhi,
@@ -192,7 +193,7 @@ public static class LinFloat64Vector3DComposerUtils
     public static LinFloat64Vector3D GetUnitLinVectorPhi(this ITriplet<double> vector)
     {
         var (cosPhi, sinPhi) = 
-            LinFloat64PolarAngle.CreateFromVector(vector.Item1, vector.Item2);
+            LinFloat64PolarAngle.FromVector(vector.Item1, vector.Item2);
 
         return LinFloat64Vector3D.Create(-sinPhi, cosPhi, 0);
     }

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Structures;
+namespace GeometricAlgebraFulcrumLib.Utilities.Structures;
 
 public sealed class IntegerSequenceGenerator
 {

@@ -1,16 +1,10 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.SpaceND;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.SpaceND;
 
-public readonly struct BoundsND
+public readonly struct BoundsND(float[] min, float[] max)
 {
-    public readonly float[] Min;
-    public readonly float[] Max;
+    public readonly float[] Min = min;
+    public readonly float[] Max = max;
     public int Dimensions => Min.Length;
-
-    public BoundsND(float[] min, float[] max)
-    {
-        Min = min;
-        Max = max;
-    }
 
     public float[] Center()
     {

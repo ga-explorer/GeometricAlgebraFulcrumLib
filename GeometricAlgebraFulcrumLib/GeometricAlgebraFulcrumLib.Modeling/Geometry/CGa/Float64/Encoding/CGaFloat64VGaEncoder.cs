@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
@@ -8,6 +8,7 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Blades;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Versors;
+
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Float64.Encoding;
 
@@ -21,39 +22,39 @@ public class CGaFloat64VGaEncoder :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector VectorAsXGaVector(double x, double y)
+    internal XGaFloat64Vector XGaVector(double x, double y)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4DOrMore();
 
         return GeometricSpace.ConformalProcessor.Vector(0, 0, x, y);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector VectorAsXGaVector(ILinFloat64Vector2D mv)
+    internal XGaFloat64Vector XGaVector(ILinFloat64Vector2D mv)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4DOrMore();
 
         return GeometricSpace.ConformalProcessor.Vector(0, 0, mv.X, mv.Y);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector VectorAsXGaVector(double x, double y, double z)
+    internal XGaFloat64Vector XGaVector(double x, double y, double z)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5DOrMore();
 
         return GeometricSpace.ConformalProcessor.Vector(0, 0, x, y, z);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector VectorAsXGaVector(ILinFloat64Vector3D mv)
+    internal XGaFloat64Vector XGaVector(ILinFloat64Vector3D mv)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5DOrMore();
 
         return GeometricSpace.ConformalProcessor.Vector(0, 0, mv.X, mv.Y, mv.Z);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector VectorAsXGaVector(LinFloat64Vector mv)
+    internal XGaFloat64Vector XGaVector(LinFloat64Vector mv)
     {
         var composer = GeometricSpace.ConformalProcessor.CreateVectorComposer();
 
@@ -64,7 +65,22 @@ public class CGaFloat64VGaEncoder :
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector VectorAsXGaVector(params double[] mv)
+    internal XGaFloat64Vector XGaVector(params double[] mv)
+    {
+        var composer = GeometricSpace.ConformalProcessor.CreateVectorComposer();
+
+        var index = 0;
+        foreach (var scalar in mv)
+        {
+            composer.SetVectorTerm(index + 2, scalar);
+            index++;
+        }
+
+        return composer.GetVector();
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal XGaFloat64Vector XGaVector(IEnumerable<double> mv)
     {
         var composer = GeometricSpace.ConformalProcessor.CreateVectorComposer();
 
@@ -79,7 +95,7 @@ public class CGaFloat64VGaEncoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Vector VectorAsXGaVector(XGaFloat64Vector mv)
+    internal XGaFloat64Vector XGaVector(XGaFloat64Vector mv)
     {
         Debug.Assert(mv.Processor.IsEuclidean);
 
@@ -93,9 +109,9 @@ public class CGaFloat64VGaEncoder :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Bivector BivectorAsXGaBivector(double xy)
+    internal XGaFloat64Bivector XGaBivector(double xy)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -104,9 +120,9 @@ public class CGaFloat64VGaEncoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Bivector BivectorAsXGaBivector(LinFloat64Bivector2D bivector)
+    internal XGaFloat64Bivector XGaBivector(LinFloat64Bivector2D bivector)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -115,9 +131,9 @@ public class CGaFloat64VGaEncoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Bivector BivectorAsXGaBivector(double xy, double xz, double yz)
+    internal XGaFloat64Bivector XGaBivector(double xy, double xz, double yz)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -128,9 +144,9 @@ public class CGaFloat64VGaEncoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Bivector BivectorAsXGaBivector(LinFloat64Bivector3D bivector)
+    internal XGaFloat64Bivector XGaBivector(LinFloat64Bivector3D bivector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return GeometricSpace.ConformalProcessor
             .CreateBivectorComposer()
@@ -141,7 +157,7 @@ public class CGaFloat64VGaEncoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64Bivector BivectorAsXGaBivector(XGaFloat64Bivector mv)
+    internal XGaFloat64Bivector XGaBivector(XGaFloat64Bivector mv)
     {
         Debug.Assert(mv.Processor.IsEuclidean);
 
@@ -155,23 +171,24 @@ public class CGaFloat64VGaEncoder :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64KVector TrivectorAsXGaKVector(double xyzScalar)
+    internal XGaFloat64KVector XGaTrivector(double xyzScalar)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return xyzScalar * GeometricSpace.Ie.InternalKVector;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64KVector TrivectorAsXGaKVector(LinFloat64Trivector3D trivector)
+    internal XGaFloat64KVector XGaTrivector(LinFloat64Trivector3D trivector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         return trivector.Scalar123 * GeometricSpace.Ie.InternalKVector;
     }
 
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public XGaFloat64KVector KVectorAsXGaKVector(XGaFloat64KVector mv)
+    internal XGaFloat64KVector XGaKVector(XGaFloat64KVector mv)
     {
         Debug.Assert(mv.Processor.IsEuclidean);
 
@@ -182,15 +199,14 @@ public class CGaFloat64VGaEncoder :
 
         return composer.GetKVector();
     }
-
-
+    
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Blade Vector(double x, double y)
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            VectorAsXGaVector(x, y)
+            XGaVector(x, y)
         );
     }
 
@@ -199,7 +215,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            VectorAsXGaVector(mv)
+            XGaVector(mv)
         );
     }
 
@@ -208,7 +224,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            VectorAsXGaVector(x, y, z)
+            XGaVector(x, y, z)
         );
     }
 
@@ -217,7 +233,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            VectorAsXGaVector(mv)
+            XGaVector(mv)
         );
     }
 
@@ -226,7 +242,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            VectorAsXGaVector(mv)
+            XGaVector(mv)
         );
     }
     
@@ -235,7 +251,16 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            VectorAsXGaVector(mvScalars)
+            XGaVector(mvScalars)
+        );
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public CGaFloat64Blade Vector(IEnumerable<double> mvScalars)
+    {
+        return new CGaFloat64Blade(
+            GeometricSpace,
+            XGaVector(mvScalars)
         );
     }
 
@@ -244,7 +269,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            VectorAsXGaVector(mv)
+            XGaVector(mv)
         );
     }
 
@@ -254,7 +279,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            BivectorAsXGaBivector(xy)
+            XGaBivector(xy)
         );
     }
 
@@ -263,7 +288,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            BivectorAsXGaBivector(bivector)
+            XGaBivector(bivector)
         );
     }
 
@@ -272,7 +297,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            BivectorAsXGaBivector(xy, xz, yz)
+            XGaBivector(xy, xz, yz)
         );
     }
 
@@ -281,7 +306,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            BivectorAsXGaBivector(bivector)
+            XGaBivector(bivector)
         );
     }
 
@@ -290,7 +315,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            BivectorAsXGaBivector(mv)
+            XGaBivector(mv)
         );
     }
 
@@ -300,7 +325,7 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            TrivectorAsXGaKVector(xyzScalar)
+            XGaTrivector(xyzScalar)
         );
     }
 
@@ -309,24 +334,25 @@ public class CGaFloat64VGaEncoder :
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            TrivectorAsXGaKVector(trivector)
+            XGaTrivector(trivector)
         );
     }
+
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public CGaFloat64Blade Blade(XGaFloat64KVector mv)
     {
         return new CGaFloat64Blade(
             GeometricSpace,
-            KVectorAsXGaKVector(mv)
+            XGaKVector(mv)
         );
     }
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation(LinFloat64Angle angle, double bivectorXy = 1d)
+    public CGaFloat64Versor Rotation(ILinFloat64Angle angle, double bivectorXy = 1d)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var (halfAngleCos, halfAngleSin) =
             angle.HalfPolarAngle();
@@ -344,9 +370,9 @@ public class CGaFloat64VGaEncoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation(LinFloat64Angle angle, LinFloat64Bivector2D bivector)
+    public CGaFloat64Versor Rotation(ILinFloat64Angle angle, LinFloat64Bivector2D bivector)
     {
-        Debug.Assert(GeometricSpace.Is4D);
+        GeometricSpace.ValidateIs4D();
 
         var (halfAngleCos, halfAngleSin) =
             angle.HalfPolarAngle();
@@ -363,7 +389,7 @@ public class CGaFloat64VGaEncoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation(LinFloat64Angle angle, double bivectorXy, double bivectorXz, double bivectorYz)
+    public CGaFloat64Versor Rotation(ILinFloat64Angle angle, double bivectorXy, double bivectorXz, double bivectorYz)
     {
         var (halfAngleCos, halfAngleSin) =
             angle.HalfPolarAngle();
@@ -383,9 +409,9 @@ public class CGaFloat64VGaEncoder :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public CGaFloat64Versor Rotation(LinFloat64Angle angle, LinFloat64Bivector3D bivector)
+    public CGaFloat64Versor Rotation(ILinFloat64Angle angle, LinFloat64Bivector3D bivector)
     {
-        Debug.Assert(GeometricSpace.Is5D);
+        GeometricSpace.ValidateIs5D();
 
         var (halfAngleCos, halfAngleSin) =
             angle.HalfPolarAngle();

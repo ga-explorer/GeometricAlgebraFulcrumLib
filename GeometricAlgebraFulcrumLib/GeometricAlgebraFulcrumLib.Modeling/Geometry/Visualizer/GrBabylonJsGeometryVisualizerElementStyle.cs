@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.Visualizer;
@@ -7,16 +7,15 @@ public abstract record GrBabylonJsGeometryVisualizerElementStyle
 {
     public GrBabylonJsGeometryAnimationComposer AnimationComposer { get; }
 
-    private double _thickness;
     public double Thickness
     {
-        get => _thickness;
+        get;
         protected set
         {
             if (!value.IsValid() || value <= 0 || value > 1)
                 throw new ArgumentOutOfRangeException(nameof(value));
 
-            _thickness = value;
+            field = value;
         }
     }
 

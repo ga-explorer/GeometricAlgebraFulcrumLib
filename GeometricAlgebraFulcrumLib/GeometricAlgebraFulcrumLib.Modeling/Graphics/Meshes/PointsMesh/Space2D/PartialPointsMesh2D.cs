@@ -1,21 +1,14 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsPath.Space2D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic1D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Sequences.Periodic2D;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Meshes.PointsMesh.Space2D;
 
-public sealed class PartialPointsMesh2D
-    : PSeqPartial2D<LinFloat64Vector2D>, IPointsMesh2D
+public sealed class PartialPointsMesh2D(IPointsMesh2D baseMesh)
+    : PSeqPartial2D<LinFloat64Vector2D>(baseMesh), IPointsMesh2D
 {
-    public IPointsMesh2D BaseMesh { get; }
-
-
-    public PartialPointsMesh2D(IPointsMesh2D baseMesh)
-        : base(baseMesh)
-    {
-        BaseMesh = baseMesh;
-    }
+    public IPointsMesh2D BaseMesh { get; } = baseMesh;
 
 
     public override PSeqSlice1D<LinFloat64Vector2D> GetSliceAt(int dimension, int index)

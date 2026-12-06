@@ -1,5 +1,6 @@
-﻿// Copyright 2017-2018 Alexander Luzgarev
+// Copyright 2017-2018 Alexander Luzgarev
 
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 using System.IO.Compression;
 using System.Numerics;
 using System.Text;
@@ -656,7 +657,7 @@ namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.Matlab
                 writer.Write((byte)0x78);
                 writer.Write((byte)0x9c);
                 compressedStream.CopyTo(writer.BaseStream);
-                writer.Write(BitConverter.GetBytes(crc).Reverse().ToArray());
+                writer.Write(BitConverter.GetBytes(crc).ArrayReverse());
             }
         }
     }

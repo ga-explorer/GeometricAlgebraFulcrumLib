@@ -1,10 +1,10 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Styles;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Styles;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Values;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.KonvaJs.Filters;
 
-public class GrKonvaFilterEmboss :
-    GrKonvaFilter
+public class GrKonvaFilterEmboss(GrKonvaShapeStyle parentStyle) :
+    GrKonvaFilter(parentStyle)
 {
     public override string FilterName 
         => "Emboss";
@@ -32,11 +32,5 @@ public class GrKonvaFilterEmboss :
     {
         get => ParentStyle.GetAttributeValueOrNull<GrKonvaJsEmbossDirectionValue>("EmbossDirection");
         set => ParentStyle.SetAttributeValue("EmbossDirection", value);
-    }
-
-
-    public GrKonvaFilterEmboss(GrKonvaShapeStyle parentStyle) 
-        : base(parentStyle)
-    {
     }
 }

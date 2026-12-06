@@ -1,4 +1,4 @@
-﻿using Microsoft.CSharp.RuntimeBinder;
+using Microsoft.CSharp.RuntimeBinder;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures;
 

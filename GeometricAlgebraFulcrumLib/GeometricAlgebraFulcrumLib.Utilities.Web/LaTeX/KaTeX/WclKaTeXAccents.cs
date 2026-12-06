@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.KaTeX.Expressions;
+using GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.KaTeX.Expressions;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Web.LaTeX.KaTeX;
 

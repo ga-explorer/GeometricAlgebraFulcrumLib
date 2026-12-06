@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Generators.ThreeJs;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Generators.ThreeJs;
 
 public sealed class ThreeJsComponentData
 {

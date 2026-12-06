@@ -1,8 +1,9 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Excel;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Languages.Excel;
 using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Composite;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Numbers;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code.Excel;
 
@@ -134,7 +135,7 @@ public sealed class MetaExpressionToExcelConverter :
             case "Log":
                 return SteExpression.CreateFunction(
                     argumentsArray.Length == 1 ? "LN" : "LOG",
-                    argumentsArray.Length == 1 ? argumentsArray : argumentsArray.Reverse()
+                    argumentsArray.Length == 1 ? argumentsArray : argumentsArray.ArrayReverse()
                 );
 
             case "Log10":

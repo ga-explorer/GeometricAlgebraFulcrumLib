@@ -1,4 +1,4 @@
-﻿using CSharpMath.SkiaSharp;
+using CSharpMath.SkiaSharp;
 using GeometricAlgebraFulcrumLib.Samples.Modeling.Graphics.SkiaSharp;
 
 namespace GeometricAlgebraFulcrumLib.Samples.Modeling.Graphics.LaTeX;

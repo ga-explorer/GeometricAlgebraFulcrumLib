@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous;
+namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous;
 
 public class QuantizedHistogramPdf :
     Random

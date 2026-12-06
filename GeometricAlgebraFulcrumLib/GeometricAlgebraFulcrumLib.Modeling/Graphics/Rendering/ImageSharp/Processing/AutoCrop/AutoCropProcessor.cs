@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Extensions;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Extensions;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop.Models;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
@@ -7,23 +7,16 @@ using SixLabors.ImageSharp.Processing.Processors;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ImageSharp.Processing.AutoCrop;
 
-public class AutoCropProcessor : CloningImageProcessor
+public class AutoCropProcessor(IAutoCropSettings settings) : CloningImageProcessor
 {
-    private readonly IAutoCropSettings _settings;
-
     public ICropAnalysis CropAnalysis { get; internal set; }
     public IWeightAnalysis WeightAnalysis { get; internal set; }
-
-    public AutoCropProcessor(IAutoCropSettings settings)
-    {
-        _settings = settings;
-    }
 
     public override ICloningImageProcessor<TPixel> CreatePixelSpecificCloningProcessor<TPixel>(Configuration configuration, Image<TPixel> source, Rectangle sourceRectangle)
     {
         if (source is Image<Rgb24> rgbSource)
         {
-            var processor = new RgbAutoCropProcessor(configuration, _settings, rgbSource);
+            var processor = new RgbAutoCropProcessor(configuration, settings, rgbSource);
 
             CropAnalysis = processor.CropAnalysis;
             WeightAnalysis = processor.WeightAnalysis;
@@ -32,7 +25,7 @@ public class AutoCropProcessor : CloningImageProcessor
         }
         else if (source is Image<Rgba32> rgbaSource)
         {
-            var processor = new RgbaAutoCropProcessor(configuration, _settings, rgbaSource);
+            var processor = new RgbaAutoCropProcessor(configuration, settings, rgbaSource);
 
             CropAnalysis = processor.CropAnalysis;
             WeightAnalysis = processor.WeightAnalysis;
@@ -44,21 +37,19 @@ public class AutoCropProcessor : CloningImageProcessor
     }
 }
 
-public abstract class AutoCropProcessor<TPixel> : ICloningImageProcessor<TPixel> where TPixel : unmanaged, IPixel<TPixel>
+public abstract class AutoCropProcessor<TPixel>(
+    Configuration configuration,
+    IAutoCropSettings settings,
+    Image<TPixel> source)
+    : ICloningImageProcessor<TPixel>
+    where TPixel : unmanaged, IPixel<TPixel>
 {
-    protected readonly Configuration Configuration;
-    protected readonly IAutoCropSettings Settings;
-    protected readonly Image<TPixel> Source;
+    protected readonly Configuration Configuration = configuration;
+    protected readonly IAutoCropSettings Settings = settings;
+    protected readonly Image<TPixel> Source = source;
 
     public ICropAnalysis CropAnalysis { get; set; }
     public IWeightAnalysis WeightAnalysis { get; set; }
-
-    protected AutoCropProcessor(Configuration configuration, IAutoCropSettings settings, Image<TPixel> source)
-    {
-        Configuration = configuration;
-        Source = source;
-        Settings = settings;
-    }
 
     public Image<TPixel> CloneAndExecute()
     {

@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.UnitTests.AutoDiff;
+namespace GeometricAlgebraFulcrumLib.UnitTests.AutoDiff;
 
 static class Utils
 {

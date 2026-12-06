@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Functions;
 using GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Mutation;

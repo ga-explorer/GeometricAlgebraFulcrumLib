@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Structures.Files;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Files;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using GeometricAlgebraFulcrumLib.Utilities.Web.Html.Media;
 using SixLabors.ImageSharp;
@@ -50,7 +50,7 @@ public class GrVisualImageComposer :
         WorkingFolder = workingFolder;
         PngImageFileName = pngImageFileName;
         BaseColor = baseColor;
-        BaseImage = new Image<Rgba32>(width, height, BaseColor);
+        BaseImage = new Image<Rgba32>(width, height, BaseColor.ToPixel<Rgba32>());
     }
     
     public GrVisualImageComposer(string workingFolder, string pngImageFileName, Image baseImage)
@@ -79,14 +79,14 @@ public class GrVisualImageComposer :
 
     public GrVisualImageComposer SetBaseImage(int width, int height)
     {
-        BaseImage = new Image<Rgba32>(width, height, BaseColor);
+        BaseImage = new Image<Rgba32>(width, height, BaseColor.ToPixel<Rgba32>());
 
         return this;
     }
 
     public GrVisualImageComposer SetBaseImage(int width, int height, Color baseColor)
     {
-        BaseImage = new Image<Rgba32>(width, height, baseColor);
+        BaseImage = new Image<Rgba32>(width, height, baseColor.ToPixel<Rgba32>());
 
         return this;
     }
@@ -119,7 +119,7 @@ public class GrVisualImageComposer :
         var width = ImageWidth + deltaLeft + deltaRight;
         var height = ImageHeight + deltaTop + deltaBottom;
 
-        var baseImage = new Image<Rgba32>(width, height, baseColor); 
+        var baseImage = new Image<Rgba32>(width, height, baseColor.ToPixel<Rgba32>()); 
 
         baseImage.Mutate(x => 
             x.DrawImage(

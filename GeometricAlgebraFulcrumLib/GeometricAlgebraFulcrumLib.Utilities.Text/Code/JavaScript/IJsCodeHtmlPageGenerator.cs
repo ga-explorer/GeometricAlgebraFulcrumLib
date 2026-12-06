@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
 
 public interface IJsCodeHtmlPageGenerator
 {

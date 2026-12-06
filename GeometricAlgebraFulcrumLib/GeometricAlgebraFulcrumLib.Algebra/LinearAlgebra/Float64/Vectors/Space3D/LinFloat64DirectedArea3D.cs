@@ -1,11 +1,11 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 
-public sealed record LinFloat64DirectedArea3D(LinFloat64Vector3D Direction1, LinFloat64Vector3D Direction2) :
+public readonly record struct LinFloat64DirectedArea3D(LinFloat64Vector3D Direction1, LinFloat64Vector3D Direction2) :
     IAlgebraicElement
 {
-    public LinFloat64Angle Angle
+    public ILinFloat64Angle Angle
         => Direction1.GetAngle(Direction2);
 
     public LinFloat64Bivector3D Bivector

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Tuples;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space3D.Float64;
@@ -159,7 +159,7 @@ public sealed class GrLineGeometry3D
             throw new InvalidOperationException();
 
         _vertexPoints = pointsList;
-        _vertexIndicesList = new List<int>();
+        _vertexIndicesList = [];
     }
 
     private GrLineGeometry3D(IReadOnlyList<LinFloat64Vector3D> pointsList, List<int> vertexIndicesList)

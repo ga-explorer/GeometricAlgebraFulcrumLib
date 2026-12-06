@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
@@ -37,7 +37,7 @@ public static class Float64Path3DComposerUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Float64ComputedPath3D ToParametricCurve3D(this LinFloat64PolarAngleTimeSignal curve, Func<LinFloat64Angle, LinFloat64Vector3D> vectorMapping)
+    public static Float64ComputedPath3D ToParametricCurve3D(this LinFloat64PolarAngleTimeSignal curve, Func<ILinFloat64Angle, LinFloat64Vector3D> vectorMapping)
     {
         return Float64ComputedPath3D.Finite(
             curve.TimeRange,

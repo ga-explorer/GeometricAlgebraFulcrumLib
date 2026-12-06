@@ -1,10 +1,11 @@
-﻿using System.Collections;
-using System.Diagnostics;
-using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Utilities.Structures.Extensions;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
 using MathNet.Numerics.LinearAlgebra.Double;
+using System.Collections;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 
@@ -19,7 +20,7 @@ public readonly record struct LinFloat64Vector2D :
         = new ToleranceComparer(12);
 
 
-    public sealed record ToleranceComparer :
+    public readonly record struct ToleranceComparer :
         IEqualityComparer<LinFloat64Vector2D>
     {
         public int DecimalPlaces { get; }
@@ -119,6 +120,23 @@ public readonly record struct LinFloat64Vector2D :
             Float64Scalar.InvSqrt2
         );
 
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Vector2D Create(double[] scalars)
+    {
+        scalars.ValidateLength(2);
+
+        return new LinFloat64Vector2D(
+            scalars[0],
+            scalars[1]
+        );
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static LinFloat64Vector2D Create(double x, double y)
+    {
+        return new LinFloat64Vector2D(x, y);
+    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64Vector2D Create(int x, int y)
@@ -139,19 +157,13 @@ public readonly record struct LinFloat64Vector2D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector2D Create(double x, double y)
-    {
-        return new LinFloat64Vector2D(x, y);
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinFloat64Vector2D Create(IPair<double> tuple)
     {
         return new LinFloat64Vector2D(tuple.Item1, tuple.Item2);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector2D CreateFromPolar(LinFloat64Angle angle)
+    public static LinFloat64Vector2D CreateFromPolar(ILinFloat64Angle angle)
     {
         return new LinFloat64Vector2D(
             angle.Cos(),
@@ -160,7 +172,7 @@ public readonly record struct LinFloat64Vector2D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static LinFloat64Vector2D CreateFromPolar(Float64Scalar length, LinFloat64Angle angle)
+    public static LinFloat64Vector2D CreateFromPolar(Float64Scalar length, ILinFloat64Angle angle)
     {
         return new LinFloat64Vector2D(
             length * angle.Cos(),
@@ -366,9 +378,9 @@ public readonly record struct LinFloat64Vector2D :
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public LinFloat64Angle GetPolarAngle()
+    public LinFloat64PolarAngle GetPolarAngle()
     {
-        return LinFloat64PolarAngle.CreateFromVector(X, Y);
+        return LinFloat64PolarAngle.FromVector(X, Y);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

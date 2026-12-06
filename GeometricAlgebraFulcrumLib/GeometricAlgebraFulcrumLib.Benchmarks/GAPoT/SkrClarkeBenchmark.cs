@@ -1,4 +1,4 @@
-﻿using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Attributes;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.SpaceND.Rotation;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.SpaceND;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical;
@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 
 namespace GeometricAlgebraFulcrumLib.Benchmarks.GAPoT;
 
@@ -54,7 +55,7 @@ public class SkrClarkeBenchmark
         //        .ToImmutableArray();
 
         ClarkeArray = 
-            NumericalLinearAlgebraUtils.ClarkeRotationMatrix(VSpaceDimensions);
+            MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(VSpaceDimensions);
 
         //ClarkeArrayRotation = 
         //    ClarkeRotation.CreateForward(VSpaceDimensions);
@@ -354,7 +355,7 @@ public class SkrClarkeBenchmark
 
     public void Validate2()
     {
-        var m1 = NumericalLinearAlgebraUtils.ClarkeRotationMatrix(VSpaceDimensions);
+        var m1 = MathNetNumericsMatrixStructureUtils.ClarkeRotationMatrix(VSpaceDimensions);
         var m2 = LinFloat64MatrixRotation.CreateForwardClarkeRotation(VSpaceDimensions).ToVectorToVectorRotationSequence();
 
         for (var i = 0; i < VectorArrayList.Count; i++)

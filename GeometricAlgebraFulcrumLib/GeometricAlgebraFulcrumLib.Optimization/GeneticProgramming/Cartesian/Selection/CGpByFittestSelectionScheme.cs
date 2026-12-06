@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Selection;
+namespace GeometricAlgebraFulcrumLib.Optimization.GeneticProgramming.Cartesian.Selection;
 
 public class CGpByFittestSelectionScheme :
     CGpSelectionScheme

@@ -1,12 +1,12 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.BabylonJs;
 
 /// <summary>
 /// https://doc.babylonjs.com/typedoc/interfaces/BABYLON.IEnvironmentHelperOptions
 /// </summary>
-public sealed class GrBabylonJsEnvironmentHelper :
-    GrBabylonJsObject
+public sealed class GrBabylonJsEnvironmentHelper(string constName, GrBabylonJsScene parentScene) :
+    GrBabylonJsObject(constName)
 {
-    public GrBabylonJsScene ParentScene { get; set; }
+    public GrBabylonJsScene ParentScene { get; set; } = parentScene;
 
     protected override string ConstructorName
         => $"{ParentScene.ConstName}.createDefaultEnvironment";
@@ -22,13 +22,6 @@ public sealed class GrBabylonJsEnvironmentHelper :
 
     public override GrBabylonJsObjectProperties ObjectProperties
         => Properties;
-
-
-    public GrBabylonJsEnvironmentHelper(string constName, GrBabylonJsScene parentScene)
-        : base(constName)
-    {
-        ParentScene = parentScene;
-    }
 
 
     public GrBabylonJsEnvironmentHelper SetOptions(GrBabylonJsEnvironmentHelperOptions options)

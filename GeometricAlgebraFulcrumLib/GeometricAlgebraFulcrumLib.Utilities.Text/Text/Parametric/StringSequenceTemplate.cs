@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
+namespace GeometricAlgebraFulcrumLib.Utilities.Text.Text.Parametric;
 
 public sealed class StringSequenceTemplate : 
     ParametricTextComposer

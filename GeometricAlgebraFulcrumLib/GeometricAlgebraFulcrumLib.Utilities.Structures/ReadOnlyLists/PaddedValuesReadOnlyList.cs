@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Structures.ReadOnlyLists;
 
@@ -7,31 +7,29 @@ public sealed class PaddedValuesReadOnlyList<T>
 {
     public IReadOnlyList<T> BaseList { get; }
 
-    private int _prePaddingSize = 0;
     public int PrePaddingSize
     {
-        get => _prePaddingSize;
+        get;
         set
         {
-            if (value < 0) 
+            if (value < 0)
                 throw new InvalidOperationException();
 
-            _prePaddingSize = value;
+            field = value;
         }
-    }
+    } = 0;
 
-    private int _postPaddingSize = 0;
     public int PostPaddingSize
     {
-        get => _postPaddingSize;
+        get;
         set
         {
-            if (value < 0) 
+            if (value < 0)
                 throw new InvalidOperationException();
 
-            _postPaddingSize = value;
+            field = value;
         }
-    }
+    } = 0;
 
     public T DefaultValue { get; }
 

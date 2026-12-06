@@ -1,4 +1,4 @@
-﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Textures;
@@ -49,9 +49,7 @@ public sealed class GridTextureComposer
             {
                 var j = y / LineWidth;
 
-                image[x, y] = xFlag || YPattern[j] == '|'
-                    ? LineColor
-                    : BackgroundColor;
+                image[x, y] = (xFlag || YPattern[j] == '|' ? LineColor : BackgroundColor).ToPixel<Rgba32>();
             }
         }
 

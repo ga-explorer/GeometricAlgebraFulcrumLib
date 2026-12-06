@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -124,12 +124,11 @@ public sealed class SquareMatrix3 //: IAffineMap2D
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static SquareMatrix3 CreateRotationMatrix2D(LinFloat64Angle radianAngle)
+    public static SquareMatrix3 CreateRotationMatrix2D(ILinFloat64Angle radianAngle)
     {
         var m = new SquareMatrix3();
 
-        var cosAngle = radianAngle.CosValue;
-        var sinAngle = radianAngle.SinValue;
+        var (cosAngle, sinAngle) = radianAngle;
 
         m.Scalar00 = cosAngle;
         m.Scalar10 = sinAngle;

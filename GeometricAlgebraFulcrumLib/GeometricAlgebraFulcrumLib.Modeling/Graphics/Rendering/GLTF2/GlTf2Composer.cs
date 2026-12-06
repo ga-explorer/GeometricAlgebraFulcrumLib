@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GLTF2;
+namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.GLTF2;
 
 /// <summary>
 /// https://www.khronos.org/registry/glTF/specs/2.0/glTF-2.0.html

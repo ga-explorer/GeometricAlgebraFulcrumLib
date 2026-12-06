@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements.Categories;
+namespace GeometricAlgebraFulcrumLib.Utilities.Web.Svg.Elements.Categories;
 
 public interface ISvgNeverRenderedElement : ISvgElement
 {

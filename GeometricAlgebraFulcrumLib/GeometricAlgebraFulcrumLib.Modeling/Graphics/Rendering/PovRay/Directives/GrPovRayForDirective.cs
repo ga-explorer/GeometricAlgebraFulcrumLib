@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Lists;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
@@ -19,7 +19,7 @@ public sealed class GrPovRayForDirective :
     public GrPovRayFloat32Value StepValue { get; } 
 
     public GrPovRayStatementList Statements { get; } 
-        = new GrPovRayStatementList();
+        = [];
 
 
     internal GrPovRayForDirective(string loopVariable, GrPovRayFloat32Value startValue, GrPovRayFloat32Value endValue, GrPovRayFloat32Value stepValue)

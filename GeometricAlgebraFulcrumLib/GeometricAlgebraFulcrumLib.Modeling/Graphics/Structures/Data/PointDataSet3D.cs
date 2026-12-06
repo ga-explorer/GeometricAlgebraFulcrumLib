@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space3D;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -71,7 +71,7 @@ public class PointDataSet3D<T> :
 
     public PointDataSet3D()
     {
-        _pointDataList = new List<PointData3D<T>>();
+        _pointDataList = [];
     }
 
     public PointDataSet3D(int capacity)

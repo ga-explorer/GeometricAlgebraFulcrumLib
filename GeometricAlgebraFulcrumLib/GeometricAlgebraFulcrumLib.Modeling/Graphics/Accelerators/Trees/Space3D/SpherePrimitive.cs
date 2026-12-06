@@ -1,18 +1,12 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Accelerators.Trees.Space3D;
 
-public sealed class SpherePrimitive : ISpatialPrimitive
+public sealed class SpherePrimitive(Vector3 center, float radius) : ISpatialPrimitive
 {
-    public Vector3 Center { get; }
-    public float Radius { get; }
-    public Bounds3 Bounds { get; }
-
-    public SpherePrimitive(Vector3 center, float radius)
-    {
-        Center = center; Radius = radius;
-        Bounds = new Bounds3(center - new Vector3(radius), center + new Vector3(radius));
-    }
+    public Vector3 Center { get; } = center;
+    public float Radius { get; } = radius;
+    public Bounds3 Bounds { get; } = new Bounds3(center - new Vector3(radius), center + new Vector3(radius));
 
     public float DistanceSquared(Vector3 point)
     {

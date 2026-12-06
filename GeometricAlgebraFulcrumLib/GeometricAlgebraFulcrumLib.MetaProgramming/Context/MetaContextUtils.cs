@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Evaluators;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;

@@ -1,12 +1,12 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 using GeometricAlgebraFulcrumLib.Utilities.Text;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text.Linear;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Cameras;
 
-public abstract class GrPovRayFullCamera : 
-    GrPovRayCamera
+public abstract class GrPovRayFullCamera(string baseCameraName) :
+    GrPovRayCamera(baseCameraName)
 {
     public GrPovRayColorValue? FlashLightColor { get; set; }
         = GrPovRayColorValue.Rgb(0.9, 0.9, 1);
@@ -18,13 +18,7 @@ public abstract class GrPovRayFullCamera :
         => Properties.Right.Norm(); 
     
     public Float64Scalar UpLength 
-        => Properties.Up.Norm(); 
-
-
-    protected GrPovRayFullCamera(string baseCameraName) 
-        : base(baseCameraName)
-    {
-    }
+        => Properties.Up.Norm();
 
 
     public override bool IsEmptyCodeElement()

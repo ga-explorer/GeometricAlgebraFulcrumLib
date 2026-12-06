@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -183,8 +183,8 @@ public static class BasisBladeUtils
             throw new InvalidOperationException();
 
         return index1 < index2 
-            ? (IndexSet.CreatePair(index1, index2), IntegerSign.Positive) 
-            : (IndexSet.CreatePair(index2, index1), IntegerSign.Negative);
+            ? (IndexSet.Pair(index1, index2), IntegerSign.Positive) 
+            : (IndexSet.Pair(index2, index1), IntegerSign.Negative);
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -219,12 +219,12 @@ public static class BasisBladeUtils
 
         if (index1 < index2)
         {
-            id = IndexSet.CreatePair(index1, index2);
+            id = IndexSet.Pair(index1, index2);
             sign = IntegerSign.Positive;
         }
         else
         {
-            id = IndexSet.CreatePair(index2, index1);
+            id = IndexSet.Pair(index2, index1);
             sign = IntegerSign.Negative;
         }
 
@@ -406,7 +406,7 @@ public static class BasisBladeUtils
             index1 >= 0 && index2 > index1 && index3 > index2
         );
 
-        return IndexSet.CreateTriplet(index1, index2, index3);
+        return IndexSet.Triplet(index1, index2, index3);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -416,7 +416,7 @@ public static class BasisBladeUtils
             index1 >= 0 && index2 > index1 && index3 > index2
         );
 
-        return IndexSet.CreateTriplet(index1, index2, index3);
+        return IndexSet.Triplet(index1, index2, index3);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -424,7 +424,7 @@ public static class BasisBladeUtils
     {
         Debug.Assert(index2 > index1 && index3 > index2);
 
-        return IndexSet.CreateTriplet((int)index1, (int)index2, (int)index3);
+        return IndexSet.Triplet((int)index1, (int)index2, (int)index3);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

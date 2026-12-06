@@ -1,10 +1,14 @@
-﻿using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
+using CsvHelper;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
+using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
+using Newtonsoft.Json;
 using System.Diagnostics;
+using System.Globalization;
+using System.IO.Compression;
 using System.Runtime.CompilerServices;
 using System.Text;
-using GeometricAlgebraFulcrumLib.Modeling.Geometry.Bounding.Float64;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry.BasicShapes.Lines.Space2D.Float64;
 
@@ -16,7 +20,7 @@ public readonly record struct Float64LineSegment2D :
         IEqualityComparer<Float64LineSegment2D>
     {
         private readonly LinFloat64Vector2D.ToleranceComparer _vectorComparer 
-            = new(decimalPlaces);
+            = new LinFloat64Vector2D.ToleranceComparer(decimalPlaces);
 
         public int DecimalPlaces 
             => _vectorComparer.DecimalPlaces;
@@ -99,7 +103,84 @@ public readonly record struct Float64LineSegment2D :
         return new Float64LineSegment2D(point1, point2);
     }
 
-    
+    /// <summary>
+    /// Deserializes line segment data from a JSON file with optional GZip decompression.
+    /// </summary>
+    /// <param name="filePath"></param>
+    /// <param name="compressed"></param>
+    /// <returns></returns>
+    public static IEnumerable<Float64LineSegment2D> FromJsonFile(string filePath, bool compressed = false)
+    {
+        string json;
+
+        if (compressed)
+        {
+            using var fileStream = File.OpenRead(filePath);
+            using var gzip = new GZipStream(fileStream, CompressionMode.Decompress);
+            using var reader = new StreamReader(gzip);
+
+            json = reader.ReadToEnd();
+        }
+        else
+        {
+            json = File.ReadAllText(filePath);
+        }
+
+        // Expecting an array of arrays: [ [p1x, p1y, p2x, p2y], ... ]
+        var data = JsonConvert.DeserializeObject<double[][]>(json);
+
+        if (data is null)
+            return [];
+
+        return data.Select(a =>
+            Create(
+                LinFloat64Vector2D.Create(a[0], a[1]),
+                LinFloat64Vector2D.Create(a[2], a[3])
+            )
+        );
+    }
+
+    /// <summary>
+    /// Deserializes line segments from a CSV file created with CsvHelper,
+    /// with optional GZip decompression.
+    /// </summary>
+    public static IEnumerable<Float64LineSegment2D> FromCsvFile(string filePath, bool compressed = false)
+    {
+        IEnumerable<Float64LineSegment2DCsvRecord> records;
+
+        if (compressed)
+        {
+            using var fileStream = File.OpenRead(filePath);
+            using var gzip = new GZipStream(fileStream, CompressionMode.Decompress);
+            using var reader = new StreamReader(gzip);
+            using var csv = CsvReader.Create(reader);
+            
+            records = csv.GetRecords<Float64LineSegment2DCsvRecord>().ToList();
+        }
+        else
+        {
+            using var reader = new StreamReader(filePath);
+            using var csv = CsvReader.Create(reader);
+            
+            records = csv.GetRecords<Float64LineSegment2DCsvRecord>().ToList();
+        }
+
+        return records.Select(r => 
+            Create(
+                LinFloat64Vector2D.Create(r.P1X, r.P1Y),
+                LinFloat64Vector2D.Create(r.P2X, r.P2Y)
+            )
+        );
+    }
+
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static implicit operator Float64LineSegment2D((LinFloat64Vector2D, LinFloat64Vector2D) pointPair)
+    {
+        return new Float64LineSegment2D(pointPair.Item1, pointPair.Item2);
+    }
+
+
     public bool IntersectionTestsEnabled => true;
 
     public LinFloat64Vector2D Point1 { get; }

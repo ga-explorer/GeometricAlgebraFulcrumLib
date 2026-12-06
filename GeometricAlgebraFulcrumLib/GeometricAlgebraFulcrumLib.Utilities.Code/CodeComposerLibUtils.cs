@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Settings;
 
 namespace GeometricAlgebraFulcrumLib.Utilities.Code;

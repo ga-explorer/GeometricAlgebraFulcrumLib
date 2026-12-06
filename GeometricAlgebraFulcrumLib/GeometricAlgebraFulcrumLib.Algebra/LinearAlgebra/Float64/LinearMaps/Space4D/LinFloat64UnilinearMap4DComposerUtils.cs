@@ -1,4 +1,3 @@
-﻿using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space4D.Reflection;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.LinearMaps.Space4D.Rotation;
@@ -211,7 +210,7 @@ public static class LinFloat64UnilinearMap4DComposerUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IReadOnlyList<LinFloat64Vector4D> MapVectors(this ILinFloat64UnilinearMap4D map, params ILinFloat64Vector4D[] vectorList)
     {
-        return vectorList.Select(map.MapVector).ToImmutableArray();
+        return [..vectorList.Select(map.MapVector)];
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

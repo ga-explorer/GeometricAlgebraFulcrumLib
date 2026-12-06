@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLInterpreter;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.DSLInterpreter;
 
 public interface ILanguageInterpreter<TSymbolData>
 {

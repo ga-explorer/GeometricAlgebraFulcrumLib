@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BenchmarkDotNet.Attributes;
 
 namespace GeometricAlgebraFulcrumLib.Benchmarks.Structures

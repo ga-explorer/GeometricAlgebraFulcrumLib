@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives;
 using GeometricAlgebraFulcrumLib.Modeling.Graphics.Primitives.Triangles;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Code.JavaScript;
@@ -7,21 +7,14 @@ using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.Xeogl.Generators;
 
-public sealed class XeoglTrianglesMeshGenerator 
-    : XeoglMeshGenerator
+public sealed class XeoglTrianglesMeshGenerator(IGraphicsTriangleGeometry3D geometry, string material)
+    : XeoglMeshGenerator(material)
 {
     private readonly string _itemsSeparator = 
         "," + Environment.NewLine + Environment.NewLine;
 
 
-    public IGraphicsTriangleGeometry3D BaseGeometry { get; }
-
-
-    public XeoglTrianglesMeshGenerator(IGraphicsTriangleGeometry3D geometry, string material)
-        : base(material)
-    {
-        BaseGeometry = geometry;
-    }
+    public IGraphicsTriangleGeometry3D BaseGeometry { get; } = geometry;
 
 
     private static string VertexPositionString(IGraphicsSurfaceLocalFrame3D vertex)

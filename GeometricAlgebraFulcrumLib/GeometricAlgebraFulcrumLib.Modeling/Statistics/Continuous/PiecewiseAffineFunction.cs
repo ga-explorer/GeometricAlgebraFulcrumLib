@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Text;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Float64.Angles;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
@@ -213,7 +213,7 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous
             public LinFloat64PolarAngle Angle
                 => double.IsInfinity(X1) || double.IsInfinity(X2) || Y1.Equals(Y2)
                     ? X1 <= X2 ? LinFloat64PolarAngle.Angle0 : LinFloat64PolarAngle.Angle180
-                    : LinFloat64PolarAngle.CreateFromVector(XDelta, YDelta);
+                    : LinFloat64PolarAngle.FromVector(XDelta, YDelta);
 
             public bool IsZeroY
                 => Y1.Equals(0d) && Y2.Equals(0d);
@@ -336,14 +336,14 @@ namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Continuous
 
 
             // Forward direction
-            var refAngle = LinFloat64PolarAngle.CreateFromVector(
+            var refAngle = LinFloat64PolarAngle.FromVector(
                 xValues[1] - xValues[0],
                 yValues[1] - yValues[0]
             );
 
             for (var i = 1; i <= sampleCount - 2; i++)
             {
-                var angle = LinFloat64PolarAngle.CreateFromVector(
+                var angle = LinFloat64PolarAngle.FromVector(
                     xValues[i + 1] - xValues[i],
                     yValues[i + 1] - yValues[i]
                 );

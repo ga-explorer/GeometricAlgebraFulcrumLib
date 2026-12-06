@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
+namespace GeometricAlgebraFulcrumLib.Utilities.Code.Irony.Semantic.Type;
 
 /// <summary>
 /// This class represents an array of fixed size of items of a single language type

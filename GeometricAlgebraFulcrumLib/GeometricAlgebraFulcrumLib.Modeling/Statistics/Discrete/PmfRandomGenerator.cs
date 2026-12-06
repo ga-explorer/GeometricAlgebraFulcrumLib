@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Discrete;
+namespace GeometricAlgebraFulcrumLib.Modeling.Statistics.Discrete;
 
 public class PmfRandomGenerator :
     Random

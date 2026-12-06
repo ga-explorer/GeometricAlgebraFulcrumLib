@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Basis;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
@@ -832,7 +832,7 @@ public abstract class XGaMetric
 
         return new XGaBasisBlade(
             this, 
-            IndexSet.CreatePair(index1, index2)
+            IndexSet.Pair(index1, index2)
         );
     }
     
@@ -850,7 +850,7 @@ public abstract class XGaMetric
 
         return new XGaBasisBlade(
             this, 
-            IndexSet.CreateTriplet(index1, index2, index3)
+            IndexSet.Triplet(index1, index2, index3)
         );
     }
     
@@ -1291,13 +1291,13 @@ public abstract class XGaMetric
         if (index1 < index2)
             return new XGaBasisBlade(
                 this, 
-                IndexSet.CreatePair(index1, index2)
+                IndexSet.Pair(index1, index2)
             );
 
         return new XGaSignedBasisBlade(
             new XGaBasisBlade(
                 this, 
-                IndexSet.CreatePair(index2, index1)
+                IndexSet.Pair(index2, index1)
             ),
             IntegerSign.Negative
         );

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
+using GeometricAlgebraFulcrumLib.Utilities.Code.Languages;
 using GeometricAlgebraFulcrumLib.Utilities.Code.SyntaxTree.Expressions;
 using Microsoft.CSharp.RuntimeBinder;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;

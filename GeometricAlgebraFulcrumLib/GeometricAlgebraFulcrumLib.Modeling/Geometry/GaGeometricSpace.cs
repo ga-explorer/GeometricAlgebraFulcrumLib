@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Generic.Processors;
@@ -8,9 +8,10 @@ using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Geometry;
 
-public abstract class GaGeometricSpace<T>
+[method: MethodImpl(MethodImplOptions.AggressiveInlining)]
+public abstract class GaGeometricSpace<T>(GaGeometricSpaceBasisSpecs<T> basisSpecs)
 {
-    public GaGeometricSpaceBasisSpecs<T> BasisSpecs { get; }
+    public GaGeometricSpaceBasisSpecs<T> BasisSpecs { get; } = basisSpecs;
 
     public IScalarProcessor<T> ScalarProcessor 
         => BasisSpecs.ScalarProcessor;
@@ -30,24 +31,13 @@ public abstract class GaGeometricSpace<T>
     public ulong GaSpaceDimensions 
         => 1UL << VSpaceDimensions;
 
-    public Scalar<T> ScalarZero { get; }
+    public Scalar<T> ScalarZero { get; } = basisSpecs.ScalarProcessor.Zero;
 
-    public Scalar<T> ScalarOne { get; }
+    public Scalar<T> ScalarOne { get; } = basisSpecs.ScalarProcessor.One;
 
-    public Scalar<T> ScalarMinusOne { get; }
+    public Scalar<T> ScalarMinusOne { get; } = basisSpecs.ScalarProcessor.MinusOne;
 
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    protected GaGeometricSpace(GaGeometricSpaceBasisSpecs<T> basisSpecs)
-    {
-        BasisSpecs = basisSpecs;
-
-        ScalarZero = basisSpecs.ScalarProcessor.Zero;
-        ScalarOne = basisSpecs.ScalarProcessor.One;
-        ScalarMinusOne = basisSpecs.ScalarProcessor.MinusOne;
-    }
-
-    
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsValidElement(XGaMultivector<T> mv)
     {

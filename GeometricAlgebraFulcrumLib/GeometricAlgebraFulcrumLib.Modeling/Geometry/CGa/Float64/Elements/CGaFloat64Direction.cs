@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -87,18 +87,18 @@ public class CGaFloat64Direction :
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public new CGaFloat64Direction RotateUsing(LinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
+    public new CGaFloat64Direction RotateUsing(ILinFloat64Angle angle, LinFloat64Vector2D egaAxisPoint)
     {
         return EncodeOpnsBlade()
-            .RotateUsing(angle, egaAxisPoint)
+            .Rotate2DUsing(angle, egaAxisPoint)
             .DecodeOpnsDirection.Element();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public new CGaFloat64Direction RotateUsing(LinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
+    public new CGaFloat64Direction RotateUsing(ILinFloat64Angle angle, LinFloat64Vector3D egaAxisPoint, LinFloat64Vector3D egaAxisVector)
     {
         return EncodeOpnsBlade()
-            .RotateUsing(angle, egaAxisPoint, egaAxisVector)
+            .Rotate3DUsing(angle, egaAxisPoint, egaAxisVector)
             .DecodeOpnsDirection.Element();
     }
     

@@ -1,4 +1,4 @@
-﻿using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Transforms;
+using GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Transforms;
 
 namespace GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.PovRay.Values;
 

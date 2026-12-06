@@ -1,4 +1,4 @@
-﻿namespace GeometricAlgebraFulcrumLib.Optimization.SVM.LibSVM;
+namespace GeometricAlgebraFulcrumLib.Optimization.SVM.LibSVM;
 
 //enum { C_SVC, NU_SVC, ONE_CLASS, EPSILON_SVR, NU_SVR };    /* svm_type * /
 public enum SvmTaskType

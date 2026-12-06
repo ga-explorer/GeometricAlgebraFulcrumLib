@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic.Vectors.Space2D;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Tuples;
@@ -245,8 +245,7 @@ public static class LinVector3DComposerUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static LinVector3D<T> ToVector3D<T>(this ITriplet<Scalar<T>> vector)
     {
-        return vector as LinVector3D<T>
-               ?? LinVector3D<T>.Create(vector.Item1, vector.Item2, vector.Item3);
+        return LinVector3D<T>.Create(vector.Item1, vector.Item2, vector.Item3);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

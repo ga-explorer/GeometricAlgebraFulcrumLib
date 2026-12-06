@@ -1,4 +1,4 @@
-﻿//#define MKLNET
+//#define MKLNET
 
 //// SylvesterPro.cs
 //// .NET 7+ recommended

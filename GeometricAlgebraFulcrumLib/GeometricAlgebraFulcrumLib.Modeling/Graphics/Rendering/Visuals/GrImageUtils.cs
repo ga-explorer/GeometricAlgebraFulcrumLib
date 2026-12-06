@@ -1,4 +1,5 @@
-﻿using MathNet.Numerics.Statistics;
+using GeometricAlgebraFulcrumLib.Utilities.Web.Colors;
+using MathNet.Numerics.Statistics;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -19,7 +20,7 @@ public static class GrImageUtils
             var y = imageSize * (hist[j].Count / yMax);
 
             for (var i = 0; i < y; i++)
-                image[j, imageSize - i - 1] = Color.DarkBlue;
+                image[j, imageSize - i - 1] = Color.DarkBlue.ToRgba32();
         }
 
         image.Save(fileName);
