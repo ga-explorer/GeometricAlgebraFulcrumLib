@@ -13,7 +13,7 @@
 The NuGA Math Guide
 Consolidates the geometric, algebraic, algorithmic, and computational aspects of the
 NuGA quadratic-spaces library (GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces).
-Written in the style of a journal-paper source document.
+Written in the style of a technical report source document.
 Companion document: The NuGA API Guide (system design and API reference).
 ////
 
@@ -23,7 +23,7 @@ This document is the mathematical reference of NuGA, a numerical library for com
 
 == Introduction: scope and notation
 
-NuGA (Numerical Geometric Algebra) is the quadratic-space subsystem of the library `GeometricAlgebraFulcrumLib`, located in the namespace `GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces`. This guide consolidates every mathematical object and every algorithm of that subsystem into a single, self-contained source text suitable as the basis of a journal paper. The companion NuGA stem:[API] Guide covers the high-level software design, the public class reference, and usage examples; this document deliberately omits stem:[API] detail and presents the material as mathematics, with algorithmic and computational analysis.
+NuGA (Numerical Geometric Algebra) is the quadratic-space subsystem of the library `GeometricAlgebraFulcrumLib`, located in the namespace `GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces`. This guide consolidates every mathematical object and every algorithm of that subsystem into a single, self-contained technical report. The companion NuGA stem:[API] Guide covers the high-level software design, the public class reference, and usage examples; this document deliberately omits stem:[API] detail and presents the material as mathematics, with algorithmic and computational analysis.
 
 Throughout, stem:[V=R^n] is a real vector space with a symmetric, possibly singular metric matrix stem:[M\,\in R^{n\times n}]. The inner product, the radical, and the signature stem:[(p,q,r)] are defined in <<sec-foundations>>. Matrices act on column vectors. The Frobenius norm is stem:[\Vert \cdot \Vert_F], the machine epsilon is stem:[\varepsilon_{\mathrm{mach}}=2^{-52}], and stem:[\varepsilon_{\mathrm{zero}},\varepsilon_{\mathrm{geom}},\varepsilon_{\mathrm{eq}},\varepsilon_{\mathrm{rank}}] and stem:[\varepsilon_{\mathrm{conv}}] denote the members of the library's tolerance set (zero, geometric, equivalence, rank, and convergence tolerances), which scale all numerical decisions.
 
@@ -43,7 +43,7 @@ A quadratic space of dimension stem:[n] is a real vector space stem:[V=R^n] with
 \langle u,v\rangle_M=u^T\,M\,v,\qquad q_M(v)=\langle v,v\rangle_M=v^T\,M\,v.
 ++++
 
-A vector stem:[v] is *null* (isotropic) when stem:[q_M(v)=0] and stem:[v\,\ne 0]. The *radical* is stem:[\operatorname{Rad}(V)=\ker M], the set of vectors metrically orthogonal to everything; the form is non-degenerate exactly when stem:[\operatorname{Rad}(V)=\{0\}]. The rank of stem:[M], the degeneracy flag, and the determinant of stem:[M] are exposed by every space as `MetricRank`, `IsDegenerate`, and `MetricMatrixDeterminant`.
+A vector stem:[v] is *null* (isotropic) when stem:[q_M(v)=0] and stem:[v\,\ne 0]. The *radical* is stem:[\operatorname{Rad}(V)=\ker M], the set of vectors metrically orthogonal to everything; the form is non-degenerate exactly when stem:[\operatorname{Rad}(V)=\{0\}]. The rank of stem:[M], the degeneracy flag, and the determinant of stem:[M] are exposed by every quadratic-space class as `MetricRank`, `IsDegenerate`, and `MetricMatrixDeterminant`; the identity-metric engine `GrassmannSpace` carries none of these members and exposes its metric only through `GetMetricMatrix` and `GetMetricMatrixInverse`.
 
 By Sylvester's law of inertia, every real symmetric non-degenerate stem:[M] is congruent to stem:[\operatorname{diag}(+1,\ldots,+1,-1,\ldots,-1)], and the numbers stem:[(p,q)] of positive and negative entries are invariants. With a radical of dimension stem:[r], the signature becomes the triple stem:[(p,q,r)] with stem:[p+q+r=n]. The library writes signatures this way throughout, for example `FromSignature(p, q, r)`.
 
@@ -98,14 +98,14 @@ A bivector is stored as a skew coefficient matrix stem:[C=-C^T]. For two vectors
 C=u\,v^T-v\,u^T.
 ++++
 
-In the canonical and Sylvester classes, the bivector is converted to a metric-skew generator by
+In the canonical, Sylvester and Witt classes, the bivector is converted to a metric-skew generator by
 
 [stem]
 ++++
 L=C\,M.
 ++++
 
-If stem:[C] is skew, then stem:[(CM)^T\,M+M(CM)=M\,C^T\,M+M\,C\,M=-M\,C\,M+M\,C\,M=0], so stem:[L] is metric-skew. The inverse map projects stem:[L] back onto skew coefficient matrices; for a diagonal metric stem:[M=\operatorname{diag}(\eta)] it is stem:[C_{ij}=(\eta_i\,L_{ij}-\eta_j\,L_{ji})/2]. In the Grassmann space stem:[M=I], so stem:[L=C]: the coefficient matrix of a plane bivector stem:[w(uv^T-vu^T)] is itself the generator.
+If stem:[C] is skew, then stem:[(CM)^T\,M+M(CM)=M\,C^T\,M+M\,C\,M=-M\,C\,M+M\,C\,M=0], so stem:[L] is metric-skew. The inverse map projects stem:[L] back onto skew coefficient matrices; for a diagonal metric stem:[M=\operatorname{diag}(\eta)] and a pair of non-radical indices it is stem:[C_{ij}=(\eta_j\,L_{ij}-\eta_i\,L_{ji})/2]. A pair with one radical index takes the single free entry instead, stem:[C_{ij}=\eta_j\,L_{ij}] when stem:[\eta_i=0] and stem:[C_{ij}=-\eta_i\,L_{ji}] when stem:[\eta_j=0], and a radical–radical pair is zero. In the Witt class the metric satisfies stem:[M^2=I], and the inverse map is the skew projection stem:[C=\tfrac{1}{2}(L\,M-(L\,M)^T)], which recovers stem:[C] exactly for a true generator because stem:[L\,M=C\,M\,M=C]. In the Grassmann space stem:[M=I], so stem:[L=C]: the coefficient matrix of a plane bivector stem:[w(uv^T-vu^T)] is itself the generator.
 
 [[sec-biv-gen]]
 === Subspaces as blades
@@ -223,7 +223,7 @@ The constructor does not store its input unchanged unless asked to. It applies t
 . If the basis has no columns, the weight is kept and the basis is stem:[n\,\times 0].
 . If there is one column stem:[v], the constructor sets stem:[q_1=v/\Vert v\Vert] and multiplies the weight by stem:[\Vert v\Vert]; a zero column gives the zero blade with weight 0 and an stem:[n\,\times 0] basis.
 . If there are stem:[2\,\le k\,\le n] columns, it computes a thin stem:[QR] factorisation stem:[A=QR] and flips signs so that stem:[R_{jj}\,\ge 0]. If every diagonal entry exceeds stem:[\max(\varepsilon_{\mathrm{rank}}\,\max_j\,R_{jj},\varepsilon_{\mathrm{rank}})], the stored weight is stem:[w\,\prod_j\,R_{jj}]. For an upper-triangular stem:[R] with stem:[k] columns the identity stem:[a_1\,\wedge \cdots \wedge a_k=\det(R)q_1\,\wedge \cdots \wedge q_k=(\prod_j\,R_{jj})q_1\,\wedge \cdots \wedge q_k] is exact, so the stored blade equals the original blade up to rounding and no information is lost.
-. Otherwise, it uses the singular value decomposition: the rank is the number of singular values above stem:[\max(\sigma_1\,\varepsilon_{\mathrm{rank}},\varepsilon_{\mathrm{rank}})]; the basis is the matching columns of stem:[U]; and the weight is multiplied by the product of the significant stem:[\sigma_i] and by the sign of stem:[\det V] (the leading stem:[r\,\times r] block). A rank of zero gives the zero blade. When stem:[k>n] the input is decomposed directly this way, since the wedge of more than stem:[n] vectors is zero.
+. Otherwise, it uses the singular value decomposition: the rank is the number of singular values above stem:[\max(\sigma_1\,\varepsilon_{\mathrm{rank}},\varepsilon_{\mathrm{rank}})]; the basis is the matching columns of stem:[U]; and the weight is multiplied by the product of the significant stem:[\sigma_i] and by the sign of stem:[\det V] (the leading stem:[r\,\times r] block). A rank of zero gives the zero blade. When stem:[k>n] the input is decomposed directly this way, and the result is the blade of the numerical rank, which is at most stem:[n].
 
 If the stem:[QR] diagonal is rank deficient, step 5 does not fail: it re-derives the basis from the stem:[SVD] of stem:[R]. A set of linearly dependent vectors therefore produces a blade of lower grade, and it is not an error; a zero vector produces grade 0 with weight 0.
 
@@ -231,7 +231,7 @@ If the stem:[QR] diagonal is rank deficient, step 5 does not fail: it re-derives
 
 [stem]
 ++++
-|A|_H=|w|,\qquad \tilde{A}\,\cdot A=w^2\,\det G,\qquad |A|=\sqrt{|\tilde{A}\,\cdot A|},\qquad A\,\ast A=(-1)^{k(k-1)/2}\,w^2\,\det G,\qquad \text{vol}(A)=|w|\sqrt{|\det G|}.
+|A|_H^2=|w^2\,\det G|,\qquad \tilde{A}\,\cdot A=w^2\,\det G,\qquad |A|=\sqrt{|\tilde{A}\,\cdot A|},\qquad A\,\ast A=(-1)^{k(k-1)/2}\,w^2\,\det G,\qquad \text{vol}(A)=\sqrt{|\det G|}.
 ++++
 
 For the Euclidean metric stem:[G=I], so stem:[|A|=|w|] and vol(A) = 1.
@@ -241,7 +241,7 @@ For the Euclidean metric stem:[G=I], so stem:[|A|=|w|] and vol(A) = 1.
 
 Grade predicates are `IsScalar`, `IsVector`, `IsBivector`, `IsTrivector`, and `IsOfGrade(k)`. Weight predicates are `IsZero` (exact), `IsNearZero` (with tolerance), `IsNearUnitWeight`, and `AbsWeight`. Validity checks that the weight is finite and that stem:[Q^T\,Q\,\approx I] to the equivalence tolerance.
 
-Comparisons separate four notions of sameness, each a predicate on blades:
+Comparisons separate five notions of sameness, each a predicate on blades:
 
 [cols="1,2,1"]
 |===
@@ -258,7 +258,7 @@ Comparisons separate four notions of sameness, each a predicate on blades:
 |`IsSameUnorientedSubspace` |same span and equal magnitude, either orientation |Equal up to sign.
 |===
 
-The scalar relating two blades on the same span is stem:[\lambda] = `GetRelativeScale(B)`, defined by stem:[A=\lambda B]. Orthogonality and isoclinicity are tests on the cross-Gram matrix: `IsOrthogonalTo(B)` tests that stem:[\Vert Q_A^T\,M\,Q_B\Vert_F] is below the geometric tolerance; `IsIsoclinicTo(B)` requires equal dimensions and tests that the largest and smallest singular values of stem:[Q_A^T\,Q_B] differ by less than the geometric tolerance, i.e. that all principal angles are equal. Containment is tested by `Contains(B)` (the residual stem:[B-Q_A\,Q_A^T\,B] has Frobenius norm below the geometric tolerance) and by `ContainsVector(v)`.
+The scalar relating two blades on the same span is stem:[\lambda] = `GetRelativeScale(B)`, defined by stem:[A=\lambda B]. Orthogonality and isoclinicity are tests on the cross-Gram matrix: `IsOrthogonalTo(B)` tests that stem:[\Vert Q_A^T\,M\,Q_B\Vert_F] is below the geometric tolerance scaled by the metric entry scale (the Grassmann class, whose scale is one, uses the plain geometric tolerance); `IsIsoclinicTo(B)` requires equal dimensions and tests that the largest and smallest singular values of stem:[Q_A^T\,Q_B] differ by less than the geometric tolerance, i.e. that all principal angles are equal. Containment is tested by `Contains(B)` (the residual stem:[B-Q_A\,Q_A^T\,B] has Frobenius norm below the geometric tolerance) and by `ContainsVector(v)`.
 
 A blade is *null* when its metric Gram matrix is singular, that is, when rank stem:[G<k]. Degenerate or indefinite metrics can produce null blades; the Euclidean metric cannot.
 
@@ -299,7 +299,7 @@ A\,\ast B=(-1)^{k(k-1)/2}\,w_A\,w_B\,\det(Q_A^T\,M\,Q_B),\qquad k=k_A=k_B,
 
 and zero when stem:[k_A\,\ne k_B]. When stem:[k=0] the product is stem:[w_A\,w_B]. The determinant of the cross-Gram matrix is cached when a blade is compared with itself.
 
-*Left and right contraction.* `LeftContraction(B)` (`GaLcp`) computes stem:[A\,\rfloor B]. Its nonzero result requires that the orthogonal projection of stem:[A] onto stem:[\operatorname{span}(B)] keeps full grade. The library takes the stem:[SVD] of the cross-Gram matrix stem:[Q_B^T\,M\,Q_A=U\,\Sigma V^T] and requires that all stem:[k_A] singular values exceed stem:[\max(\sigma_1\,\varepsilon_{\mathrm{rank}},\mu)], where stem:[\mu] is the metric entry scale (the Euclidean class uses stem:[\max(\sigma_1,1))]. When that holds, the result is the blade of the unpaired directions of stem:[B], with weight stem:[w_A\,w_B\,\prod_i\,\sigma_i] times the orientation sign, the products being evaluated through logarithms to avoid overflow. In the Euclidean case this is the usual complement of stem:[A] inside stem:[B]. `RightContraction(B)` (`GaRcp`) is the mirror image stem:[A\,\lfloor B], and `SymmetricInnerProduct(B)` (`GaFdp`, the fat dot product) is the left contraction when stem:[k_A\,\le k_B] and the right contraction otherwise. Vector contractions satisfy stem:[v\rfloor A] and stem:[A\lfloor v=(-1)^{k-1}\,v\rfloor A], following the sign rule of the geometric product.
+*Left and right contraction.* `LeftContraction(B)` (`GaLcp`) computes stem:[A\,\rfloor B]. Its nonzero result requires that the orthogonal projection of stem:[A] onto stem:[\operatorname{span}(B)] keeps full grade. The library takes the stem:[SVD] of the cross-Gram matrix stem:[Q_A^T\,M\,Q_B=U\,\Sigma V^T] and requires that all stem:[k_A] singular values exceed stem:[\varepsilon_{\mathrm{rank}}\,\max(\sigma_1,\mu)], where stem:[\mu] is the metric entry scale (in the Euclidean class stem:[\mu =1]). When that holds, the result is the blade of the unpaired directions of stem:[B], with weight stem:[w_A\,w_B\,\prod_i\,\sigma_i] times the orientation sign, the products being evaluated through logarithms to avoid overflow. In the Euclidean case this is the usual complement of stem:[A] inside stem:[B]. `RightContraction(B)` (`GaRcp`) is the mirror image stem:[A\,\lfloor B], and `SymmetricInnerProduct(B)` (`GaFdp`, the fat dot product) is the left contraction when stem:[k_A\,\le k_B] and the right contraction otherwise. Vector contractions satisfy stem:[v\rfloor A] and stem:[A\lfloor v=(-1)^{k-1}\,v\rfloor A], following the sign rule of the geometric product.
 
 *Exponential of a bivector blade.* `GaExp()` requires a grade-2 blade and returns the pair stem:[(\cos \alpha,\operatorname{sinc}(\alpha)B)], where stem:[\alpha =|w|]. This is the exponential of a simple Euclidean bivector, because stem:[B^2=-w^2] for a unit plane:
 
@@ -331,7 +331,7 @@ For a blade of grade stem:[k] and weight stem:[w] the standard operations carry 
 
 |Hermitian inverse |`GaHermitianInverse(s)` |Hermitian conjugate divided by the Hermitian norm squared
 
-|Reciprocal blade |`GetReciprocalSubspace()` |stem:[(-1)^{k(k-1)/2}\,A/w^2] in the Euclidean case
+|Reciprocal blade |`GetReciprocalSubspace()` |stem:[(-1)^{k(k-1)/2}\,A/w^2] in the Euclidean case; stem:[(-1)^{k(k-1)/2}\,A/(w^2\,\det G)] in a general metric, rejected for null blades
 |===
 
 In the Grassmann class the Hermitian conjugate equals the reversion and the Hermitian inverse equals the geometric inverse, because the Euclidean metric has stem:[\det G=1]. The inverse exists whenever stem:[|A|\ne 0]. The stem:[\operatorname{sign}(-1)^{k(k-1)/2}] appears in reversion, in the scalar product, and in the squared magnitude; the stem:[\operatorname{sign}(-1)^k] appears in the grade involution and stem:[(-1)^{k(k+1)/2}] in the Clifford conjugation. Each is determined by the number of transpositions needed to reverse stem:[k] orthogonal vectors.
@@ -341,7 +341,7 @@ In the Grassmann class the Hermitian conjugate equals the reversion and the Herm
 
 *Hodge dual data.* `GetHodgeDualData()` returns a weight and a basis stem:[C] for the orthogonal complement. The construction reduces a copy of stem:[Q] to upper-triangular form by Householder reflections, which yields an orthonormal basis of the complement. The weight and the sign are chosen so that the pair stem:[(Q,C)] forms the unit pseudoscalar up to the weight, that is, stem:[Q\,\wedge C=\pm I] with the weight equal to stem:[w] times the sign. For stem:[k=0] the complement is the whole space; for stem:[k=n] the complement is empty and the weight is stem:[w] times the sign of stem:[\det Q].
 
-*Complement.* Complement returns stem:[\{x:Q^T\,M\,x=0\}], the stem:[M]-orthogonal complement. In the Euclidean case this is the Hodge dual of stem:[Q]; in a general metric it is the Hodge dual of stem:[MQ], because stem:[\{x:Q^T\,M\,x=0\}] is the orthogonal complement of stem:[\operatorname{span}(MQ)]. The complement of the zero subspace is the pseudoscalar, and the complement of the pseudoscalar is the scalar.
+*Complement.* Complement returns stem:[\{x:Q^T\,M\,x=0\}], the stem:[M]-orthogonal complement. In the Euclidean case this is the Hodge dual of stem:[Q]; in a general metric it is the Hodge dual of stem:[MQ], because stem:[\{x:Q^T\,M\,x=0\}] is the orthogonal complement of stem:[\operatorname{span}(MQ)]. The complement of the zero subspace is the pseudoscalar, and the complement of the pseudoscalar is the scalar. The result is oriented so that the combined matrix stem:[[Q,C]] has positive determinant; a blade that meets the radical of a degenerate metric can give a complement whose dimension is larger than stem:[n-k], and such a complement is not oriented.
 
 *Undual and dual.* `GaUndual` computes the contraction onto the pseudoscalar, stem:[A\rfloor I=(-1)^{k(k-1)/2}\,\star(\tilde{M}A)], where stem:[\tilde{M}A] is the blade of the metric-weighted basis. If the metric-weighted basis loses rank, the blade meets the radical and the result is the scalar zero. `GaDual` computes stem:[A\,I^{-1}] by scaling the undual with the inverse pseudoscalar weight; in a degenerate metric the pseudoscalar has no inverse, and `GaDual` is undefined there.
 
@@ -351,7 +351,7 @@ In the Grassmann class the Hermitian conjugate equals the reversion and the Herm
 
 *Symmetric difference.* `SymmetricDifference(B)` returns the part of the join orthogonal to the meet; its grade is stem:[\dim(A\,\vee B)-\dim(A\,\wedge B)].
 
-*Factorisation.* `FactorOut(B)` returns the quotient stem:[C] with stem:[A=B\,\wedge C] and weight stem:[w_A/w_B]; factoring out a scalar only rescales the weight, a same-grade factor returns the ratio of the weights times the orientation sign, and a higher-dimensional or non-contained factor is rejected. `FactorOutVector(v)` factors out a vector that lies in the subspace, testing containment by stem:[\sin \theta \le \varepsilon_{\mathrm{geom}}]; `InverseProjectionOfVector(v)` returns stem:[(Q^T\,v)/\Vert Q^T\,v\Vert] computed as stem:[(x/\Vert x\Vert)/\Vert x\Vert] with stem:[x=Q^T\,v], so the squared norm is never formed.
+*Factorisation.* `FactorOut(B)` returns the quotient stem:[C] with stem:[A=B\,\wedge C] and weight stem:[w_A/w_B]; factoring out a scalar only rescales the weight, a same-grade factor returns the ratio of the weights times the orientation sign, and a higher-dimensional or non-contained factor is rejected. `FactorOutVector(v)` factors out a vector that lies in the subspace, testing containment by stem:[\sin^2 \theta \le \varepsilon_{\mathrm{geom}}], the sine being computed without cancellation from the residual stem:[v-Q\,Q^Tv]; `FactorOutProjectionOfVector(v)` factors out the metric projection stem:[P\,v]; `InverseProjectionOfVector(v)` returns the inverse of the projection, stem:[(P\,v)/\langle P\,v,P\,v\rangle_M], computed as stem:[Q\,(x/(x^T y))] from the basis coordinates stem:[x=G^+\,Q^T\,M\,v] of the projection, where stem:[y=Q^T\,M\,v] and the denominator stem:[x^T y] equals stem:[\langle P\,v,P\,v\rangle_M]; a projection that is null in the metric is rejected.
 
 For subspaces stem:[A,B] in a Euclidean space,
 
@@ -383,7 +383,7 @@ For a hyperplane with normal stem:[n], two explicit formulas are used: reflectio
 
 *Projecting and rejecting subspaces.* `ProjectSubspace(B)` returns the blade with basis stem:[P_A\,Q_B] and the weight of stem:[B], the projection of stem:[B] onto stem:[A]; `RejectSubspace(B)` returns the component of stem:[B] orthogonal to stem:[A].
 
-*Decomposition.* `Decompose(v, B)` returns a pair stem:[(a,b)] with stem:[a\,\in A] and stem:[b\,\in B] such that stem:[a+b] is the orthogonal projection of stem:[v] onto stem:[A\,\oplus B]: the pair is the least-squares fit of stem:[v] by the stacked frame stem:[F=[Q_A\,Q_B\]], with the coefficients computed from the thin stem:[SVD] of stem:[F], so the normal-equation matrix stem:[F^T\,F] is never formed and its condition number is never squared. The same stem:[SVD] decides whether stem:[A] and stem:[B] intersect: when stem:[\sigma_{\min}(F)] sits at rounding level, the decomposition is not unique and the method is rejected.
+*Decomposition.* `Decompose(v, B)` returns a pair stem:[(a,b)] with stem:[a\,\in A] and stem:[b\,\in B] such that stem:[a+b] is the (M-)orthogonal projection of stem:[v] onto stem:[A\,\oplus B]. In the Grassmann class the pair is the least-squares fit of stem:[v] by the stacked frame stem:[F=[Q_A\,Q_B\]], with the coefficients computed from the thin stem:[SVD] of stem:[F], so the normal-equation matrix stem:[F^T\,F] is never formed and its condition number is never squared. In the generic layer the coefficients instead solve the symmetric block system with the matrix assembled from the two Gram matrices and the cross-Gram matrix stem:[C=Q_A^T\,M\,Q_B], by eigendecomposition with the shared rank cut. Both layers decide from the combined frame stem:[[Q_A\,Q_B\]] whether stem:[A] and stem:[B] intersect: when its smallest singular value sits at rounding level (or when stem:[k_A+k_B] exceeds stem:[n]), the decomposition is not unique and the method is rejected.
 
 *Maps applied to blades.* `MapUsing(T)` applies the linear map stem:[T] to the blade as an outermorphism: the basis becomes stem:[TQ] and the blade is re-orthonormalised with the construction of <<sec-blade-rep>>. `RotateUsing(planes)` applies a sequence of rotation planes. `ZeroOutFirstRows(k)` and `ZeroOutLastRows(k)` project onto coordinate subspaces. In all mapped cases, if the mapped basis loses rank, the result is the zero blade rather than a lower-grade blade.
 
@@ -394,7 +394,7 @@ For a hyperplane with normal stem:[n], two explicit formulas are used: reflectio
 e_0=\tfrac{1}{2}(e_--e_+),\qquad e_{\infty}=e_-+e_+,
 ++++
 
-which satisfy stem:[e_0^2=e_{\infty}^2=0] and stem:[e_0\,\cdot e_{\infty}=-1]. Writing a grade-1 blade with coordinates stem:[p] (coefficient of stem:[e_-)] and stem:[m] (coefficient of stem:[e_+)] in the orthonormal basis, solving stem:[p\,e_-+m\,e_+=\alpha e_0+\beta e_{\infty}] gives stem:[\alpha =m-p], the origin coefficient, and stem:[\beta =(m+p)/2], the point-at-infinity coefficient. Reflections in the outer-product-null-space (OPNS) and inner-product-null-space (IPNS) mirrors are the subspace reflection of <<sec-projections>> composed with fixed sign rules: the four combinations negate the result according to the parities of the grades of the mirror and of this subspace and of the space dimension.
+which satisfy stem:[e_0^2=e_{\infty}^2=0] and stem:[e_0\,\cdot e_{\infty}=-1]. Writing a grade-1 blade with coordinates stem:[p] (coefficient of stem:[e_-]) and stem:[m] (coefficient of stem:[e_+]) in the orthonormal basis, solving stem:[p\,e_-+m\,e_+=\alpha e_0+\beta e_{\infty}] gives stem:[\alpha =p-m], the origin coefficient, and stem:[\beta =(p+m)/2], the point-at-infinity coefficient. Reflections in the outer-product-null-space (OPNS) and inner-product-null-space (IPNS) mirrors are the subspace reflection of <<sec-projections>> composed with fixed sign rules: the four combinations negate the result according to the parities of the grades of the mirror and of this subspace and of the space dimension.
 
 [[sec-projections]]
 === Principal angles, distances, and volume
@@ -406,7 +406,7 @@ For two subspaces stem:[A,B] of the same grade stem:[k] in a Euclidean space, le
 \theta_i=\arccos \sigma_i,\qquad 0\,\le \theta_1\,\le \cdots \le \theta_k\,\le \pi /2.
 ++++
 
-If either subspace is empty, the list is stem:[[\pi /2\]]; if the grades differ, the missing angles are padded with stem:[\pi /2], so each unmatched direction is treated as orthogonal to the other subspace.
+If either subspace is empty, the list is stem:[[\pi /2\]]; when the grades differ, the metric-aware branch returns the stem:[\min(k_A,k_B)] angles of the matched directions, and the geodesic distance pads the missing angles with stem:[\pi /2], so each unmatched direction is treated as orthogonal to the other subspace.
 
 *Distances.* Using the principal angles, with stem:[m=\max(k_A,k_B)]:
 
@@ -415,7 +415,7 @@ If either subspace is empty, the list is stem:[[\pi /2\]]; if the grades differ,
 \text{gap}:d_{\mathrm{gap}}=\sin \theta_k=\sqrt{(1-\sigma_k^2)},\qquad \text{chordal}:d_{\mathrm{ch}}=\sqrt{(\sum_i\,\sin^2\,\theta_i)},\qquad \text{geodesic}:d_{\mathrm{geo}}=\sqrt{((1/m)\sum_i\,\theta_i^2)}.
 ++++
 
-The geodesic distance is a normalised root-mean-square of the angles; the Riemannian arc length of the Grassmannian with its canonical metric is stem:[\sqrt{(\sum_i\,\theta_i^2)}], which is stem:[\sqrt{m}] times larger, so code that compares distances across grades must account for this factor. The blade distance stem:[\Vert A-B\Vert] includes the weights: with stem:[s=\operatorname{sign}\,\det(Q_A^T\,Q_B)] and stem:[\Pi =\prod_i\,\cos^2\,\theta_i],
+The geodesic distance is a normalised root-mean-square of the angles; the Riemannian arc length of the Grassmannian with its canonical metric is stem:[\sqrt{(\sum_i\,\theta_i^2)}], which is stem:[\sqrt{m}] times larger, so code that compares distances across grades must account for this factor. The blade distance stem:[\Vert A-B\Vert] includes the weights: with stem:[s=\operatorname{sign}\,\det(Q_A^T\,Q_B)] and stem:[\Pi =\prod_i\,\cos\,\theta_i], so that stem:[s\,\Pi=\det(Q_A^T\,Q_B)],
 
 [stem]
 ++++
@@ -433,7 +433,7 @@ The volume overlap is
 
 computed through the logarithm of the cross-Gram determinant and then exponentiated. The Fréchet variance of a list is the mean of the squared chordal distances from this subspace to the list.
 
-*Metric-aware angles.* The generic layer computes the normalised cross-Gram stem:[G_B^{-1/2}(Q_A^T\,M\,Q_B)G_A^{-1/2}] and takes its singular values. When both Gram matrices are definite with the same sign and the largest normalised singular value is at most stem:[1+\varepsilon_{\mathrm{eq}}] (the elliptic case), it builds an stem:[M]-orthonormal basis stem:[U] of the combined span stem:[S=\operatorname{span}(A)+\operatorname{span}(B)], truncated to the numerical rank with the fixed cut-off stem:[\sigma_1\,\cdot 10^{-13}], which turns the metric problem into a Euclidean one on stem:[S]; the angles are then computed from sines, so they stay accurate for every angle including stem:[\theta \approx 10^{-12}]. Otherwise the singular values are converted by arccos (and by arccosh for values above one, the hyperbolic case); in that branch a direction shared by the two subspaces has stem:[\sigma =1] exactly, but arccos of a value rounded near one returns noise of order stem:[\varepsilon], so the number of shared directions is found separately from the rank of stem:[[Q_A,Q_B\]], and their angles are set to exactly zero.
+*Metric-aware angles.* The generic layer computes the normalised cross-Gram stem:[G_A^{-1/2}(Q_A^T\,M\,Q_B)G_B^{-1/2}] and takes its singular values. When both Gram matrices are definite with the same sign and the largest normalised singular value is at most stem:[1+\varepsilon_{\mathrm{eq}}] (the elliptic case), it builds an stem:[M]-orthonormal basis stem:[U] of the combined span stem:[S=\operatorname{span}(A)+\operatorname{span}(B)], truncated to the numerical rank with the fixed cut-off stem:[\sigma_1\,\cdot 10^{-13}], which turns the metric problem into a Euclidean one on stem:[S]; the angles are then computed from sines, so they stay accurate for every angle including stem:[\theta \approx 10^{-12}]. Otherwise the singular values are converted by arccos (and by arccosh for values above one, the hyperbolic case); in that branch a direction shared by the two subspaces has stem:[\sigma =1] exactly, but arccos of a value rounded near one returns noise of order stem:[\sqrt{\varepsilon}], so the number of shared directions is found separately from the rank of stem:[[Q_A,Q_B\]], and their angles are set to exactly zero.
 
 [[sec-angles]]
 === Interpolation, means, and the Grassmannian
@@ -445,7 +445,7 @@ computed through the logarithm of the cross-Gram determinant and then exponentia
 |w(t)|=\exp((1-t)\log |w_A|+t\,\log |w_B|),
 ++++
 
-and the basis moves along the geodesic from stem:[Q_A] to stem:[Q_B]: the stem:[SVD\,Q_A^T\,Q_B=U\,\Sigma V^T] gives the aligned frames stem:[U'=Q_A\,U^T] and stem:[W=Q_B\,V^T-Q_A\,U^T\,\Sigma], and each pair is rotated by stem:[t\,\theta_j] with stem:[\theta_j=\operatorname{atan2}(\Vert w_j\Vert,\sigma_j)]. The orientation is continuous: with stem:[s_A=\operatorname{sign}(w_A)\det U] and stem:[s_B=\operatorname{sign}(w_B)\det V], the interpolated sign is stem:[s_A] when stem:[s_A=s_B], and otherwise it switches from stem:[s_A] to stem:[s_B] at stem:[t=1/2], because the blade then has to pass through zero. Both magnitudes are floored at stem:[\varepsilon_{\mathrm{zero}}] before logarithms are taken.
+and the basis moves along the geodesic from stem:[Q_A] to stem:[Q_B]: the stem:[SVD\,Q_A^T\,Q_B=U\,\Sigma V^T] gives the aligned frames stem:[U'=Q_A\,U] and stem:[W=Q_B\,V-Q_A\,U\,\Sigma], and each pair is rotated by stem:[t\,\theta_j] with stem:[\theta_j=\operatorname{atan2}(\Vert w_j\Vert,\sigma_j)]. The orientation is continuous: with stem:[s_A=\operatorname{sign}(w_A)\det U] and stem:[s_B=\operatorname{sign}(w_B)\det V], the interpolated sign is stem:[s_A] when stem:[s_A=s_B], and otherwise it switches from stem:[s_A] to stem:[s_B] at stem:[t=1/2], because the blade then has to pass through zero. Both magnitudes are floored at stem:[\varepsilon_{\mathrm{zero}}] before logarithms are taken.
 
 *Karcher mean.* The intrinsic mean on the Grassmannian is computed by Riemannian gradient descent:
 
@@ -471,7 +471,7 @@ solved with the least-squares solve for the reduced rectangular system. The same
 
 === Alignment and optimal rotations
 
-Aligning with the standard basis moves the first stem:[k] basis columns onto stem:[e_1,\ldots,e_k] by a sequence of Householder reflections, each an element of the reflection family of <<sec-reflections>>; the alignment is an exact map and reproduces the blade up to its weight. Aligning with a target subspace aligns each basis column with the corresponding column of the target basis by Euclidean reflections. The optimal subspace rotation and the optimal basis rotation are orthogonal Procrustes solutions (the frame-level algorithms of <<sec-frames>> and <<sec-newton>>).
+Aligning with the standard basis moves the first stem:[k] basis columns onto stem:[e_1,\ldots,e_k] by a sequence of Householder reflections, each an element of the reflection family of <<sec-reflections>>; the alignment is an exact map and reproduces the blade up to its weight. Aligning with a target subspace aligns each basis column with the corresponding column of the target basis by Euclidean reflections. The optimal subspace rotation and the optimal basis rotation are orthogonal Procrustes solutions for the identity metric; for the other metrics they are computed with the frame-level algorithms of <<sec-frames>> and <<sec-newton>>. Both alignment members use Euclidean reflections and are defined for the identity metric only; the generic layer raises an error for any other metric.
 
 An orthogonal map stem:[R] preserves every principal angle, so the principal angles between stem:[R\,A] and stem:[R\,B] equal those between stem:[A] and stem:[B]; this invariance is one of the standard tests (<<sec-validation>>).
 
@@ -491,15 +491,15 @@ A bivector is a grade-2 element stem:[B=\sum_{i<j}\,C_{ij}\,e_i\,\wedge e_j] of 
 \langle B,B\rangle =-\tfrac{1}{2}\,\operatorname{tr}(L^2)=\sum_{i<j}\,\eta_i\,\eta_j\,C_{ij}^2.
 ++++
 
-For a general metric the second form uses stem:[\eta], which is why a Sylvester metric with non-unit scales requires the base-space mapping of <<sec-canonical-decomposition>>. Magnitude returns stem:[|\langle B,B\rangle |]; in the Grassmann class this equals stem:[\Vert C\Vert_F/\sqrt{2}], computed in an overflow- and underflow-safe way.
+For a general metric the second form uses stem:[\eta], which is why a Sylvester metric with non-unit scales requires the base-space mapping of <<sec-canonical-decomposition>>. Magnitude returns stem:[\sqrt{|\langle B,B\rangle |}]; in the Grassmann class this equals stem:[\Vert C\Vert_F/\sqrt{2}], computed in an overflow- and underflow-safe way.
 
-*Inner product and distance.* The inner product is the generator trace form stem:[\langle B_1,B_2\rangle] = −(1/2) stem:[\operatorname{tr}(L_1\,L_2)], evaluated with compensated summation. The metric distance is stem:[|\langle B_1-B_2,B_1-B_2\rangle |]. The strictly-entrywise distances compare the strictly upper-triangular entries of the coefficient matrices without any metric, because those entries are exactly the independent coefficients.
+*Inner product and distance.* The inner product is the generator trace form stem:[\langle B_1,B_2\rangle] = −(1/2) stem:[\operatorname{tr}(L_1\,L_2)], evaluated with compensated summation. The metric distance is stem:[\sqrt{|\langle B_1-B_2,B_1-B_2\rangle |}]. The strictly-entrywise distances compare the strictly upper-triangular entries of the coefficient matrices without any metric, because those entries are exactly the independent coefficients.
 
 *Two-form.* The two-form with both indices lowered is stem:[\Omega =M\,C\,M=M\,L].
 
 *Quadratic blade invariant.* `QuadBladeNormSquared` returns stem:[2\langle B,B\rangle^2-\operatorname{tr}(L^4)]. For a Euclidean simple bivector stem:[C=w(uv^T-vu^T)] with orthonormal stem:[u,v], one has stem:[C^2=-w^2(uu^T+vv^T)], so stem:[\operatorname{tr}(C^4)=2w^4] and stem:[\langle B,B\rangle =w^2]. The invariant then vanishes, and <<sec-simple-blades>> uses this to test for simple blades.
 
-*Determinant and Pfaffian.* Determinant returns the determinant of stem:[C] as a log-sign pair, using the space's zero tolerance. Pfaffian returns stem:[\operatorname{Pf}(C)] by skew-symmetric Gaussian elimination with partial pivoting, also as a log-sign pair, and it satisfies stem:[\operatorname{Pf}(C)^2=\det C]. For a bivector in dimension stem:[4,\operatorname{Pf}(C)] is the scalar of the wedge stem:[B\,\wedge B], so it vanishes exactly on simple bivectors in that dimension.
+*Determinant and Pfaffian.* Determinant returns the determinant of stem:[C] as a log-sign pair, using the space's zero tolerance. Pfaffian returns stem:[\operatorname{Pf}(C)] by skew-symmetric Gaussian elimination with partial pivoting, also as a log-sign pair, and it satisfies stem:[\operatorname{Pf}(C)^2=\det C]. The elimination returns zero in odd dimensions. In the generic layer a pivot column whose largest entry is at or below the zero tolerance relative to stem:[\max |C|] is also treated as zero, so a rank-deficient bivector reports a zero Pfaffian independently of its coordinate system; the Grassmann and Euclidean classes instead apply the exact-zero pivot test (the Euclidean method hides the base-class one). For a bivector in dimension stem:[4,\operatorname{Pf}(C)] is the scalar of the wedge stem:[B\,\wedge B], so it vanishes exactly on simple bivectors in that dimension.
 
 [[sec-coefficients]]
 === The Lie algebra
@@ -522,7 +522,7 @@ which is the same as stem:[C_1\,M\,C_2-C_2\,M\,C_1] with stem:[M] applied on the
 K(B_1,B_2)=-2(n-2)\langle B_1,B_2\rangle .
 ++++
 
-The Killing form is an invariant bilinear form, so it satisfies stem:[K([B,T\],S)=-K(T,[B,S\])].
+The form is zero when stem:[n\,\le 2]. The Killing form is an invariant bilinear form, so it satisfies stem:[K([B,T\],S)=-K(T,[B,S\])].
 
 *Baker–Campbell–Hausdorff.* For stem:[X] and stem:[Y] in the Lie algebra, the combinator returns the fourth-order BCH expansion
 
@@ -540,7 +540,7 @@ with every bracket computed by the commutator above. The expansion is the group 
 B(t)=\log(\exp(B_0)\exp(t\,\log(\exp(B_0)^{-1}\,\exp(B_1)))),
 ++++
 
-computed through rotors. The relative rotor stem:[R_0^{-1}\,R_1], with the inverse stem:[R_0^{-1}=M\,R_0^T\,M] taken as the metric adjoint, is converted to a generator, scaled by stem:[t], exponentiated, and composed back onto stem:[R_0] before the result is mapped back to a bivector. If that path fails or produces a non-finite coefficient matrix, the method falls back to the BCH formula: it forms stem:[Z=\log(e^{-X}\,e^Y)] with the BCH combinator on the negated first operand, scales stem:[Z] by stem:[t], and returns stem:[\log(e^X\,e^{tZ})] through a second combinator call. For the Euclidean metric, the transpose inverse replaces the metric adjoint and the rotor path is always attempted first.
+computed through rotors. The relative rotor stem:[R_0^{-1}\,R_1], with the inverse stem:[R_0^{-1}=M^{-1}\,R_0^T\,M] taken as the metric adjoint, is converted to a generator, scaled by stem:[t], exponentiated, and composed back onto stem:[R_0] before the result is mapped back to a bivector. The rotor path is attempted only for pseudo-Euclidean metrics (stem:[M] invertible, which includes the Euclidean metric); a degenerate metric goes directly to the fallback. If the rotor path fails or produces a non-finite coefficient matrix, the method falls back to the BCH formula: it forms stem:[Z=\log(e^{-X}\,e^Y)] with the BCH combinator on the negated first operand, scales stem:[Z] by stem:[t], and returns stem:[\log(e^X\,e^{tZ})] through a second combinator call. For the Euclidean metric, the transpose inverse replaces the metric adjoint and the rotor path is always attempted first.
 
 [[sec-lie-algebra]]
 === Simple blades
@@ -556,7 +556,7 @@ C^3=-\tfrac{1}{2}\,\Vert C\Vert_F^2\,C
 
 holds exactly when stem:[C] has rank 2. To see this, the identity requires stem:[\omega_k^2=\sum_j\,\omega_j^2] for every nonzero stem:[\omega_k], which forces a single nonzero stem:[\omega], i.e. rank 2; the converse is immediate.
 
-*Probabilistic test.* The test applies the identity to random probes: it draws stem:[\min(n,4)] vectors stem:[v] with entries stem:[\pm 1] from a fixed seed and tests stem:[C^{3v}=-(1/2)\Vert C\Vert_F^2] Cv. A probe fails, and the bivector is declared not simple, when stem:[\Vert U_1+(1/2)\Vert C\Vert_F^2\,U_2\Vert] exceeds the equivalence tolerance of the owning space scaled by stem:[\Vert C\Vert_F\,\Vert v\Vert], where stem:[U_1] = Cv, stem:[U_2=C^{2v},U_3=C^{3v}]. A zero stem:[C] is simple by definition. The test is sound when it fails and probabilistic when it passes: if stem:[N=C^3+(1/2)\Vert C\Vert_F^2\,C] is nonzero, a random probe may still satisfy Nv = 0. Callers that need certainty use the deterministic test.
+*Probabilistic test.* The test applies the identity to random probes: it draws stem:[\min(n,4)] vectors stem:[v] with entries stem:[\pm 1] from the fixed seed 0x5EED and tests stem:[C^{3}v=-(1/2)\Vert C\Vert_F^2\,Cv]. A probe fails, and the bivector is declared not simple, when the residual stem:[\Vert C^{3}v+(1/2)\Vert C\Vert_F^2\,Cv\Vert] exceeds the equivalence tolerance of the owning space scaled by stem:[(1/2)\Vert C\Vert_F^2\,\Vert C\Vert_F\,\Vert v\Vert]. A zero stem:[C] is simple by definition, and a non-finite stem:[\Vert C\Vert_F] is declared not simple. The test is sound when it fails and probabilistic when it passes: if stem:[N=C^3+(1/2)\Vert C\Vert_F^2\,C] is nonzero, a random probe may still satisfy Nv = 0. Callers that need certainty use the deterministic test.
 
 *Deterministic test.* A bivector is simple when at most one Schur plane carries a significant weight, each weight being compared with the largest weight (the default tolerance is the space's zero tolerance). This test does not depend on a random seed; see <<sec-plane-decomposition>>.
 
@@ -586,7 +586,7 @@ with stem:[J=uv^T-vu^T]. This product is the closed form used throughout.
 . If stem:[m<2] or stem:[\Vert K\Vert_F=0], it returns no planes.
 . For stem:[m=2] the Schur form is stem:[K] itself with stem:[Q=I]. Otherwise it computes the real Schur form stem:[K=Q\,T\,Q^T].
 . It scans the diagonal blocks of stem:[T.A\,2\times 2] block at positions stem:[(i,i+1)] is a plane when stem:[|t_{i+1,i}|>\tau], where stem:[\tau =64\,\varepsilon \Vert K\Vert_F]. The plane weight is the average of the off-diagonal entries, stem:[w=(t_{i,i+1}-t_{i+1,i})/2], which equals stem:[t_{i,i+1}] for an exact skew block. The plane vectors are stem:[u_1=q_i] and stem:[u_2=q_{i+1}].
-. If a frame stem:[F] is given, the planes are mapped to stem:[F\,u_1] and stem:[F\,u_2]; this is how the canonical code applies the routine to a remainder.
+. If a frame stem:[F] is given, the planes are mapped to stem:[F\,u_1] and stem:[F\,u_2]. The canonical bivector code decomposes the remainder of its null block with no frame.
 . If stem:[w<0], the vectors are swapped, which negates stem:[w] and keeps the weight positive. A plane is kept only when stem:[w>\tau].
 
 The routine ignores every coupling between diagonal blocks: its result reproduces stem:[K] only when those couplings are below stem:[\tau]. Planes whose weight is at most stem:[\tau] are dropped, so the reconstruction error is bounded by roughly stem:[\tau r] in the Frobenius norm; this is an estimate from the thresholds, not a proven bound, and a caller that needs the planes to reconstruct stem:[K] must verify the reconstruction.
@@ -597,10 +597,10 @@ The routine ignores every coupling between diagonal blocks: its result reproduce
 In an indefinite metric the planes of stem:[C] are not automatically orthogonal in the metric, so the Euclidean Schur planes are not invariant planes of stem:[L=C\,M]. The canonical path therefore chooses its method as follows:
 
 * If the dimension is at most 3, or if the metric is definite (positive or negative), it uses the Euclidean planes directly: in dimension at most 3 every bivector is simple, and for a definite metric Euclidean orthogonality of the planes is metric orthogonality, so the Euclidean planes are invariant.
-* Otherwise it calls the metric-commuting decomposition. For a diagonal metric stem:[M=\operatorname{diag}(\eta)] it scales the columns of stem:[C] by stem:[\eta] to form stem:[L=C\,M] and sets stem:[S=L^2]. The numerical rank of each power stem:[S^k] is counted above stem:[64\,n\,\varepsilon \sigma_1(S)] to find the nilpotency index stem:[k], after which stem:[\ker S^k] and range stem:[S^k] split the space. Each invariant plane lies in one spectral block of stem:[S] on the range. The eigenvalues there are clustered at stem:[10^{-9}\,\sigma_1(S)], must be real to stem:[10^{-7}\,\sigma_1(S)], and the coupling between the kernel and range blocks must be at most stem:[10^{-8}\,\sigma_1(S)]. The spectral projectors of stem:[S] are not orthogonal, but they split stem:[C] into block parts that sum to stem:[C]. The null block, the kernel of stem:[S^k], is handled separately.
-* Each spectral block stem:[proj^T\,C] proj must have rank 0 or 2 at stem:[10^{-9}\,\Vert C\Vert_F]; a rank-2 block contributes one plane read from its leading singular vectors, and any other rank rejects the decomposition. In the null block, a rank-2 block is again a single plane, while a mixed block is split through the Gram matrix of stem:[\operatorname{range}(C\,M)] in the stem:[M] metric, diagonalised by Jacobi rotations. Each plane is formed from a head vector and its partner, and it is re-orthonormalised by two Gram–Schmidt passes.
+* Otherwise it calls the metric-commuting decomposition. For a diagonal metric stem:[M=\operatorname{diag}(\eta)] it scales the columns of stem:[C] by stem:[\eta] to form stem:[L=C\,M] and sets stem:[S=L^2]. The numerical rank of each power stem:[S^k] is counted above stem:[64\,n\,\varepsilon \,\sigma_1(S)^k] to find the nilpotency index stem:[k], after which stem:[\ker S^k] and range stem:[S^k] split the space. Each invariant plane lies in one spectral block of stem:[S] on the range. The eigenvalues there are clustered at stem:[10^{-9}\,\sigma_1(S)], must be real to stem:[10^{-7}\,\sigma_1(S)], and the coupling between the kernel and range blocks must be at most stem:[10^{-8}\,\sigma_1(S)]. The spectral projectors of stem:[S] are not orthogonal, but they split stem:[C] into block parts that sum to stem:[C]. The null block, the kernel of stem:[S^k], is handled separately.
+* Each spectral block stem:[proj\,C\,proj^T] must have rank 0 or 2 at stem:[10^{-9}\,\Vert C\Vert_F]; a rank-2 block contributes one plane read from its leading singular vectors, and any other rank rejects the decomposition. In the null block, a rank-2 block is again a single plane, while a mixed block is split through the Gram matrix of the coordinates of stem:[\operatorname{range}(C\,M)] in the stem:[M^+] metric (stem:[M^+] the pseudo-inverse that inverts every nonzero stem:[\eta_i] and zeroes the radical), diagonalised by Jacobi rotations; an eigenvalue of that Gram matrix at stem:[10^{-9}] of the largest in magnitude makes the recovery fail. Each plane is formed from a head vector and its partner, and it is re-orthonormalised by two Gram–Schmidt passes.
 * The remainder of stem:[C] after subtracting the recovered planes lies in stem:[\ker M]. The code requires that its norm, measured in the stem:[M]-scaled sense, be at most stem:[10^{-9}\,\Vert C\Vert_F], and then decomposes it with the Euclidean plane routine of <<sec-plane-decomposition>>, since every plane in stem:[\ker M] has a zero generator.
-* Planes whose weight is at most stem:[10^{-9}\,\Vert C\Vert_F] are dropped; the remaining planes must reproduce stem:[C] to within stem:[10^{-9}\,\Vert C\Vert_F]; and a final verification checks that each plane is invariant under stem:[L] and that the plane generators commute and have zero trace products, all to stem:[10^{-8}] relative to stem:[\Vert L\Vert_F]. If any of these checks fails, the routine returns no result and the caller falls back to the Euclidean decomposition.
+* Planes whose weight is at most stem:[10^{-9}\,\Vert C\Vert_F] are dropped; the remaining planes must reproduce stem:[C] to within stem:[10^{-9}\,\Vert C\Vert_F]; and a final verification checks that each plane is invariant under stem:[L] and that the plane generators commute and have zero trace products, the invariance and commutation checks at stem:[10^{-8}] relative to stem:[\Vert L\Vert_F] and the trace check at stem:[10^{-8}] relative to stem:[\Vert L\Vert_F^2]. If any of these checks fails, the routine returns no result and the caller falls back to the Euclidean decomposition.
 
 Every plane reaching the subspace layer is Euclidean-orthonormal, as required by the blade storage of <<sec-blade-rep>>; the two Gram–Schmidt passes establish it and absorb the volume into the plane weight, so the weight of each plane represents the blade stem:[w(u\,\wedge v)].
 
@@ -643,7 +643,7 @@ R=(I+L)^{-1}(I-L).
 
 For a skew or metric-skew stem:[L] this stem:[R] is an isometry, and it approximates stem:[\exp(-2L)] rather than stem:[\exp(L)]: an eigenvalue stem:[i\theta] of stem:[L] maps to stem:[e^{-2i\,\arctan \theta}], the opposite orientation at twice the angle. The method factors stem:[A=I+L] by stem:[LU], checks that the smallest pivot exceeds stem:[64\,\varepsilon n\,\max(1,\Vert A\Vert_{\infty})], and solves stem:[A\,R=I-L]. The transform is singular when stem:[L] has eigenvalue −1. Unlike exp, the Cayley transform is rational: one stem:[LU] factorisation and no series.
 
-*Method stem:[E]: similitude from the isometry generator (generic and canonical).* The generic exponential calls the coefficient-matrix path: it builds stem:[L=C\,M], computes stem:[\exp(L)] with the projected-generator Padé path of <<sec-exponentials>>, and then factorises the resulting isometry into reflections with the algorithm of <<sec-factorisation>>. The matrix form returns the same core without factorisation.
+*Method stem:[E]: similitude from the isometry generator (generic and canonical).* The generic exponential calls the coefficient-matrix path: it builds stem:[L=C\,M], computes stem:[\exp(L)] with the projected-generator exponential of <<sec-exponentials>>, and then factorises the resulting isometry into reflections with the algorithm of <<sec-factorisation>>. The matrix form returns the same core without factorisation.
 
 *Method stem:[F]: exact plane exponential (generic, simple planes).* For a single plane given as a basis stem:[(u,v)] with weight stem:[w], the generic code uses the plane-exponential analysis of <<sec-plane-exp>>: it returns the identity, a product of two reflections, or a closed-form matrix, depending on the Gram entries of the plane.
 
@@ -796,12 +796,12 @@ The test is a round-trip check, so it can be false because the logarithm routine
 [[sec-identity-component]]
 === The principal rotation angle
 
-The principal angle stem:[\theta \in [0,\pi\]] of the isometry part stem:[R] is computed by four branches:
+The principal angle stem:[\theta \in [0,\pi\]] of the isometry part stem:[R] is computed as follows:
 
 * *Odd reflection count.* If stem:[k] is odd, stem:[\det R=-1] and stem:[R] is not a rotation; the result is undefined (`NaN`).
 * *Dimension stem:[n\,\le 1].* The result is 0.
-* *Dimension stem:[2.*R] is a plane rotation; the result is stem:[\theta =\operatorname{atan2}((R_{10}-R_{01})/2,(R_{00}+R_{11})/2)].
-* *Dimension 3.* The skew part stem:[R-R^T] equals stem:[2\,\sin \theta [a\]_{\times}] with a the unit axis, and the trace is stem:[1+2\,\cos \theta]. With stem:[v=((R_{12}-R_{21}),(R_{20}-R_{02}),(R_{01}-R_{10}))/2,\sin \theta =\Vert v\Vert_2/2,\cos \theta =(\operatorname{tr}\,R] − 1)/2, and stem:[\theta =\operatorname{atan2}(\sin \theta,\cos \theta)]. This form avoids the stem:[O(\varepsilon)] error of stem:[\arccos((\operatorname{tr}\,R] − 1)/2) near 0 and stem:[\pi].
+* *Dimension 2.* stem:[R] is a plane rotation; the result is the absolute value stem:[\theta =|\operatorname{atan2}((R_{10}-R_{01})/2,(R_{00}+R_{11})/2)|].
+* *Dimension 3.* The skew part stem:[R-R^T] equals stem:[2\,\sin \theta [a\]_{\times}] with a the unit axis, and the trace is stem:[1+2\,\cos \theta]. With stem:[v=((R_{12}-R_{21}),(R_{20}-R_{02}),(R_{01}-R_{10})),\sin \theta =\Vert v\Vert_2/2,\cos \theta =(\operatorname{tr}\,R] − 1)/2, and stem:[\theta =\operatorname{atan2}(\sin \theta,\cos \theta)]. This form avoids the stem:[O(\varepsilon)] error of stem:[\arccos((\operatorname{tr}\,R] − 1)/2) near 0 and stem:[\pi].
 * *Dimension four or more.* The method computes the logarithm stem:[L] and returns its largest singular value. For a skew stem:[L] with planes of rates stem:[\omega_k], the singular values are stem:[|\omega_k|] (each plane contributes twice), so the result is the largest rotation rate; if the logarithm cannot be computed, the method returns stem:[\pi].
 
 The angle is a norm of the rotation, not a signed quantity, so orientation is lost in every branch.
@@ -855,7 +855,7 @@ The code applies this update once per reflection, starting from the last one, re
 The eigen-structure refers to the isometry part stem:[R], not to the similitude sR. The scale changes every eigenvalue by the factor stem:[s], and the eigenspaces are unchanged.
 
 * The standard and generalized eigenspaces call the spectral analysis of <<sec-spectral>> on stem:[R] and return the eigenspaces keyed by complex eigenvalue.
-* The eigenvector members return eigenpairs taken from the standard eigenspaces. An eigenvalue counts as real when |Im stem:[\lambda |\le \varepsilon_{\mathrm{zero}}\,\max(1,|\lambda |)]. For a real eigenvalue every basis column of its eigenspace is an eigenvector. For a complex pair stem:[a\,\pm] ib on an invariant plane, the restriction stem:[P^T\,R\,P] of the map to the plane is stem:[a\,2\times 2] matrix with entries stem:[r_{ij}], and the code returns the pairs stem:[(a] + ib, stem:[v_{re}+i\,v_{im})] and stem:[(a] − ib, stem:[v_{re}-i\,v_{im})], where stem:[v_{re}+i\,v_{im}] is the eigenvector of the restriction for stem:[a] + ib, mapped back through the plane basis. The values are stem:[a=(r_{11}+r_{22})/2] and stem:[b=-\sqrt{(h+r_{12}\,r_{21})}] with stem:[h=(r_{11}-r_{22})/2], a form chosen to avoid the cancellation in stem:[\det -a^2]; the eigenvector is built from the row with the larger off-diagonal entry, and the real and imaginary parts are normalised jointly to unit combined norm. Only genuine eigenvectors are returned, so a map that is not diagonalisable yields fewer than stem:[n] vectors.
+* The eigenvector members return eigenpairs taken from the standard eigenspaces. An eigenvalue counts as real when stem:[\lvert \operatorname{Im}\lambda\rvert \le \varepsilon_{\mathrm{zero}}\,\max(1,\lvert\lambda\rvert)]. For a real eigenvalue every basis column of its eigenspace is an eigenvector. For a complex pair stem:[a\,\pm] ib on an invariant plane, the restriction stem:[P^T\,R\,P] of the map to the plane is stem:[a\,2\times 2] matrix with entries stem:[r_{ij}], and the code returns the pairs stem:[(a] + ib, stem:[v_{re})] and stem:[(a] − ib, stem:[v_{im})], where stem:[v_{re}+i\,v_{im}] is the eigenvector of the restriction for stem:[a] + ib and both parts are mapped back through the plane basis. The values are stem:[a=(r_{11}+r_{22})/2] and stem:[b=\sqrt{\max(0,-(h^2+r_{12}\,r_{21}))}] with stem:[h=(r_{11}-r_{22})/2], a form chosen to avoid the cancellation in stem:[\det -a^2]; the eigenvector is built from the row with the larger off-diagonal entry, and the real and imaginary parts are normalised jointly to unit combined norm. Only genuine eigenvectors are returned, so a map that is not diagonalisable yields fewer than stem:[n] vectors.
 * The invariant vector subspaces return the real eigenspaces, split into their individual basis columns when the dimension is greater than one. These columns are Euclidean-orthonormal but need not be orthogonal in stem:[M] for an indefinite metric, so they are invariant but not a metric decomposition of the eigenspace.
 * The invariant bivector subspaces return the invariant planes that belong to complex eigenvalues. Complex eigenvalues of a real matrix come in conjugate pairs, so the eigenspace of a complex eigenvalue must have even dimension. For a two-dimensional eigenspace the plane is returned as a subspace. For a larger even dimension stem:[m=2p] the planes are built as stem:[\operatorname{span}\,{x,A\,x}]: the basis columns are taken as seeds, the seed stem:[x] of largest remaining norm is chosen and normalised, stem:[A\,x] is orthogonalised against stem:[x] with two passes of Gram–Schmidt, and the plane stem:[\operatorname{span}\,{u_1,u_2}] is accepted only when stem:[A\,u] lies in it to within the geometric tolerance. Every remaining seed is then deflated against the accepted plane, again with two passes, and the process repeats. Invariance of stem:[\operatorname{span}\,{x,A\,x}] does not depend on the metric, so the same routine serves every metric. A numerically dependent basis, a plane with stem:[x] and stem:[A\,x] parallel, and a non-semisimple (Jordan) eigenspace are each rejected.
 
@@ -878,7 +878,7 @@ Every normal is validated before storage, in the following steps:
 \frac{|\langle \hat{n},\hat{n}\rangle |}{\Vert \hat{n}\Vert_2^2}>\varepsilon_{zero}\,\mu,\qquad \mu =\max_{ij}|M_{ij}|.
 ++++
 
-Otherwise the normal is null or light-like in the metric and is rejected. A non-finite squared norm is rejected by the same test. Because the largest entry of stem:[\hat{n}] lies in [1, 2), the squared norm satisfies stem:[1\,\le |\langle \hat{n},\hat{n}\rangle |\le 4n] whenever the normal is accepted, so the stored norms stay finite and bounded even when the original normals have entries near stem:[10^{-170}] or stem:[10^{170}]. The test divides by stem:[\Vert \hat{n}\Vert^2], so it is unchanged by the rescaling of step 4.
+Otherwise the normal is null or light-like in the metric and is rejected. A non-finite squared norm is rejected by the same test. Because the largest entry of stem:[\hat{n}] lies in [1, 2), the Euclidean norm satisfies stem:[1\,\le \Vert \hat{n}\Vert^2\le 4n], and the stored squared metric norm is bounded by stem:[|\langle \hat{n},\hat{n}\rangle |\le \mu \Vert \hat{n}\Vert^2\le 4\mu n], so the stored norms stay finite and bounded even when the original normals have entries near stem:[10^{-170}] or stem:[10^{170}]. The test divides by stem:[\Vert \hat{n}\Vert^2], so it is unchanged by the rescaling of step 4.
 
 The conditioning of an accepted normal is bounded: the norm of the reflection satisfies stem:[\Vert H(n)\Vert \le 1+2\Vert n\Vert \Vert M\,n\Vert /|\langle n,n\rangle |], so with the threshold at its minimum the bound is of order stem:[2/(\varepsilon_{\mathrm{zero}}\,\mu)]. Compensation controls the rounding error of each step, not this amplification, so a near-null normal yields an ill-conditioned similitude even though it passes the test.
 
@@ -895,11 +895,11 @@ The similitude and bivector kernels call a common set of compensated primitives,
 
 *Neumaier summation.* `NeumaierAdd` adds stem:[x] to a running sum and keeps its rounding error in a compensation. The branch that subtracts the smaller operand from the larger keeps the error term exact. The final value has error of order stem:[n\,\varepsilon] for stem:[n] terms, against order stem:[n^2\,\varepsilon] for naive accumulation.
 
-*Versor application.* The versor kernel applies stem:[s\,V] to stem:[x] through the reflections in reverse order, carrying the rounding errors of each update in an array. Before each reflection the carried errors are added back to stem:[x]; the coefficient stem:[\langle x,n_r\rangle] is the compensated dot product of stem:[x] with the co-normal (if it is exactly zero, the reflection is skipped); the update stem:[x\,\leftarrow x+\tau n_r] is computed entrywise with `TwoProduct` and `TwoSum`, and the errors are accumulated; at the end the scale is applied to stem:[(x] + err). The final multiplication by stem:[s] is a single plain rounding and is not compensated.
+*Versor application.* The versor kernel applies stem:[s\,V] to stem:[x] through the reflections in reverse order, carrying the rounding errors of each update in an array. Before each reflection the carried errors are added back to stem:[x]; the coefficient stem:[\langle x,n_r\rangle] is the compensated dot product of stem:[x] with the co-normal (if it is exactly zero, the reflection is skipped); the update stem:[x\,\leftarrow x+\tau n_r] is computed entrywise with `TwoProduct` and `TwoSum`, and the errors are accumulated; at the end the scale is applied to stem:[(x] + err), unless the scale equals one, in which case only the carried errors are added back. The final multiplication by stem:[s] is a single plain rounding and is not compensated.
 
 *Skew enforcement.* `EnforceSkewSymmetry` sets the diagonal to zero and replaces each pair stem:[(C_{ij},C_{ji})] with stem:[(C_{ij}-C_{ji})/2] and its negative; it is applied to the input before the bivector update, and the update itself keeps the matrix exactly skew.
 
-*Bivector update.* The bivector update applies stem:[s^2\,R\,C\,R^T] in place, using the formula of <<sec-actions>>. For each reflection in reverse order, stem:[p=C(M\,n)] is accumulated column by column with `TwoProduct` and `TwoSum`, and the errors go into a second compensated vector; if stem:[p] is exactly zero the reflection is skipped; otherwise each strict upper entry is updated and its mirror set to the negative; at the end every entry is multiplied by stem:[s^2] unless stem:[s=1]. Compensation covers the dot products that form stem:[p]; the entrywise update of stem:[C] is plain arithmetic.
+*Bivector update.* The bivector update applies stem:[s^2\,R\,C\,R^T] in place, using the formula of <<sec-actions>>. For each reflection in reverse order, stem:[p=C(M\,n)] is accumulated column by column with `TwoProduct` and `TwoSum`, and the errors go into a second compensated vector; if stem:[p] is exactly zero the reflection is skipped; otherwise each strict upper entry is updated and its mirror set to the negative; at the end every entry is multiplied by stem:[s^2] unless stem:[s^2=1]. Compensation covers the dot products that form stem:[p]; the entrywise update of stem:[C] is plain arithmetic.
 
 *Buffers.* Scratch vectors of dimension stem:[n\,\le 512] are stack-allocated; larger dimensions use the heap. The stack-allocation threshold is 1024 doubles in the shared utilities, and 512 in the accuracy kernels.
 
@@ -915,7 +915,7 @@ The spectral analysis is the shared core of the standard, generalized, and invar
 
 *Step 1: real Schur decomposition.* The matrix is factorised as stem:[A=Q\,T\,Q^T], with stem:[Q] orthogonal and stem:[T] quasi-upper-triangular. The output records stem:[\Vert A\Vert_F] and stem:[\tau =\max_{ij}|T_{ij}|], which serves as a size scale.
 
-*Step 2: eigenvalue entries.* Each diagonal block of stem:[T] gives entries. stem:[A\,1\times 1] block gives one real entry. stem:[A\,2\times 2] block with real eigenvalues stem:[\mu \pm \Delta] gives two real entries, marked as split, which do not start a whole Schur block. stem:[A\,2\times 2] block with stem:[\Delta <0] gives a complex pair with Re stem:[\lambda =\mu] and Im stem:[\lambda =-\Delta], where stem:[\mu =(T_{11}+T_{22})/2] and stem:[\Delta^2=((T_{11}-T_{22})/2)^2+T_{12}\,T_{21}].
+*Step 2: eigenvalue entries.* Each diagonal block of stem:[T] gives entries. stem:[A\,1\times 1] block gives one real entry. stem:[A\,2\times 2] block with real eigenvalues stem:[\mu \pm \Delta] gives two real entries, marked as split, which do not start a whole Schur block. stem:[A\,2\times 2] block with stem:[\Delta^2 <0] gives a complex pair with Re stem:[\lambda =\mu] and Im stem:[\lambda =\sqrt{-\Delta^2}], where stem:[\mu =(T_{11}+T_{22})/2] and stem:[\Delta^2=((T_{11}-T_{22})/2)^2+T_{12}\,T_{21}]. A complex pair whose size stem:[2\,\operatorname{Im}\lambda] is at or below the splitting scale stem:[4(\varepsilon_{mach}\Vert A\Vert_F\,c^2)^{1/3}], with stem:[c=|T_{12}|+|T_{21}|] the within-block coupling, is recorded as a single real entry of real dimension 2 instead, because a pair of that size cannot be separated from a defective one.
 
 *Step 3: clustering.* Two entries are linked when their eigenvalues lie within a base tolerance stem:[\varepsilon_{\mathrm{base}}=\varepsilon_{\mathrm{eq}}\,\max(1,\max |\lambda |)], or within the splitting scale
 
@@ -924,15 +924,15 @@ The spectral analysis is the shared core of the standard, generalized, and invar
 \delta =4(\varepsilon_{mach}\,\Vert A\Vert_F\,c^2)^{1/3},
 ++++
 
-where stem:[c] is the coupling of the two blocks. The scale stem:[\delta] is the size to which a perturbed defective structure can split eigenvalues, so a nearly defective eigenvalue stays in one cluster. It is a heuristic scale chosen by the implementer, not a sharp bound. A cluster has multiplicity equal to the total real dimension of its members, and its representative value is the mean of its members.
+where stem:[c] is the coupling of the two blocks. The scale stem:[\delta] is the size to which a perturbed defective structure can split eigenvalues, so a nearly defective eigenvalue stays in one cluster. It is a heuristic scale chosen by the implementer, not a sharp bound. A cluster has multiplicity equal to the total real dimension of its members, and its representative value is the size-weighted mean of its members (the real part is weighted by the real dimension of each member; the imaginary part is the mean over the complex members only, it is zero when the cluster contains a real member, and a mean imaginary part at or below the base tolerance is set to zero).
 
-*Step 4: block-diagonality test.* The Schur form is block-diagonal to tolerance when the coupling between distinct diagonal blocks is negligible. A block-diagonal form with no coupling inside stem:[2\times 2] blocks means stem:[A] is normal, hence diagonalisable over stem:[C]; in that case the Schur vectors of each cluster are used directly, which is exact and avoids a null-space solve.
+*Step 4: block-diagonality test.* The test runs only when no stem:[2\times 2] block split into two real eigenvalues. The coupling between distinct diagonal blocks and the non-normality inside the complex blocks (the skew departure stem:[T_{12}+T_{21}] and the diagonal asymmetry stem:[T_{11}-T_{22}]) are pooled, and the form counts as block-diagonal when their joint Frobenius norm is at most stem:[\max(10^3\,\varepsilon_{mach}\,n,\varepsilon_{eq})\,\max(\Vert A\Vert_F,1)]. A block-diagonal form means stem:[A] is normal, hence diagonalisable over stem:[C]; in that case the Schur vectors of each cluster are used directly, which is exact and avoids a null-space solve.
 
 *Step 5: basis for each eigenspace.* Three cases are handled.
 
 ** *Normal map.* The basis of a cluster is the set of Schur vectors of its blocks.
-** *Reorderable cluster, standard eigenspace.* The real Schur form is reordered so that the cluster's blocks come first. Its leading stem:[m] Schur vectors span the generalized eigenspace, and the leading stem:[m\,\times m] block stem:[T_{11}] is the restriction of the map. The standard eigenspace is the null space of the shifted block, computed with a rank threshold.
-** *Otherwise.* The null space of a shifted power of stem:[A] is used. For a real eigenvalue stem:[\lambda] with multiplicity stem:[m] the power is stem:[(A-\lambda I)^k], and for a complex pair with real multiplicity stem:[2m] it is stem:[((A-\sigma I)^2+\omega^2\,I)^k]. The power stem:[k] is increased one step at a time until the smallest stem:[m] singular values are negligible, stem:[\sigma_{n-m+1}\,\le 10^{-8}\,\sigma_1], and the basis is the right singular vectors belonging to those values. The power is rescaled by its infinity norm between steps, which does not change its null space and prevents overflow. For a defective eigenvalue the null space of stem:[(A-\lambda I)^k] with stem:[k] the algebraic multiplicity is the generalized eigenspace, while stem:[\ker(A-\lambda I)] may be smaller.
+** *Reorderable cluster, standard eigenspace.* The real Schur form is reordered so that the cluster's blocks come first. Its leading stem:[m] Schur vectors span the generalized eigenspace, and the leading stem:[m\,\times m] block stem:[T_{11}] is the restriction of the map. The standard eigenspace is the null space of the shifted block, computed with the threshold stem:[10\,\varepsilon_{\mathrm{rank}}\,\sigma] (stem:[\sigma^2] for a complex cluster), where stem:[\sigma \ge 1] is the reference size.
+** *Otherwise.* The null space of a shifted power of stem:[A] is used. For a real eigenvalue stem:[\lambda] with multiplicity stem:[m] the power is stem:[(A-\lambda I)^k], and for a complex pair with real multiplicity stem:[2m] it is stem:[((A-\sigma I)^2+\omega^2\,I)^k]. The power stem:[k] is increased one step at a time until the smallest stem:[m] singular values are negligible, stem:[\sigma_{n-m+1}\,\le 10^{-8}\,\sigma_1], capped at the multiplicity stem:[m] for a real eigenvalue and at stem:[\max(1,m/2)] for a complex pair, and the basis is the right singular vectors belonging to those values. The power is rescaled by its infinity norm between steps, which does not change its null space and prevents overflow. For a defective eigenvalue the null space of stem:[(A-\lambda I)^k] with stem:[k] the algebraic multiplicity is the generalized eigenspace, while stem:[\ker(A-\lambda I)] may be smaller.
 
 *Step 6: invariance check.* The residual of an orthonormal basis stem:[B] is
 
@@ -945,7 +945,7 @@ which is zero exactly when stem:[B] spans an invariant subspace.
 
 *Step 7: standard eigenspace for complex pairs.* For a complex cluster with real part stem:[\sigma] and imaginary part stem:[\omega >0], the standard eigenspace uses the quadratic form stem:[(A-\sigma I)^2+\omega^2\,I], whose null space is the real invariant subspace of the pair.
 
-*Keys.* For a single eigenvalue, the key is the cluster mean, which is more accurate than the individual perturbed members. Complex pairs are keyed by stem:[\sigma +i\omega] with stem:[\omega >0]. A zero map gives the whole space under the key zero.
+*Keys.* For a single eigenvalue, the key is the cluster mean, which is more accurate than the individual perturbed members. In the standard eigenspaces, a cluster keeps its mean key only when its spread is at most stem:[10^{-3}] times the size of stem:[T] and its basis passes the invariance check; a spread cluster is returned entry by entry instead. Complex pairs are keyed by stem:[\sigma +i\omega] with stem:[\omega >0]. A zero map gives the whole space under the key zero.
 
 [[sec-spectral]]
 === Factorisation of isometries into reflections
@@ -956,7 +956,7 @@ which is zero exactly when stem:[B] spans an invariant subspace.
 
 [stem]
 ++++
-\eta_j\,v_j^2+T=\eta_j,\qquad T=\sum_{i\,\ge j,active}\,\eta_i\,v_i^2,
+\eta_j\,v_j^2+T=\eta_j,\qquad T=\sum_{i\,\mathrm{after}\,j,\,active}\,\eta_i\,v_i^2,
 ++++
 
 or equivalently stem:[\eta_j(v_j^2-1)=-T], which is used below to avoid cancellation.
@@ -983,9 +983,9 @@ and the analogous sum candidate. It computes the metric norms stem:[\langle n_j,
 
 *Already aligned columns.* If stem:[\Vert n_j\Vert] is below stem:[8\,\varepsilon_{\mathrm{mach}}\,n\,\max(1,\Vert v_j\Vert)], the column is already stem:[e_j] to working precision; the code snaps it exactly to stem:[e_j] and records no reflection.
 
-*Radical columns.* Columns of radical basis vectors must already equal stem:[e_r] after the non-radical reductions. The check uses the tolerance stem:[\varepsilon_{\mathrm{mach}}\,\max(1,\Vert \cdot \Vert)]. A failure means the map does not fix the radical and is not a product of reflections in non-null normals.
+*Radical columns.* Columns of radical basis vectors must already equal stem:[e_r] after the non-radical reductions. The check uses the tolerance stem:[\sqrt{\varepsilon_{\mathrm{mach}}}\,\max(1,\Vert \cdot \Vert)]. A failure means the map does not fix the radical and is not a product of reflections in non-null normals.
 
-*Application and cost.* Each reflection is applied to the remaining active columns using only the active rows, with update stem:[v\,\leftarrow v-(\langle n,v\rangle /\langle n,n\rangle)n]. The total cost is stem:[O(n^3)].
+*Application and cost.* Each reflection is applied to the remaining active columns using only the active rows, with update stem:[v\,\leftarrow v-2(\langle n,v\rangle /\langle n,n\rangle)n]. The total cost is stem:[O(n^3)].
 
 *Grassmann version.* With stem:[M=I] the same algorithm runs with stem:[\eta \equiv 1]; there is no radical, and the identities simplify to stem:[v_j^2+\sum_i\,v_i^2=1].
 
@@ -1021,7 +1021,7 @@ evaluated as a sum over several planes at once. The same identity underlies the 
 p=a_1\,M\,v+a_2(g_{12}\,M\,v-g_{22}\,M\,u),\qquad q=-a_1\,M\,u-a_2(g_{11}\,M\,v-g_{12}\,M\,u),
 ++++
 
-with scalars stem:[a_1=f_1\,w] and stem:[a_2=f_2\,w]. The functions stem:[f_1,f_2] come from the plane-exponential analysis of <<sec-plane-exp>>, which classifies the plane into the identity case, the reflection-pair case, or the closed-form case: for the closed form it returns stem:[F_1=S(\varphi)] and stem:[F_2=S(\varphi /2)^2/2] with stem:[\varphi =|w|\sqrt{|\det G|}], where stem:[S] is sinc for an elliptic plane stem:[(\det G>0)] and sinhc otherwise.
+with scalars stem:[a_1=f_1\,w] and stem:[a_2=f_2\,w^2]. The functions stem:[f_1,f_2] come from the plane-exponential analysis of <<sec-plane-exp>>, which classifies the plane into the identity case, the reflection-pair case, or the closed-form case: for the closed form it returns stem:[F_1=S(\varphi)] and stem:[F_2=S(\varphi /2)^2/2] with stem:[\varphi =|w|\sqrt{|\det G|}], where stem:[S] is sinc for an elliptic plane stem:[(\det G>0)] and sinhc otherwise.
 
 [[sec-exponentials]]
 === Logarithm of an isometry with a degenerate radical
@@ -1042,9 +1042,9 @@ where the zero block is stem:[A_{NZ}=0] and the radical columns are the standard
 \exp(L)=\begin{pmatrix}\,e^K&\ell \varphi(K)\\0&I\,\end{pmatrix},\qquad \varphi(K)=\sum_{m\ge 0}\,\frac{K^m}{(m+1)!}=\int_0^1\,e^{sK}\,\text{ds}.
 ++++
 
-Matching the lower-left block gives stem:[\ell \varphi(K)=A_{ZN}]. The code solves this linear system for stem:[\ell]: it forms the augmented matrix stem:[(K\,I;0\,0)] whose exponential has top-right block stem:[\varphi(K)^T], and then solves stem:[\varphi(K)^T\,\ell^T=A_{ZN}^T]. If stem:[A_{ZN}=0], the logarithm is block diagonal with a zero radical row. The result stem:[L] is metric-skew because its radical columns are zero, so stem:[M\,L] is skew.
+Matching the lower-left block gives stem:[\ell \varphi(K)=A_{ZN}]. The code solves this linear system for stem:[\ell]: it forms the augmented matrix stem:[(K\,I;0\,0)] whose exponential has top-right block stem:[\varphi(K)], and then solves stem:[\varphi(K)^T\,\ell^T=A_{ZN}^T]. If stem:[A_{ZN}=0], the logarithm is block diagonal with a zero radical row. The result stem:[L] is metric-skew because its radical columns are zero, so stem:[M\,L] is skew.
 
-*Checks.* The code requires the radical columns of stem:[A] to equal the standard vectors, within the metric-check tolerance stem:[\max(\varepsilon_{\mathrm{geom}},64\,\varepsilon_{\mathrm{mach}}\,\max(1,n))\cdot \max(1,\Vert A\Vert_F)]; otherwise stem:[A] does not fix the radical and the logarithm is rejected.
+*Checks.* The code requires the radical columns of stem:[A] to equal the standard vectors, within the metric-check tolerance scaled by stem:[\max(1,\Vert A\Vert_F)]; otherwise stem:[A] does not fix the radical and the logarithm is rejected.
 
 [[sec-degenerate-log]]
 === The exp-image test for isometries
@@ -1060,12 +1060,12 @@ Matching the lower-left block gives stem:[\ell \varphi(K)=A_{ZN}]. The code solv
 
 [stem]
 ++++
-\delta_{def}=4\,\sqrt{3}\,\varepsilon_{mach}\,\Vert A\Vert_F\,\Vert A_{off}\Vert_F^2,
+\delta_{def}=4\,(\varepsilon_{mach}\,\Vert A\Vert_F\,\Vert A_{off}\Vert_F^2)^{1/3},
 ++++
 
 and stem:[A_{\mathrm{off}}] is the part of the Schur form lying outside its diagonal blocks. Each cluster must have even size. A negative determinant sign is also rejected.
 
-The parity condition on negative eigenvalues is the isometry-level analogue of Culver's classical result for real logarithms of matrices. Steps 1 to 3 are structural checks for the indefinite and degenerate cases and are not part of that theorem. For a Sylvester space the test is applied in base coordinates after conjugation by stem:[T].
+The parity condition on negative eigenvalues is the isometry-level analogue of Culver's classical result for real logarithms of matrices. Steps 1 to 3 are structural checks for the indefinite and degenerate cases and are not part of that theorem. For a Sylvester space the test is applied in base coordinates after conjugation by stem:[T]. For a Witt space with null pairs it runs in canonical coordinates on stem:[H^T\,A\,H]; a Witt space with no null pairs has a definite metric (stem:[\pm I]), and the definite test stem:[\det A>0] is applied directly.
 
 [[sec-exp-image-test]]
 === Optimal frame maps by determinant-scaled Newton iteration
@@ -1078,14 +1078,14 @@ The parity condition on negative eigenvalues is the isometry-level analogue of C
 
 [stem]
 ++++
-Q_{k+1}=\tfrac{1}{2}(\mu_k\,Q_k+\mu_k^{-1}\,Q_k^{-T}\,M),\qquad \mu_k=|\det Q_k|^{-1/n}.
+Q_{k+1}=\tfrac{1}{2}(\mu_k\,Q_k+\mu_k^{-1}\,M^+\,Q_k^{-T}\,M),\qquad \mu_k=|\det Q_k|^{-1/n}.
 ++++
 
-A fixed point satisfies stem:[Q=Q^{-T}\,M\,Q_k^{-1}]—equivalently stem:[Q^T\,M\,Q=M]—so stem:[Q] is an isometry. The scaling stem:[\mu] brings stem:[|\det Q_k|] close to one, which accelerates convergence (Higham's determinant scaling); the scaling is switched off once stem:[|\mu_k-1|] is within the equivalence tolerance.
+A fixed point satisfies stem:[Q=M^+\,Q^{-T}\,M]—equivalently stem:[Q^T\,M\,Q=M]—so stem:[Q] is an isometry. The scaling stem:[\mu] brings stem:[|\det Q_k|] close to one, which accelerates convergence (Higham's determinant scaling); the scaling is switched off once stem:[|\mu_k-1|] is within the equivalence tolerance.
 
-*Stopping and failure.* The iteration stops when the step is small relative to the iterate, stem:[\Vert Q_{k+1}-Q_k\Vert_F\,\le \varepsilon_{\mathrm{conv}}\,\max(1,\Vert Q_{k+1}\Vert_F)]. It fails when an stem:[LU] pivot is zero or not finite, when the product stem:[\Vert Q_1\Vert \Vert Q_1^{-1}\Vert] exceeds stem:[1/\varepsilon_{\mathrm{mach}}], when the step has stopped shrinking after more than five iterations, or after 30 iterations. On failure the optimal-frame members fall back to the Euclidean map, so the caller receives a value rather than an exception and must validate the result if correctness matters.
+*Stopping and failure.* The iteration stops when the step is small relative to the iterate, stem:[\Vert Q_{k+1}-Q_k\Vert_F\,\le \varepsilon_{\mathrm{conv}}\,\max(1,\Vert Q_{k+1}\Vert_F)]. It fails when an stem:[LU] pivot is zero or not finite, when the product stem:[\Vert Q_1\Vert \Vert Q_1^{-1}\Vert] (both in the 1-norm) exceeds stem:[1/\varepsilon_{\mathrm{mach}}], when the step has stopped shrinking after more than five iterations, or after 30 iterations. On failure the optimal-frame members fall back to the Euclidean map, so the caller receives a value rather than an exception and must validate the result if correctness matters.
 
-*Proper rotations.* For a definite metric with positive determinant required, a non-positive determinant of the polar factor is replaced by the nearest definite rotation: it works in Cholesky coordinates stem:[M=L\,L^T], computes the stem:[SVD] of stem:[\tilde{X}=L^{-1}\,X^T\,L] (transposed in the code), flips the weakest singular direction if stem:[\det(U\,V^T)<0], and maps the orthogonal factor back.
+*Proper rotations.* For a definite metric with positive determinant required, a non-positive determinant of the polar factor is replaced by the nearest definite rotation: it works in Cholesky coordinates stem:[\sigma M=L\,L^T] with stem:[\sigma=+1] for a positive and stem:[-1] for a negative definite metric, computes the stem:[SVD] of stem:[\tilde{X}=L^{-1}\,X^T\,L] (transposed in the code), flips the weakest singular direction if stem:[\det(U\,V^T)<0], and maps the orthogonal factor back.
 
 [[sec-newton]]
 === Metric Gram–Schmidt and metric-orthogonal bases
@@ -1125,7 +1125,7 @@ The result satisfies stem:[M=Q\,\operatorname{diag}(s\,\circ \eta)Q^T] exactly u
 
 *Properties.* The plus and minus columns are orthonormal in the Euclidean sense, so stem:[H] is orthogonal and stem:[H^{-1}=H^T]. Under the Witt metric block (0 1; 1 0), the plus columns have metric norm +1 and the minus columns have metric norm −1, while distinct groups are metrically orthogonal. Hence stem:[H^T\,M_W\,H=D], the canonical diagonal with +1 for the plus columns, the tail signs, and −1 for the minus columns, and stem:[M_W=H\,D\,H^T].
 
-*Coordinate maps.* For a vector stem:[x] in Witt coordinates, the canonical coordinates are stem:[y=H^T\,x]. Explicitly, for each null pair stem:[k,y_{2k}=(x_{2k}+x_{2k+1})/\sqrt{2}] and stem:[y_{2k+1}=(x_{2k}-x_{2k+1})/\sqrt{2}], and the tail entries move to positions stem:[r,\ldots,r+t-1]. The maps run in stem:[O(n)].
+*Coordinate maps.* For a vector stem:[x] in Witt coordinates, the canonical coordinates are stem:[y=H^T\,x]. Explicitly, for each null pair stem:[k,y_{k}=(x_{2k}+x_{2k+1})/\sqrt{2}] and stem:[y_{r+t+k}=(x_{2k}-x_{2k+1})/\sqrt{2}], and the tail entries move to positions stem:[r,\ldots,r+t-1]. The maps run in stem:[O(n)].
 
 [[sec-witt-layout]]
 === Numerical constants
@@ -1142,7 +1142,7 @@ The following constants appear in the algorithms. Values are as written in the s
 
 |Null tolerance |stem:[64\,\varepsilon_{\mathrm{mach}}\,n] |reflections |Rejection of near-null normals.
 
-|Radical tolerance |stem:[\varepsilon_{\mathrm{mach}}] |reflections |Radical columns after reduction.
+|Radical tolerance |stem:[\sqrt{\varepsilon_{\mathrm{mach}}}] |reflections |Radical columns after reduction.
 
 |Newton iterations |30 |optimal-frame |Iteration cap.
 
@@ -1156,7 +1156,7 @@ The following constants appear in the algorithms. Values are as written in the s
 
 |Random normal retained fraction |stem:[10^{-2}] |random generation |Minimum surviving length after orthogonalisation.
 
-|Random conditioning ratio |stem:[10^{-2}] |random generation |Lower bound on |stem:[\langle v,v\rangle]|stem:[/(\Vert v\Vert \Vert M\,v\Vert)], which bounds each reflection's 2-norm by stem:[1+2/ratio=201].
+|Random conditioning ratio |stem:[10^{-2}] |random generation |Lower bound on \|stem:[\langle v,v\rangle]\|stem:[/(\Vert v\Vert \Vert M\,v\Vert)], which bounds each reflection's 2-norm by stem:[1+2/ratio=201].
 
 |Random similitude restarts |50 |random generation |Retries of the whole random similitude.
 
@@ -1164,9 +1164,15 @@ The following constants appear in the algorithms. Values are as written in the s
 
 |Splitting scale factor |4 |spectral analysis |Cube-root splitting scale.
 
-|Defect tolerance factor |stem:[4\sqrt{3}] |exp-image test |Clustering of negative eigenvalues.
+|Defect tolerance scale |stem:[4(\varepsilon_{mach}\Vert A\Vert_F\Vert A_{off}\Vert_F^2)^{1/3}] |exp-image test |Clustering of negative eigenvalues.
 
 |Stack-allocation threshold |1024 doubles |shared utilities |Scratch buffers of up to 1024 doubles are stack-allocated; larger ones go to the heap.
+
+|Bivector Taylor term cap |30 |bivector exponential |Maximum series terms per sub-step of the vector exponential.
+
+|Bivector span stack threshold |256 doubles |bivectors |Stack buffer for the aliased span application of the generator; larger spans rent from the array pool.
+
+|Simple-blade probe seed |0x5EED |bivectors |Fixed probe sequence of the probabilistic test.
 |===
 
 These constants are fixed in the source; the tolerance set (zero, geometric, equivalence, rank, convergence) scales the rest of the decisions.
@@ -1174,7 +1180,7 @@ These constants are fixed in the source; the tolerance set (zero, geometric, equ
 [[sec-constants]]
 === Random generation
 
-*Random similitudes.* A random similitude draws stem:[k] normals one at a time. Each candidate is drawn uniformly from stem:[[-1,1)^n], orthogonalised against the normals already accepted by two-pass Gram–Schmidt, and normalised. A candidate is redrawn if its length after orthogonalisation is below the retained fraction stem:[10^{-2}] of its original length, which keeps the normals orthogonal to working precision. In the generic base there is also the conditioning ratio: a candidate is accepted only when stem:[|\langle v,v\rangle |/(\Vert v\Vert \Vert M\,v\Vert)\ge 10^{-2}], which bounds the operator norm of each reflection by stem:[1+2\,\cdot 10^{-2}]. The normals are then orthogonal, so the reflections commute and the composite is the product of stem:[k] reflections in orthogonal directions, multiplied by the scale.
+*Random similitudes.* A random similitude draws stem:[k] normals one at a time, with up to 100 draws per normal. Each candidate is drawn uniformly from stem:[[-1,1)^n] and orthogonalised against the normals already accepted by two-pass Gram–Schmidt. The acceptance rule depends on the class: the Grassmann engine redraws a candidate whose length after orthogonalisation is below the retained fraction stem:[10^{-2}] of its original length and stores the survivors with unit Euclidean norm, while the generic base instead applies the conditioning ratio — a candidate is accepted only when stem:[|\langle v,v\rangle |/(\Vert v\Vert \Vert M\,v\Vert)> 10^{-2}], which bounds the operator norm of each reflection by stem:[1+2/10^{-2}=201] — and stores them with unit metric norm stem:[|\langle n,n\rangle |=1]. The generic base also rejects stem:[k] above the rank of stem:[M], since a metric of rank stem:[r] has at most stem:[r] mutually orthogonal non-null vectors, and it restarts the whole draw up to 50 times before failing. The accepted normals are mutually metric-orthogonal, so the reflections commute and the composite is the product of stem:[k] reflections in orthogonal directions, multiplied by the scale.
 
 *Random isometries and skew generators.* The random isometries are drawn from the shared metric-orthogonal kernel; their contract is stem:[A^T\,M\,A=M], and they are validated by the space's own predicates. Random skew generators are drawn entry by entry from the given range and projected onto stem:[o(M)].
 
@@ -1250,13 +1256,13 @@ Let stem:[n] be the ambient dimension and stem:[k,m] the grades of the operands.
 
 |Metric Gram stem:[G=Q^T\,M\,Q] (general stem:[M)] |stem:[O(n\,k^2)] |Matrix product, cached after first use.
 
-|Metric Gram (Euclidean) |stem:[O(n\,k)] |Identity shortcut, then stem:[G=I].
+|Metric Gram (Euclidean) |stem:[O(k^2)] |Identity shortcut, stem:[G=I] without touching the basis.
 
-|Inner product (different blades) |stem:[O(k^3)] |Determinant of the stem:[k\,\times k] cross-Gram.
+|Inner product (different blades) |stem:[O(n\,k^2+k^3)] |Cross-Gram and the determinant of the stem:[k\,\times k] matrix.
 
 |Inner product (same blade) |stem:[O(1)] after caching |Cached Gram determinant.
 
-|Left or right contraction |stem:[O(k^2\,m+m^3)] |stem:[SVD] of the stem:[k\,\times m] cross-Gram.
+|Left or right contraction |stem:[O(n\,k\,m+k^2\,m+m^3)] |Cross-Gram and its stem:[SVD].
 
 |Join |stem:[O(n(k+m)^2)] |Construction of the stacked basis.
 
@@ -1324,7 +1330,7 @@ Let stem:[n] be the dimension and stem:[K] the number of Taylor terms.
 |Projection and support solve (generic layer) |stem:[O(n^2)] per call after stem:[O(n^3)] setup |Cached projector and range solver from the stem:[SVD] of stem:[L].
 |===
 
-The Euclidean and Grassmann classes cache their plane decomposition and Schur form, so repeated exponentials of the same bivector cost only the per-vector work. The generic layer caches the generator, the simple-blade flag, the support projector, and the range solver, so repeated projections and solves cost only a matrix–vector product.
+The Euclidean and Grassmann classes cache their plane decomposition and Schur form, so repeated exponentials of the same bivector cost only the per-vector work. The generic layer caches the generator, the simple-blade flag, the support projector, the support solver, and the range solver, so repeated projections and solves cost only a matrix–vector product. The canonical bivector caches its plane list, and the Sylvester and Witt bivectors their blade lists, all cleared when the coefficients change.
 
 === Similitude-layer costs
 
@@ -1369,7 +1375,7 @@ Here stem:[\kappa] denotes the number of vector maps, the number of basis vector
 
 === Memory
 
-A space stores its metric and its engine. The Grassmann engine stores nothing beyond its scalar data. The canonical space stores its diagonal vector and array, and forms stem:[M] and stem:[M^+] as diagonal matrices on demand. The Sylvester space stores stem:[T,T^{-1}], their transposes, stem:[Q,M,M^+] and the scale vector, which is about stem:[7n^2] floating-point numbers. The Witt space caches stem:[H] and stem:[H^{-1}], which is stem:[2n^2] numbers, plus the canonical space it converts to.
+A space stores its metric and its engine. The Grassmann engine stores nothing beyond its scalar data. The canonical space stores its diagonal vector, the two diagonal matrices stem:[M] and stem:[M^+], and the stem:[\eta] array created on first use. The Sylvester space stores stem:[T,T^{-1}], their transposes, stem:[Q,M,M^+] and the scale vector, which is about stem:[7n^2] floating-point numbers. The Witt space caches stem:[H] and stem:[H^{-1}], which is stem:[2n^2] numbers, plus the canonical space it converts to.
 
 === Determinism and numerical reproducibility
 
@@ -1388,7 +1394,7 @@ Results depend on the linear algebra backend and the platform only through the r
 
 === Errors
 
-The layer reports invalid input with three exception kinds, each with a precise meaning: argument exceptions for wrong shape or row count, non-finite entries, index out of range, mixed grades, non-skew or non-simple bivectors, and dimension mismatch; invalid-operation exceptions for input that is not an isometry, does not fix the radical, a column mapped onto a null direction, an isotropic vector in Gram–Schmidt, grade requirements, and normals that are zero, non-finite, or null in the metric; and divide-by-zero for a non-invertible similitude, i.e. one whose scale is zero. Constructors in debug builds additionally assert invariants such as a valid canonical diagonal or a symmetric metric; release builds skip these checks, so callers must supply valid input.
+The layer reports invalid input with six exception kinds, each with a precise meaning: argument exceptions for wrong shape or row count, non-finite entries (including bivector coefficient matrices and plane weights), mixed grades, non-skew or non-simple bivectors, dimension mismatch, and counts or basis indices outside their range; index-out-of-range exceptions for coordinate indices outside 0 to stem:[n-1] in the index-based metric accessors; invalid-operation exceptions for input that is not an isometry, does not fix the radical, a column mapped onto a null direction, an isotropic vector in Gram–Schmidt, grade requirements, normals that are zero, non-finite, or null in the metric, a Cayley transform whose generator has an eigenvalue at −1, a bivector exponential whose generator matrix has non-finite entries, and a canonical plane that cannot be orthonormalised above round-off; overflow for a bivector exponential that is not representable in double precision; divide-by-zero for a non-invertible similitude, i.e. one whose scale is zero; and not-supported for the Euclidean-only subspace alignment members (aligning with the standard basis or with a target subspace) in a non-Euclidean metric. Constructors in debug builds additionally assert invariants such as a valid canonical diagonal or a symmetric metric; release builds skip these checks, so callers must supply valid input.
 
 Several optimal-frame members do not raise an error when the Newton iteration fails: they return the Euclidean fallback of <<sec-newton>>, so the caller must validate the result if correctness matters.
 
@@ -1526,7 +1532,7 @@ A seeded test harness draws random isometries and generators for each metric fam
 
 |Standard eigenspace |stem:[\ker(A-\lambda I)], or its real analogue.
 
-|Hadamard matrix stem:[H] |Orthogonal matrix mapping Witt layout to canonical layout, stem:[M_W=H\,D\,H^T].
+|Hadamard matrix stem:[H] |Orthogonal matrix whose columns are the Witt images of the canonical basis vectors; stem:[x\,\mapsto H\,x] maps canonical to Witt coordinates, and stem:[M_W=H\,D\,H^T].
 
 |stem:[\varphi(K)] |stem:[\sum_{m\ge 0}\,K^m/(m+1)!=\int_0^1\,e^{sK}] ds.
 
@@ -1536,7 +1542,7 @@ A seeded test harness draws random isometries and generators for each metric fam
 
 |Metric coordinate transform stem:[L] |Matrix with stem:[M=L\,L^T] for positive definite stem:[M].
 
-|Principal angles stem:[\theta_i] |Angles with stem:[\cos \theta_i] equal to the singular values of stem:[Q_A^T\,M\,Q_B].
+|Principal angles stem:[\theta_i] |Angles with stem:[\cos \theta_i] equal to the singular values of the metric-normalised cross-Gram: stem:[Q_A^T\,Q_B] for the identity metric, stem:[G_A^{-1/2}\,Q_A^T\,M\,Q_B\,G_B^{-1/2}] in a general metric.
 
 |Join, meet |Span and intersection of two blades.
 
@@ -1582,4 +1588,4 @@ A seeded test harness draws random isometries and generators for each metric fam
 [[sec-glossary]]
 == Conclusion
 
-This guide has consolidated the complete mathematical specification of NuGA's quadratic-space subsystem: the classification of metrics by signature and layout; the group-theoretic structure of isometries, their Lie algebra of metric-skew generators, and the similitudes generated by versors; the blade representation of weighted subspaces with its full geometric algebra of products, involutions, and duals; the bivector layer with its Lie theory, plane decompositions, and six exponential methods; the compensated numerical kernels that make the results deterministic across platforms; and the leading computational costs of every operation. Together with the invariant catalogue of <<sec-validation>>, this material is intended to serve directly as the source text of a journal paper on the library.
+This guide has consolidated the complete mathematical specification of NuGA's quadratic-space subsystem: the classification of metrics by signature and layout; the group-theoretic structure of isometries, their Lie algebra of metric-skew generators, and the similitudes generated by versors; the blade representation of weighted subspaces with its full geometric algebra of products, involutions, and duals; the bivector layer with its Lie theory, plane decompositions, and six exponential methods; the compensated numerical kernels that make the results deterministic across platforms; and the leading computational costs of every operation. Together with the invariant catalogue of <<sec-validation>>, this material is intended to serve directly as the source technical report on the library.
