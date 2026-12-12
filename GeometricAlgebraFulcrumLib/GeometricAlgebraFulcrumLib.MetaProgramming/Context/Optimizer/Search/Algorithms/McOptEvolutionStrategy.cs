@@ -3,12 +3,18 @@ namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Al
 /// <summary>
 /// A (mu + lambda) or (mu, lambda) evolution strategy. With the defaults (1 + 4) and
 /// mutation only, this is the algorithm of the original
-/// <c>MetaContextGeneticOptimizer</c>, rewritten over the generic interface.
+/// evolutionary optimizer that this framework replaced, rewritten over the generic interface.
 /// </summary>
 public sealed class McOptEvolutionStrategy : IMcOptMetaheuristic
 {
+    /// <summary>
+    /// Number of parents kept each generation
+    /// </summary>
     public int Mu { get; init; } = 1;
 
+    /// <summary>
+    /// Number of children created each generation
+    /// </summary>
     public int Lambda { get; init; } = 4;
 
     /// <summary>
@@ -21,10 +27,12 @@ public sealed class McOptEvolutionStrategy : IMcOptMetaheuristic
     /// </summary>
     public double MutationStrength { get; init; } = 0;
 
+    /// <inheritdoc />
     public string Name
         => $"ES ({Mu}{(PlusSelection ? "+" : ",")}{Lambda})";
 
 
+    /// <inheritdoc />
     public void Run<TState>(McOptSearchSession<TState> session)
     {
         var problem = session.Problem;

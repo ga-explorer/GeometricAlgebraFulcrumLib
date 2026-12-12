@@ -176,14 +176,12 @@ namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.EllipseFitting
             // Stage 4: Optimize symbolic computations in the meta-programming context
             context.OptimizeContext();
 
-            //context = MetaContextGeneticOptimizer.Process(
-            //    new McGOptParameters()
-            //    {
-            //        GenerationCount = 300,
-            //        CodeFilePath = @"D:\Projects\Papers\Active\2023-Conic Fitting\FittingBenchmark"
-            //    },
-            //    context
-            //);
+            // Optional search-based post optimization (see Context/Optimizer/README.md)
+            //context = McOptMergeSearch.Run(
+            //    context,
+            //    new McOptEvolutionStrategy(),
+            //    McOptSearchBudget.Evaluations(1200)
+            //).BestContext;
 
 
             // Define code generated variable names for intermediate variables

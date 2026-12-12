@@ -66,6 +66,9 @@ public sealed class MetaExpressionSimplificationCache
     public TimeSpan CasTime
         => _casStopwatch.Elapsed;
 
+    /// <summary>
+    /// Number of cached entries
+    /// </summary>
     public int Count
         => _cache.Count;
 
@@ -76,6 +79,12 @@ public sealed class MetaExpressionSimplificationCache
     public long ReboundHitCount { get; private set; }
 
 
+    /// <summary>
+    /// The simplified form of <paramref name="expr"/>, from the cache when possible
+    /// </summary>
+    /// <param name="evaluator">The CAS used on a cache miss; the cache is cleared when its type changes</param>
+    /// <param name="expr">The expression; atomic expressions are returned unchanged</param>
+    /// <returns>An expression of <paramref name="expr"/>'s context</returns>
     public IMetaExpression Simplify(IMetaExpressionEvaluator evaluator, IMetaExpression expr)
     {
         if (expr.IsAtomic)
@@ -160,6 +169,9 @@ public sealed class MetaExpressionSimplificationCache
         }
     }
 
+    /// <summary>
+    /// One timed CAS call
+    /// </summary>
     private IMetaExpression CallCas(IMetaExpressionEvaluator evaluator, IMetaExpression expr)
     {
         CasCallCount++;
@@ -175,11 +187,17 @@ public sealed class MetaExpressionSimplificationCache
         }
     }
 
+    /// <summary>
+    /// Remove all cached results (statistics are kept)
+    /// </summary>
     public void Clear()
     {
         _cache.Clear();
     }
 
+    /// <summary>
+    /// Reset the counters and the CAS timer (cached results are kept)
+    /// </summary>
     public void ResetStatistics()
     {
         RequestCount = 0;
@@ -190,6 +208,9 @@ public sealed class MetaExpressionSimplificationCache
         _casStopwatch.Reset();
     }
 
+    /// <summary>
+    /// A one-line summary of the statistics
+    /// </summary>
     public override string ToString()
     {
         return $"CAS simplification: {RequestCount} requests, {CasCallCount} CAS calls, {HitCount} cache hits ({ReboundHitCount} from other contexts), {SkippedAtomicCount} atomic skips, CAS time {CasTime.TotalMilliseconds:0.0} ms";

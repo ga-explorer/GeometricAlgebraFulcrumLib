@@ -21,18 +21,39 @@ public sealed class McOptSearchSession<TState>
     private int _lastImprovementEvaluation;
 
 
+    /// <summary>
+    /// The problem being searched; use its operators to create new states
+    /// </summary>
     public IMcOptSearchProblem<TState> Problem { get; }
 
+    /// <summary>
+    /// The stopping rules
+    /// </summary>
     public McOptSearchBudget Budget { get; }
 
+    /// <summary>
+    /// The seeded random generator; use only this one, so runs are reproducible
+    /// </summary>
     public Random Random { get; }
 
+    /// <summary>
+    /// The problem's initial state, evaluated before the metaheuristic starts
+    /// </summary>
     public TState InitialState { get; private set; } = default!;
 
+    /// <summary>
+    /// The cost of <see cref="InitialState"/>
+    /// </summary>
     public double InitialCost { get; private set; } = double.PositiveInfinity;
 
+    /// <summary>
+    /// The best state evaluated so far
+    /// </summary>
     public TState BestState { get; private set; } = default!;
 
+    /// <summary>
+    /// The cost of <see cref="BestState"/>
+    /// </summary>
     public double BestCost { get; private set; } = double.PositiveInfinity;
 
     /// <summary>
@@ -50,12 +71,21 @@ public sealed class McOptSearchSession<TState>
     /// </summary>
     public int FailedEvaluationCount { get; private set; }
 
+    /// <summary>
+    /// Time since the search started
+    /// </summary>
     public TimeSpan Elapsed
         => _stopwatch.Elapsed;
 
+    /// <summary>
+    /// The best cost each time it improved (the convergence curve)
+    /// </summary>
     public IReadOnlyList<McOptSearchHistoryPoint> History
         => _history;
 
+    /// <summary>
+    /// Which limit stopped the search; empty while it runs
+    /// </summary>
     public string StopReason { get; private set; } = string.Empty;
 
     /// <summary>
@@ -101,6 +131,9 @@ public sealed class McOptSearchSession<TState>
     }
 
 
+    /// <summary>
+    /// Created by <see cref="McOptSearch.Run{TState}"/>
+    /// </summary>
     internal McOptSearchSession(IMcOptSearchProblem<TState> problem, McOptSearchBudget budget, Random random)
     {
         if (budget.MaxEvaluations < 1)
@@ -112,6 +145,9 @@ public sealed class McOptSearchSession<TState>
     }
 
 
+    /// <summary>
+    /// Start the clock and evaluate the initial state
+    /// </summary>
     internal void Start()
     {
         _stopwatch.Start();
@@ -120,6 +156,9 @@ public sealed class McOptSearchSession<TState>
         InitialCost = Evaluate(InitialState);
     }
 
+    /// <summary>
+    /// Stop the clock and set <see cref="StopReason"/>
+    /// </summary>
     internal void Stop()
     {
         _stopwatch.Stop();

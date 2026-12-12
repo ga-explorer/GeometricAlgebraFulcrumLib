@@ -3,19 +3,16 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Text;
-using GeneticSharp;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Generic;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using GeometricAlgebraFulcrumLib.Algebra.Scalars.Generic;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic;
 using GeometricAlgebraFulcrumLib.Utilities.Text.Text;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Evaluators;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Numbers;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic2;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Graph;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Processors;
@@ -191,6 +188,11 @@ public sealed class MetaContext :
     public bool MergeExpressions { get; set; }
         = false;
 
+    /// <summary>
+    /// The total number of operations in the RHS expressions of all computed
+    /// variables: the default cost measure of the optimizer
+    /// (see <see cref="IMetaExpression.ComputationsCount"/>)
+    /// </summary>
     public int ComputationsCount 
         => _computedVariablesDictionary.Values.Aggregate(
             0, 
@@ -417,6 +419,15 @@ public sealed class MetaContext :
         return true;
     }
 
+    /// <summary>
+    /// A deep copy of this context: numbers, parameters and computed variables are
+    /// copied with the same names, options and evaluator type.
+    /// </summary>
+    /// <remarks>
+    /// The copy shares <see cref="SimplificationCache"/> with this context, so CAS
+    /// results are reused across copies (this is what makes search-based
+    /// optimization affordable). Dependency data of the copy is rebuilt.
+    /// </remarks>
     public MetaContext GetContextCopy()
     {
         var context = new MetaContext();
@@ -456,49 +467,6 @@ public sealed class MetaContext :
 
         return context;
     }
-
-    public MetaContext GetContextCopyWithMerge(SortedSet<int> intermediateVarIndexList)
-    {
-        var newContext = GetContextCopy();
-
-        var intermediateVariableArray = 
-            newContext.GetIntermediateVariables().ToImmutableArray();
-
-        if (intermediateVarIndexList.Count > 0 && intermediateVarIndexList.Last() >= intermediateVariableArray.Length)
-            throw new IndexOutOfRangeException();
-
-        var intermediateVariables = 
-            intermediateVarIndexList.Select(i => intermediateVariableArray[i]);
-
-        foreach (var intermediateVariable in intermediateVariables)
-        {
-            if (intermediateVariable.RhsExpression.ComputationsCount > 20)
-                continue;
-
-            // Initialize a list of intermediate variables with the selected one
-            var intermediateVariableSet = new HashSet<IMetaExpressionVariableComputed>()
-            {
-                intermediateVariable
-            };
-        
-            // Add all intermediate variables that directly depend on the selected one
-            // to the list
-            intermediateVariableSet.AddRange(
-                intermediateVariableSet.SelectMany(
-                    v => v.DirectDependingIntermediateVariables
-                ).ToImmutableArray()
-            );
-        
-            // Remove all selected intermediate variables in the list from the context
-            foreach (var ivar in intermediateVariableSet)
-                newContext.RemoveIntermediateVariable(ivar);
-
-            newContext.RemoveIntermediateVariable(intermediateVariable);
-        }
-
-        return newContext;
-    }
-
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void AttachXGaProcessor(XGaProcessor<IMetaExpressionAtomic> processor)
@@ -1387,13 +1355,16 @@ public sealed class MetaContext :
     
     /// <summary>
     /// Inline the selected intermediate variables into the variables that read them,
-    /// then simplify each affected right hand side once with the CAS.
+    /// simplify each affected right hand side once with the CAS, and remove the
+    /// selected variables.
     /// </summary>
     /// <remarks>
-    /// Unlike <see cref="RemoveIntermediateVariables"/>, the CAS is called once per
-    /// affected variable instead of once per inlined variable, and the size of the
-    /// inlined expressions is checked before any CAS call: CAS simplification time grows
-    /// very quickly with expression size.
+    /// All selected variables are inlined first (in computation order, so a selected
+    /// variable that reads another selected variable is complete before it is inlined),
+    /// then the size of every affected RHS is checked before any CAS call, because CAS
+    /// simplification time grows very quickly with expression size. Dependency data and
+    /// computation order are rebuilt at the end. This is the decoding step of
+    /// <see cref="Optimizer.Search.Problems.McOptMergeSelectionProblem"/>.
     /// </remarks>
     /// <param name="intermediateVariableIndexSet">Indices into <see cref="GetIntermediateVariables"/></param>
     /// <param name="maxRhsComputationsCount">Largest allowed inlined RHS size (in <see cref="IMetaExpression.ComputationsCount"/>)</param>
@@ -1456,50 +1427,6 @@ public sealed class MetaContext :
         McOptDependencyUpdate.Process(this);
 
         return true;
-    }
-
-    public void RemoveIntermediateVariables(SortedSet<int> intermediateVariableIndexSet)
-    {
-        var intermediateVarList = 
-            GetIntermediateVariables().ToImmutableArray();
-
-        foreach (var index in intermediateVariableIndexSet)
-        {
-            var intermediateVariable = intermediateVarList[index];
-
-            foreach (var depVar in intermediateVariable.DirectDependingVariables)
-            {
-                depVar.ReplaceRhsVariable(intermediateVariable.InternalName, intermediateVariable.RhsExpression);
-                depVar.SimplifyRhsExpression();
-            }
-        }
-
-        var intermediateVariableNameSet =
-            intermediateVariableIndexSet.SelectToImmutableSortedSet(
-                i => intermediateVarList[i].InternalName
-            );
-
-        var computedVariablesList = 
-            new List<IMetaExpressionVariableComputed>(
-                _computedVariablesDictionary.Count
-            );
-
-        var computationOrder = 0;
-        foreach (var computedVariable in GetComputedVariables())
-        {
-            var computedVariableName = computedVariable.InternalName;
-
-            if (intermediateVariableNameSet.Any(varName => varName == computedVariableName))
-                continue;
-
-            computedVariablesList.Add(computedVariable);
-
-            computedVariable.SetComputationOrder(computationOrder++);
-        }
-
-        ResetComputedVariables(computedVariablesList);
-
-        McOptDependencyUpdate.Process(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2316,8 +2243,8 @@ public sealed class MetaContext :
     /// <see cref="MetaContextOptions.SimplifyLowLevelRhsValues"/> is false the expression
     /// is returned unchanged.
     /// </summary>
-    /// <param name="expr"></param>
-    /// <returns></returns>
+    /// <param name="expr">The expression to simplify</param>
+    /// <returns>The simplified expression, in this context</returns>
     public IMetaExpression SimplifyExpression(IMetaExpression expr)
     {
         if (!ContextOptions.SimplifyLowLevelRhsValues)
@@ -2335,6 +2262,10 @@ public sealed class MetaContext :
         _computedVariablesByRhsText.TryAdd(rhsExpressionText, computedVariable);
     }
 
+    /// <summary>
+    /// Simplify the RHS expression of every computed variable with the CAS
+    /// (memoized; variables whose RHS is already simplified are skipped)
+    /// </summary>
     public void SimplifyRhsExpressions()
     {
         foreach (var computedVariable in GetComputedVariables())
@@ -2365,30 +2296,22 @@ public sealed class MetaContext :
 
 
     /// <summary>
-    /// Optimize the computations in this context for code generation. By default the
-    /// graph-based optimizer is used (see <see cref="Optimizer.Graph.McGraphOptimizer"/>);
-    /// set <see cref="MetaContextOptions.UseLegacyOptimizer"/> to use the original
-    /// optimization pipeline.
+    /// Optimize the computations in this context for code generation, in place, with
+    /// the graph optimizer (see <see cref="Optimizer.Graph.McGraphOptimizer"/>).
     /// </summary>
-    /// <returns></returns>
+    /// <remarks>
+    /// Removes unused computations, simplifies right hand sides with the CAS
+    /// (memoized), shares common sub-expressions, folds constants, combines linear
+    /// terms, and schedules the computations. Outputs keep their values; only the way
+    /// they are computed changes. A report of the run is stored in
+    /// <see cref="LastOptimizationReport"/>. See <c>Context/Optimizer/README.md</c>.
+    /// </remarks>
+    /// <returns>This context</returns>
     public MetaContext OptimizeContext()
     {
         MetaContextOptimizer.Process(this);
 
         return this;
-    }
-
-    /// <summary>
-    /// Use an evolutionary algorithm to optimize the code in this context 
-    /// </summary>
-    /// <param name="optParameters"></param>
-    /// <returns></returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public MetaContext OptimizeContext(McGOptParameters optParameters)
-    {
-        OptimizeContext();
-
-        return MetaContextGeneticOptimizer.Process(optParameters, this);
     }
 
     /// <summary>
@@ -2411,117 +2334,6 @@ public sealed class MetaContext :
             : this;
     }
 
-    public SortedSet<int> OptimizeContextLoop(int costThreshold)
-    {
-        var indexSet = new SortedSet<int>();
-
-        var computationsCount = ComputationsCount;
-        Console.WriteLine($"Original Cost = {computationsCount}");
-        Console.WriteLine();
-
-        //var minCost = computationsCount;
-        //var minCostContext = this;
-
-        var intermediateVars = 
-            GetIntermediateVariablesList();
-
-        var n = intermediateVars.Count;
-        for (var i = 0; i < n; i++)
-        {
-            //var intermediateVar = intermediateVars[i];
-            var newContext = GetContextCopy();
-
-            var intermediateVarIndexSet = 
-                intermediateVars.GetIntermediateDependencyIndexSet(i, 2);
-
-            
-            newContext.RemoveIntermediateVariables(intermediateVarIndexSet);
-
-            newContext.OptimizeContext();
-
-            var newComputationsCount = newContext.ComputationsCount;
-
-            if (computationsCount - newComputationsCount >= costThreshold)
-            {
-                indexSet.Add(i);
-
-                Console.WriteLine($"   Removing Intermediate Variable {i,3} of {n,3}: Cost = {newComputationsCount, 3}, Fitness = {computationsCount - newComputationsCount, 3}");
-            }
-
-            //if (newComputationsCount < minCost)
-            //{
-            //    minCost = newComputationsCount;
-            //    minCostContext = newContext;
-
-                
-            //}
-        }
-
-        return indexSet;
-    }
-
-    /// <summary>
-    /// Try new Genetic Algorithm optimization method
-    /// </summary>
-    /// <returns></returns>
-    public MetaContext OptimizeContextGenetic()
-    {
-        Console.WriteLine($"Original Cost = {ComputationsCount}");
-        Console.WriteLine();
-
-        var fitness = new McOptGaFitness(this);
-
-        var chromosome = new McOptGaChromosome(fitness.IntermediateVariableCount);
-
-        var population = new Population(4, 8, chromosome);
-
-        var selection = new TournamentSelection();
-        var crossover = new OnePointCrossover();
-        var mutation = new FlipBitMutation();
-        var termination = new FitnessStagnationTermination(100);
-
-        var ga = new GeneticAlgorithm(
-            population,
-            fitness,
-            selection,
-            crossover,
-            mutation)
-        {
-            Termination = termination, 
-            //MutationProbability = 0.5f
-        };
-
-        //Console.WriteLine("Generation: (x1, y1), (x2, y2) = distance");
-
-        var latestFitness = 0d;
-
-        ga.GenerationRan += (sender, e) =>
-        {
-            var bestChromosome = (McOptGaChromosome)ga.BestChromosome;
-                
-            Debug.Assert(bestChromosome.Fitness != null, "bestChromosome.Fitness != null");
-                
-            var bestFitness = bestChromosome.Fitness.Value;
-                
-            if (bestFitness == latestFitness) return;
-
-            latestFitness = bestFitness;
-            var bestContext = fitness.GetMetaContext(bestChromosome);
-
-            Console.WriteLine(
-                "Generation {0,4}: Cost = {1}, Fitness = {2}",
-                ga.GenerationsNumber,
-                bestContext.ComputationsCount,
-                bestFitness
-            );
-        };
-
-        ga.Start();
-
-        return fitness.GetMetaContext((McOptGaChromosome)ga.BestChromosome);
-    }
-
-        
     /// <summary>
     /// The statistics related to the variables and computations in this block
     /// </summary>

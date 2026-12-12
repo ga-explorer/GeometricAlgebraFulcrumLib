@@ -8,7 +8,8 @@ using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Composers;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Algorithms;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.PGa.Generic;
@@ -156,14 +157,12 @@ public static class GaalopComparisonsSamples
         // Optimize symbolic computations in the meta-programming context
         context.OptimizeContext();
 
-        // You can also use genetic programming for more optimization
-        //context = context.OptimizeContext(
-        //    new McGOptParameters()
-        //    {
-        //        GenerationCount = 50,
-        //        CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-        //    }
-        //);
+        // You can also use search-based post optimization (see Context/Optimizer/README.md)
+        //context = McOptMergeSearch.Run(
+        //    context,
+        //    new McOptEvolutionStrategy(),
+        //    McOptSearchBudget.Evaluations(200)
+        //).BestContext;
 
         // Define code generated variable names for intermediate scalar variables
         context.SetComputedExternalNamesByOrder(index => $"temp{index}");
@@ -315,14 +314,11 @@ public static class GaalopComparisonsSamples
         x4B.SetAsOutputByTermId(id => $"x4b[{id}]");
 
 
-        //context.OptimizeContext();
-
-        context = context.OptimizeContext(
-            new McGOptParameters()
-            {
-                GenerationCount = 40,
-                CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            }
+        // Optimize, then improve with search-based post optimization
+        // (see Context/Optimizer/README.md)
+        context = context.OptimizeContextWithSearch(
+            new McOptEvolutionStrategy(),
+            McOptSearchBudget.Evaluations(160)
         );
 
         // Define code generated variable names for intermediate scalar variables
@@ -433,13 +429,12 @@ public static class GaalopComparisonsSamples
 
         context.OptimizeContext();
 
-        //context = context.OptimizeContext(
-        //    new McGOptParameters()
-        //    {
-        //        GenerationCount = 250,
-        //        CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-        //    }
-        //);
+        // Optional search-based post optimization (see Context/Optimizer/README.md)
+        //context = McOptMergeSearch.Run(
+        //    context,
+        //    new McOptEvolutionStrategy(),
+        //    McOptSearchBudget.Evaluations(1000)
+        //).BestContext;
 
         // Define code generated variable names for intermediate scalar variables
         context.SetComputedExternalNamesByOrder(index => $"temp{index}");
@@ -662,13 +657,12 @@ public static class GaalopComparisonsSamples
 
         context.OptimizeContext();
 
-        //context = context.OptimizeContext(
-        //    new McGOptParameters()
-        //    {
-        //        GenerationCount = 250,
-        //        CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-        //    }
-        //);
+        // Optional search-based post optimization (see Context/Optimizer/README.md)
+        //context = McOptMergeSearch.Run(
+        //    context,
+        //    new McOptEvolutionStrategy(),
+        //    McOptSearchBudget.Evaluations(1000)
+        //).BestContext;
 
         // Define code generated variable names for intermediate scalar variables
         context.SetComputedExternalNamesByOrder(index => $"temp{index}");

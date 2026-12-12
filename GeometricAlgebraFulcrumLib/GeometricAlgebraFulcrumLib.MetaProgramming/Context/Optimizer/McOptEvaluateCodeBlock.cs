@@ -4,9 +4,18 @@ using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
 
+/// <summary>
+/// Numerically evaluates the computed variables of a context for given input
+/// values (used by <see cref="Evaluation.MetaContextEvaluationDataHistory"/>). It is
+/// not part of the optimization pipeline.
+/// </summary>
 internal sealed class McOptEvaluateCodeBlock : 
     MetaContextProcessorBase
 {
+    /// <summary>
+    /// Evaluate all computed variables of <paramref name="context"/>, storing the values
+    /// in <paramref name="evaluationData"/>
+    /// </summary>
     internal static void Process(MetaContext context, MetaContextEvaluationData evaluationData)
     {
         var processor = new McOptEvaluateCodeBlock(context, evaluationData);
@@ -25,6 +34,9 @@ internal sealed class McOptEvaluateCodeBlock :
     }
 
 
+    /// <summary>
+    /// The expression text with variables replaced by their current values
+    /// </summary>
     private string ExpressionToString(IMetaExpression expr)
     {
         if (expr.IsAtomic)

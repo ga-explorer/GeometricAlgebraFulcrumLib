@@ -6,22 +6,42 @@ namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Al
 /// </summary>
 public sealed class McOptGeneticAlgorithm : IMcOptMetaheuristic
 {
+    /// <summary>
+    /// Number of individuals per generation
+    /// </summary>
     public int PopulationSize { get; init; } = 16;
 
+    /// <summary>
+    /// Individuals compared in each tournament selection
+    /// </summary>
     public int TournamentSize { get; init; } = 2;
 
+    /// <summary>
+    /// Probability that a child is produced by crossover rather than copied from one parent
+    /// </summary>
     public double CrossoverRate { get; init; } = 0.8;
 
+    /// <summary>
+    /// Probability that a child is mutated (children identical to known states are always mutated)
+    /// </summary>
     public double MutationRate { get; init; } = 1;
 
+    /// <summary>
+    /// Mutation strength passed to the problem (0 = one elementary move)
+    /// </summary>
     public double MutationStrength { get; init; } = 0;
 
+    /// <summary>
+    /// Best individuals copied unchanged into the next generation
+    /// </summary>
     public int EliteCount { get; init; } = 2;
 
+    /// <inheritdoc />
     public string Name
         => $"GA (pop {PopulationSize}, tournament {TournamentSize})";
 
 
+    /// <inheritdoc />
     public void Run<TState>(McOptSearchSession<TState> session)
     {
         var problem = session.Problem;
@@ -67,6 +87,9 @@ public sealed class McOptGeneticAlgorithm : IMcOptMetaheuristic
         }
     }
 
+    /// <summary>
+    /// The best of <see cref="TournamentSize"/> random individuals
+    /// </summary>
     private TState Tournament<TState>(List<(TState State, double Cost)> population, Random random)
     {
         var best = population[random.Next(population.Count)];

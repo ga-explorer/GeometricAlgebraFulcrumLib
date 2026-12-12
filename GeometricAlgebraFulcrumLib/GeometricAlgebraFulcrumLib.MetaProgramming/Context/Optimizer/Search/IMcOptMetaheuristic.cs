@@ -17,5 +17,12 @@ public interface IMcOptMetaheuristic
     /// </summary>
     string Name { get; }
 
+    /// <summary>
+    /// Search until <see cref="McOptSearchSession{TState}.IsFinished"/> is true. Start from
+    /// <see cref="McOptSearchSession{TState}.InitialState"/> (already evaluated), create states
+    /// with the problem's operators or <see cref="McOptSearchSession{TState}.MutateToUnknown"/>,
+    /// and score them with <see cref="McOptSearchSession{TState}.Evaluate"/>. Use only
+    /// <see cref="McOptSearchSession{TState}.Random"/> for randomness.
+    /// </summary>
     void Run<TState>(McOptSearchSession<TState> session);
 }

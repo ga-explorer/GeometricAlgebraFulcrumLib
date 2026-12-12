@@ -1,13 +1,23 @@
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context;
 
+/// <summary>
+/// Options that control how a <see cref="MetaContext"/> builds, optimizes and
+/// generates code. The optimizer options are described in detail in
+/// <c>Context/Optimizer/README.md</c>.
+/// </summary>
 public sealed class MetaContextOptions
 {
+    /// <summary>
+    /// A name for the context, used in generated code and reports
+    /// </summary>
     public string ContextName { get; set; } 
         = string.Empty;
 
+    /// <summary>
+    /// The scalar type name used in generated code
+    /// </summary>
     public string ScalarTypeName { get; set; }
         = "double";
 
@@ -28,115 +38,102 @@ public sealed class MetaContextOptions
         = true;
 
     /// <summary>
-    /// When True the low-level optimizer attempts to extract all common sub-expressions in all rhs values
-    /// and refactor the sub-expressions as temporary variables. This may take longer time during 
-    /// low level optimization.
-    /// 
-    /// This flag is used during low-level optimization of a macro's code
+    /// Optimizer: produce three-address code. Every non-trivial operation whose
+    /// arguments are themselves operations gets its own temporary variable, so each
+    /// generated statement performs one operation (operations on leaves stay inline).
+    /// When false, only shared sub-expressions become temporary variables.
     /// </summary>
     public bool ReduceLowLevelRhsSubExpressions { get; set; }
         = false;
 
     /// <summary>
-    /// When True the low-level generator uses Mathematica's Simplify[] function on all rhs values before assigning
-    /// them to lhs temp or output variables.
-    /// 
-    /// This flag is used during low-level generation of a macro's code
+    /// Use the symbolic evaluator (CAS) to simplify RHS expressions, both while the
+    /// context is built and during optimization. When false, the CAS is never called
+    /// and only the optimizer's own structural rewrites are applied.
     /// </summary>
     public bool SimplifyLowLevelRhsValues { get; set; }
         = true;
 
     /// <summary>
-    /// During low-level intermediate code generation this option selects a method for using the item in the
-    /// RHS of any following items. If item A dependent on item B in its RHS value (for example 'A = 3 * B') there are 3 cases:
-    /// 
-    /// 1- Propagate constants only: If B is assigned a constant value (for example 'B = 5') then propagate the value 
-    /// of B not the symbol B (A = 15) hence B is not required anymore. Else propagate the symbol B ('A = 3 * B' as is)
-    /// 
-    /// 2- Propagate constants and single variables: If B is a constant or is assigned a single variable (for example 'B = C')
-    /// propagate the RHS assigned to B (i.e. A = 3 * C) hence B is not required anymore. Else propagate the symbol B ('A = 3 * B' as is)
-    /// 
-    /// 3- Propagate constants and expressions depending on a single variable: If B is a constant or is assigned 
-    /// an expression depending on a single variable (for example 'B = C + Power[C, 2]') propagate the RHS assigned to B 
-    /// (i.e. A = 3 * C + 3 * Power[C, 2]) hence B is not required anymore. Else propagate the symbol B ('A = 3 * B' as is)
-    /// </summary>
-    public McOptAtomicExpressionsPropagationKind LowLevelPropagationMethod { get; set; }
-        = McOptAtomicExpressionsPropagationKind.PropagateSingleVariableDependent;
-
-    //public bool ReUseIntermediateVariables { get; private set; }
-    //    = false;
-
-    /// <summary>
-    /// If true, no optimization by re-ordering of output variables computation is performed
+    /// Optimizer: emit output variables in their definition order instead of
+    /// scheduling cheaper outputs first
     /// </summary>
     public bool FixOutputComputationsOrder { get; set; } 
         = false;
 
-    public bool EnableTestEvaluation { get; set; } 
-        = false;
-
+    /// <summary>
+    /// Allow comments in generated code
+    /// </summary>
     public bool AllowGenerateComments { get; set; }
         = true;
 
+    /// <summary>
+    /// Allow code generation for this context
+    /// </summary>
     public bool AllowGenerateCode { get; set; }
         = true;
 
+    /// <summary>
+    /// Fold operations on literal numbers into a single literal, both while building
+    /// expressions and in the optimizer
+    /// </summary>
     public bool PropagateConstants { get; set; }
         = true;
 
+    /// <summary>
+    /// Number of significant digits used when writing 64-bit floating point literals
+    /// </summary>
     public int Float64Precision { get; set; }
         = 13;
 
     /// <summary>
-    /// If true, <see cref="MetaContext.OptimizeContext()"/> uses the original (pre-2026)
-    /// optimization pipeline instead of the graph-based optimizer. Kept for A/B
-    /// comparisons and as a fallback.
-    /// </summary>
-    public bool UseLegacyOptimizer { get; set; }
-        = false;
-
-    /// <summary>
-    /// Graph optimizer: after code is lowered into temp/output assignments, ask the CAS
-    /// to simplify each final RHS once (memoized) and keep the result only if it needs
-    /// fewer computations.
+    /// Optimizer: after the code is lowered into temporary and output assignments, ask
+    /// the CAS to simplify each final RHS once (memoized) and keep the result only if
+    /// it needs fewer computations
     /// </summary>
     public bool RefineFinalExpressionsWithCas { get; set; }
         = true;
 
     /// <summary>
-    /// Graph optimizer: merge single-use linear sub-expressions (sums, differences,
-    /// negations and integer multiples) into their parent sums and combine like terms,
-    /// when this reduces the number of operations.
+    /// Optimizer: merge linear sub-expressions (sums, differences, negations and
+    /// integer multiples) into their parent sums and combine like terms, when this
+    /// reduces the number of operations
     /// </summary>
     public bool CombineLinearSubExpressions { get; set; }
         = true;
 
 
+    /// <summary>
+    /// Default options
+    /// </summary>
     public MetaContextOptions()
     {
     }
 
+    /// <summary>
+    /// A copy of <paramref name="options"/> (see <see cref="SetOptions"/>)
+    /// </summary>
     public MetaContextOptions(MetaContextOptions options)
     {
         SetOptions(options);
     }
 
 
+    /// <summary>
+    /// Copy the options of another instance (except <see cref="ContextName"/> and
+    /// <see cref="AllowGenerateComments"/>)
+    /// </summary>
     public void SetOptions(MetaContextOptions options)
     {
         ScalarTypeName = options.ScalarTypeName;
         BindOutputToConstantBehavior = options.BindOutputToConstantBehavior;
         ReduceLowLevelRhsSubExpressions = options.ReduceLowLevelRhsSubExpressions;
         SimplifyLowLevelRhsValues = options.SimplifyLowLevelRhsValues;
-        LowLevelPropagationMethod = options.LowLevelPropagationMethod;
-        //ReUseIntermediateVariables = options.ReUseIntermediateVariables;
         FixOutputComputationsOrder = options.FixOutputComputationsOrder;
         ForceOrthogonalMetricProducts = options.ForceOrthogonalMetricProducts;
-        EnableTestEvaluation = options.EnableTestEvaluation;
         AllowGenerateCode = options.AllowGenerateCode;
         PropagateConstants = options.PropagateConstants;
         Float64Precision = options.Float64Precision;
-        UseLegacyOptimizer = options.UseLegacyOptimizer;
         RefineFinalExpressionsWithCas = options.RefineFinalExpressionsWithCas;
         CombineLinearSubExpressions = options.CombineLinearSubExpressions;
     }

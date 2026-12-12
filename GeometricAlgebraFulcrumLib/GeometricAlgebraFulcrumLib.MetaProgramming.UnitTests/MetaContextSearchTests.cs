@@ -121,8 +121,7 @@ public sealed class MetaContextSearchTests
         var settings = new OptimizerRunSettings(
             OptimizerScenarios.All.First(s => s.Name == scenarioName),
             evaluator,
-            threeAddress,
-            false
+            threeAddress
         );
 
         var context = OptimizerRunner.CreateContext(settings);
@@ -249,39 +248,6 @@ public sealed class MetaContextSearchTests
         Assert.That(MaxRelativeError(scenario, again), Is.LessThan(Tolerance));
     }
 
-
-    /// <summary>
-    /// Runs the original evolutionary optimizer (MetaContextGeneticOptimizer) with a
-    /// comparable number of evaluations, for the benchmark write-up.
-    /// </summary>
-    [Test, Explicit, Category("Benchmark")]
-    public void BenchmarkOriginalEvolutionaryOptimizer()
-    {
-        var scenarioNames = (Environment.GetEnvironmentVariable("GAFUL_SEARCH_BENCHMARK_SCENARIOS") ?? "Rotor3D,RotateVector3D,CgaSphereCenter").Split(',');
-        var budget = int.TryParse(Environment.GetEnvironmentVariable("GAFUL_SEARCH_BENCHMARK_BUDGET"), out var b) ? b : 100;
-
-        foreach (var scenarioName in scenarioNames)
-        foreach (var seed in new[] { 1, 2, 3 })
-        {
-            var scenario = Prepare(scenarioName, TestEvaluatorKind.AngouriMath);
-            var startCost = scenario.Context.ComputationsCount;
-            var casCalls = scenario.Context.SimplificationCache.CasCallCount;
-
-            var parameters = new GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.McGOptParameters
-            {
-                RandomGenerator = new Random(seed),
-                GenerationCount = Math.Max(1, budget / 4)
-            };
-
-            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
-            var best = GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.MetaContextGeneticOptimizer.Process(parameters, scenario.Context);
-            stopwatch.Stop();
-
-            var line = $"| {scenarioName} | Original ES (1+4) | seed {seed} | {startCost} -> {best.ComputationsCount} | {stopwatch.Elapsed.TotalSeconds:0.0} s | CAS calls {scenario.Context.SimplificationCache.CasCallCount - casCalls} | max error {MaxRelativeError(scenario, best):0.0e0} |";
-            TestContext.Out.WriteLine(line);
-            Console.WriteLine(line);
-        }
-    }
 
     /// <summary>
     /// Compares the metaheuristics on the merge selection problem with the same

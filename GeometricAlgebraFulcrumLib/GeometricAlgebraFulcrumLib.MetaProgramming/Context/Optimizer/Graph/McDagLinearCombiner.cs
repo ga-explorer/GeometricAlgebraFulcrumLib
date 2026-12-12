@@ -3,27 +3,38 @@ using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Composite;
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Graph;
 
 /// <summary>
-/// Combines linear sub-expressions: a sum/difference/negation/integer multiple whose
-/// single-use linear children are expanded into one linear combination
-/// <c>c0 + c1*x1 + c2*x2 + ...</c> with like terms collected.
+/// Combines linear sub-expressions: a sum, difference, negation or integer multiple
+/// is expanded through its linear children into one linear combination
+/// <c>c0 + c1*x1 + c2*x2 + ...</c> with like terms collected, and rebuilt when that
+/// needs fewer operations.
 /// </summary>
 /// <remarks>
 /// <para>
-/// This replaces the legacy "merge affine sub-expressions" and "merge simple
-/// sub-expressions" steps. Those steps substituted a variable into all its dependents
-/// and asked the CAS to re-simplify each of them, which duplicated work when the
-/// variable had several users and cost several CAS calls per variable.
+/// Linear nodes are <c>Plus</c>, <c>Subtract</c>, <c>Negative</c> and
+/// <c>Times[k, x]</c> with an integer literal <c>k</c>. Coefficients are exact
+/// 64-bit integers (bounded by 2^31), so no rounding can occur, and no CAS call is
+/// needed.
 /// </para>
 /// <para>
-/// Here only children with a single use are absorbed (so no work is ever duplicated),
-/// coefficients are combined exactly (integers only), no CAS call is needed, and a
-/// rewrite is kept only if it needs strictly fewer operations than the original.
-/// Typical wins are cancellations such as <c>(a + b) - b =&gt; a</c> and
-/// <c>a + (-1)*b =&gt; a - b</c> across former variable boundaries.
+/// Each linear node is tried twice. The first attempt absorbs only children with a
+/// single use, so no work is ever duplicated. The second attempt also looks through
+/// shared children; their operations are still needed by their other users, so it
+/// only pays off when terms cancel, as in <c>(x + y) - y =&gt; x</c> where
+/// <c>x + y</c> is used elsewhere. The better attempt is kept, and only if it saves at
+/// least one operation.
+/// </para>
+/// <para>
+/// The result is rebuilt in sign-normalized form: <c>Plus(positive terms)</c>,
+/// <c>Subtract(Plus(positive), Plus(negative))</c>, or
+/// <c>Negative(Plus(negative))</c>. Expansion stops (and the node is left alone)
+/// beyond <see cref="MaxExpandedTerms"/> terms.
 /// </para>
 /// </remarks>
 internal sealed class McDagLinearCombiner
 {
+    /// <summary>
+    /// Coefficients and constants must stay below this magnitude
+    /// </summary>
     private const long MaxCoefficient = 1L << 31;
 
     private readonly McDagBuilder _builder;
@@ -34,11 +45,19 @@ internal sealed class McDagLinearCombiner
         = new Dictionary<McDagNode, McDagNode>();
 
 
+    /// <summary>
+    /// Number of nodes rewritten
+    /// </summary>
     public int RewriteCount { get; private set; }
 
+    /// <summary>
+    /// Operations saved by the rewrites (estimated with <see cref="McDagNode.LocalCost"/>)
+    /// </summary>
     public int SavedOperations { get; private set; }
 
 
+    /// <param name="builder">The builder used to create the rewritten nodes</param>
+    /// <param name="useCounts">Number of uses of each node in the graph (parents plus roots)</param>
     public McDagLinearCombiner(McDagBuilder builder, IReadOnlyDictionary<McDagNode, int> useCounts)
     {
         _builder = builder;
@@ -46,6 +65,9 @@ internal sealed class McDagLinearCombiner
     }
 
 
+    /// <summary>
+    /// True for integer-valued literals small enough to be coefficients
+    /// </summary>
     private static bool IsIntegralLiteral(McDagNode node)
     {
         return node.IsLiteralNumber &&
@@ -53,6 +75,9 @@ internal sealed class McDagLinearCombiner
                Math.Abs(node.LiteralValue) < MaxCoefficient;
     }
 
+    /// <summary>
+    /// True for Plus, Subtract, Negative and <c>Times[k, x]</c> with an integer literal k
+    /// </summary>
     private static bool IsLinearNode(McDagNode node)
     {
         if (!node.IsComposite || !node.IsFunction)
@@ -69,6 +94,10 @@ internal sealed class McDagLinearCombiner
         };
     }
 
+    /// <summary>
+    /// The rewritten form of <paramref name="node"/> (memoized). Leaves map to
+    /// themselves; other nodes are rebuilt from their mapped arguments.
+    /// </summary>
     public McDagNode Map(McDagNode node)
     {
         if (_map.TryGetValue(node, out var result))
@@ -88,18 +117,28 @@ internal sealed class McDagLinearCombiner
         return result;
     }
 
+    /// <summary>
+    /// A linear combination being collected: atoms in first-seen order, their integer
+    /// coefficients, an integer constant, and the cost of the absorbed nodes
+    /// </summary>
     private sealed class LinearForm
     {
+        /// <summary>Atoms (non-expanded nodes) in first-seen order</summary>
         public readonly List<McDagNode> Atoms = new List<McDagNode>();
 
+        /// <summary>The integer coefficient of each atom</summary>
         public readonly Dictionary<McDagNode, long> Coefficients = new Dictionary<McDagNode, long>();
 
+        /// <summary>The integer constant term</summary>
         public long Constant;
 
+        /// <summary>Operations of the expanded nodes that the rewrite would remove</summary>
         public int AbsorbedCost;
 
+        /// <summary>False once a limit is exceeded or a node cannot be expanded</summary>
         public bool IsValid = true;
 
+        /// <summary>Add <c>coefficient * atom</c>, collecting like terms</summary>
         public void AddTerm(McDagNode atom, long coefficient)
         {
             if (Coefficients.TryGetValue(atom, out var c))
@@ -115,8 +154,20 @@ internal sealed class McDagLinearCombiner
         }
     }
 
+    /// <summary>
+    /// Expansion gives up beyond this many distinct atoms
+    /// </summary>
     private const int MaxExpandedTerms = 64;
 
+    /// <summary>
+    /// Add <c>scale * node</c> to <paramref name="form"/>, expanding through linear
+    /// nodes that may be absorbed
+    /// </summary>
+    /// <param name="node">The node to add</param>
+    /// <param name="scale">Its integer coefficient</param>
+    /// <param name="form">The form being collected</param>
+    /// <param name="isRoot">True for the node being rewritten (always expanded)</param>
+    /// <param name="expandShared">Also expand linear children that have other uses</param>
     private void Expand(McDagNode node, long scale, LinearForm form, bool isRoot, bool expandShared)
     {
         if (!form.IsValid) return;
@@ -181,6 +232,10 @@ internal sealed class McDagLinearCombiner
         }
     }
 
+    /// <summary>
+    /// Operations needed to compute a form: one addition per extra term, plus one
+    /// multiplication per coefficient other than 1 or -1
+    /// </summary>
     private static int GetCost(LinearForm form)
     {
         var terms = form.Atoms.Count(a => form.Coefficients[a] != 0);
@@ -190,6 +245,10 @@ internal sealed class McDagLinearCombiner
         return Math.Max(0, termCount - 1) + multiplications;
     }
 
+    /// <summary>
+    /// Try both expansion attempts on a linear node and rebuild it if that saves operations
+    /// </summary>
+    /// <returns>True if <paramref name="result"/> is a cheaper rewrite of <paramref name="node"/></returns>
     private bool TryCombine(McDagNode node, out McDagNode result)
     {
         result = node;

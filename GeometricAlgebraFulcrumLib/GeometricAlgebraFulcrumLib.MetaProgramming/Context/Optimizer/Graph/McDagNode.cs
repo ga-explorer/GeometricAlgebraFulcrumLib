@@ -4,6 +4,9 @@ using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Numbers;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Graph;
 
+/// <summary>
+/// The kind of a <see cref="McDagNode"/>
+/// </summary>
 internal enum McDagNodeKind
 {
     /// <summary>
@@ -35,12 +38,21 @@ internal enum McDagNodeKind
 /// </remarks>
 internal sealed class McDagNode
 {
+    /// <summary>
+    /// A unique id inside one <see cref="McDagBuilder"/>; ids grow in creation order,
+    /// so arguments always have smaller ids than the nodes that use them
+    /// </summary>
     public int Id { get; }
 
+    /// <summary>
+    /// Leaf (number or parameter) or composite
+    /// </summary>
     public McDagNodeKind Kind { get; }
 
     /// <summary>
-    /// The structural key used for hash-consing
+    /// The structural key used for hash-consing: <c>#text</c> for numbers,
+    /// <c>$name</c> for parameters, and <c>F:Head(id, id, ...)</c> for composites
+    /// (argument ids sorted for commutative operations)
     /// </summary>
     public string Key { get; }
 
@@ -60,8 +72,15 @@ internal sealed class McDagNode
     /// </summary>
     public string Head { get; }
 
+    /// <summary>
+    /// True if this composite is a function (Plus, Times, Sin, ...) rather than an
+    /// operator or array access; only functions are rewritten by <see cref="McDagBuilder"/>
+    /// </summary>
     public bool IsFunction { get; }
 
+    /// <summary>
+    /// The argument nodes of a composite; empty for leaves
+    /// </summary>
     public IReadOnlyList<McDagNode> Args { get; }
 
     /// <summary>
@@ -69,14 +88,26 @@ internal sealed class McDagNode
     /// </summary>
     public int Height { get; }
 
+    /// <summary>
+    /// True for numbers and parameters
+    /// </summary>
     public bool IsLeaf
         => Kind != McDagNodeKind.Composite;
 
+    /// <summary>
+    /// True for composite expressions
+    /// </summary>
     public bool IsComposite
         => Kind == McDagNodeKind.Composite;
 
+    /// <summary>
+    /// True for literal numbers (not symbolic numbers such as Pi)
+    /// </summary>
     public bool IsLiteralNumber { get; }
 
+    /// <summary>
+    /// The value of a literal number leaf; 0 otherwise
+    /// </summary>
     public double LiteralValue { get; }
 
 
@@ -100,6 +131,9 @@ internal sealed class McDagNode
     }
 
 
+    /// <summary>
+    /// Create a number or parameter leaf. Only <see cref="McDagBuilder"/> creates nodes.
+    /// </summary>
     internal static McDagNode CreateLeaf(int id, string key, IMetaExpressionAtomic atomic)
     {
         var kind = atomic is IMetaExpressionNumber
@@ -109,17 +143,27 @@ internal sealed class McDagNode
         return new McDagNode(id, kind, key, atomic, null, atomic.HeadText, Array.Empty<McDagNode>());
     }
 
+    /// <summary>
+    /// Create a composite node. Only <see cref="McDagBuilder"/> creates nodes.
+    /// </summary>
     internal static McDagNode CreateComposite(int id, string key, IMetaExpressionComposite prototype, string head, McDagNode[] args)
     {
         return new McDagNode(id, McDagNodeKind.Composite, key, null, prototype, head, args);
     }
 
 
+    /// <summary>
+    /// True if this is a function node with the given name
+    /// (see <see cref="MetaExpressionFunctionNames"/>)
+    /// </summary>
     public bool IsFunctionNamed(string functionName)
     {
         return IsFunction && Head == functionName;
     }
 
+    /// <summary>
+    /// True if this is a literal number equal to <paramref name="value"/>
+    /// </summary>
     public bool IsLiteral(double value)
     {
         return IsLiteralNumber && LiteralValue == value;
@@ -159,6 +203,9 @@ internal sealed class McDagNode
         }
     }
 
+    /// <summary>
+    /// The expression in the meta-expression text form, e.g. <c>Plus[x, Times[2, y]]</c>
+    /// </summary>
     public override string ToString()
     {
         if (IsLeaf) return Atomic!.ToString() ?? Key;

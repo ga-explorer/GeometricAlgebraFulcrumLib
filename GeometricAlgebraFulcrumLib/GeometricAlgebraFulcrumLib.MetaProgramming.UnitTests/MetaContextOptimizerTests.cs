@@ -16,13 +16,12 @@ public sealed class MetaContextOptimizerTests
         foreach (var scenario in OptimizerScenarios.All)
         foreach (var evaluator in Enum.GetValues<TestEvaluatorKind>())
         foreach (var threeAddress in new[] { false, true })
-        foreach (var legacy in new[] { false, true })
         {
             // AngouriMath is too slow on the largest scenarios for routine test runs
             if (evaluator == TestEvaluatorKind.AngouriMath && scenario.IsLarge)
                 continue;
 
-            var settings = new OptimizerRunSettings(scenario, evaluator, threeAddress, legacy);
+            var settings = new OptimizerRunSettings(scenario, evaluator, threeAddress);
 
             yield return new TestCaseData(settings).SetName($"Equivalence({settings})");
         }
@@ -50,7 +49,6 @@ public sealed class MetaContextOptimizerTests
         var settings = new OptimizerRunSettings(
             OptimizerScenarios.All.First(s => s.Name == "ScalarAlgebra"),
             TestEvaluatorKind.Identity,
-            false,
             false
         );
 
@@ -78,7 +76,7 @@ public sealed class MetaContextOptimizerTests
         var scenario = OptimizerScenarios.All.First(s => s.Name == "Gp3D");
 
         var cached = OptimizerRunner.Run(
-            new OptimizerRunSettings(scenario, TestEvaluatorKind.Identity, false, false)
+            new OptimizerRunSettings(scenario, TestEvaluatorKind.Identity, false)
         );
 
         var context = cached.Context;
@@ -91,27 +89,38 @@ public sealed class MetaContextOptimizerTests
         Assert.That(cache.CasCallCount, Is.LessThanOrEqualTo(cache.Count));
     }
 
+    /// <summary>
+    /// The CAS cache must not change the result, only the number of CAS calls
+    /// </summary>
     [Test]
-    public void GraphOptimizerUsesFewerCasCallsThanLegacy()
+    public void CasCacheDoesNotChangeTheResult()
     {
-        var scenario = OptimizerScenarios.All.First(s => s.Name == "Gp3D");
+        var scenario = OptimizerScenarios.All.First(s => s.Name == "Rotor3D");
 
-        var graph = OptimizerRunner.Run(
+        var cached = OptimizerRunner.Run(
+            new OptimizerRunSettings(scenario, TestEvaluatorKind.AngouriMath, false)
+        );
+
+        var uncached = OptimizerRunner.Run(
             new OptimizerRunSettings(scenario, TestEvaluatorKind.AngouriMath, false, false)
         );
 
-        var legacy = OptimizerRunner.Run(
-            new OptimizerRunSettings(scenario, TestEvaluatorKind.AngouriMath, false, true, false)
+        TestContext.Out.WriteLine($"With cache: {cached.BuildCasCalls + cached.OptimizeCasCalls} CAS calls, without: {uncached.BuildCasCalls + uncached.OptimizeCasCalls}");
+
+        // Compare the generated code without comment lines (they hold a time stamp)
+        static string CodeOnly(string code)
+            => string.Join("\n", code.Split('\n').Where(line => !line.TrimStart().StartsWith("//")));
+
+        Assert.That(CodeOnly(cached.GeneratedCode), Is.EqualTo(CodeOnly(uncached.GeneratedCode)));
+        Assert.That(
+            cached.BuildCasCalls + cached.OptimizeCasCalls,
+            Is.LessThan(uncached.BuildCasCalls + uncached.OptimizeCasCalls)
         );
-
-        TestContext.Out.WriteLine($"Graph: {graph.OptimizeCasCalls} CAS calls, Legacy (no cache): {legacy.OptimizeCasCalls} CAS calls");
-
-        Assert.That(graph.OptimizeCasCalls, Is.LessThan(legacy.OptimizeCasCalls));
     }
 
     /// <summary>
-    /// Compares the graph optimizer with the legacy optimizer on all scenarios and
-    /// writes a markdown table to the test output
+    /// Runs the optimizer on all scenarios and writes a markdown table to the test
+    /// output (and to the file named by GAFUL_OPTIMIZER_BENCHMARK_OUTPUT, if set)
     /// </summary>
     [Test]
     [Category("Benchmark")]
@@ -119,8 +128,8 @@ public sealed class MetaContextOptimizerTests
     {
         var s = new StringBuilder();
 
-        s.AppendLine("| Scenario | CAS | Mode | Optimizer | Temps | Computations | CAS calls (build) | CAS calls (optimize) | Optimize time (ms) | Max rel. error |");
-        s.AppendLine("|---|---|---|---|---:|---:|---:|---:|---:|---:|");
+        s.AppendLine("| Scenario | CAS | Mode | Temps | Computations | CAS calls (build) | CAS calls (optimize) | Optimize time (ms) | Max rel. error |");
+        s.AppendLine("|---|---|---|---:|---:|---:|---:|---:|---:|");
 
         foreach (var scenario in OptimizerScenarios.All)
         foreach (var evaluator in Enum.GetValues<TestEvaluatorKind>())
@@ -129,25 +138,11 @@ public sealed class MetaContextOptimizerTests
             if (evaluator == TestEvaluatorKind.AngouriMath && scenario.IsLarge)
                 continue;
 
-            var runs = new[]
-            {
-                new OptimizerRunSettings(scenario, evaluator, threeAddress, true, false),
-                new OptimizerRunSettings(scenario, evaluator, threeAddress, true, true),
-                new OptimizerRunSettings(scenario, evaluator, threeAddress, false, true)
-            };
+            var r = OptimizerRunner.Run(new OptimizerRunSettings(scenario, evaluator, threeAddress));
 
-            foreach (var settings in runs)
-            {
-                var r = OptimizerRunner.Run(settings);
-
-                var optimizerName = settings.UseLegacyOptimizer
-                    ? settings.EnableCasCache ? "legacy + CAS cache" : "legacy (original)"
-                    : "graph";
-
-                s.AppendLine(
-                    $"| {scenario.Name} | {evaluator} | {(threeAddress ? "3-address" : "default")} | {optimizerName} | {r.TempCount} | {r.ComputationsCount} | {r.BuildCasCalls} | {r.OptimizeCasCalls} | {r.OptimizeMilliseconds:0} | {r.MaxRelativeError:0.0e+0} |"
-                );
-            }
+            s.AppendLine(
+                $"| {scenario.Name} | {evaluator} | {(threeAddress ? "3-address" : "default")} | {r.TempCount} | {r.ComputationsCount} | {r.BuildCasCalls} | {r.OptimizeCasCalls} | {r.OptimizeMilliseconds:0} | {r.MaxRelativeError:0.0e+0} |"
+            );
         }
 
         var table = s.ToString();
@@ -161,7 +156,7 @@ public sealed class MetaContextOptimizerTests
     }
 
     /// <summary>
-    /// Writes the generated code of each scenario (legacy and graph optimizers) to the
+    /// Writes the generated code of each scenario to the
     /// folder given by the GAFUL_OPTIMIZER_CODE_OUTPUT environment variable
     /// </summary>
     [Test]
@@ -177,12 +172,11 @@ public sealed class MetaContextOptimizerTests
 
         foreach (var scenario in OptimizerScenarios.All)
         foreach (var threeAddress in new[] { false, true })
-        foreach (var legacy in new[] { false, true })
         {
-            var settings = new OptimizerRunSettings(scenario, TestEvaluatorKind.Identity, threeAddress, legacy);
+            var settings = new OptimizerRunSettings(scenario, TestEvaluatorKind.Identity, threeAddress);
             var result = OptimizerRunner.Run(settings);
 
-            var fileName = $"{scenario.Name}_{(threeAddress ? "3address" : "default")}_{(legacy ? "legacy" : "graph")}.cs.txt";
+            var fileName = $"{scenario.Name}_{(threeAddress ? "3address" : "default")}.cs.txt";
 
             File.WriteAllText(
                 Path.Combine(folder, fileName),

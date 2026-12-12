@@ -1,9 +1,13 @@
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Cost;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Algorithms;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Problems;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search;
 
+/// <summary>
+/// The result of <see cref="McOptMergeSearch.Run"/>
+/// </summary>
+/// <param name="Search">Search statistics, the best state and its cost</param>
+/// <param name="BestContext">The decoded best context (a new context; the input is not modified)</param>
 public sealed record McOptMergeSearchResult(
     McOptSearchResult<McOptBitVector> Search,
     MetaContext BestContext
@@ -16,20 +20,33 @@ public sealed record McOptMergeSearchResult(
 public static class McOptMergeSearch
 {
     /// <summary>
-    /// The recommended default metaheuristic
+    /// The default metaheuristic: a (1 + 4) evolution strategy, the most consistent
+    /// method in the benchmarks
     /// </summary>
     public static IMcOptMetaheuristic DefaultMetaheuristic
         => new McOptEvolutionStrategy();
 
+    /// <summary>
+    /// Search for a cheaper version of an optimized context by dissolving
+    /// intermediate variables (see <see cref="McOptMergeSelectionProblem"/>)
+    /// </summary>
     /// <param name="context">
     /// An optimized context (see <see cref="MetaContext.OptimizeContext()"/>); it is not modified
     /// </param>
+    /// <param name="metaheuristic">Defaults to <see cref="DefaultMetaheuristic"/></param>
+    /// <param name="budget">Defaults to 200 distinct evaluations</param>
+    /// <param name="seed">Random seed, for reproducible runs</param>
+    /// <param name="costFunction">Defaults to <see cref="McOptCostFunction.ComputationsCount"/></param>
+    /// <returns>
+    /// The search statistics and the decoded best context. The best context is a new
+    /// context even when no improvement was found.
+    /// </returns>
     public static McOptMergeSearchResult Run(
         MetaContext context,
         IMcOptMetaheuristic? metaheuristic = null,
         McOptSearchBudget? budget = null,
         int seed = 0,
-        McGOptCostFunction? costFunction = null)
+        McOptCostFunction? costFunction = null)
     {
         var problem = new McOptMergeSelectionProblem(context, costFunction);
 

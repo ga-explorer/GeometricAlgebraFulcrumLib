@@ -5,9 +5,11 @@ namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Al
 /// </summary>
 public sealed class McOptRandomSearch : IMcOptMetaheuristic
 {
+    /// <inheritdoc />
     public string Name
         => "Random search";
 
+    /// <inheritdoc />
     public void Run<TState>(McOptSearchSession<TState> session)
     {
         while (!session.IsFinished)

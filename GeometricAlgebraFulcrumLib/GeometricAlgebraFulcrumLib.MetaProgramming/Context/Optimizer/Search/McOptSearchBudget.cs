@@ -33,6 +33,9 @@ public sealed record McOptSearchBudget
     public int MaxRequestsFactor { get; init; } = 20;
 
 
+    /// <summary>
+    /// A budget of <paramref name="maxEvaluations"/> distinct evaluations and no other limit
+    /// </summary>
     public static McOptSearchBudget Evaluations(int maxEvaluations)
     {
         return new McOptSearchBudget { MaxEvaluations = maxEvaluations };

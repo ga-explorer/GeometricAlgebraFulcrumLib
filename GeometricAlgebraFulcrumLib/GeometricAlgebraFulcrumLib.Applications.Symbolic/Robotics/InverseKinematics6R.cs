@@ -291,13 +291,12 @@ namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.Robotics
             // Stage 4: Optimize symbolic computations in the meta-programming context
             context = context.OptimizeContext();
 
-            //context = context.OptimizeContext(
-            //    new McGOptParameters()
-            //    {
-            //        GenerationCount = 300,
-            //        CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            //    }
-            //);
+            // Optional search-based post optimization (see Context/Optimizer/README.md)
+            //context = McOptMergeSearch.Run(
+            //    context,
+            //    new McOptEvolutionStrategy(),
+            //    McOptSearchBudget.Evaluations(1200)
+            //).BestContext;
 
             // Define code generated variable names for intermediate variables
             context.SetComputedExternalNamesByOrder(index => $"temp{index}");
@@ -413,13 +412,12 @@ namespace GeometricAlgebraFulcrumLib.Applications.Symbolic.Robotics
             // Stage 4: Optimize symbolic computations in the meta-programming context
             context = context.OptimizeContext();
 
-            //context = context.OptimizeContext(
-            //    new McGOptParameters()
-            //    {
-            //        GenerationCount = 250,
-            //        CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            //    }
-            //);
+            // Optional search-based post optimization (see Context/Optimizer/README.md)
+            //context = McOptMergeSearch.Run(
+            //    context,
+            //    new McOptEvolutionStrategy(),
+            //    McOptSearchBudget.Evaluations(1000)
+            //).BestContext;
 
             // Define code generated variable names for intermediate variables
             context.SetComputedExternalNamesByOrder(index => $"temp{index}");

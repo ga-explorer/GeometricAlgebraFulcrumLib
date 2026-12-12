@@ -8,12 +8,21 @@ public sealed class McOptBitVector : IEquatable<McOptBitVector>
     private readonly bool[] _bits;
 
 
+    /// <summary>
+    /// Number of bits
+    /// </summary>
     public int Length
         => _bits.Length;
 
+    /// <summary>
+    /// The bit at <paramref name="index"/>
+    /// </summary>
     public bool this[int index]
         => _bits[index];
 
+    /// <summary>
+    /// Number of set bits
+    /// </summary>
     public int OnesCount
         => _bits.Count(b => b);
 
@@ -23,11 +32,17 @@ public sealed class McOptBitVector : IEquatable<McOptBitVector>
     public string Key { get; }
 
 
+    /// <summary>
+    /// A bit vector of the given length with all bits cleared
+    /// </summary>
     public McOptBitVector(int length)
         : this(new bool[length])
     {
     }
 
+    /// <summary>
+    /// A bit vector over <paramref name="bits"/> (the array is not copied; do not modify it afterwards)
+    /// </summary>
     public McOptBitVector(bool[] bits)
     {
         _bits = bits;
@@ -35,9 +50,15 @@ public sealed class McOptBitVector : IEquatable<McOptBitVector>
     }
 
 
+    /// <summary>
+    /// Indices of the set bits, ascending
+    /// </summary>
     public IEnumerable<int> OnesIndices
         => Enumerable.Range(0, _bits.Length).Where(i => _bits[i]);
 
+    /// <summary>
+    /// A copy with the given bits flipped
+    /// </summary>
     public McOptBitVector FlipBits(IEnumerable<int> indices)
     {
         var bits = (bool[])_bits.Clone();
@@ -48,6 +69,9 @@ public sealed class McOptBitVector : IEquatable<McOptBitVector>
         return new McOptBitVector(bits);
     }
 
+    /// <summary>
+    /// A random bit vector; each bit is set with probability <paramref name="onesProbability"/>
+    /// </summary>
     public static McOptBitVector Random(int length, double onesProbability, Random random)
     {
         return new McOptBitVector(
@@ -72,6 +96,9 @@ public sealed class McOptBitVector : IEquatable<McOptBitVector>
         return FlipBits(indices);
     }
 
+    /// <summary>
+    /// Each bit is taken from <paramref name="a"/> or <paramref name="b"/> with equal probability
+    /// </summary>
     public static McOptBitVector UniformCrossover(McOptBitVector a, McOptBitVector b, Random random)
     {
         if (a.Length != b.Length)
@@ -82,15 +109,21 @@ public sealed class McOptBitVector : IEquatable<McOptBitVector>
         );
     }
 
+    /// <inheritdoc />
     public bool Equals(McOptBitVector? other)
         => other is not null && Key == other.Key;
 
+    /// <inheritdoc />
     public override bool Equals(object? obj)
         => obj is McOptBitVector other && Equals(other);
 
+    /// <inheritdoc />
     public override int GetHashCode()
         => Key.GetHashCode();
 
+    /// <summary>
+    /// The bits as text, e.g. "0110"
+    /// </summary>
     public override string ToString()
         => Key;
 }

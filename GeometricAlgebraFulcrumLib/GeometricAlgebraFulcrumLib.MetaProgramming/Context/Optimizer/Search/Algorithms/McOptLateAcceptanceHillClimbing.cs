@@ -8,14 +8,22 @@ namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Al
 /// </summary>
 public sealed class McOptLateAcceptanceHillClimbing : IMcOptMetaheuristic
 {
+    /// <summary>
+    /// The history length L: how many steps back a candidate is compared
+    /// </summary>
     public int HistoryLength { get; init; } = 20;
 
+    /// <summary>
+    /// Mutation strength passed to the problem (0 = one elementary move)
+    /// </summary>
     public double MutationStrength { get; init; } = 0;
 
+    /// <inheritdoc />
     public string Name
         => $"LAHC (L = {HistoryLength})";
 
 
+    /// <inheritdoc />
     public void Run<TState>(McOptSearchSession<TState> session)
     {
         var problem = session.Problem;

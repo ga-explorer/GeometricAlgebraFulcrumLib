@@ -7,9 +7,8 @@ using GeometricAlgebraFulcrumLib.Mathematica.Utilities.Structures;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Composers;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic;
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Cost;
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Mutation;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Algorithms;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Utilities.Code;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic;
 using GeometricAlgebraFulcrumLib.Modeling.Geometry.CGa.Generic.Operations;
@@ -567,16 +566,13 @@ public static class HansenProblemSample
         // Stage 4: Optimize symbolic computations in the meta-programming context
         context.OptimizeContext();
 
-        //TestMutations(context);
 
-        context = MetaContextGeneticOptimizer.Process(
-            new McGOptParameters()
-            {
-                GenerationCount = 300,
-                CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            },
-            context
-        );
+        // Search-based post optimization (see Context/Optimizer/README.md)
+        context = McOptMergeSearch.Run(
+            context,
+            new McOptEvolutionStrategy(),
+            McOptSearchBudget.Evaluations(1200)
+        ).BestContext;
 
         // Define code generated variable names for intermediate variables
         context.SetComputedExternalNamesByOrder(index => $"temp{index}");
@@ -768,13 +764,12 @@ public static class HansenProblemSample
         // Stage 4: Optimize symbolic computations in the meta-programming context
         context.OptimizeContext();
 
-        context = MetaContextGeneticOptimizer.Process(
-            new McGOptParameters()
-            {
-                CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            },
-            context
-        );
+        // Search-based post optimization (see Context/Optimizer/README.md)
+        context = McOptMergeSearch.Run(
+            context,
+            new McOptEvolutionStrategy(),
+            McOptSearchBudget.Evaluations(400)
+        ).BestContext;
 
         // Define code generated variable names for intermediate variables
         context.SetComputedExternalNamesByOrder(index => $"temp{index}");
@@ -963,14 +958,12 @@ public static class HansenProblemSample
         // Stage 4: Optimize symbolic computations in the meta-programming context
         context.OptimizeContext();
 
-        context = MetaContextGeneticOptimizer.Process(
-            new McGOptParameters()
-            {
-                GenerationCount = 300,
-                CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            },
-            context
-        );
+        // Search-based post optimization (see Context/Optimizer/README.md)
+        context = McOptMergeSearch.Run(
+            context,
+            new McOptEvolutionStrategy(),
+            McOptSearchBudget.Evaluations(1200)
+        ).BestContext;
 
         // Define code generated variable names for intermediate variables
         context.SetComputedExternalNamesByOrder(index => $"temp{index}");
@@ -1191,22 +1184,6 @@ public static class HansenProblemSample
         Console.WriteLine();
     }
 
-    private static void TestMutations(MetaContext context)
-    {
-        var parameters = new McGOptParameters();
-
-        var cost = McGOptCostFunction.ComputationsCount.ComputeCost(context);
-
-        Console.WriteLine(cost);
-
-        for (var i = 0; i < 25; i++)
-        {
-            var newContext = McGOptMutation.Simple.ApplyMutation(parameters, context);
-
-            Console.WriteLine(newContext.ComputationsCount);
-        }
-    }
-
     public static void GenerateCGaCode()
     {
         // Stage 1: Define the meta-programming context
@@ -1417,14 +1394,12 @@ public static class HansenProblemSample
         // Stage 4: Optimize symbolic computations in the meta-programming context
         context.OptimizeContext();
 
-        //context = MetaContextGeneticOptimizer.Process(
-        //    new McGOptParameters()
-        //    {
-        //        GenerationCount = 300,
-        //        CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-        //    },
-        //    context
-        //);
+        // Optional search-based post optimization (see Context/Optimizer/README.md)
+        //context = McOptMergeSearch.Run(
+        //    context,
+        //    new McOptEvolutionStrategy(),
+        //    McOptSearchBudget.Evaluations(1200)
+        //).BestContext;
 
         // Define code generated variable names for intermediate variables
         context.SetComputedExternalNamesByOrder(index => $"temp{index}");
@@ -1695,14 +1670,12 @@ public static class HansenProblemSample
 
         //context = context.OptimizeContextGenetic();
 
-        context = MetaContextGeneticOptimizer.Process(
-            new McGOptParameters()
-            {
-                GenerationCount = 1000,
-                CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            },
-            context
-        );
+        // Search-based post optimization (see Context/Optimizer/README.md)
+        context = McOptMergeSearch.Run(
+            context,
+            new McOptEvolutionStrategy(),
+            McOptSearchBudget.Evaluations(4000)
+        ).BestContext;
 
         // Define code generated variable names for intermediate variables
         context.SetComputedExternalNamesByOrder(index => $"temp{index}");

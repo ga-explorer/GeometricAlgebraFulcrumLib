@@ -23,13 +23,12 @@ public sealed record OptimizerRunSettings(
     OptimizerScenarios.Scenario Scenario,
     TestEvaluatorKind Evaluator,
     bool ThreeAddressMode,
-    bool UseLegacyOptimizer,
     bool EnableCasCache = true
 )
 {
     public override string ToString()
     {
-        return $"{Scenario.Name}, {Evaluator}, {(ThreeAddressMode ? "3-address" : "default")}, {(UseLegacyOptimizer ? "legacy" : "graph")}{(EnableCasCache ? "" : ", no cache")}";
+        return $"{Scenario.Name}, {Evaluator}, {(ThreeAddressMode ? "3-address" : "default")}{(EnableCasCache ? "" : ", no cache")}";
     }
 }
 
@@ -57,8 +56,7 @@ public static class OptimizerRunner
             ContextOptions =
             {
                 ContextName = settings.Scenario.Name,
-                ReduceLowLevelRhsSubExpressions = settings.ThreeAddressMode,
-                UseLegacyOptimizer = settings.UseLegacyOptimizer
+                ReduceLowLevelRhsSubExpressions = settings.ThreeAddressMode
             }
         };
 

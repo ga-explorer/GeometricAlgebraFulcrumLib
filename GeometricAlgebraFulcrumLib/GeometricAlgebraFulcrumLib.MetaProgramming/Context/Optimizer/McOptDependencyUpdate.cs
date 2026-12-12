@@ -1,57 +1,55 @@
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
 
 /// <summary>
-/// Rebuilds the dependency data (RHS atomics, depending variables, computation
-/// levels and computation order) of all computed variables in a context.
+/// Rebuilds the dependency data of all computed variables in a context: the cached
+/// RHS atomics of each variable, the depending-variables list of every atomic, the
+/// computation levels, and the computation order.
 /// </summary>
 /// <remarks>
-/// Before the optimizer rewrite this processor also ran a full CAS simplification
-/// of every RHS expression each time it was called, which made every dependency
-/// refresh cost one CAS round-trip per computed variable. Dependency tracking is
-/// now a purely structural operation; symbolic simplification is a separate,
-/// explicit step (see <see cref="MetaContext.SimplifyRhsExpressions"/>).
+/// <para>
+/// This is a purely structural pass; it never calls the CAS. Run it after any change
+/// that adds, removes or rewrites computed variables. Symbolic simplification is a
+/// separate, explicit step (see <see cref="MetaContext.SimplifyRhsExpressions"/>).
+/// </para>
+/// <para>
+/// The computation order is renumbered from 0 following the current order of
+/// <see cref="MetaContext.GetComputedVariables"/>, so callers that reorder variables
+/// must set the order (with <c>SetComputationOrder</c>) before running this pass.
+/// </para>
 /// </remarks>
 internal sealed class McOptDependencyUpdate :
     MetaContextProcessorBase
 {
+    /// <summary>
+    /// Rebuild the dependency data of <paramref name="context"/>
+    /// </summary>
+    /// <param name="context">The context to update in place</param>
+    /// <param name="removeNotUsedAtomics">
+    /// If true, numbers and variables that no output depends on are removed from the context
+    /// </param>
     internal static void Process(MetaContext context, bool removeNotUsedAtomics = true)
     {
-        var processor = new McOptDependencyUpdate(context, removeNotUsedAtomics, false);
+        var processor = new McOptDependencyUpdate(context, removeNotUsedAtomics);
 
         processor.BeginProcessing();
     }
+
 
     /// <summary>
-    /// The original behavior of this processor: simplify all RHS expressions, then
-    /// rebuild dependency data. Only used by the legacy optimization pipeline.
+    /// True if atomics that no output depends on are removed at the end of the pass
     /// </summary>
-    internal static void ProcessWithSimplification(MetaContext context, bool removeNotUsedAtomics = true)
-    {
-        var processor = new McOptDependencyUpdate(context, removeNotUsedAtomics, true);
-
-        processor.BeginProcessing();
-    }
-
-
     public bool RemoveNotUsedAtomics { get; }
 
-    public bool SimplifyRhsExpressions { get; }
 
-
-    private McOptDependencyUpdate(MetaContext context, bool removeNotUsedAtomics, bool simplifyRhsExpressions)
+    private McOptDependencyUpdate(MetaContext context, bool removeNotUsedAtomics)
         : base(context)
     {
         RemoveNotUsedAtomics = removeNotUsedAtomics;
-        SimplifyRhsExpressions = simplifyRhsExpressions;
     }
 
 
     protected override void BeginProcessing()
     {
-        //Simplify RHS expressions of all computed variables
-        if (SimplifyRhsExpressions)
-            Context.SimplifyRhsExpressions();
-
         //Clear dependency data of all atomics (numbers or variables) in the context
         Context.ClearDependencyData();
 

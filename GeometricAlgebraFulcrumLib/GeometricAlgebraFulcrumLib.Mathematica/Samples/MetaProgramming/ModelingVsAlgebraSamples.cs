@@ -67,13 +67,12 @@ namespace GeometricAlgebraFulcrumLib.Mathematica.Samples.MetaProgramming
 
             context = context.OptimizeContext();
 
-            //context = context.OptimizeContext(
-            //    new McGOptParameters()
-            //    {
-            //        GenerationCount = 300,
-            //        CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            //    }
-            //);
+            // Optional search-based post optimization (see Context/Optimizer/README.md)
+            //context = McOptMergeSearch.Run(
+            //    context,
+            //    new McOptEvolutionStrategy(),
+            //    McOptSearchBudget.Evaluations(1200)
+            //).BestContext;
 
             context.SetComputedExternalNamesByOrder(index => $"temp{index}");
 
@@ -147,13 +146,12 @@ namespace GeometricAlgebraFulcrumLib.Mathematica.Samples.MetaProgramming
 
             context = context.OptimizeContext();
 
-            //context = context.OptimizeContext(
-            //    new McGOptParameters()
-            //    {
-            //        GenerationCount = 300,
-            //        CodeFilePath = @"D:\Projects\Study\Surveying\Hansen Problem\CGACode"
-            //    }
-            //);
+            // Optional search-based post optimization (see Context/Optimizer/README.md)
+            //context = McOptMergeSearch.Run(
+            //    context,
+            //    new McOptEvolutionStrategy(),
+            //    McOptSearchBudget.Evaluations(1200)
+            //).BestContext;
 
             context.SetComputedExternalNamesByOrder(index => $"temp{index}");
 

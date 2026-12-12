@@ -1,4 +1,3 @@
-using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic.Cost;
 
 namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Problems;
 
@@ -26,9 +25,15 @@ namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search.Pr
 /// </remarks>
 public sealed class McOptMergeSelectionProblem : IMcOptSearchProblem<McOptBitVector>
 {
+    /// <summary>
+    /// The optimized context that every state is decoded from; never modified
+    /// </summary>
     public MetaContext BaseContext { get; }
 
-    public McGOptCostFunction CostFunction { get; }
+    /// <summary>
+    /// The cost of a decoded context
+    /// </summary>
+    public McOptCostFunction CostFunction { get; }
 
     /// <summary>
     /// Number of bits: the intermediate variables of the base context
@@ -52,6 +57,7 @@ public sealed class McOptMergeSelectionProblem : IMcOptSearchProblem<McOptBitVec
     /// </summary>
     public int OversizedStateCount { get; private set; }
 
+    /// <inheritdoc />
     public string Name
         => $"Merge selection ({VariableCount} temps, {CostFunction.Name})";
 
@@ -60,19 +66,25 @@ public sealed class McOptMergeSelectionProblem : IMcOptSearchProblem<McOptBitVec
     /// An optimized context; it is never modified
     /// </param>
     /// <param name="costFunction">
-    /// Defaults to <see cref="McGOptCostFunction.ComputationsCount"/>
+    /// Defaults to <see cref="McOptCostFunction.ComputationsCount"/>
     /// </param>
-    public McOptMergeSelectionProblem(MetaContext baseContext, McGOptCostFunction? costFunction = null)
+    public McOptMergeSelectionProblem(MetaContext baseContext, McOptCostFunction? costFunction = null)
     {
         BaseContext = baseContext;
-        CostFunction = costFunction ?? McGOptCostFunction.ComputationsCount;
+        CostFunction = costFunction ?? McOptCostFunction.ComputationsCount;
         VariableCount = baseContext.GetIntermediateVariables().Count();
     }
 
 
+    /// <summary>
+    /// All bits cleared: the base context unchanged
+    /// </summary>
     public McOptBitVector CreateInitialState()
         => new McOptBitVector(VariableCount);
 
+    /// <summary>
+    /// Each bit set with probability <see cref="RandomStateDensity"/>
+    /// </summary>
     public McOptBitVector CreateRandomState(Random random)
         => McOptBitVector.Random(VariableCount, RandomStateDensity, random);
 
@@ -85,12 +97,21 @@ public sealed class McOptMergeSelectionProblem : IMcOptSearchProblem<McOptBitVec
             ? state.Mutate(random, 0)
             : state.Mutate(random, Math.Max(strength, 1d / VariableCount));
 
+    /// <summary>
+    /// Uniform crossover
+    /// </summary>
     public McOptBitVector Crossover(McOptBitVector parent1, McOptBitVector parent2, Random random)
         => McOptBitVector.UniformCrossover(parent1, parent2, random);
 
+    /// <summary>
+    /// The bit text
+    /// </summary>
     public string GetStateKey(McOptBitVector state)
         => state.Key;
 
+    /// <summary>
+    /// The cost of the decoded context, or infinity for an oversized state
+    /// </summary>
     public double Evaluate(McOptBitVector state)
     {
         var context = TryDecode(state);

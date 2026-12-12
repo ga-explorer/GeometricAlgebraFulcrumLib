@@ -28,12 +28,17 @@ public sealed class McOptSimulatedAnnealing : IMcOptMetaheuristic
     /// </summary>
     public int RestartAfterMoves { get; init; } = 100;
 
+    /// <summary>
+    /// Mutation strength passed to the problem (0 = one elementary move)
+    /// </summary>
     public double MutationStrength { get; init; } = 0;
 
+    /// <inheritdoc />
     public string Name
         => "Simulated annealing";
 
 
+    /// <inheritdoc />
     public void Run<TState>(McOptSearchSession<TState> session)
     {
         var problem = session.Problem;

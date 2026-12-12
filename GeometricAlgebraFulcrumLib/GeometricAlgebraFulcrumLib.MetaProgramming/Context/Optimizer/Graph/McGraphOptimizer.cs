@@ -20,25 +20,37 @@ namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Graph;
 /// propagation), structurally equal sub-expressions become one node (common
 /// sub-expression elimination), and constant folding plus algebraic identities are
 /// applied while nodes are created (see <see cref="McDagBuilder"/>).</item>
-/// <item><b>Linear combination</b> of single-use sums/differences/negations
-/// (see <see cref="McDagLinearCombiner"/>).</item>
+/// <item><b>Linear combination</b> of sums, differences, negations and integer
+/// multiples, when it saves operations (see <see cref="McDagLinearCombiner"/>;
+/// <see cref="MetaContextOptions.CombineLinearSubExpressions"/>).</item>
 /// <item><b>Three-address reshaping</b> of n-ary sums and products into binary
 /// chains, only when <see cref="MetaContextOptions.ReduceLowLevelRhsSubExpressions"/>
 /// is set.</item>
 /// <item><b>Lowering and scheduling.</b> A node gets a temp variable when it is used
-/// more than once (or always, in three-address mode); everything else is inlined into
-/// its single user. Outputs are emitted in the same order as before (cheapest first,
-/// unless <see cref="MetaContextOptions.FixOutputComputationsOrder"/>), each preceded
-/// by the temps it needs, so temps are computed just before their first use.</item>
-/// <item><b>CAS refinement</b> (optional): each final RHS is simplified once more and
-/// the result is kept only if it needs fewer computations.</item>
+/// more than once (in three-address mode also when it is an operation over other
+/// operations); everything else is inlined into its single user. Cheap nodes (a
+/// negated leaf) are never materialized. Outputs are emitted cheapest first (lowest
+/// DAG height), unless <see cref="MetaContextOptions.FixOutputComputationsOrder"/> is
+/// set, each preceded by the temps it needs, so temps are computed just before their
+/// first use.</item>
+/// <item><b>CAS refinement</b> (optional,
+/// <see cref="MetaContextOptions.RefineFinalExpressionsWithCas"/>): each final RHS is
+/// simplified once more and the result is kept only if it needs fewer computations.</item>
 /// <item><b>Finalization.</b> Dependency data, computation order and temp naming
 /// are rebuilt, without any further CAS calls.</item>
 /// </list>
+/// <para>
+/// Every stage is timed in the <see cref="MetaContextOptimizationReport"/>. Output
+/// variables keep their identity and names; intermediate variables are replaced by
+/// new temps. Parameters and numbers are never changed.
+/// </para>
 /// </remarks>
 internal sealed class McGraphOptimizer :
     MetaContextProcessorBase
 {
+    /// <summary>
+    /// Optimize <paramref name="context"/> in place, recording each stage in <paramref name="report"/>
+    /// </summary>
     public static void Process(MetaContext context, MetaContextOptimizationReport report)
     {
         var optimizer = new McGraphOptimizer(context, report);
@@ -79,8 +91,9 @@ internal sealed class McGraphOptimizer :
 
 
     /// <summary>
-    /// Find all computed variables the outputs depend on, in computation order
+    /// Stage 1: find all computed variables the outputs depend on, in computation order
     /// </summary>
+    /// <returns>The number of dead computed variables</returns>
     private int SelectLiveVariables()
     {
         _outputVariables = Context.GetOutputVariables().ToArray();
@@ -109,7 +122,8 @@ internal sealed class McGraphOptimizer :
     }
 
     /// <summary>
-    /// Simplify the RHS of each live computed variable once using the CAS
+    /// Stage 2: simplify the RHS of each live computed variable once using the CAS
+    /// (memoized; a RHS already marked as simplified is skipped)
     /// </summary>
     private void SimplifyLiveVariables()
     {
@@ -130,6 +144,10 @@ internal sealed class McGraphOptimizer :
         }
     }
 
+    /// <summary>
+    /// The DAG node of an expression: computed variables are replaced by the node of
+    /// their RHS, leaves and composites go through the builder (CSE and rewrites)
+    /// </summary>
     private McDagNode Lift(IMetaExpression expr)
     {
         return expr switch
@@ -152,6 +170,10 @@ internal sealed class McGraphOptimizer :
         };
     }
 
+    /// <summary>
+    /// The DAG node of a computed variable's RHS (memoized per variable)
+    /// </summary>
+    /// <exception cref="InvalidOperationException">If the variables form a cycle</exception>
     private McDagNode LiftVariable(IMetaExpressionVariableComputed variable)
     {
         if (_variableNodes.TryGetValue(variable, out var node))
@@ -170,6 +192,9 @@ internal sealed class McGraphOptimizer :
         return node;
     }
 
+    /// <summary>
+    /// Stage 3: lift all live variables and set the roots (one per output variable)
+    /// </summary>
     private void LiftToGraph()
     {
         // Lift in computation order so that recursion depth stays small
@@ -218,6 +243,9 @@ internal sealed class McGraphOptimizer :
         return (parentRefs, rootRefs);
     }
 
+    /// <summary>
+    /// Total uses (parent references plus root references) of each reachable node
+    /// </summary>
     private static Dictionary<McDagNode, int> CountTotalUses(IEnumerable<McDagNode> roots)
     {
         var (parentRefs, rootRefs) = CountUses(roots);
@@ -228,6 +256,9 @@ internal sealed class McGraphOptimizer :
         return parentRefs;
     }
 
+    /// <summary>
+    /// Operations needed to compute all roots when every node is computed once
+    /// </summary>
     private static int GraphCost(IEnumerable<McDagNode> roots)
     {
         var (parentRefs, _) = CountUses(roots);
@@ -235,6 +266,9 @@ internal sealed class McGraphOptimizer :
         return parentRefs.Keys.Sum(n => n.LocalCost);
     }
 
+    /// <summary>
+    /// Stage 4: rewrite the roots with <see cref="McDagLinearCombiner"/>
+    /// </summary>
     private string CombineLinearSubExpressions()
     {
         var combiner = new McDagLinearCombiner(_builder, CountTotalUses(_roots));
@@ -245,7 +279,7 @@ internal sealed class McGraphOptimizer :
     }
 
     /// <summary>
-    /// Reshape n-ary sums and products into left-associative binary chains, so that
+    /// Stage 5: reshape n-ary sums and products into left-associative binary chains, so that
     /// each temp holds a single operation (three-address code)
     /// </summary>
     private void ReshapeToBinaryOperations()
@@ -286,20 +320,42 @@ internal sealed class McGraphOptimizer :
         _roots = _roots.Select(Map).ToArray();
     }
 
+    /// <summary>
+    /// The state of stage 6: reference counts, created temps, and the emitted
+    /// computed variables in computation order
+    /// </summary>
     private sealed class LoweringState
     {
+        /// <summary>
+        /// References to each node from parent nodes
+        /// </summary>
         public required Dictionary<McDagNode, int> ParentRefs { get; init; }
 
+        /// <summary>
+        /// References to each node from output variables
+        /// </summary>
         public required Dictionary<McDagNode, int> RootRefs { get; init; }
 
+        /// <summary>
+        /// <see cref="MetaContextOptions.ReduceLowLevelRhsSubExpressions"/>
+        /// </summary>
         public required bool ThreeAddressMode { get; init; }
 
+        /// <summary>
+        /// The temp variable created for each materialized node
+        /// </summary>
         public Dictionary<McDagNode, IMetaExpressionVariableComputed> Temps { get; }
             = new Dictionary<McDagNode, IMetaExpressionVariableComputed>();
 
+        /// <summary>
+        /// Temps and outputs in the order they must be computed
+        /// </summary>
         public List<IMetaExpressionVariableComputed> ComputedVariables { get; }
             = new List<IMetaExpressionVariableComputed>();
 
+        /// <summary>
+        /// True if the node gets its own temp variable (see the class remarks)
+        /// </summary>
         public bool IsMaterialized(McDagNode node)
         {
             if (!node.IsComposite || node.IsCheap)
@@ -313,13 +369,20 @@ internal sealed class McGraphOptimizer :
 
             // Three-address mode: every operation over other operations gets its own
             // temp. Operations over leaves only (like a * b) stay inline in their single
-            // user, as the legacy pipeline did when merging simple sub-expressions.
+            // user.
             return ThreeAddressMode && 
                    parentRefs >= 1 && 
                    node.Args.Any(arg => arg.IsComposite);
         }
     }
 
+    /// <summary>
+    /// Convert a node back into a meta-expression, using temps for materialized
+    /// sub-expressions (created on first use)
+    /// </summary>
+    /// <param name="node">The node to lower</param>
+    /// <param name="state">The lowering state</param>
+    /// <param name="isDefinition">True when lowering the RHS of the node's own temp or output</param>
     private IMetaExpression LowerExpression(McDagNode node, LoweringState state, bool isDefinition)
     {
         if (node.IsLeaf)
@@ -333,6 +396,10 @@ internal sealed class McGraphOptimizer :
         );
     }
 
+    /// <summary>
+    /// The temp of a materialized node; on first use its definition (and the temps it
+    /// needs) is emitted, so every temp is computed before it is read
+    /// </summary>
     private IMetaExpressionVariableComputed GetOrDefineTemp(McDagNode node, LoweringState state)
     {
         if (state.Temps.TryGetValue(node, out var temp))
@@ -350,6 +417,9 @@ internal sealed class McGraphOptimizer :
         return temp;
     }
 
+    /// <summary>
+    /// Stage 6: rebuild the context's computed variables from the DAG
+    /// </summary>
     private string LowerAndSchedule()
     {
         var (parentRefs, rootRefs) = CountUses(_roots);
@@ -365,8 +435,7 @@ internal sealed class McGraphOptimizer :
             _outputVariables
                 .Select((variable, index) => (Variable: variable, Root: _roots[index]));
 
-        // Keep the legacy output ordering: cheapest outputs first unless the user
-        // asked for a fixed order
+        // Cheapest outputs first unless the user asked for a fixed order
         outputs = Options.FixOutputComputationsOrder
             ? outputs.OrderBy(o => o.Variable.AtomicExpressionId)
             : outputs.OrderBy(o => o.Root.Height).ThenBy(o => o.Variable.AtomicExpressionId);
@@ -391,6 +460,9 @@ internal sealed class McGraphOptimizer :
         return $"{state.Temps.Count} temps, {_outputVariables.Length} outputs";
     }
 
+    /// <summary>
+    /// Stage 7: ask the CAS for a cheaper form of each final RHS (memoized)
+    /// </summary>
     private string RefineWithCas()
     {
         var acceptedCount = 0;
@@ -414,6 +486,9 @@ internal sealed class McGraphOptimizer :
         return $"{acceptedCount} expressions improved";
     }
 
+    /// <summary>
+    /// Stage 8: rebuild dependency data and number the temps for naming
+    /// </summary>
     private void FinalizeContext()
     {
         McOptDependencyUpdate.Process(Context);
@@ -423,6 +498,9 @@ internal sealed class McGraphOptimizer :
             tempVariable.SetReuseInfo(false, nameIndex++);
     }
 
+    /// <summary>
+    /// Run the stages in order (see the class remarks)
+    /// </summary>
     protected override void BeginProcessing()
     {
         _report.RunStage(
