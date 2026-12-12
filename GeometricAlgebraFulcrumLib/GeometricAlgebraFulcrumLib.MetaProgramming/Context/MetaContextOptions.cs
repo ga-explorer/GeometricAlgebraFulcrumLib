@@ -87,6 +87,30 @@ public sealed class MetaContextOptions
     public int Float64Precision { get; set; }
         = 13;
 
+    /// <summary>
+    /// If true, <see cref="MetaContext.OptimizeContext()"/> uses the original (pre-2026)
+    /// optimization pipeline instead of the graph-based optimizer. Kept for A/B
+    /// comparisons and as a fallback.
+    /// </summary>
+    public bool UseLegacyOptimizer { get; set; }
+        = false;
+
+    /// <summary>
+    /// Graph optimizer: after code is lowered into temp/output assignments, ask the CAS
+    /// to simplify each final RHS once (memoized) and keep the result only if it needs
+    /// fewer computations.
+    /// </summary>
+    public bool RefineFinalExpressionsWithCas { get; set; }
+        = true;
+
+    /// <summary>
+    /// Graph optimizer: merge single-use linear sub-expressions (sums, differences,
+    /// negations and integer multiples) into their parent sums and combine like terms,
+    /// when this reduces the number of operations.
+    /// </summary>
+    public bool CombineLinearSubExpressions { get; set; }
+        = true;
+
 
     public MetaContextOptions()
     {
@@ -112,5 +136,8 @@ public sealed class MetaContextOptions
         AllowGenerateCode = options.AllowGenerateCode;
         PropagateConstants = options.PropagateConstants;
         Float64Precision = options.Float64Precision;
+        UseLegacyOptimizer = options.UseLegacyOptimizer;
+        RefineFinalExpressionsWithCas = options.RefineFinalExpressionsWithCas;
+        CombineLinearSubExpressions = options.CombineLinearSubExpressions;
     }
 }

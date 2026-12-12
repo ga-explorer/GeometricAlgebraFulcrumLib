@@ -153,6 +153,11 @@ public sealed class MetaExpressionVariableComputed :
 
     public int SubExpressionUseCount { get; set; }
 
+    /// <summary>
+    /// True if the RHS expression was simplified by the CAS and not modified since
+    /// </summary>
+    public bool IsRhsExpressionSimplified { get; private set; }
+
 
     private MetaExpressionVariableComputed(MetaContext context, MetaExpressionHeadSpecsVariable headSpecs, IMetaExpression rhsExpression)
         : base(context, headSpecs)
@@ -296,12 +301,25 @@ public sealed class MetaExpressionVariableComputed :
         );
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    /// <summary>
+    /// Simplify the RHS expression using the context's CAS. The call is skipped if the
+    /// RHS was already simplified and not modified since, and CAS results are memoized
+    /// by the context (see <see cref="MetaContext.SimplificationCache"/>).
+    /// </summary>
     public void SimplifyRhsExpression()
     {
-        SetRhsExpression(
-            Context.SymbolicEvaluator.Simplify(RhsExpression)
-        );
+        // Skip if nothing changed since the last simplification (disabled together
+        // with the context's simplification cache, to allow measuring raw CAS usage)
+        if (IsRhsExpressionSimplified && Context.SimplificationCache.IsEnabled)
+            return;
+
+        var newRhsExpression = Context.SimplifyExpression(RhsExpression);
+
+        _rhsExpression = newRhsExpression;
+        IsRhsExpressionSimplified = true;
+
+        if (!newRhsExpression.IsAtomic)
+            Context.IndexComputedVariableRhsText(this, RhsExpressionText);
     }
 
     /// <summary>
@@ -312,8 +330,19 @@ public sealed class MetaExpressionVariableComputed :
     public void SetRhsExpression(IMetaExpression newRhsExpression)
     {
         _rhsExpression = newRhsExpression;
+        IsRhsExpressionSimplified = false;
+    }
 
-        //Debug.Assert(Context.IsValidExpression(RhsExpression));
+    /// <summary>
+    /// Set the RHS expression to the given expression, which the caller guarantees
+    /// is already in simplified form (so later simplification requests are skipped)
+    /// </summary>
+    /// <param name="newRhsExpression"></param>
+    /// <param name="isSimplified"></param>
+    internal void SetRhsExpression(IMetaExpression newRhsExpression, bool isSimplified)
+    {
+        _rhsExpression = newRhsExpression;
+        IsRhsExpressionSimplified = isSimplified;
     }
 
     public void SetStateFrom(IMetaExpressionVariableComputed variable)

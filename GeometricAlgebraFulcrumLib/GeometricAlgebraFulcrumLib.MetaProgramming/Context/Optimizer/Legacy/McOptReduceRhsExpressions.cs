@@ -1,9 +1,10 @@
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
 using System.Diagnostics;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Composite;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
 
-namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Legacy;
 
 internal sealed class McOptReduceRhsExpressions : 
     MetaContextProcessorBase
@@ -251,6 +252,6 @@ internal sealed class McOptReduceRhsExpressions :
 
         Context.ResetComputedVariables(computedVariables);
 
-        McOptDependencyUpdate.Process(Context);
+        McOptDependencyUpdate.ProcessWithSimplification(Context);
     }
 }

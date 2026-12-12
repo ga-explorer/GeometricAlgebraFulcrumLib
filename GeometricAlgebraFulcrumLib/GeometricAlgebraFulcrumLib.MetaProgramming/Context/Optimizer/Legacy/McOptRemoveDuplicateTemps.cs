@@ -1,6 +1,7 @@
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
 
-namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Legacy;
 
 internal sealed class McOptRemoveDuplicateTemps : 
     MetaContextProcessorBase
@@ -77,6 +78,6 @@ internal sealed class McOptRemoveDuplicateTemps :
 
         //Update dependency information if needed
         if (removedVariableNamesList.Count > 0)
-            McOptDependencyUpdate.Process(Context);
+            McOptDependencyUpdate.ProcessWithSimplification(Context);
     }
 }

@@ -1,4 +1,5 @@
-namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer;
+namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Legacy;
 
 internal sealed class McOptReUseTempVariables : 
     MetaContextProcessorBase

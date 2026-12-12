@@ -16,6 +16,7 @@ using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.HeadSpecs;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Numbers;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic2;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Graph;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Processors;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Lists;
@@ -46,6 +47,16 @@ public sealed class MetaContext :
         = new Dictionary<string, IMetaExpressionVariableParameter>();
 
     private readonly Dictionary<string, IMetaExpressionVariableComputed> _computedVariablesDictionary
+        = new Dictionary<string, IMetaExpressionVariableComputed>();
+
+    /// <summary>
+    /// Index of computed variables by RHS expression text, used to find an existing
+    /// computed variable with the same RHS in O(1) instead of scanning all computed
+    /// variables and re-rendering their RHS text on every new computation.
+    /// Entries may be stale (the variable was removed or its RHS was rewritten), so
+    /// every hit is validated before use.
+    /// </summary>
+    private readonly Dictionary<string, IMetaExpressionVariableComputed> _computedVariablesByRhsText
         = new Dictionary<string, IMetaExpressionVariableComputed>();
         
     
@@ -147,6 +158,17 @@ public sealed class MetaContext :
 
     public MetaContextOptions ContextOptions { get; }
         = new MetaContextOptions();
+
+    /// <summary>
+    /// Memoization of CAS simplification calls made by this context
+    /// </summary>
+    public MetaExpressionSimplificationCache SimplificationCache { get; }
+        = new MetaExpressionSimplificationCache();
+
+    /// <summary>
+    /// A report of the last call to <see cref="OptimizeContext()"/>, if any
+    /// </summary>
+    public MetaContextOptimizationReport? LastOptimizationReport { get; internal set; }
 
     public MetaExpressionNumberFactory NumbersFactory { get; }
 
@@ -1110,15 +1132,15 @@ public sealed class MetaContext :
         var rhsExpressionText = 
             MetaExpressionProcessor.ToText(rhsExpression);
 
-        var computedVariable = 
-            _computedVariablesDictionary
-                .Values
-                .FirstOrDefault(v => 
-                    v.RhsExpressionText == rhsExpressionText
-                );
+        if (_computedVariablesByRhsText.TryGetValue(rhsExpressionText, out var computedVariable))
+        {
+            // Validate the index entry: the variable must still be part of this context
+            if (_computedVariablesDictionary.TryGetValue(computedVariable.InternalName, out var v) && 
+                ReferenceEquals(v, computedVariable))
+                return computedVariable;
 
-        if (computedVariable is not null)
-            return computedVariable;
+            _computedVariablesByRhsText.Remove(rhsExpressionText);
+        }
 
         var internalName = GetNewSymbolName();
 
@@ -1139,6 +1161,8 @@ public sealed class MetaContext :
             internalName, 
             computedVariable
         );
+
+        _computedVariablesByRhsText[rhsExpressionText] = computedVariable;
 
         return computedVariable;
     }
@@ -2206,34 +2230,50 @@ public sealed class MetaContext :
         }
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    /// <summary>
+    /// Simplify the given expression using the symbolic evaluator (CAS) of this context.
+    /// Results are memoized in <see cref="SimplificationCache"/> and atomic expressions
+    /// are returned as-is without a CAS call. If
+    /// <see cref="MetaContextOptions.SimplifyLowLevelRhsValues"/> is false the expression
+    /// is returned unchanged.
+    /// </summary>
+    /// <param name="expr"></param>
+    /// <returns></returns>
+    public IMetaExpression SimplifyExpression(IMetaExpression expr)
+    {
+        if (!ContextOptions.SimplifyLowLevelRhsValues)
+            return expr;
+
+        return SimplificationCache.Simplify(SymbolicEvaluator, expr);
+    }
+
+    /// <summary>
+    /// Record a newly simplified RHS text for the given computed variable so it can
+    /// be found by later calls to <see cref="GetOrDefineComputedVariable(IMetaExpression)"/>
+    /// </summary>
+    internal void IndexComputedVariableRhsText(IMetaExpressionVariableComputed computedVariable, string rhsExpressionText)
+    {
+        _computedVariablesByRhsText.TryAdd(rhsExpressionText, computedVariable);
+    }
+
     public void SimplifyRhsExpressions()
     {
-        //var expressionEvaluator = SymbolicEvaluator;
-
         foreach (var computedVariable in GetComputedVariables())
         {
-            var replaceDictionary = new Dictionary<string, IMetaExpression>();
-
             // Replace RHS computed variables with their assigned RHS expressions for some
             // cases like constants
-            foreach (var rhsVariable in computedVariable.RhsComputedVariables)
-            {
-                var rhsVariableExpression = rhsVariable.RhsExpression;
+            var numberVariables =
+                computedVariable
+                    .RhsComputedVariables
+                    .Where(v => v.RhsExpression is IMetaExpressionNumber)
+                    .ToArray();
 
-                if (rhsVariableExpression is IMetaExpressionNumber)
-                    replaceDictionary.Add(rhsVariable.InternalName, rhsVariableExpression);
-            }
+            foreach (var rhsVariable in numberVariables)
+                computedVariable.ReplaceRhsVariable(rhsVariable.InternalName, rhsVariable.RhsExpression);
 
-            foreach (var (variableName, newExpression) in replaceDictionary)
-                computedVariable.ReplaceRhsVariable(variableName, newExpression);
-
-            // Apply symbolic simplification to the RHS expression
+            // Apply symbolic simplification to the RHS expression (cached, and
+            // skipped if the RHS did not change since the last simplification)
             computedVariable.SimplifyRhsExpression();
-
-            //computedVariable.ResetRhsExpression(
-            //    expressionEvaluator.Simplify(computedVariable.RhsExpression)
-            //);
         }
     }
 
@@ -2245,22 +2285,16 @@ public sealed class MetaContext :
     }
 
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    /// <summary>
+    /// Optimize the computations in this context for code generation. By default the
+    /// graph-based optimizer is used (see <see cref="Optimizer.Graph.McGraphOptimizer"/>);
+    /// set <see cref="MetaContextOptions.UseLegacyOptimizer"/> to use the original
+    /// optimization pipeline.
+    /// </summary>
+    /// <returns></returns>
     public MetaContext OptimizeContext()
     {
-        SimplifyRhsExpressions();
-
-        //return this;
-
-        var inputsWithTestValues =
-            GetParameterVariables()
-                .ToDictionary(
-                    binding => binding.InternalName,
-                    binding => binding
-                );
-
-        //Optimize low-level macro computations
-        MetaContextOptimizer.Process(this, inputsWithTestValues);
+        MetaContextOptimizer.Process(this);
 
         return this;
     }
