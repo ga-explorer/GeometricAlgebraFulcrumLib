@@ -82,6 +82,12 @@ public sealed class AngouriMathIntoMetaExpressionConverter :
 
     public IMetaExpression Visit(IBinaryNode expr)
     {
+        // AngouriMath may attach a domain condition to a simplified result, as in
+        // "1 - 1 / (1 + z (x + y)) provided not z = 0". The expression part equals the
+        // input wherever the input is defined, which is what code generation needs.
+        if (expr is Entity.Providedf provided)
+            return provided.Expression.AcceptVisitor(this);
+
         var arg1 = expr.NodeFirstChild.AcceptVisitor(this);
         var arg2 = expr.NodeSecondChild.AcceptVisitor(this);
 

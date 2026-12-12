@@ -14,7 +14,15 @@ namespace GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Evaluat
 /// </para>
 /// <para>
 /// Atomic expressions are never sent to the CAS. The cache is bound to one evaluator
-/// instance and is cleared automatically when the context's evaluator changes.
+/// type and is cleared automatically when the context's evaluator type changes.
+/// </para>
+/// <para>
+/// One cache can be shared by several contexts (see <see cref="MetaContext.GetContextCopy"/>),
+/// which matters for search based optimizers that decode thousands of context copies.
+/// CAS simplification treats every variable as an opaque symbol, so a cached result is
+/// valid in any context; when a result produced in another context is reused, it is
+/// rebound to the requesting context by symbol name. If a symbol of the result is
+/// missing from the requesting context, the request is treated as a cache miss.
 /// </para>
 /// </remarks>
 public sealed class MetaExpressionSimplificationCache
@@ -22,7 +30,7 @@ public sealed class MetaExpressionSimplificationCache
     private readonly Dictionary<string, IMetaExpression> _cache
         = new Dictionary<string, IMetaExpression>();
 
-    private IMetaExpressionEvaluator? _evaluator;
+    private Type? _evaluatorType;
 
     private readonly Stopwatch _casStopwatch = new Stopwatch();
 
@@ -61,6 +69,12 @@ public sealed class MetaExpressionSimplificationCache
     public int Count
         => _cache.Count;
 
+    /// <summary>
+    /// Number of cache hits whose result was produced in another context and had to
+    /// be rebound to the requesting context
+    /// </summary>
+    public long ReboundHitCount { get; private set; }
+
 
     public IMetaExpression Simplify(IMetaExpressionEvaluator evaluator, IMetaExpression expr)
     {
@@ -72,10 +86,11 @@ public sealed class MetaExpressionSimplificationCache
 
         RequestCount++;
 
-        if (!ReferenceEquals(_evaluator, evaluator))
+        var evaluatorType = evaluator.GetType();
+        if (_evaluatorType != evaluatorType)
         {
             _cache.Clear();
-            _evaluator = evaluator;
+            _evaluatorType = evaluatorType;
         }
 
         if (!IsEnabled)
@@ -85,8 +100,19 @@ public sealed class MetaExpressionSimplificationCache
 
         if (_cache.TryGetValue(key, out var result))
         {
-            HitCount++;
-            return result;
+            if (ReferenceEquals(result.Context, expr.Context))
+            {
+                HitCount++;
+                return result;
+            }
+
+            var rebound = TryRebind(result, expr.Context);
+            if (rebound is not null)
+            {
+                HitCount++;
+                ReboundHitCount++;
+                return rebound;
+            }
         }
 
         result = CallCas(evaluator, expr);
@@ -98,6 +124,40 @@ public sealed class MetaExpressionSimplificationCache
         _cache.TryAdd(resultKey, result);
 
         return result;
+    }
+
+    /// <summary>
+    /// Rebuild an expression of another context inside the given context, matching
+    /// numbers by value and variables by name. Returns null if a variable is missing.
+    /// </summary>
+    private static IMetaExpression? TryRebind(IMetaExpression expr, MetaContext context)
+    {
+        switch (expr)
+        {
+            case Numbers.IMetaExpressionNumber number:
+                return context.GetOrDefineNumber(number.NumberHeadSpecs);
+
+            case Variables.IMetaExpressionVariable variable:
+                return context.TryGetVariable(variable.InternalName, out var v) ? v : null;
+
+            case Composite.MetaExpressionCompositeBase composite:
+            {
+                var args = new List<IMetaExpression>(composite.Count);
+                foreach (var arg in composite.Arguments)
+                {
+                    var newArg = TryRebind(arg, context);
+                    if (newArg is null) return null;
+                    args.Add(newArg);
+                }
+
+                var copy = composite.GetEmptyExpressionCopy(context);
+                copy.AppendArguments(args);
+                return copy;
+            }
+
+            default:
+                return null;
+        }
     }
 
     private IMetaExpression CallCas(IMetaExpressionEvaluator evaluator, IMetaExpression expr)
@@ -124,6 +184,7 @@ public sealed class MetaExpressionSimplificationCache
     {
         RequestCount = 0;
         HitCount = 0;
+        ReboundHitCount = 0;
         SkippedAtomicCount = 0;
         CasCallCount = 0;
         _casStopwatch.Reset();
@@ -131,6 +192,6 @@ public sealed class MetaExpressionSimplificationCache
 
     public override string ToString()
     {
-        return $"CAS simplification: {RequestCount} requests, {CasCallCount} CAS calls, {HitCount} cache hits, {SkippedAtomicCount} atomic skips, CAS time {CasTime.TotalMilliseconds:0.0} ms";
+        return $"CAS simplification: {RequestCount} requests, {CasCallCount} CAS calls, {HitCount} cache hits ({ReboundHitCount} from other contexts), {SkippedAtomicCount} atomic skips, CAS time {CasTime.TotalMilliseconds:0.0} ms";
     }
 }

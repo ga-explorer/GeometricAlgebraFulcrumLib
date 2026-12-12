@@ -17,6 +17,7 @@ using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Numbers;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions.Variables;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Genetic2;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Graph;
+using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Optimizer.Search;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Processors;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Collections.Lists;
@@ -162,7 +163,11 @@ public sealed class MetaContext :
     /// <summary>
     /// Memoization of CAS simplification calls made by this context
     /// </summary>
-    public MetaExpressionSimplificationCache SimplificationCache { get; }
+    /// <summary>
+    /// Memoized CAS simplification results. Copies made by <see cref="GetContextCopy()"/>
+    /// share the cache of their source context.
+    /// </summary>
+    public MetaExpressionSimplificationCache SimplificationCache { get; private set; }
         = new MetaExpressionSimplificationCache();
 
     /// <summary>
@@ -421,6 +426,7 @@ public sealed class MetaContext :
 
         context.ContextOptions.SetOptions(ContextOptions);
         context.SymbolicEvaluator = SymbolicEvaluator.GetEvaluatorCopy(context);
+        context.SimplificationCache = SimplificationCache;
         context.MergeExpressions = MergeExpressions;
         context.DefaultSymbolName = DefaultSymbolName;
         context._tempNamesIndex = _tempNamesIndex;
@@ -1379,6 +1385,79 @@ public sealed class MetaContext :
         McOptDependencyUpdate.Process(this);
     }
     
+    /// <summary>
+    /// Inline the selected intermediate variables into the variables that read them,
+    /// then simplify each affected right hand side once with the CAS.
+    /// </summary>
+    /// <remarks>
+    /// Unlike <see cref="RemoveIntermediateVariables"/>, the CAS is called once per
+    /// affected variable instead of once per inlined variable, and the size of the
+    /// inlined expressions is checked before any CAS call: CAS simplification time grows
+    /// very quickly with expression size.
+    /// </remarks>
+    /// <param name="intermediateVariableIndexSet">Indices into <see cref="GetIntermediateVariables"/></param>
+    /// <param name="maxRhsComputationsCount">Largest allowed inlined RHS size (in <see cref="IMetaExpression.ComputationsCount"/>)</param>
+    /// <returns>
+    /// False if an inlined RHS is larger than the limit; the context is then left
+    /// partially modified and should be discarded
+    /// </returns>
+    public bool TryRemoveIntermediateVariables(SortedSet<int> intermediateVariableIndexSet, int maxRhsComputationsCount = int.MaxValue)
+    {
+        var intermediateVarList =
+            GetIntermediateVariables().ToImmutableArray();
+
+        var removedNames = new HashSet<string>();
+        var affectedVariables = new Dictionary<string, IMetaExpressionVariableComputed>();
+
+        // Ascending computation order: a removed variable is inlined after the removed
+        // variables it reads were inlined into it
+        foreach (var index in intermediateVariableIndexSet)
+        {
+            var intermediateVariable = intermediateVarList[index];
+
+            removedNames.Add(intermediateVariable.InternalName);
+
+            foreach (var depVar in intermediateVariable.DirectDependingVariables)
+            {
+                depVar.ReplaceRhsVariable(intermediateVariable.InternalName, intermediateVariable.RhsExpression);
+                affectedVariables.TryAdd(depVar.InternalName, depVar);
+            }
+        }
+
+        var keptAffectedVariables =
+            affectedVariables
+                .Values
+                .Where(v => !removedNames.Contains(v.InternalName))
+                .OrderBy(v => v.ComputationOrder)
+                .ToArray();
+
+        if (keptAffectedVariables.Any(v => v.RhsExpression.ComputationsCount > maxRhsComputationsCount))
+            return false;
+
+        foreach (var variable in keptAffectedVariables)
+            variable.SimplifyRhsExpression();
+
+        var computedVariablesList =
+            new List<IMetaExpressionVariableComputed>(_computedVariablesDictionary.Count);
+
+        var computationOrder = 0;
+        foreach (var computedVariable in GetComputedVariables())
+        {
+            if (removedNames.Contains(computedVariable.InternalName))
+                continue;
+
+            computedVariablesList.Add(computedVariable);
+
+            computedVariable.SetComputationOrder(computationOrder++);
+        }
+
+        ResetComputedVariables(computedVariablesList);
+
+        McOptDependencyUpdate.Process(this);
+
+        return true;
+    }
+
     public void RemoveIntermediateVariables(SortedSet<int> intermediateVariableIndexSet)
     {
         var intermediateVarList = 
@@ -2310,6 +2389,26 @@ public sealed class MetaContext :
         OptimizeContext();
 
         return MetaContextGeneticOptimizer.Process(optParameters, this);
+    }
+
+    /// <summary>
+    /// Optimize this context, then improve it further with a search over which
+    /// intermediate variables to dissolve (see <see cref="McOptMergeSearch"/>).
+    /// This context is optimized in place; the best context found is returned as a
+    /// new context (this one if the search found nothing better).
+    /// </summary>
+    /// <param name="metaheuristic">Defaults to <see cref="McOptMergeSearch.DefaultMetaheuristic"/></param>
+    /// <param name="budget">Defaults to 200 evaluations</param>
+    /// <param name="seed">Random seed, for reproducible runs</param>
+    public MetaContext OptimizeContextWithSearch(IMcOptMetaheuristic? metaheuristic = null, McOptSearchBudget? budget = null, int seed = 0)
+    {
+        OptimizeContext();
+
+        var result = McOptMergeSearch.Run(this, metaheuristic, budget, seed);
+
+        return result.Search.BestCost < result.Search.InitialCost
+            ? result.BestContext
+            : this;
     }
 
     public SortedSet<int> OptimizeContextLoop(int costThreshold)

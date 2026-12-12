@@ -53,6 +53,9 @@ follow the CAS (they differ from IEEE only when `x` is infinite or NaN).
 - `MetaContextOptions.SimplifyLowLevelRhsValues = false` now actually disables CAS
   simplification (the option existed before but was not used).
 - Set `context.SimplificationCache.IsEnabled = false` to measure raw CAS usage.
+- Copies made by `GetContextCopy()` share their source's cache. A hit produced in
+  another context is rebound by symbol name (CAS simplification treats variables as
+  opaque symbols, so the result is valid in any context).
 
 ## Options
 
@@ -66,6 +69,53 @@ follow the CAS (they differ from IEEE only when `x` is infinite or NaN).
 | `FixOutputComputationsOrder` | `false` | Emit outputs in definition order instead of cheapest first |
 | `SimplifyLowLevelRhsValues` | `true` | Use the CAS at all |
 
+## Search-based optimization (`Search/`)
+
+An optional, slower stage that searches for a better context with a metaheuristic.
+It replaces the old evolutionary optimizers (`Genetic/`, `Genetic2/`, kept unchanged)
+with a generic framework:
+
+```
+IMcOptSearchProblem<TState>   what is searched: initial/random states, Mutate(strength),
+                              Crossover, GetStateKey, Evaluate (cost to minimize)
+IMcOptMetaheuristic           how it is searched: Run(McOptSearchSession<TState>)
+McOptSearchSession<TState>    memoized evaluation, budget, best-so-far, history,
+                              MutateToUnknown (escapes fully visited neighborhoods)
+McOptSearchBudget             max evaluations, max time, target cost, stagnation
+McOptSearch.Run(problem, metaheuristic, budget, seed) -> McOptSearchResult<TState>
+```
+
+Metaheuristics (`Search/Algorithms`): random search (baseline), hill climbing with
+restarts, (mu + lambda) / (mu, lambda) evolution strategy (the old algorithm), a
+generational GA, simulated annealing with self-calibrated temperature, and late
+acceptance hill climbing (LAHC). The default is the (1 + 4) ES, which was the most
+consistent in the benchmarks; on the rotation scenarios all local methods were within noise.
+
+Problem (`Search/Problems/McOptMergeSelectionProblem`): bit i of a state means
+"dissolve intermediate variable i of the optimized base context". A state is decoded
+from an untouched copy of the base context: inline the selected variables, simplify
+each affected RHS once with the CAS, and run the context optimizer again. States whose
+inlined expressions are larger than `MaxInlinedRhsComputations` are rejected before any
+CAS call.
+
+```csharp
+// Optimize, then search; returns the best context (a new one if the search improved it)
+var best = context.OptimizeContextWithSearch(
+    new McOptSimulatedAnnealing(),
+    new McOptSearchBudget { MaxEvaluations = 200, MaxTime = TimeSpan.FromMinutes(2) },
+    seed: 1);
+
+// Or with full statistics
+var result = McOptMergeSearch.Run(context, new McOptLateAcceptanceHillClimbing());
+Console.WriteLine(result.Search);   // cost, evaluations, memo hits, stop reason
+```
+
+To try a new metaheuristic, implement `IMcOptMetaheuristic.Run`: generate states with
+the problem's operators, score them with `session.Evaluate`, and return when
+`session.IsFinished`. To search a different space (for example operand orders or
+factorization choices), implement `IMcOptSearchProblem<TState>`; every metaheuristic
+works on it unchanged.
+
 ## Tests
 
 `GeometricAlgebraFulcrumLib.MetaProgramming.UnitTests` checks that optimized contexts
@@ -73,3 +123,9 @@ compute the same values as the unoptimized computations on random inputs, for bo
 optimizers, with and without a CAS (AngouriMath), in both code shapes. The tests marked
 `Benchmark` print a comparison table (`GAFUL_OPTIMIZER_BENCHMARK_OUTPUT`) and dump the
 generated code (`GAFUL_OPTIMIZER_CODE_OUTPUT`).
+
+`MetaContextSearchTests` checks every metaheuristic on a toy problem (budget,
+memoization, reproducibility) and on the merge selection problem (the decoded best
+context must stay numerically equivalent). `CompareMetaheuristics` (explicit) compares
+them under the same budget; it reads `GAFUL_SEARCH_BENCHMARK_SCENARIOS`, `_BUDGET`,
+`_SECONDS`, `_SEEDS`, `_ALGORITHMS` and writes to `GAFUL_SEARCH_BENCHMARK_OUTPUT`.

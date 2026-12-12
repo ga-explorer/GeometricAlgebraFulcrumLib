@@ -107,10 +107,10 @@ public static class OptimizerScenarios
 
         var p = Enumerable.Range(1, 4).Select(i =>
             eo +
-            context[$"x{i}"] * e1 +
-            context[$"y{i}"] * e2 +
-            context[$"z{i}"] * e3 +
-            context[$"l{i}"] * ei
+            context[$"x_{i}"] * e1 +
+            context[$"y_{i}"] * e2 +
+            context[$"z_{i}"] * e3 +
+            context[$"l_{i}"] * ei
         ).ToArray();
 
         var ipnsSphere = p[0].Op(p[1]).Op(p[2]).Op(p[3]).CGaDual();
