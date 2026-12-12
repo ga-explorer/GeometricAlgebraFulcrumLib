@@ -293,7 +293,7 @@ public sealed class ScalarProcessorOfWolframExpr
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Scalar<Expr> Log10(Expr scalar)
     {
-        return PostProcessScalar(Mfs.Log2[
+        return PostProcessScalar(Mfs.Log10[
             PreProcessScalar(scalar)
         ]);
     }

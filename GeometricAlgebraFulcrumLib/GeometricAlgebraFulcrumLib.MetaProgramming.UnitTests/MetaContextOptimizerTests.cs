@@ -17,8 +17,8 @@ public sealed class MetaContextOptimizerTests
         foreach (var evaluator in Enum.GetValues<TestEvaluatorKind>())
         foreach (var threeAddress in new[] { false, true })
         {
-            // AngouriMath is too slow on the largest scenarios for routine test runs
-            if (evaluator == TestEvaluatorKind.AngouriMath && scenario.IsLarge)
+            // The CAS evaluators are too slow on the largest scenarios for routine test runs
+            if (evaluator != TestEvaluatorKind.Identity && scenario.IsLarge)
                 continue;
 
             var settings = new OptimizerRunSettings(scenario, evaluator, threeAddress);
@@ -34,6 +34,9 @@ public sealed class MetaContextOptimizerTests
     [TestCaseSource(nameof(EquivalenceCases))]
     public void OptimizedCodeIsNumericallyEquivalent(OptimizerRunSettings settings)
     {
+        if (settings.Evaluator == TestEvaluatorKind.Maxima)
+            Assume.That(Maxima.Utilities.Structures.MaximaConnection.IsAvailable(), "Maxima is not installed");
+
         var result = OptimizerRunner.Run(settings);
 
         TestContext.Out.WriteLine(result.Context.LastOptimizationReport);
@@ -135,7 +138,10 @@ public sealed class MetaContextOptimizerTests
         foreach (var evaluator in Enum.GetValues<TestEvaluatorKind>())
         foreach (var threeAddress in new[] { false, true })
         {
-            if (evaluator == TestEvaluatorKind.AngouriMath && scenario.IsLarge)
+            if (evaluator != TestEvaluatorKind.Identity && scenario.IsLarge)
+                continue;
+
+            if (evaluator == TestEvaluatorKind.Maxima && !Maxima.Utilities.Structures.MaximaConnection.IsAvailable())
                 continue;
 
             var r = OptimizerRunner.Run(new OptimizerRunSettings(scenario, evaluator, threeAddress));

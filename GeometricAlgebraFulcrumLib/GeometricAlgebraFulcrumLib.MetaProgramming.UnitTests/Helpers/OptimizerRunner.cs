@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using GeometricAlgebraFulcrumLib.Maxima.MetaProgramming;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Composers;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context;
 using GeometricAlgebraFulcrumLib.MetaProgramming.Context.Expressions;
@@ -16,7 +17,12 @@ public enum TestEvaluatorKind
     /// <summary>
     /// The default AngouriMath CAS
     /// </summary>
-    AngouriMath
+    AngouriMath,
+
+    /// <summary>
+    /// Maxima, run as an external process. Tests using it are skipped when Maxima isn't installed.
+    /// </summary>
+    Maxima
 }
 
 public sealed record OptimizerRunSettings(
@@ -62,6 +68,8 @@ public static class OptimizerRunner
 
         if (settings.Evaluator == TestEvaluatorKind.Identity)
             context.SymbolicEvaluator = new IdentityMetaExpressionEvaluator(context);
+        else if (settings.Evaluator == TestEvaluatorKind.Maxima)
+            context.AttachMaximaExpressionEvaluator();
 
         context.SimplificationCache.IsEnabled = settings.EnableCasCache;
 

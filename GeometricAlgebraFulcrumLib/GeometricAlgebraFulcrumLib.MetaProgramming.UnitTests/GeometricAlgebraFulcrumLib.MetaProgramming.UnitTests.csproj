@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\GeometricAlgebraFulcrumLib.Algebra\GeometricAlgebraFulcrumLib.Algebra.csproj" />
     <ProjectReference Include="..\GeometricAlgebraFulcrumLib.MetaProgramming\GeometricAlgebraFulcrumLib.MetaProgramming.csproj" />
+    <ProjectReference Include="..\GeometricAlgebraFulcrumLib.Maxima\GeometricAlgebraFulcrumLib.Maxima.csproj" />
     <ProjectReference Include="..\GeometricAlgebraFulcrumLib.Modeling\GeometricAlgebraFulcrumLib.Modeling.csproj" />
   </ItemGroup>
 

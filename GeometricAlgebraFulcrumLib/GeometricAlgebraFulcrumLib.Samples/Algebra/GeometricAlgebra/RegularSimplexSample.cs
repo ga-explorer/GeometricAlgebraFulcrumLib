@@ -14,8 +14,9 @@ public static class RegularSimplexSample
 
         // You can also use other kinds of symbolic processors and text composers
 
-        //var scalarProcessor = ScalarAlgebraMathematicaProcessor.Instance;
-        //var textComposer = LaTeXComposerExpr.DefaultComposer;
+        // Maxima (needs a reference to GeometricAlgebraFulcrumLib.Maxima and a Maxima installation)
+        //var scalarProcessor = ScalarProcessorOfMaximaExpr.Instance;
+        //var textComposer = LaTeXComposerOfMaximaExpr.DefaultComposer;
 
         //var scalarProcessor = ScalarAlgebraAngouriMathProcessor.Instance;
         //var textComposer = TextAngouriMathComposer.DefaultComposer;

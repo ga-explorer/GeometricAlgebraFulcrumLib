@@ -97,7 +97,7 @@ public sealed class MathematicaFromMetaExpressionConverter :
             MetaExpressionFunctionNames.Divide => Mfs.Divide[argumentsList],
             MetaExpressionFunctionNames.Negative => Mfs.Minus[argumentsList],
             MetaExpressionFunctionNames.Inverse => Mfs.Inverse[argumentsList],
-            MetaExpressionFunctionNames.Abs => Mfs.Minus[argumentsList],
+            MetaExpressionFunctionNames.Abs => Mfs.Abs[argumentsList],
             MetaExpressionFunctionNames.Sqrt => Mfs.Sqrt[argumentsList],
             MetaExpressionFunctionNames.Exp => Mfs.Exp[argumentsList],
             MetaExpressionFunctionNames.Log => Mfs.Log[argumentsList],

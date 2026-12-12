@@ -37,6 +37,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeometricAlgebraFulcrumLib.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeometricAlgebraFulcrumLib.MetaProgramming.UnitTests", "GeometricAlgebraFulcrumLib.MetaProgramming.UnitTests\GeometricAlgebraFulcrumLib.MetaProgramming.UnitTests.csproj", "{B0289492-5D01-46A1-BE43-37EE5150E6DB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeometricAlgebraFulcrumLib.Maxima", "GeometricAlgebraFulcrumLib.Maxima\GeometricAlgebraFulcrumLib.Maxima.csproj", "{4629786F-8EA0-4DEB-9811-E41DD346CEFD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -321,6 +323,22 @@ Global
 		{B0289492-5D01-46A1-BE43-37EE5150E6DB}.Release|x64.Build.0 = Release|Any CPU
 		{B0289492-5D01-46A1-BE43-37EE5150E6DB}.Release|x86.ActiveCfg = Release|Any CPU
 		{B0289492-5D01-46A1-BE43-37EE5150E6DB}.Release|x86.Build.0 = Release|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Debug|ARM32.ActiveCfg = Debug|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Debug|ARM32.Build.0 = Debug|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Debug|x64.ActiveCfg = Debug|x64
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Debug|x64.Build.0 = Debug|x64
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Debug|x86.Build.0 = Debug|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Release|ARM32.ActiveCfg = Release|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Release|ARM32.Build.0 = Release|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Release|x64.ActiveCfg = Release|x64
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Release|x64.Build.0 = Release|x64
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Release|x86.ActiveCfg = Release|Any CPU
+		{4629786F-8EA0-4DEB-9811-E41DD346CEFD}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
