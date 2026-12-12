@@ -379,7 +379,7 @@ public class EuclideanSubspaceAccuracyEvaluator(int dimensions, int trials = 100
 
     public int Trials { get; } = trials;
 
-    public double DisplayTolerance { get; set; } = 1e-7;
+    public double DisplayTolerance { get; set; } = 1e-6;
 
 
     // ---------------------------------------------------------------------

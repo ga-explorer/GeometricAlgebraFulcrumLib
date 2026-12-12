@@ -3141,31 +3141,34 @@ public class PseudoEuclideanAccuracyEvaluator(int p, int q, int trials = 1000, i
         var quadStatistics = new DataStatistics(Trials);
         var euclStatistics = new DataStatistics(Trials);
 
+        // RandomSimilitude needs 1 ≤ k ≤ n.
+        var k = Math.Min(4, WittSpace.Dimensions);
+
         for (int i = 0; i < Trials; i++)
         {
             var scale = 1.0 + _random.NextDouble();
 
             // Witt
-            var wittSim = WittSpace.RandomSimilitude(_random, 4, scale);
+            var wittSim = WittSpace.RandomSimilitude(_random, k, scale);
             var wittR = wittSim.GetIsometryMatrix();
             var wittErr = (wittR.Transpose() * WittSpace.MetricMatrix * wittR - WittSpace.MetricMatrix).FrobeniusNorm();
             wittStatistics.Add(wittErr);
 
             // Diagonal
-            var diagSim = CanonicalSpace.RandomSimilitude(_random, 4, scale);
+            var diagSim = CanonicalSpace.RandomSimilitude(_random, k, scale);
             var diagR = diagSim.GetIsometryMatrix();
             var diagErr = (diagR.Transpose() * CanonicalSpace.MetricMatrix * diagR - CanonicalSpace.MetricMatrix).FrobeniusNorm();
             diagStatistics.Add(diagErr);
 
             // Quadratic
-            var quadSim = SylvesterSpace.RandomSimilitude(_random, 4, scale);
+            var quadSim = SylvesterSpace.RandomSimilitude(_random, k, scale);
             var quadR = quadSim.GetIsometryMatrix();
             var quadErr = (quadR.Transpose() * SylvesterSpace.MetricMatrix * quadR - SylvesterSpace.MetricMatrix).FrobeniusNorm();
             quadStatistics.Add(quadErr);
 
             if (IsEuclidean)
             {
-                var euclSim = EuclideanSpace.RandomSimilitude(_random, 4, scale);
+                var euclSim = EuclideanSpace.RandomSimilitude(_random, k, scale);
                 var euclR = euclSim.GetIsometryMatrix();
                 var euclErr = (euclR.Transpose() * EuclideanSpace.MetricMatrix * euclR - EuclideanSpace.MetricMatrix).FrobeniusNorm();
                 euclStatistics.Add(euclErr);
@@ -3174,8 +3177,8 @@ public class PseudoEuclideanAccuracyEvaluator(int p, int q, int trials = 1000, i
 
         PrintResults(
             "Random Similitude Isometry Validity (||R^T M R - M||_F)",
-            wittStatistics, 
-            diagStatistics, 
+            wittStatistics,
+            diagStatistics,
             quadStatistics,
             euclStatistics
         );
@@ -3377,12 +3380,15 @@ public class PseudoEuclideanAccuracyEvaluator(int p, int q, int trials = 1000, i
     }
 
     /// <summary>
-    /// Generates a random Witt similitude with the specified number of reflections
+    /// Generates a random Witt similitude with the specified number of reflections (at most the space dimension)
     /// and scaling factor, ensuring all normals are non-null.
     /// </summary>
     private WittSimilitude GetRandomWittSimilitude(int reflectionCount, double scale = 1.0)
     {
-        return WittSpace.RandomSimilitude(_random, reflectionCount, scale);
+        // RandomSimilitude needs 1 ≤ k ≤ n; the benchmarks ask for up to 4 reflections.
+        var k = Math.Min(reflectionCount, WittSpace.Dimensions);
+
+        return WittSpace.RandomSimilitude(_random, k, scale);
     }
 
     /// <summary>

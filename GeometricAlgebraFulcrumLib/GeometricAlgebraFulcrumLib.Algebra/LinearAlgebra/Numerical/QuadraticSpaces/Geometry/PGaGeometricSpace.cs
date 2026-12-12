@@ -370,8 +370,8 @@ public class PGaGeometricSpace
         if (pgaBivector.SubspaceDimensions != 2)
             throw new ArgumentException("Generator must be a 2-blade (bivector).");
 
-        var bivectorMatrix = pgaBivector.GetBivectorMatrix();
-        return GalileanSpaceBase.SimilitudeFromBivectorIsometryGeneratorMatrix(bivectorMatrix);
+        // The blade gives bivector coefficients C; the space forms the generator L = C·M.
+        return GalileanSpaceBase.SimilitudeFromBivectorCoefficientsMatrix(pgaBivector.GetBivectorMatrix());
     }
 
     /// <summary>
@@ -380,8 +380,12 @@ public class PGaGeometricSpace
     /// </summary>
     public CanonicalSubspace BivectorFromMotor(CanonicalSimilitude motor)
     {
-        var bMat = motor.GetLogarithmMatrix();
-        return GalileanSpaceBase.BivectorSubspaceFromMatrix(bMat);
+        var logarithm = motor.GetLogarithmBivector();
+
+        if (!logarithm.IsSimpleBlade())
+            throw new ArgumentException("The motor logarithm is not a simple bivector (for example a screw motion).");
+
+        return GalileanSpaceBase.BivectorSubspaceFromMatrix(logarithm.CoefficientsMatrix);
     }
 
     /// <summary>
@@ -427,7 +431,7 @@ public class PGaGeometricSpace
 
         var fNorm = Math.Sqrt(forwardX * forwardX + forwardY * forwardY + forwardZ * forwardZ);
         if (fNorm < Tolerances.Geometric) throw new ArgumentException("Position and target are too close.");
-        
+
         forwardX /= fNorm; forwardY /= fNorm; forwardZ /= fNorm;
 
         // Right = Forward x Up
@@ -445,10 +449,11 @@ public class PGaGeometricSpace
         var upY = rightZ * forwardX - rightX * forwardZ;
         var upZ = rightX * forwardY - rightY * forwardX;
 
+        // Local-to-world rotation: the columns are the images of the local x, y and z axes.
         var rotMat = RealMatrix.Build.Dense(3, 3);
-        rotMat[0, 0] = rightX; rotMat[1, 0] = upX; rotMat[2, 0] = -forwardX;
-        rotMat[0, 1] = rightY; rotMat[1, 1] = upY; rotMat[2, 1] = -forwardY;
-        rotMat[0, 2] = rightZ; rotMat[1, 2] = upZ; rotMat[2, 2] = -forwardZ;
+        rotMat[0, 0] = rightX; rotMat[0, 1] = upX; rotMat[0, 2] = -forwardX;
+        rotMat[1, 0] = rightY; rotMat[1, 1] = upY; rotMat[1, 2] = -forwardY;
+        rotMat[2, 0] = rightZ; rotMat[2, 1] = upZ; rotMat[2, 2] = -forwardZ;
 
         var rotation = EuclideanRotation(rotMat);
         var transVec = RealVector.Build.DenseOfArray([position.X, position.Y, position.Z]);
@@ -544,107 +549,29 @@ public class PGaGeometricSpace
 
         var (cosHalf, sinHalf) = angle.HalfPolarAngle();
 
-        var pDotN1 = euclideanPoint.X; 
+        var pDotN1 = euclideanPoint.X;
         var pDotN2 = euclideanPoint.X * cosHalf + euclideanPoint.Y * sinHalf;
 
         var normalsMatrix = DenseMatrix.Create(dim, 2, 0d);
         var span = normalsMatrix.Values;
 
-        // Column 0: n1 = (1, 0)
-        span[0] = 1.0;
-        span[1] = 0.0;
-        
-        // Column 1: n2 = (cosHalf, sinHalf)
-        span[dim] = cosHalf;
-        span[dim + 1] = sinHalf;
+        // The last column is applied first.
+        // Column 0 (applied second): n2 = (cosHalf, sinHalf) through the point
+        span[0] = cosHalf;
+        span[1] = sinHalf;
+        span[dim - 1] = -pDotN2;
 
-        span[dim - 1] = -pDotN1;
-        span[dim + dim - 1] = -pDotN2;
-
-        return new CanonicalSimilitude(GalileanSpaceBase, normalsMatrix, 1.0);
-    }
-
-    /// <summary>
-    /// Creates a PGA Rotation versor map for a rotation around an arbitrary axis in 3D.
-    /// </summary>
-    public CanonicalSimilitude EuclideanRotationAroundAxis3D(ILinFloat64Vector3D euclideanPoint, ILinFloat64Vector3D axisDirection, LinFloat64PolarAngle angle)
-    {
-        var dim = GalileanSpaceBase.Dimensions;
-        var n = dim - 1;
-
-        if (n != 3)
-            throw new InvalidOperationException("This method is only valid for 3D Euclidean spaces.");
-
-        if (Math.Abs(angle.RadiansValue) < Tolerances.Geometric)
-            return GalileanSpaceBase.Similitude(new DenseMatrix(dim, 0));
-
-        var axisNorm = axisDirection.L2Norm();
-        if (axisNorm < Tolerances.Zero)
-            throw new ArgumentException("Axis direction cannot be zero.");
-
-        var d = axisDirection.VectorDivide(axisNorm);
-
-        LinFloat64Vector3D u;
-        if (Math.Abs(d[0]) < Math.Abs(d[1]))
-        {
-            u = Math.Abs(d[0]) < Math.Abs(d[2])
-                ? LinFloat64Vector3D.Create(0.0, -d[2], d[1])
-                : LinFloat64Vector3D.Create(-d[1], d[0], 0.0);
-        }
-        else
-        {
-            u = Math.Abs(d[1]) < Math.Abs(d[2])
-                ? LinFloat64Vector3D.Create(d[2], 0.0, -d[0])
-                : LinFloat64Vector3D.Create(-d[1], d[0], 0.0);
-        }
-        u /= u.L2Norm();
-
-        var v = LinFloat64Vector3D.Create(
-            d[1] * u[2] - d[2] * u[1],
-            d[2] * u[0] - d[0] * u[2], 
-            d[0] * u[1] - d[1] * u[0]
-        );
-
-        var (cosHalf, sinHalf) = angle.HalfPolarAngle();
-
-        var n1 = u;
-        var n2 = cosHalf * u + sinHalf * v;
-
-        var pDotN1 = euclideanPoint.VectorDot(n1);
-        var pDotN2 = euclideanPoint.VectorDot(n2);
-
-        var normalsMatrix = DenseMatrix.Create(dim, 2, 0d);
-        var span = normalsMatrix.Values;
-
-        for (var i = 0; i < 3; i++)
-        {
-            span[i] = n1[i];
-            span[dim + i] = n2[i];
-        }
-
-        span[dim - 1] = -pDotN1;
-        span[dim + dim - 1] = -pDotN2;
+        // Column 1 (applied first): n1 = (1, 0) through the point
+        span[dim] = 1.0;
+        span[dim + 1] = 0.0;
+        span[dim + dim - 1] = -pDotN1;
 
         return new CanonicalSimilitude(GalileanSpaceBase, normalsMatrix, 1.0);
     }
 
-    /// <summary>
-    /// Creates a PGA versor map for a Screw Motion in 3D.
-    /// </summary>
-    public CanonicalSimilitude ScrewMotion3D(ILinFloat64Vector3D euclideanAxisPoint, ILinFloat64Vector3D axisDirection, LinFloat64PolarAngle rotationAngle, double translationDistance)
+    // NEW helper: the right-handed frame (d, u, v) of an axis, as in the unchanged inline code of the two methods below.
+    private (LinFloat64Vector3D d, LinFloat64Vector3D u, LinFloat64Vector3D v) GetAxisFrame3D(ILinFloat64Vector3D axisDirection)
     {
-        var dim = GalileanSpaceBase.Dimensions;
-        var n = dim - 1;
-
-        if (n != 3)
-            throw new InvalidOperationException("Screw motion is only valid for 3D Euclidean spaces.");
-
-        var needsRotation = Math.Abs(rotationAngle.RadiansValue) > Tolerances.Geometric;
-        var needsTranslation = Math.Abs(translationDistance) > Tolerances.Geometric;
-
-        if (!needsRotation && !needsTranslation)
-            return GalileanSpaceBase.Similitude(new DenseMatrix(dim, 0));
-
         var axisNorm = axisDirection.L2Norm();
         if (axisNorm < Tolerances.Zero)
             throw new ArgumentException("Axis direction cannot be zero.");
@@ -672,6 +599,67 @@ public class PGaGeometricSpace
             d[0] * u[1] - d[1] * u[0]
         );
 
+        return (LinFloat64Vector3D.Create(d[0], d[1], d[2]), u, v);
+    }
+
+    // NEW helper: writes the rotation pair at column offset `offset` (in values): column 0 = n2, column 1 = n1 (applied first).
+    private static void WriteRotationPair3D(double[] span, int offset, int dim, ILinFloat64Vector3D point, LinFloat64Vector3D u, LinFloat64Vector3D v, double cosHalf, double sinHalf)
+    {
+        var n1 = u;
+        var n2 = cosHalf * u + sinHalf * v;
+
+        for (var i = 0; i < 3; i++)
+        {
+            span[offset + i] = n2[i];
+            span[offset + dim + i] = n1[i];
+        }
+
+        span[offset + dim - 1] = -point.VectorDot(n2);
+        span[offset + dim + dim - 1] = -point.VectorDot(n1);
+    }
+
+    /// <summary>
+    /// Creates a PGA Rotation versor map for a rotation around an arbitrary axis in 3D.
+    /// </summary>
+    public CanonicalSimilitude EuclideanRotationAroundAxis3D(ILinFloat64Vector3D euclideanPoint, ILinFloat64Vector3D axisDirection, LinFloat64PolarAngle angle)
+    {
+        var dim = GalileanSpaceBase.Dimensions;
+        var n = dim - 1;
+
+        if (n != 3)
+            throw new InvalidOperationException("This method is only valid for 3D Euclidean spaces.");
+
+        if (Math.Abs(angle.RadiansValue) < Tolerances.Geometric)
+            return GalileanSpaceBase.Similitude(new DenseMatrix(dim, 0));
+
+        var (_, u, v) = GetAxisFrame3D(axisDirection);
+        var (cosHalf, sinHalf) = angle.HalfPolarAngle();
+
+        var normalsMatrix = DenseMatrix.Create(dim, 2, 0d);
+        WriteRotationPair3D(normalsMatrix.Values, 0, dim, euclideanPoint, u, v, cosHalf, sinHalf);
+
+        return new CanonicalSimilitude(GalileanSpaceBase, normalsMatrix, 1.0);
+    }
+    
+    /// <summary>
+    /// Creates a PGA versor map for a Screw Motion in 3D.
+    /// </summary>
+    public CanonicalSimilitude ScrewMotion3D(ILinFloat64Vector3D euclideanAxisPoint, ILinFloat64Vector3D axisDirection, LinFloat64PolarAngle rotationAngle, double translationDistance)
+    {
+        var dim = GalileanSpaceBase.Dimensions;
+        var n = dim - 1;
+
+        if (n != 3)
+            throw new InvalidOperationException("Screw motion is only valid for 3D Euclidean spaces.");
+
+        var needsRotation = Math.Abs(rotationAngle.RadiansValue) > Tolerances.Geometric;
+        var needsTranslation = Math.Abs(translationDistance) > Tolerances.Geometric;
+
+        if (!needsRotation && !needsTranslation)
+            return GalileanSpaceBase.Similitude(new DenseMatrix(dim, 0));
+
+        var (d, u, v) = GetAxisFrame3D(axisDirection);
+
         var colCount = (needsRotation ? 2 : 0) + (needsTranslation ? 2 : 0);
         var normalsMatrix = DenseMatrix.Create(dim, colCount, 0d);
         var span = normalsMatrix.Values;
@@ -680,22 +668,7 @@ public class PGaGeometricSpace
         if (needsRotation)
         {
             var (cosHalf, sinHalf) = rotationAngle.HalfPolarAngle();
-
-            var n1 = u;
-            var n2 = cosHalf * u + sinHalf * v;
-
-            var pDotN1 = euclideanAxisPoint.VectorDot(n1);
-            var pDotN2 = euclideanAxisPoint.VectorDot(n2);
-
-            for (var i = 0; i < 3; i++)
-            {
-                span[currentOffset + i] = n1[i];
-                span[currentOffset + dim + i] = n2[i];
-            }
-
-            span[currentOffset + dim - 1] = -pDotN1;
-            span[currentOffset + dim + dim - 1] = -pDotN2;
-
+            WriteRotationPair3D(span, currentOffset, dim, euclideanAxisPoint, u, v, cosHalf, sinHalf);
             currentOffset += 2 * dim;
         }
 
@@ -707,9 +680,8 @@ public class PGaGeometricSpace
                 span[currentOffset + dim + i] = d[i];
             }
 
-            var halfDist = translationDistance / 2.0;
             span[currentOffset + dim - 1] = 0.0;
-            span[currentOffset + dim + dim - 1] = halfDist;
+            span[currentOffset + dim + dim - 1] = translationDistance / 2.0;
         }
 
         return new CanonicalSimilitude(GalileanSpaceBase, normalsMatrix, 1.0);
@@ -800,19 +772,16 @@ public class PGaGeometricSpace
         if (euclideanPoint.Count != n)
             throw new ArgumentException($"Point dimension must be {n}.");
 
-        // Requires 'n' reflections (e.g., 3 reflections in 3D)
+        // n reflections in the hyperplanes x_i = p_i, i.e. e_i - p_i e_0 (n·x + δ = 0 with δ = -p_i)
         var normalsMatrix = DenseMatrix.Create(dim, n, 0d);
         var span = normalsMatrix.Values;
 
         for (var i = 0; i < n; i++)
         {
             var offset = i * dim;
-            var pi = euclideanPoint[i];
 
-            // Normal vector e_i
             span[offset + i] = 1.0;
-            
-            span[offset + dim - 1] = pi;
+            span[offset + dim - 1] = -euclideanPoint[i];
         }
 
         return new CanonicalSimilitude(GalileanSpaceBase, normalsMatrix, 1.0);
@@ -922,8 +891,7 @@ public class PGaGeometricSpace
     }
 
     /// <summary>
-    /// Constructs the minimal proper rigid body motion (Motor) required to align Plane A with Plane B.
-    /// Handled entirely through reflection across Plane A, followed by reflection across their bisecting plane.
+    /// Motor that maps the oriented plane n_a + δ_a e_0 onto n_b + δ_b e_0 (unit normals).
     /// </summary>
     public CanonicalSimilitude MotorToAlignPlanes(RealVector normalA, double distA, RealVector normalB, double distB)
     {
@@ -933,58 +901,46 @@ public class PGaGeometricSpace
         if (normalA.Count != n || normalB.Count != n)
             throw new ArgumentException($"Normals must have dimension {n}.");
 
-        // Determine the bisector plane properties: p_bisect = (p_A + p_B)
         var bisectNormal = normalA + normalB;
         var bisectNormSq = bisectNormal.DotProduct(bisectNormal);
-
-        // Handle the anti-parallel (180 deg opposite) edge case
-        if (bisectNormSq < Tolerances.Geometric)
-        {
-            var ortho = DenseVector.Create(n, 0d);
-            var maxIdx = normalA.AbsoluteMaximumIndex();
-            ortho[(maxIdx + 1) % n] = 1.0; 
-            var tangent = ortho - ortho.DotProduct(normalA) * normalA;
-            tangent /= tangent.L2Norm();
-
-            var halfDist = (distA + distB) / 2.0;
-
-            var fallbackMatrix = DenseMatrix.Create(dim, 2, 0d);
-            var fSpan = fallbackMatrix.Values;
-
-            // Reflection 1: Plane A
-            for (var i = 0; i < n; i++) fSpan[i] = normalA[i];
-            
-            fSpan[dim - 1] = distA;
-
-            // Reflection 2: Orthogonal plane passing through the midpoint
-            for (var i = 0; i < n; i++) fSpan[dim + i] = tangent[i];
-            
-            fSpan[dim + dim - 1] = halfDist;
-
-            return new CanonicalSimilitude(GalileanSpaceBase, fallbackMatrix, 1.0);
-        }
-
-        // Standard Case: 
-        // Motor = BisectorPlane * PlaneA
-        var bisectNormMag = Math.Sqrt(bisectNormSq);
-        bisectNormal /= bisectNormMag;
-        var bisectDist = (distA + distB) / bisectNormMag;
 
         var normalsMatrix = DenseMatrix.Create(dim, 2, 0d);
         var span = normalsMatrix.Values;
 
-        // Col 0: Plane A
-        for (var i = 0; i < n; i++) span[i] = normalA[i];
-        
-        span[dim - 1] = distA;
+        if (bisectNormSq < Tolerances.Geometric)
+        {
+            // Anti-parallel: a half-turn about a line of the mid-plane n_a·x + (δ_a - δ_b)/2 = 0,
+            // i.e. reflections in the mid-plane and in a plane orthogonal to it.
+            var ortho = DenseVector.Create(n, 0d);
+            var maxIdx = normalA.AbsoluteMaximumIndex();
+            ortho[(maxIdx + 1) % n] = 1.0;
 
-        // Col 1: Bisector Plane
-        for (var i = 0; i < n; i++) span[dim + i] = bisectNormal[i];
-        
-        span[dim + dim - 1] = bisectDist;
+            var tangent = ortho - ortho.DotProduct(normalA) * normalA;
+            tangent /= tangent.L2Norm();
+
+            for (var i = 0; i < n; i++) span[i] = tangent[i];
+            span[dim - 1] = 0.0;
+
+            for (var i = 0; i < n; i++) span[dim + i] = normalA[i];
+            span[dim + dim - 1] = (distA - distB) / 2.0;
+
+            return new CanonicalSimilitude(GalileanSpaceBase, normalsMatrix, 1.0);
+        }
+
+        // Motor = BisectorPlane * PlaneA: the last column (plane A) is applied first.
+        var bisectNormMag = Math.Sqrt(bisectNormSq);
+        bisectNormal /= bisectNormMag;
+
+        for (var i = 0; i < n; i++) span[i] = bisectNormal[i];
+        span[dim - 1] = (distA + distB) / bisectNormMag;
+
+        for (var i = 0; i < n; i++) span[dim + i] = normalA[i];
+        span[dim + dim - 1] = distA;
 
         return new CanonicalSimilitude(GalileanSpaceBase, normalsMatrix, 1.0);
     }
+    
+    
 
     #endregion    
 }

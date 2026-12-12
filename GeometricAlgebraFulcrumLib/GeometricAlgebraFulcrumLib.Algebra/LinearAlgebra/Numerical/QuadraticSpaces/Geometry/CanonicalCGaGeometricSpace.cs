@@ -4801,22 +4801,21 @@ public class CanonicalCGaGeometricSpace
 
     /// <summary>
     /// ‖QᵀM·P(x)‖ ≤ tol·‖P(x)‖ for the unit-weight conformal point P(x); independent of the blade weight.
+    /// A scalar blade (grade 0) contains every point: x ⌋ s = 0 for any vector x.
     /// </summary>
     private bool IsPointMetricOrthogonalTo(CanonicalSubspace cgaBlade, RealVector point)
     {
         ArgumentNullException.ThrowIfNull(point);
 
+        // The IPNS of a scalar is the whole space (x ⌋ s = 0 for every vector x).
         if (cgaBlade.SubspaceDimensions == 0)
-            return cgaBlade.Weight == 0.0;
+            return true;
 
         var p = Point(point).ToVector();
         var cross = cgaBlade.GetMetricCrossVector(p);
 
         return cross.L2Norm() <= Tolerances.Geometric * p.L2Norm();
     }
-
-    
-    
     
     // -----------------------------------------------------------------------------------------------------------------
     //  NEW: relative threshold for the e_o coefficient of a homogeneous conformal vector

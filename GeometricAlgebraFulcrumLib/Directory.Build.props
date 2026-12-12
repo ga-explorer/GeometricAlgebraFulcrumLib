@@ -1,6 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <!-- Tells all projects to look for the license file in this directory -->
-    <SixLaborsLicenseFile>$(MSBuildThisFileDirectory)sixlabors.lic</SixLaborsLicenseFile>
-  </PropertyGroup>
-</Project>

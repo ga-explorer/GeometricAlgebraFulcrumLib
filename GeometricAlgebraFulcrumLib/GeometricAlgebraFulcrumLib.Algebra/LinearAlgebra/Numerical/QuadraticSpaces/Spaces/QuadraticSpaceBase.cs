@@ -1273,6 +1273,38 @@ public abstract class QuadraticSpaceBase
         return CheckColumnGram(basisMatrix, pseudo: false);
     }
 
+
+    /// <summary>
+    /// True when the metric Gram matrix of a subspace equals sign·I to within the rounding
+    /// noise of its own entries (128·eps·μ·n), i.e. when the stored Euclidean-orthonormal basis
+    /// is already M-orthonormal. For two such subspaces the metric principal angles and the
+    /// metric gap coincide with the Euclidean ones of the stored bases: the M-orthogonal
+    /// projector Q·G⁻¹·QᵀM degenerates to the Euclidean projector, so the combined-span
+    /// isometry machinery adds only rounding noise and cost. This holds for every subspace of
+    /// an anti-Euclidean space (M = −I ⇒ G = −I ± eps) and for every pair constructed inside a
+    /// definite ±1 block — the accuracy evaluator's definite-block cases.
+    /// </summary>
+    /// <param name="metricGramMatrix"></param>
+    /// <param name="sign">The common definite sign (+1 or −1) of the two Gram matrices.</param>
+    public bool IsMetricOrthonormalGramMatrix(RealMatrix metricGramMatrix, int sign)
+    {
+        var k = metricGramMatrix.Size();
+        if (k == 0) return true;
+
+        var g = metricGramMatrix;
+        var tolerance = 128.0 * Float64Utils.MachineEpsilon * Math.Max(1.0, MetricEntryScale) * Dimensions;
+
+        for (var i = 0; i < k; i++)
+        for (var j = 0; j < k; j++)
+        {
+            var expected = i == j ? sign : 0.0;
+            if (Math.Abs(g[i, j] - expected) > tolerance)
+                return false;
+        }
+
+        return true;
+    }
+    
     /// <summary>
     /// True when the columns of B are metric-pseudo-orthonormal: BᵀMB is diagonal with entries in {−1, 0, +1}.
     /// Null columns have metric norm 0, and the other columns have norm ±1.

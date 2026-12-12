@@ -42,35 +42,29 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSp
 
             space.IsEuclidean.Should().Be(expectedEuclidean);
 
-            // IsMinkowski: first n-1 entries = 1, last = -1.
-            if (dim >= 2)
+            // IsMinkowski / IsGalilean are properties of the diagonal pattern of M in user coordinates (first n-1
+            // entries 1, last entry -1 or 0). A non-diagonal M (a dense frame) has no such pattern, so both are false
+            // there, whatever its spectrum is.
+            if (dim >= 2 && space.IsDiagonal)
             {
+                var metricDiagonal = space.MetricMatrix.Diagonal();
+
+                var headIsOnes = metricDiagonal.Take(dim - 1).All(
+                    x => Math.Abs(x - 1.0) <= space.Tolerances.Equivalence
+                );
+
                 var expectedMinkowski =
-                    diag.Take(dim - 1).All(
-                        x => Math.Abs(x - 1.0) <= space.Tolerances.Equivalence
-                    )
-                    && Math.Abs(diag[dim - 1] + 1.0) <= space.Tolerances.Equivalence;
+                    headIsOnes && Math.Abs(metricDiagonal[dim - 1] + 1.0) <= space.Tolerances.Equivalence;
+
+                var expectedGalilean =
+                    headIsOnes && Math.Abs(metricDiagonal[dim - 1]) <= space.Tolerances.Equivalence;
 
                 space.IsMinkowski.Should().Be(expectedMinkowski);
-            }
-            else
-            {
-                space.IsMinkowski.Should().BeFalse();
-            }
-
-            // IsGalilean: first n-1 entries = 1, last = 0.
-            if (dim >= 2)
-            {
-                var expectedGalilean =
-                    diag.Take(dim - 1).All(
-                        x => Math.Abs(x - 1.0) <= space.Tolerances.Equivalence
-                    )
-                    && Math.Abs(diag[dim - 1]) <= space.Tolerances.Equivalence;
-
                 space.IsGalilean.Should().Be(expectedGalilean);
             }
             else
             {
+                space.IsMinkowski.Should().BeFalse();
                 space.IsGalilean.Should().BeFalse();
             }
 
@@ -173,25 +167,22 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSp
         public static void MetricMatrixDeterminant_Correct(SylvesterQuadraticSpace space)
         {
             var detData = space.BaseMetricSpace.MetricMatrixDeterminant;
-            var diag = space.BaseMetricSpace.MetricMatrixDiagonal;
             double expectedDet = space.MetricMatrix.Determinant();
 
             Math.Abs(detData.Value - expectedDet).Should().BeLessThan(space.Tolerances.Equivalence);
-            
-            // Check inverse
+
             if (Math.Abs(expectedDet) > space.Tolerances.Zero)
             {
+                // Check inverse
                 Math.Abs(detData.ValueInverse - 1.0 / expectedDet).Should().BeLessThan(10000 * space.Tolerances.Equivalence);
+
+                // Check logarithmic. Only for a non-singular metric: for a singular one the library returns
+                // log|det| = -∞, while the computed determinant is rounding noise whose log is meaningless.
+                Math.Abs(detData.LogOfAbs - Math.Log(expectedDet.Abs())).Should().BeLessThan(space.Tolerances.Equivalence);
             }
             else
             {
                 double.IsInfinity(detData.ValueInverse).Should().BeTrue();
-            }
-            
-            // Check logarithmic
-            if (expectedDet > 0)
-            {
-                Math.Abs(detData.LogOfAbs - Math.Log(expectedDet.Abs())).Should().BeLessThan(space.Tolerances.Equivalence);
             }
         }
 
@@ -431,51 +422,29 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSp
         public static void IsMetricIsometry_Check(SylvesterQuadraticSpace space)
         {
             var rng = new Random(space.Dimensions);
-            // Build an orthonormal basis for the metric (if possible)
-            if (space.IsPositiveDefinite || !space.IsDegenerate)
+
+            if (space.IsDegenerate)
             {
-                // For indefinite metrics, we can still build a basis that is metric-orthogonal via Gram-Schmidt with sign
-                // But it's easier to test with a known orthonormal set: for diagonal, basis vectors are orthogonal if metric entries are non-zero.
-                // We'll create a basis with random vectors and then orthonormalize using the metric.
-                int k = Math.Min(space.Dimensions, 3);
-                var basis = rng.GetMathNetRealDenseMatrix(space.Dimensions, k);
-                // Try to orthonormalize using Modified Gram-Schmidt for the metric
-                var ortho = basis.Clone();
-                for (int j = 0; j < k; j++)
-                {
-                    // orthogonalize against previous
-                    for (int i = 0; i < j; i++)
-                    {
-                        var dot = space.InnerProduct(ortho.Column(j), ortho.Column(i));
-                        // subtract projection: v_j = v_j - dot * v_i / norm_i^2
-                        var normI = space.NormSquared(ortho.Column(i));
-                        if (Math.Abs(normI) > space.Tolerances.Zero)
-                        {
-                            var factor = dot / normI;
-                            for (int r = 0; r < space.Dimensions; r++)
-                                ortho[r, j] -= factor * ortho[r, i];
-                        }
-                    }
-                    // normalize: v_j = v_j / sqrt(|norm|)
-                    var normJ = space.NormSquared(ortho.Column(j));
-                    if (Math.Abs(normJ) > space.Tolerances.Zero)
-                    {
-                        var factor = 1.0 / Math.Sqrt(Math.Abs(normJ));
-                        for (int r = 0; r < space.Dimensions; r++)
-                            ortho[r, j] *= factor;
-                    }
-                }
-                // Now the columns should be metric-orthogonal (but may have zero norm if degenerate)
-                space.IsMetricIsometry(ortho).Should().BeTrue();
-            }
-            else
-            {
-                // For degenerate metrics, skip or just check that a non-orthogonal set fails
+                // A degenerate metric has no isometry group to sample from here; only check that the method
+                // accepts any input without throwing.
                 var basis = rng.GetMathNetRealDenseMatrix(space.Dimensions, 2);
-                // Since the metric is degenerate, we cannot guarantee orthogonality; we just check that the method doesn't throw.
                 Action act = () => space.IsMetricIsometry(basis);
                 act.Should().NotThrow();
+                return;
             }
+
+            // IsMetricIsometry(A) tests AᵀMA = M for a square A. A rotor matrix exp(C·M) is such a map. (A metric
+            // Gram–Schmidt frame is not: its Gram matrix is diag(±1) in Gram–Schmidt order, which equals M only by
+            // chance, and a frame with fewer than n columns is never square.)
+            var rotor = (space.RandomBivector(rng) * 0.1).ExpAsMatrix();
+            space.IsMetricIsometry(rotor).Should().BeTrue();
+
+            // A scaled isometry is a similarity, not an isometry.
+            space.IsMetricIsometry(1.5 * rotor).Should().BeFalse();
+
+            // A rectangular frame is never an isometry of the space.
+            var columns = Math.Max(1, space.Dimensions - 1);
+            space.IsMetricIsometry(rotor.SubMatrix(0, space.Dimensions, 0, columns)).Should().BeFalse();
         }
 
         public static void AlignBases_Check(SylvesterQuadraticSpace space)
@@ -485,7 +454,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSp
             var rng = new Random(space.Dimensions);
             int k = Math.Min(space.Dimensions, 3);
 
-            // 1. Metric-orthogonal source basis (columns of a rotor matrix are metric-orthonormal)
+            // 1. Source basis: the first k columns of a rotor matrix
             var sourceBiv = space.RandomBivector(rng) * 1.5;
             var sourceRotorMatrix = sourceBiv.ExpAsMatrix();
             var source = sourceRotorMatrix.SubMatrix(0, space.Dimensions, 0, k);
@@ -495,43 +464,28 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSp
             var R = biv.ExpAsMatrix();
             var target = R * source;
 
-            var (aligned, reflectionNormals) = space.AlignBases(source, target);
+            // AlignBases returns the aligned basis and the n × n matrix S with alignedBasis = S·sourceBasis. S is the
+            // map itself, not a set of reflection normals.
+            var (aligned, similitudeMatrix) = space.AlignBases(source, target);
 
             // Structural assertions
             aligned.RowCount.Should().Be(space.Dimensions);
             aligned.ColumnCount.Should().Be(k);
-            reflectionNormals.RowCount.Should().Be(space.Dimensions);
+            similitudeMatrix.RowCount.Should().Be(space.Dimensions);
+            similitudeMatrix.ColumnCount.Should().Be(space.Dimensions);
 
-            // FIX: functional assertion — the aligned basis must reproduce the target
+            // The aligned basis must reproduce the target
             (aligned - target).FrobeniusNorm()
                 .Should().BeLessThan(10000 * space.Tolerances.Geometric);
 
-            if (!space.IsDegenerate)
-            {
-                var similitudeMap = new SylvesterSimilitude(space, reflectionNormals, 1.0);
-                var transformationMatrix = similitudeMap.GetSimilarityMatrix();
+            // The returned matrix must produce the aligned basis
+            (similitudeMatrix * source - aligned).FrobeniusNorm()
+                .Should().BeLessThan(1000 * space.Tolerances.Geometric);
 
-                // FIX: the composed reflection map must send source onto target
-                var mappedSource = transformationMatrix * source;
-                (mappedSource - target).FrobeniusNorm()
-                    .Should().BeLessThan(1000 * space.Tolerances.Geometric);
-
-                // Column norms equal the metric diagonal entries
-                for (int j = 0; j < transformationMatrix.ColumnCount; j++)
-                {
-                    var normSq = space.NormSquared(transformationMatrix.Column(j));
-                    var expectedNormSq = space.MetricMatrixDiagonalItem(j);
-                    Math.Abs(normSq - expectedNormSq).Should().BeLessThan(1000 * space.Tolerances.Geometric);
-                }
-
-                // Column orthogonality
-                for (int i = 0; i < transformationMatrix.ColumnCount; i++)
-                for (int j = i + 1; j < transformationMatrix.ColumnCount; j++)
-                {
-                    var dot = space.InnerProduct(transformationMatrix.Column(i), transformationMatrix.Column(j));
-                    Math.Abs(dot).Should().BeLessThan(1000 * space.Tolerances.Geometric);
-                }
-            }
+            // The returned matrix must be a metric isometry: SᵀMS = M
+            var M = space.MetricMatrix;
+            (similitudeMatrix.Transpose() * M * similitudeMatrix - M).FrobeniusNorm()
+                .Should().BeLessThan(1000 * space.Tolerances.Geometric);
         }
 
         // ---------------------------------------------------------------------
@@ -605,11 +559,14 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSp
 
             var S = scale * DenseMatrix.CreateIdentity(space.Dimensions);
 
+            // For S = scale * I: SᵀMS = scale² M. EstimateSimilarityScale returns the scale s itself and
+            // EstimateSimilarityScaleSquared returns s².
             var est = space.EstimateSimilarityScale(S);
+            Math.Abs(est - scale)
+                .Should().BeLessThan(space.Tolerances.Geometric);
 
-            // For S = scale * I:
-            // S^T M S = scale^2 M
-            Math.Abs(est - scale * scale)
+            var estSquared = space.EstimateSimilarityScaleSquared(S);
+            Math.Abs(estSquared - scale * scale)
                 .Should().BeLessThan(space.Tolerances.Geometric);
         }
 
@@ -1043,22 +1000,20 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSp
 
             error.Should().BeLessThan(space.Tolerances.Equivalence);
 
-            // Optional stronger check for diagonal spaces.
+            // Optional stronger check, only when the transform is itself diagonal. A diagonal M does not force a
+            // diagonal transform: for a rotated identity metric (Dense Euclidean) the transform is the rotation Qᵀ,
+            // which also satisfies LᵀL = M. A diagonal transform has |Lᵢᵢ| = sqrt(Mᵢᵢ).
             if (space.IsDiagonal)
             {
-                var diag = space.GetMetricMatrixDiagonal();
+                var offDiagonal = transform - DenseMatrix.OfDiagonalVector(transform.Diagonal());
 
-                for (int i = 0; i < space.Dimensions; i++)
+                if (offDiagonal.FrobeniusNorm() <= space.Tolerances.Equivalence)
                 {
-                    Math.Abs(transform[i, i] - Math.Sqrt(diag[i]))
-                        .Should().BeLessThan(space.Tolerances.Equivalence);
+                    var diag = space.GetMetricMatrixDiagonal();
 
-                    for (int j = 0; j < space.Dimensions; j++)
+                    for (int i = 0; i < space.Dimensions; i++)
                     {
-                        if (i == j)
-                            continue;
-
-                        Math.Abs(transform[i, j])
+                        Math.Abs(Math.Abs(transform[i, i]) - Math.Sqrt(diag[i]))
                             .Should().BeLessThan(space.Tolerances.Equivalence);
                     }
                 }

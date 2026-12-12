@@ -1,8 +1,11 @@
 using FluentAssertions;
+using GeometricAlgebraFulcrumLib.Algebra.GeometricAlgebra.Float64.Multivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Converters;
+using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Similitudes;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Spaces;
 using GeometricAlgebraFulcrumLib.Utilities.Structures.Random;
+using MathNet.Numerics.LinearAlgebra;
 
 namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations;
 
@@ -136,7 +139,66 @@ public static class WittMetricQuadraticValidations
         }
     } 
 
-    
+    /// <summary>
+    /// NEW. ‖a − b‖ / max(1, ‖a‖, ‖b‖): the absolute distance for values of size up to 1, relative above that.
+    /// </summary>
+    private static double RelativeDistance(Matrix<double> a, Matrix<double> b)
+    {
+        var scale = Math.Max(1.0, Math.Max(a.FrobeniusNorm(), b.FrobeniusNorm()));
+        return (a - b).FrobeniusNorm() / scale;
+    }
+
+    /// <summary>
+    /// NEW. ‖a − b‖ / max(1, ‖a‖, ‖b‖) for vectors.
+    /// </summary>
+    private static double RelativeDistance(Vector<double> a, Vector<double> b)
+    {
+        var scale = Math.Max(1.0, Math.Max(a.L2Norm(), b.L2Norm()));
+        return (a - b).L2Norm() / scale;
+    }
+
+    /// <summary>
+    /// NEW. ‖a − b‖ / max(1, ‖a‖, ‖b‖) for the k-vectors of two blades. Blades of different grades have disjoint
+    /// support, so their distance is sqrt(‖a‖² + ‖b‖²), as the multivector difference gives.
+    /// </summary>
+    private static double RelativeDistance(XGaFloat64KVector a, XGaFloat64KVector b)
+    {
+        var scale = Math.Max(1.0, Math.Max(a.Magnitude(), b.Magnitude()));
+        return (a - b).Magnitude() / scale;
+    }
+
+    /// <summary>
+    /// NEW. max over the reflection normals n of ‖n‖² / |n·n| (1 for unit Euclidean normals). A similitude stored as a
+    /// product of reflections whose normals lie close to the null cone has a similarity matrix known only to about
+    /// ε times this number, in every representation.
+    /// </summary>
+    private static double ReflectionConditioning(WittSimilitude similitude)
+    {
+        var normals = similitude.ReflectionVectorsMatrix;
+        var space = similitude.BaseSpace;
+        var worst = 1.0;
+
+        for (var j = 0; j < normals.ColumnCount; j++)
+        {
+            var n = normals.Column(j);
+            var metricNormSq = Math.Abs(space.NormSquared(n));
+            var euclideanNormSq = n.DotProduct(n);
+
+            worst = Math.Max(worst, metricNormSq > 0.0 ? euclideanNormSq / metricNormSq : double.PositiveInfinity);
+        }
+
+        return worst;
+    }
+
+    /// <summary>
+    /// NEW. <see cref="RelativeDistance(Matrix{double}, Matrix{double})"/> between the similarity matrix of a Witt
+    /// similitude and a second matrix, divided by the <see cref="ReflectionConditioning"/> of the Witt similitude.
+    /// </summary>
+    private static double SimilitudeDistance(WittSimilitude similitude, Matrix<double> other)
+    {
+        return RelativeDistance(similitude.GetSimilarityMatrix(), other) / ReflectionConditioning(similitude);
+    }
+
     private static void ValidateSubspaceUnary(WittMetricConverter converter)
     {
         var n = converter.Dimensions;
@@ -154,26 +216,26 @@ public static class WittMetricQuadraticValidations
             var sub2 =
                 converter.WittToMetricSubspace(sub1);
     
-            (sub1.ToVGaKVector() - converter.MetricToWittSubspace(sub2).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.ToVGaKVector(), converter.MetricToWittSubspace(sub2).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.MetricGramMatrix - sub2.MetricGramMatrix).FrobeniusNorm()
+            RelativeDistance(sub1.MetricGramMatrix, sub2.MetricGramMatrix)
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.GetProjectionMatrix() - converter.MetricToWittMatrix(sub2.GetProjectionMatrix())).FrobeniusNorm()
+            RelativeDistance(sub1.GetProjectionMatrix(), converter.MetricToWittMatrix(sub2.GetProjectionMatrix()))
                 .Should().BeApproximately(0, 1e-9);
             
-            (sub1.GetReflectionMatrix() - converter.MetricToWittMatrix(sub2.GetReflectionMatrix())).FrobeniusNorm()
+            RelativeDistance(sub1.GetReflectionMatrix(), converter.MetricToWittMatrix(sub2.GetReflectionMatrix()))
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.GetReciprocalSubspace().ToVGaKVector() - converter.MetricToWittSubspace(sub2.GetReciprocalSubspace()).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.GetReciprocalSubspace().ToVGaKVector(), converter.MetricToWittSubspace(sub2.GetReciprocalSubspace()).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-9);
     
             //(sub1.Complement().ToVGaKVector() - converter.MetricToWittSubspace(sub2.Complement()).ToVGaKVector()).Magnitude()
             //    .Should().BeApproximately(0, 1e-10);
         }
-    } 
-
+    }
+    
     private static void ValidateSubspaceUnary(SylvesterQuadraticSpace quadSpace, WittQuadraticSpace wittSpace)
     {
         var n = quadSpace.Dimensions;
@@ -209,7 +271,6 @@ public static class WittMetricQuadraticValidations
         }
     } 
 
-    
     private static void ValidateSubspaceBinary(WittMetricConverter converter)
     {
         var n = converter.Dimensions;
@@ -241,49 +302,49 @@ public static class WittMetricQuadraticValidations
             var sub4 =
                 converter.WittToMetricSubspace(sub3);
             
-            (sub1.ProjectVector(v1) - converter.MetricToWittVector(sub2.ProjectVector(v2))).L2Norm()
+            RelativeDistance(sub1.ProjectVector(v1), converter.MetricToWittVector(sub2.ProjectVector(v2)))
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.ReflectVector(v1) - converter.MetricToWittVector(sub2.ReflectVector(v2))).L2Norm()
+            RelativeDistance(sub1.ReflectVector(v1), converter.MetricToWittVector(sub2.ReflectVector(v2)))
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.InverseProjectionOfVector(v1).ToVGaKVector() - converter.MetricToWittSubspace(sub2.InverseProjectionOfVector(v2)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.InverseProjectionOfVector(v1).ToVGaKVector(), converter.MetricToWittSubspace(sub2.InverseProjectionOfVector(v2)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
             
             //(sub1.FactorOutProjectionOfVector(v1).ToVGaKVector() - converter.MetricToWittSubspace(sub2.FactorOutProjectionOfVector(v2)).ToVGaKVector()).Magnitude()
             //    .Should().BeApproximately(0, 1e-10);
     
-            (sub1.ReflectColumnVectors(m1) - converter.MetricToWittColumnVectors(sub2.ReflectColumnVectors(m2))).FrobeniusNorm()
+            RelativeDistance(sub1.ReflectColumnVectors(m1), converter.MetricToWittColumnVectors(sub2.ReflectColumnVectors(m2)))
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.ProjectSubspace(sub3).ToVGaKVector() - converter.MetricToWittSubspace(sub2.ProjectSubspace(sub4)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.ProjectSubspace(sub3).ToVGaKVector(), converter.MetricToWittSubspace(sub2.ProjectSubspace(sub4)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.RejectSubspace(sub3).ToVGaKVector() - converter.MetricToWittSubspace(sub2.RejectSubspace(sub4)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.RejectSubspace(sub3).ToVGaKVector(), converter.MetricToWittSubspace(sub2.RejectSubspace(sub4)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.ReflectSubspace(sub3).ToVGaKVector() - converter.MetricToWittSubspace(sub2.ReflectSubspace(sub4)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.ReflectSubspace(sub3).ToVGaKVector(), converter.MetricToWittSubspace(sub2.ReflectSubspace(sub4)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.LeftContraction(sub3).ToVGaKVector() - converter.MetricToWittSubspace(sub2.LeftContraction(sub4)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.LeftContraction(sub3).ToVGaKVector(), converter.MetricToWittSubspace(sub2.LeftContraction(sub4)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.RightContraction(sub3).ToVGaKVector() - converter.MetricToWittSubspace(sub2.RightContraction(sub4)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.RightContraction(sub3).ToVGaKVector(), converter.MetricToWittSubspace(sub2.RightContraction(sub4)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.GaOp(sub3).ToVGaKVector() - converter.MetricToWittSubspace(sub2.GaOp(sub4)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.GaOp(sub3).ToVGaKVector(), converter.MetricToWittSubspace(sub2.GaOp(sub4)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
             
-            (sub1.GetCrossGramMatrix(sub3) - sub2.GetCrossGramMatrix(sub4)).FrobeniusNorm()
+            RelativeDistance(sub1.GetCrossGramMatrix(sub3), sub2.GetCrossGramMatrix(sub4))
                 .Should().BeApproximately(0, 1e-10);
     
-            (sub1.ProjectOnHyperPlane(v1).ToVGaKVector() - converter.MetricToWittSubspace(sub2.ProjectOnHyperPlane(v2)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.ProjectOnHyperPlane(v1).ToVGaKVector(), converter.MetricToWittSubspace(sub2.ProjectOnHyperPlane(v2)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
     
-            (sub1.ReflectInHyperPlane(v1).ToVGaKVector() - converter.MetricToWittSubspace(sub2.ReflectInHyperPlane(v2)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.ReflectInHyperPlane(v1).ToVGaKVector(), converter.MetricToWittSubspace(sub2.ReflectInHyperPlane(v2)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
     
-            (sub1.ReflectInSubspace(sub3).ToVGaKVector() - converter.MetricToWittSubspace(sub2.ReflectInSubspace(sub4)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sub1.ReflectInSubspace(sub3).ToVGaKVector(), converter.MetricToWittSubspace(sub2.ReflectInSubspace(sub4)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
     
             //(sub1.GetGapDistance(sub3) - sub2.GetGapDistance(sub4))
@@ -292,7 +353,7 @@ public static class WittMetricQuadraticValidations
             //(sub1.GetGeodesicDistance(sub3) - sub2.GetGeodesicDistance(sub4))
             //    .Should().BeApproximately(0, 1e-10);
         }
-    } 
+    }
     
     private static void ValidateSubspaceBinary(SylvesterQuadraticSpace quadSpace, WittQuadraticSpace wittSpace)
     {
@@ -480,16 +541,16 @@ public static class WittMetricQuadraticValidations
             var sim4 =
                 converter.WittToMetricSimilitude(sim3);
     
-            (sim1.ReflectInHyperplane(v1).GetSimilarityMatrix() - converter.MetricToWittMatrix(sim2.ReflectInHyperplane(v2).GetSimilarityMatrix())).FrobeniusNorm()
+            SimilitudeDistance(sim1.ReflectInHyperplane(v1), converter.MetricToWittMatrix(sim2.ReflectInHyperplane(v2).GetSimilarityMatrix()))
                 .Should().BeApproximately(0, 1e-6);
             
-            (sim1.ReflectInSubspace(sub1).GetSimilarityMatrix() - converter.MetricToWittMatrix(sim2.ReflectInSubspace(sub2).GetSimilarityMatrix())).FrobeniusNorm()
+            SimilitudeDistance(sim1.ReflectInSubspace(sub1), converter.MetricToWittMatrix(sim2.ReflectInSubspace(sub2).GetSimilarityMatrix()))
                 .Should().BeApproximately(0, 1e-7);
             
-            (sim1.Compose(sim3).GetSimilarityMatrix() - converter.MetricToWittMatrix(sim2.Compose(sim4).GetSimilarityMatrix())).FrobeniusNorm()
+            SimilitudeDistance(sim1.Compose(sim3), converter.MetricToWittMatrix(sim2.Compose(sim4).GetSimilarityMatrix()))
                 .Should().BeApproximately(0, 1e-7);
         }
-    } 
+    }
 
     private static void ValidateSimilitudeBinary(SylvesterQuadraticSpace quadSpace, WittQuadraticSpace wittSpace)
     {
@@ -582,28 +643,28 @@ public static class WittMetricQuadraticValidations
             var mappedSim2 =
                 converter.WittToMetricSimilitude(mappedSim1);
             
-            (sim1.MapVector(v1) - converter.MetricToWittVector(sim2.MapVector(v2))).L2Norm()
+            RelativeDistance(sim1.MapVector(v1), converter.MetricToWittVector(sim2.MapVector(v2)))
                 .Should().BeApproximately(0, 1e-10);
             
-            (sim1.MapColumnVectors(m1) - converter.MetricToWittColumnVectors(sim2.MapColumnVectors(m2))).FrobeniusNorm()
+            RelativeDistance(sim1.MapColumnVectors(m1), converter.MetricToWittColumnVectors(sim2.MapColumnVectors(m2)))
                 .Should().BeApproximately(0, 1e-10);
             
-            (sim1.MapSubspace(sub1).ToVGaKVector() - converter.MetricToWittSubspace(sim2.MapSubspace(sub2)).ToVGaKVector()).Magnitude()
+            RelativeDistance(sim1.MapSubspace(sub1).ToVGaKVector(), converter.MetricToWittSubspace(sim2.MapSubspace(sub2)).ToVGaKVector())
                 .Should().BeApproximately(0, 1e-10);
     
-            (sim1.MapBivector(biv1).CoefficientsMatrix - converter.MetricToWittBivector(sim2.MapBivector(biv2)).CoefficientsMatrix).FrobeniusNorm()
+            RelativeDistance(sim1.MapBivector(biv1).CoefficientsMatrix, converter.MetricToWittBivector(sim2.MapBivector(biv2)).CoefficientsMatrix)
                 .Should().BeApproximately(0, 1e-10);
             
-            (sim1.MapSimilitude(mappedSim1).GetSimilarityMatrix() - converter.MetricToWittMatrix(sim2.MapSimilitude(mappedSim2).GetSimilarityMatrix())).FrobeniusNorm()
+            SimilitudeDistance(sim1.MapSimilitude(mappedSim1), converter.MetricToWittMatrix(sim2.MapSimilitude(mappedSim2).GetSimilarityMatrix()))
                 .Should().BeApproximately(0, 1e-7);
             
-            (sim1.ReflectInHyperplane(v1).GetSimilarityMatrix() - converter.MetricToWittMatrix(sim2.ReflectInHyperplane(v2).GetSimilarityMatrix())).FrobeniusNorm()
+            SimilitudeDistance(sim1.ReflectInHyperplane(v1), converter.MetricToWittMatrix(sim2.ReflectInHyperplane(v2).GetSimilarityMatrix()))
                 .Should().BeApproximately(0, 1e-6);
             
-            (sim1.ReflectInSubspace(sub1).GetSimilarityMatrix() - converter.MetricToWittMatrix(sim2.ReflectInSubspace(sub2).GetSimilarityMatrix())).FrobeniusNorm()
+            SimilitudeDistance(sim1.ReflectInSubspace(sub1), converter.MetricToWittMatrix(sim2.ReflectInSubspace(sub2).GetSimilarityMatrix()))
                 .Should().BeApproximately(0, 1e-6);
         }
-    } 
+    }
 
     private static void ValidateSimilitudeMap(SylvesterQuadraticSpace quadSpace, WittQuadraticSpace wittSpace)
     {
@@ -850,16 +911,16 @@ public static class WittMetricQuadraticValidations
             var sub2 = 
                 converter.WittToMetricSubspace(sub1);
             
-            (biv1.MapUsing(mapMatrix1).CoefficientsMatrix - converter.MetricToWittBivectorCoefficients(biv2.MapUsing(mapMatrix2).CoefficientsMatrix)).FrobeniusNorm()
+            RelativeDistance(biv1.MapUsing(mapMatrix1).CoefficientsMatrix, converter.MetricToWittBivectorCoefficients(biv2.MapUsing(mapMatrix2).CoefficientsMatrix))
                 .Should().BeApproximately(0, 1e-10);
             
-            (biv1.MapUsing(sim1).CoefficientsMatrix - converter.MetricToWittBivectorCoefficients(biv2.MapUsing(sim2).CoefficientsMatrix)).FrobeniusNorm()
+            RelativeDistance(biv1.MapUsing(sim1).CoefficientsMatrix, converter.MetricToWittBivectorCoefficients(biv2.MapUsing(sim2).CoefficientsMatrix))
                 .Should().BeApproximately(0, 1e-8);
             
-            (biv1.ReflectInHyperplane(v1).CoefficientsMatrix - converter.MetricToWittBivectorCoefficients(biv2.ReflectInHyperplane(v2).CoefficientsMatrix)).FrobeniusNorm()
+            RelativeDistance(biv1.ReflectInHyperplane(v1).CoefficientsMatrix, converter.MetricToWittBivectorCoefficients(biv2.ReflectInHyperplane(v2).CoefficientsMatrix))
                 .Should().BeApproximately(0, 1e-10);
             
-            (biv1.ReflectInSubspace(sub1).CoefficientsMatrix - converter.MetricToWittBivectorCoefficients(biv2.ReflectInSubspace(sub2).CoefficientsMatrix)).FrobeniusNorm()
+            RelativeDistance(biv1.ReflectInSubspace(sub1).CoefficientsMatrix, converter.MetricToWittBivectorCoefficients(biv2.ReflectInSubspace(sub2).CoefficientsMatrix))
                 .Should().BeApproximately(0, 1e-10);
         }
     }

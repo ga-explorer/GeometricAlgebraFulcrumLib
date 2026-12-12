@@ -2546,3 +2546,141 @@ Several optimal-frame members do not throw when the Newton iteration fails: they
 * For the mathematics behind every member — the theory, the algorithms, the tolerances, and the error analysis — read the companion *NuGA Math Guide*.
 * For the numerical constants that scale each decision and the invariant identities that serve as a test suite, see the Math Guide's algorithms and validation chapters.
 * For the underlying project types (XGa geometric algebra, the Angles namespace, the fixed-size vector types), see their own documentation; this guide states only the members the quadratic-space classes rely on.
+
+[appendix]
+[[app-cga-api]]
+== The CGA geometry API
+
+This appendix documents the conformal geometric algebra (CGA) types in the geometry namespace. They build on the subspace and similitude types described in <<sec-subspace-api>> and <<sec-similitude-api>>, and the mathematics behind them is given in the CGA appendix of the Math Guide.
+
+=== Types at a glance
+
+[cols="1,3",options="header"]
+|===
+|Type |Role
+|`CGaBladeKind` |Enumeration of the blade kinds `Undefined`, `Direction`, `Tangent`, `Flat` and `Round`.
+|`CGaBladeEncoding` |Enumeration of the encodings `OpnsOrIpns`, `VGa`, `HGa`, `PGa`, `Opns` and `Ipns`.
+|`CanonicalCGaGeometricSpace` |The CGA space on a canonical (diagonal) Minkowski metric. It creates blades, decodes them, and builds versors.
+|`WittCGaGeometricSpace` |The same API on the Witt layout, in which the null directions form a hyperbolic pair.
+|`CanonicalCGaBladeComponents` |An immutable Euclidean decomposition of a canonical CGA blade.
+|`WittCGaBladeComponents` |An immutable Euclidean decomposition of a Witt CGA blade.
+|===
+
+=== Choosing a layout
+
+The canonical and Witt classes expose the same public surface: each has 289 public members with the same method names. The differences are in the types they return. The canonical class returns `CanonicalSubspace` and `CanonicalSimilitude`, and the Witt class returns `WittSubspace` and `WittSimilitude`. A port between the two layouts therefore changes the constructor argument and the type names, and the call sites otherwise stay the same. The Witt constructor requires exactly one negative direction. The canonical constructor requires a Minkowski space whose dimension is two more than the Euclidean dimension.
+
+=== Creating a space
+
+Each class has four factory methods, shown here for the canonical class. The Witt class takes a `WittQuadraticSpace` in place of the canonical one.
+
+[cols="2,3",options="header"]
+|===
+|Factory |Effect
+|`Create(int euclideanDimensions)` |Builds the space from a Euclidean dimension.
+|`Create(EuclideanQuadraticSpace euclideanSpaceBase)` |Builds the Minkowski space over the given Euclidean space.
+|`Create(CanonicalQuadraticSpace minkowskiSpaceBase)` |Uses the given Minkowski space and derives the Euclidean part.
+|`Create(CanonicalQuadraticSpace minkowskiSpaceBase, EuclideanQuadraticSpace euclideanSpaceBase)` |Uses both spaces, which must be consistent.
+|===
+
+Each instance exposes `MinkowskiSpaceBase`, `EuclideanSpaceBase` and `Tolerances`. The following example builds a three-dimensional canonical space and creates the basis vectors and a point.
+
+[source,csharp]
+----
+var space = CanonicalCGaGeometricSpace.Create(3);
+
+CanonicalSubspace origin   = space.Eo();                       // e_o, weight 1
+CanonicalSubspace infinity = space.Ei();                       // e_infinity, weight 1
+CanonicalSubspace p        = space.Point(new double[] { 1, 2, 3 });
+----
+
+=== Basis vectors and points
+
+[cols="2,3",options="header"]
+|===
+|Member |Purpose
+|`Eo(weight)`, `Ei(weight)` |The conformal basis vectors stem:[e_o] and stem:[e_\infty] with the given weight.
+|`EuclideanPseudoscalar(weight)` |The pseudoscalar of the Euclidean part.
+|`EuclideanSubspace(direction, setUnitWeight)` |Lifts a Euclidean subspace into the CGA space.
+|`Point(...)` |Embeds a Euclidean point given as a 2D, 3D or 4D vector, an array or a `RealVector`.
+|`GetCGaEuclideanPart(blade)` |Returns the Euclidean part of a CGA blade.
+|`IpnsHyperPlane(normal, distance, weight)` |The IPNS hyperplane with the given normal and signed distance.
+|`IpnsHyperSphere(p, squaredRadius, weight)` |The IPNS hypersphere centred at `p`.
+|`OpnsRoundSeed(p, squaredRadius, weight)` |The OPNS round seed at `p` with the given squared radius.
+|===
+
+=== Constructing blades
+
+Blades are built in the OPNS or IPNS encoding for each kind. The IPNS round, for example, is obtained from the OPNS round with the attitude dualised and the squared radius negated.
+
+[cols="1,2,2",options="header"]
+|===
+|Kind |OPNS |IPNS
+|Direction |`OpnsDirection(attitude, weight)` |`IpnsDirection(attitude, weight)`
+|Flat |`OpnsFlat(euclideanSpaceBase, points)`, `OpnsFlat(center, attitude, weight)` |`IpnsFlat(euclideanSpaceBase, points)`, `IpnsFlat(center, attitude, weight)`, `IpnsFlat(signedDistance, normal, weight)`
+|Tangent |`OpnsTangent(center, attitude, weight)` |`IpnsTangent(point, attitude, weight)`
+|Real round |`OpnsRealRound(euclideanSpaceBase, points)` |`IpnsRealRound(euclideanSpaceBase, points)`
+|Imaginary round |`OpnsImaginaryRound(euclideanSpaceBase, points)` |`IpnsImaginaryRound(euclideanSpaceBase, points)`
+|Round |`OpnsRound(center, attitude, squaredRadius, weight)` |`IpnsRound(center, attitude, squaredRadius, weight)`
+|===
+
+The tangent constructors name their point argument `center` in the OPNS form and `point` in the IPNS form. Both refer to the same geometric role.
+
+=== Classification and decoding
+
+Each class provides predicates for the kinds, such as `IsDirection`, `IsFlat`, `IsTangent`, `IsRound` and `IsRoundOrTangent`, with OPNS and IPNS variants such as `IsOpnsRound` and `IsIpnsFlat`. The classification of a blade is available from `GetBladeKind`, `GetOpnsBladeKind` and `GetIpnsBladeKind`, and same-blade tests are provided by the `IsSame*` methods. The `Decode*` methods return either a components value, such as `CanonicalCGaBladeComponents`, or the CGA or Euclidean attitude of the blade.
+
+The components value holds the following read-only properties.
+
+[cols="2,3",options="header"]
+|===
+|Property |Meaning
+|`Kind` |The `CGaBladeKind` of the blade.
+|`Center` |The centre of a flat, tangent or round.
+|`SquaredRadius`, `SignedRadius`, `RealRadius` |The squared radius of a round, its signed form, and its real radius.
+|`IsDirection`, `IsFlat`, `IsTangent`, `IsRound` |Kind tests.
+|`IsRealRound`, `IsImaginaryRound` |Tests for a real or imaginary round.
+|`CGaSpace`, `EuclideanSpaceBase`, `MinkowskiSpaceBase` |The spaces the components belong to.
+|===
+
+The components value also provides `IsValid()`, `GetWeight()`, `Normalize()`, `GetVGaAttitude()`, `GetCGaAttitude()`, `GetVGaNormal()` and `GetCGaNormal()`. Equality is tested with `IsSameAs`, `IsSameAsUnoriented` and `IsAttitudeSameAs`, and `Normalize()` preserves orientation.
+
+=== Point pairs, sampling and the simplex
+
+Each components value provides three procedures for sampling the attitude:
+
+[cols="2,3",options="header"]
+|===
+|Method |Result
+|`GetPointPairEndpoints()` |The two endpoints `c + offset` and `c - offset` of a point pair, as a `Pair<Vector<double>>`. It throws for kinds other than round and tangent, for attitudes that are not one-dimensional, and for imaginary rounds.
+|`GetSupportingPoints(pointCount, radius)` |Support points on the attitude sphere, using the sampling rules in the Math Guide. Its overload `GetSupportingPoints(pointCount)` uses the stored real radius, or one if it is not positive.
+|`GetSupportingSimplexPoints(simplexRadius)` |The regular simplex of `k+1` vertices. Its overload `GetSupportingSimplexPoints()` uses the stored real radius, or one if it is not positive.
+|===
+
+=== Versors and similitudes
+
+Each space builds the versors of the CGA layer as similitudes of the matching class. The principal members are listed below. The Witt class provides the same operations.
+
+[cols="2,3",options="header"]
+|===
+|Member |Purpose
+|`MusicalIsomorphism()`, `MusicalIsomorphismMatrix()` |The map between the vector and bivector representations.
+|`Translation(v)`, `TranslationFromPoints(from, to)`, `Transversion(v)` |Translations and transversions.
+|`Scaling(scale)`, `Scaling(center, scale)`, `Dilation(alpha, center)` |Scalings about the origin or a centre. `Dilation` is the dilation about a centre.
+|`OriginReflection()`, `OriginHyperPlaneReflection(n)`, `HyperPlaneReflection(n, d)`, `PointReflection(p)` |Reflections in the origin, in hyperplanes through or away from the origin, and in points.
+|`SphericalInversion(c, squaredRadius)` |The inversion in a sphere.
+|`CircleReflection(...)`, `CircularRotation(...)`, `LoxodromicTransformation(...)` |Versors on circles and loxodromic transformations, in the overloads provided.
+|`ScaledRigidBodyMotion(...)` |A Euclidean rigid motion combined with a scaling.
+|`EuclideanSimilitude(versor)`, `EuclideanRotation(matrix)` |Lifts of a Euclidean similitude or rotation matrix into the CGA layer.
+|`EuclideanRotation2D(angle)`, `EuclideanRotation3D(axis, angle)`, `EuclideanRotationFromAxisAngle3D(axis, angle)`, `ScrewMotion3D(...)` |Three-dimensional and two-dimensional rotations and screw motions.
+|`EuclideanRotationFromQuaternion3D(q)`, `MotorFromDualQuaternion3D(dq)` |Lifts from quaternion and dual-quaternion representations.
+|`PGa*` members |The projective (PGa) counterparts of the operations above.
+|===
+
+=== Parity and source-file reference
+
+The CGA classes are implemented in the following source files, which sit beside the quadratic-space classes listed in the source-file table:
+
+* `CanonicalCGaGeometricSpace.cs` and `WittCGaGeometricSpace.cs`, the two space classes;
+* `CanonicalCGaBladeComponents.cs` and `WittCGaBladeComponents.cs`, the two components types;
+* `CGaBladeKind.cs` and `CGaBladeEncoding.cs`, the two enumerations.

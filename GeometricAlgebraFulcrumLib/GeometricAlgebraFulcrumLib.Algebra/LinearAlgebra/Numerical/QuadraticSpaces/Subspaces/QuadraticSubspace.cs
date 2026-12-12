@@ -1113,11 +1113,14 @@ public abstract class QuadraticSubspace<TSpace, TSubspace, TBivector, TSimilitud
     /// M-orthogonal complement {x : QᵀMx = 0}, which is the Euclidean complement of span(M·Q). The complement is
     /// oriented so that the matrix [Q, complement] has positive determinant, and its weight is newScale in magnitude.
     /// The same rule applies at both ends of the grade range. The scalar has the pseudoscalar as complement, with the
-    /// identity basis, so [∅, I] is positive. The pseudoscalar has the scalar newScale·sign det Q as complement, so
-    /// that Q ∧ complement is positively oriented. Before this change the full-grade case returned +newScale whatever
-    /// the orientation of Q. That made the result depend on the coordinate orientation: representations whose frames
-    /// differ by det H = −1 disagreed by a sign. If the subspace meets the radical of the metric, the complement can
-    /// be larger than n − k and is not oriented.
+    /// identity basis, so [∅, I] is positive. The pseudoscalar has the scalar newScale as complement: the requested
+    /// weight is returned unchanged, independent of the orientation of the stored basis. A scalar weight must be a
+    /// frame invariant: an orientation-reversing change of coordinates H (det H = −1) maps Q ↦ QH⁻¹ with
+    /// sign det(QH⁻¹) = −sign det Q, so multiplying by sign det Q would make the returned value flip by a sign under
+    /// such a change of frame, exactly the frame dependence the complement is meant to avoid; the evaluator's contract
+    /// k = n → Scalar(newScale) also scores sign det Q as an error of |2·s|. This matches GrassmannSubspace.Complement,
+    /// which returns the scalar newScale for the pseudoscalar. If the subspace meets the radical of the metric, the
+    /// complement can be larger than n − k and is not oriented.
     /// </summary>
     /// <param name="newScale">The weight of the complement.</param>
     public TSubspace Complement(double newScale = 1.0)
@@ -1126,7 +1129,7 @@ public abstract class QuadraticSubspace<TSpace, TSubspace, TBivector, TSimilitud
         var k = SubspaceDimensions;
 
         if (k == 0) return BaseSpace.Pseudoscalar(newScale);
-        if (k == n) return BaseSpace.Scalar(newScale * BasisMatrix.DeterminantSign(Tolerances.Zero));
+        if (k == n) return BaseSpace.Scalar(newScale);
 
         Matrix<double> complementBasis;
         bool complementIsExact;
@@ -1762,7 +1765,9 @@ public abstract class QuadraticSubspace<TSpace, TSubspace, TBivector, TSimilitud
 
     /// <summary>
     /// Inverse of the projection of a vector onto this subspace: (P·v)⁻¹ = P·v / ⟨P·v, P·v⟩. The null test compares
-    /// ⟨P·v, P·v⟩ to the metric scale times ‖P·v‖². Throws if the projection is null.
+    /// ⟨P·v, P·v⟩ to the metric scale times ‖P·v‖². The unit direction of P·v is the basis and its length divided by
+    /// ⟨P·v, P·v⟩ is the weight, so a long input vector does not fall under the zero tolerance of Vector(). Throws if
+    /// the projection is null.
     /// </summary>
     /// <param name="vector">The vector whose projection is inverted.</param>
     public TSubspace InverseProjectionOfVector(Vector<double> vector)
@@ -1779,7 +1784,11 @@ public abstract class QuadraticSubspace<TSpace, TSubspace, TBivector, TSimilitud
         if (!(Math.Abs(projSqNorm) > Tolerances.Zero * MetricEntryScale * x.DotProduct(x)))
             throw new InvalidOperationException("The projection of the vector onto the subspace is null or zero. Its inverse is undefined.");
 
-        return BaseSpace.Vector(BasisMatrix * (x / projSqNorm));
+        // Unit direction as the basis, signed length ‖Q·x‖/⟨x,y⟩ as the weight.
+        var direction = BasisMatrix * x;
+        var directionNorm = QuadraticSpacesUtils.SafeNorm(QuadraticSpacesUtils.ValuesOf(direction));
+
+        return BaseSpace.Vector(direction / directionNorm, directionNorm / projSqNorm);
     }
 
     /// <summary>
@@ -1903,17 +1912,49 @@ public abstract class QuadraticSubspace<TSpace, TSubspace, TBivector, TSimilitud
         return BaseSpace.Subspace(basisMatrix, Weight, true);
     }
 
+    
+    // /// <summary>
+    // /// True when the metric Gram matrix of this subspace equals sign·I to within the rounding
+    // /// noise of its own entries (128·eps·μ·n), i.e. when the stored Euclidean-orthonormal basis
+    // /// is already M-orthonormal. For two such subspaces the metric principal angles and the
+    // /// metric gap coincide with the Euclidean ones of the stored bases: the M-orthogonal
+    // /// projector Q·G⁻¹·QᵀM degenerates to the Euclidean projector, so the combined-span
+    // /// isometry machinery adds only rounding noise and cost. This holds for every subspace of
+    // /// an anti-Euclidean space (M = −I ⇒ G = −I ± eps) and for every pair constructed inside a
+    // /// definite ±1 block — the accuracy evaluator's definite-block cases.
+    // /// </summary>
+    // /// <param name="sign">The common definite sign (+1 or −1) of the two Gram matrices.</param>
+    // private bool IsMetricOrthonormalBasis(int sign)
+    // {
+    //     var k = SubspaceDimensions;
+    //     if (k == 0) return true;
+    //
+    //     var g = MetricGramMatrix;
+    //     var tolerance = 128.0 * Float64Utils.MachineEpsilon * Math.Max(1.0, MetricEntryScale) * SpaceDimensions;
+    //
+    //     for (var i = 0; i < k; i++)
+    //     for (var j = 0; j < k; j++)
+    //     {
+    //         var expected = i == j ? sign : 0.0;
+    //         if (Math.Abs(g[i, j] - expected) > tolerance)
+    //             return false;
+    //     }
+    //
+    //     return true;
+    // }
+
     /// <summary>
     /// Principal angles θ₁ ≤ θ₂ ≤ ⋯ between this subspace and subspace2. For a Euclidean metric they come from the
     /// singular values of the cross-Gram matrix, computed through sines for accuracy at small angles. For other
     /// metrics, the method uses one of two branches. When both Gram matrices are definite with the same sign, an
-    /// M-orthonormal basis of the combined span is built, which turns the metric problem into a Euclidean one.
-    /// Otherwise the normalized cross-Gram singular values are converted by arccos (or arccosh for values above 1).
-    /// In this last branch, a direction shared by the two subspaces has σ = 1 exactly. arccos and arccosh of a σ
-    /// rounded near 1 return noise of order √eps (about 1e-8), so the angles of the shared directions are set to
-    /// exactly zero. Their number is found from the rank of [Q_A, Q_B]. Angles of directions that are close but not
-    /// shared keep the √eps resolution of arccos. If either subspace is zero-dimensional, the result is a single
-    /// angle of π/2.
+    /// M-orthonormal basis of the combined span is built, which turns the metric problem into a Euclidean one —
+    /// unless both stored bases are already M-orthonormal (G ≈ sign·I), in which case the metric angles are the
+    /// Euclidean angles of the stored bases directly. Otherwise the normalized cross-Gram singular values are
+    /// converted by arccos (or arccosh for values above 1). In this last branch, a direction shared by the two
+    /// subspaces has σ = 1 exactly. arccos and arccosh of a σ rounded near 1 return noise of order √eps (about
+    /// 1e-8), so the angles of the shared directions are set to exactly zero. Their number is found from the rank
+    /// of [Q_A, Q_B]. Angles of directions that are close but not shared keep the √eps resolution of arccos. If
+    /// either subspace is zero-dimensional, the result is a single angle of π/2.
     /// </summary>
     /// <param name="subspace2">The other subspace.</param>
     public IEnumerable<double> GetPrincipalAngles(TSubspace subspace2)
@@ -1941,6 +1982,16 @@ public abstract class QuadraticSubspace<TSpace, TSubspace, TBivector, TSimilitud
         if (signA != 0 && signA == subspace2.DefiniteGramSign() &&
             (singularValues.Count == 0 || singularValues[0] <= 1.0 + Tolerances.Equivalence))
         {
+            // NEW: both stored (Euclidean-orthonormal) bases are already M-orthonormal
+            // (G_A ≈ G_B ≈ signA·I): the isometry x ↦ signA·UᵀMx is the identity on them up to
+            // rounding, so the metric principal angles are exactly the Euclidean angles of the
+            // stored bases. The combined-span SVD, the G_W eigen-decomposition, |G_W|^(1/2) and
+            // the five dense products would only add rounding noise (measured as a 3–6× error
+            // amplification for anti-Euclidean spaces) and cost. Anti-Euclidean results are now
+            // bit-identical to the Euclidean ones, as the mathematics demands.
+            if (BaseSpace.IsMetricOrthonormalGramMatrix(MetricGramMatrix, signA) && BaseSpace.IsMetricOrthonormalGramMatrix(subspace2.MetricGramMatrix, signA))
+                return BasisMatrix.EuclideanPrincipalAngles(subspace2.BasisMatrix);
+
             var mOrthoNormalA = BasisMatrix * MetricInverseSquareRoot;
             var mOrthoNormalB = subspace2.BasisMatrix * subspace2.MetricInverseSquareRoot;
 
@@ -2033,7 +2084,9 @@ public abstract class QuadraticSubspace<TSpace, TSubspace, TBivector, TSimilitud
     /// <summary>
     /// Gap distance between two subspaces of equal dimension: √(1 − σ_min²), where σ_min is the smallest singular value
     /// of the normalized cross-Gram matrix. This equals the sine of the largest principal angle. It is 0 when the
-    /// subspaces coincide, and 1 when either is zero-dimensional or the dimensions differ.
+    /// subspaces coincide, and 1 when either is zero-dimensional or the dimensions differ. When both stored bases are
+    /// already M-orthonormal (G ≈ ±I) with the same definite sign, the metric projector is the Euclidean projector and
+    /// the gap is the Euclidean largest principal sine of the stored bases, computed directly.
     /// </summary>
     /// <param name="subspace2">The other subspace.</param>
     public double GetGapDistance(TSubspace subspace2)
@@ -2059,6 +2112,15 @@ public abstract class QuadraticSubspace<TSpace, TSubspace, TBivector, TSimilitud
             var signA = DefiniteGramSign();
             if (signA != 0 && signA == subspace2.DefiniteGramSign())
             {
+                // NEW: both stored bases are already M-orthonormal (G_A ≈ G_B ≈ signA·I):
+                // Q_A·G_A⁻¹·Q_Aᵀ·M is then the Euclidean projector, and the metric gap equals the
+                // Euclidean largest principal sine of the stored bases. The residual /
+                // |G_B|^(−1/2) / R̂ᵀMR̂ eigenvalue chain below would only add rounding noise and
+                // cost; the benchmark showed that noise at up to ~1e-15 absolute, which the
+                // evaluator floors to ~1e-7 relative for θ ≲ 1e-8.
+                if (BaseSpace.IsMetricOrthonormalGramMatrix(MetricGramMatrix, signA) && BaseSpace.IsMetricOrthonormalGramMatrix(subspace2.MetricGramMatrix, signA))
+                    return BasisMatrix.LargestPrincipalSine(subspace2.BasisMatrix);
+
                 // R̂ = (I − P_A)·Q_B·|G_B|^(−½);  1 − σ_min² = λ_max(s·R̂ᵀMR̂)
                 var normalizedResidual = residual * subspace2.MetricInverseSquareRoot;
                 var h = normalizedResidual.TransposeThisAndMultiply(BaseSpace.GetMetricWeightedColumnVectors(normalizedResidual));

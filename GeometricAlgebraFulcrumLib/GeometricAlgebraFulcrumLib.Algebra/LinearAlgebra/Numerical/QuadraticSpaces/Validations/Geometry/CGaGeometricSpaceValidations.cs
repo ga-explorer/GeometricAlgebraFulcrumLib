@@ -552,20 +552,10 @@ public static class CGaGeometricSpaceValidations
             var cgaNormal = GeometricSpace.EuclideanSubspace(vgaNormal);
             var weight = vgaAttitude.Magnitude();
 
-            //var opnsRound = MinkowskiSpace.CGaOpnsRound(center, vgaAttitude, radiusSquared);
-            //var ipnsRound = MinkowskiSpace.CGaIpnsRound(center, vgaAttitude, radiusSquared);
-            var ipnsRound = GeometricSpace.IpnsHyperSphere(center, radiusSquared, vgaAttitude.Weight);
+            // IpnsHyperSphere(c, ρ², w) has the attitude −w·I, so pass −(oriented weight of vgaAttitude).
+            var orientedWeight = vgaAttitude.Weight * vgaAttitude.BasisMatrix.Determinant();
+            var ipnsRound = GeometricSpace.IpnsHyperSphere(center, radiusSquared, -orientedWeight);
             var opnsRound = ipnsRound.GaUndual();
-
-            //var sign = vgaAttitude.Weight / vgaNormal.Weight;
-            //Console.WriteLine($"{n:00} => {sign}");
-            //Console.WriteLine(vgaAttitude.Weight);
-            //Console.WriteLine(vgaNormal.Weight);
-            ////Console.WriteLine(ipnsRound2.ToCGaEoiText());
-            //Console.WriteLine();
-
-            //opnsRound.IsSameSubspace(opnsRound2).Should().BeTrue();
-            //ipnsRound.IsSameSubspace(ipnsRound2).Should().BeTrue();
 
             var opnsRoundComponents = GeometricSpace.DecodeOpnsHyperSphere(opnsRound);
             var ipnsRoundComponents = GeometricSpace.DecodeIpnsHyperSphere(ipnsRound);
@@ -597,21 +587,6 @@ public static class CGaGeometricSpaceValidations
             GeometricSpace.DecodeIpnsHyperSphereSquaredRadius(ipnsRound).IsNearEqual(radiusSquared, 1e-10).Should().BeTrue();
             GeometricSpace.DecodeOpnsHyperSphereCenterAndSquaredRadius(opnsRound).SquaredRadius.IsNearEqual(radiusSquared, 1e-10).Should().BeTrue();
             GeometricSpace.DecodeIpnsHyperSphereCenterAndSquaredRadius(ipnsRound).SquaredRadius.IsNearEqual(radiusSquared, 1e-10).Should().BeTrue();
-
-            //if (!ipnsRound.IsSameSubspace(ipnsRound2))
-            //{
-            //    Console.WriteLine($"{n:00} => -1");
-
-            //    Console.WriteLine("   True Attitude: " + ipnsRound.ToGaText());
-            //    Console.WriteLine();
-
-            //    //var decoded = Decoder.DecodeOpnsHyperSphereVGaNormal(opnsRound);
-            //    Console.WriteLine("Decoded Attitude: " + ipnsRound2.ToGaText());
-            //    Console.WriteLine();
-
-            //    //false.Should().BeTrue();
-            //}
-            //else Console.WriteLine($"{n:00} => 1");
         }
     }
 

@@ -26,6 +26,8 @@ public class SymmetricToDiagonalConverter
 
     public SymmetricToDiagonalConverter(SylvesterQuadraticSpace symmetricSpaceBase)
     {
+        ArgumentNullException.ThrowIfNull(symmetricSpaceBase);
+
         SymmetricSpaceBase = symmetricSpaceBase;
 
         // 1. Perform Eigen-decomposition: M = V * D * V^T
@@ -36,8 +38,31 @@ public class SymmetricToDiagonalConverter
         _reverseTransform = evd.EigenVectors;
         _forwardTransform = _reverseTransform.Transpose();
 
-        // 3. Create the corresponding Diagonal Space
-        DiagonalSpaceBase = CanonicalQuadraticSpace.Canonical(eigenvalues, symmetricSpaceBase.Tolerances);
+        // 3. V is orthogonal, so the map is exact only for eigenvalues -1, 0 or +1. Snap them to exact signs, which is
+        //    what a CanonicalQuadraticSpace may hold, and reject any other metric.
+        var tolerance = symmetricSpaceBase.Tolerances.Equivalence;
+        var signs = new double[eigenvalues.Count];
+
+        for (var i = 0; i < eigenvalues.Count; i++)
+        {
+            var lambda = eigenvalues[i];
+
+            if (Math.Abs(lambda) <= tolerance)
+            {
+                signs[i] = 0.0;
+                continue;
+            }
+
+            if (Math.Abs(Math.Abs(lambda) - 1.0) > tolerance)
+                throw new InvalidOperationException(
+                    "The metric eigenvalues must be -1, 0 or +1; use SymmetricToInertiaConverter for other metrics."
+                );
+
+            signs[i] = lambda > 0.0 ? 1.0 : -1.0;
+        }
+
+        // 4. Create the corresponding Diagonal Space
+        DiagonalSpaceBase = CanonicalQuadraticSpace.Canonical(signs, symmetricSpaceBase.Tolerances);
     }
 
     // -------------------------------------------------------------------------

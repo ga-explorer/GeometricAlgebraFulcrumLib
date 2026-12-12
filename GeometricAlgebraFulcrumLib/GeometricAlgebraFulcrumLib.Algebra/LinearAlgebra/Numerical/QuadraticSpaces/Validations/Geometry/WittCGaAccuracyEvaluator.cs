@@ -25,7 +25,7 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSp
 /// Covers: element construction, geometric decoding, dualities, versor transformations, subspace
 /// relations, PGA subalgebra, decoder round-trips, and agreement with the canonical-layout <see cref="CanonicalCGaGeometricSpace"/>.
 /// </summary>
-public class WittSpaceCGaAccuracyEvaluator(
+public class WittCGaAccuracyEvaluator(
     int euclideanDimensions,
     int trials = 1000,
     int seed = 42)
@@ -38,13 +38,13 @@ public class WittSpaceCGaAccuracyEvaluator(
     public static void RunFullBenchmarks(int trials = 1000, int seed = 42, int minDimensions = 2, int maxDimensions = 12)
     {
         for (var n = Math.Max(2, minDimensions); n <= maxDimensions; n++)
-            new WittSpaceCGaAccuracyEvaluator(n, trials, seed).RunFullBenchmark();
+            new WittCGaAccuracyEvaluator(n, trials, seed).RunFullBenchmark();
     }
 
     public static void RunFullBenchmarks(int[] dimensionsList, int trials = 1000, int seed = 42)
     {
         foreach (var n in dimensionsList)
-            new WittSpaceCGaAccuracyEvaluator(n, trials, seed).RunFullBenchmark();
+            new WittCGaAccuracyEvaluator(n, trials, seed).RunFullBenchmark();
     }
 
 

@@ -630,7 +630,7 @@ namespace GeometricAlgebraFulcrumLib.Samples.Research
             foreach (var (quantity, range) in rangeSummary)
                 Console.WriteLine(value: $"{quantity}: {range}");
 
-            return;
+            //return;
             
             // ── STAGE 9: staged visualization & export ──────────────────────────────
             // Draw the maze and solution

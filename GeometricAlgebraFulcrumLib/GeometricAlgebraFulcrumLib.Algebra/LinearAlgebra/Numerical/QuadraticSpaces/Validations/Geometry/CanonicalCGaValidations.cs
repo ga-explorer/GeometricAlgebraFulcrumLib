@@ -18,7 +18,7 @@ using RealMatrix = Matrix<double>;
 /// Covers: blade construction, geometric component extraction, dualities, 
 /// versor transformations, subspace relations, and round-trip invariants.
 /// </summary>
-public static class CanonicalSpaceCGaValidations
+public static class CanonicalCGaValidations
 {
     public static Random RandomGenerator { get; } = new Random(10);
 
@@ -770,18 +770,16 @@ public static class CanonicalSpaceCGaValidations
         var distance = RandomGenerator.NextDouble() * 3.0;
         var point = GetRandomPoint(euclideanDim);
 
-        // Build plane as subspace
+        // Build plane as an IPNS vector
         var planeVersor = space.HyperPlaneReflection(normal, distance);
         var planeNormal = planeVersor.ReflectionVectorsMatrix.Column(0);
         var planeBlade = space.MinkowskiSpaceBase.Vector(planeNormal);
 
-        var cgaPoint = space.Point(point);
-        var projected = planeBlade.ProjectVector(cgaPoint.ToVector());
+        // The orthogonal projection of the point onto the plane is the foot point of the IPNS flat
+        var projected = space.DecodeIpnsFlatCenter(planeBlade, point);
 
-        // Projection should lie on plane: n · (proj - d*n) = 0
-        var planeOffset = normal * distance;
-        var diff = projected - planeOffset;
-        var dot = normal.DotProduct(diff.SubVector(0, euclideanDim));
+        // Projection should lie on plane: n · p = d
+        var dot = normal.DotProduct(projected) - distance;
         dot.Should().BeApproximately(0.0, space.Tolerances.Geometric * 100,
             "Projected point should lie on plane");
     }
@@ -812,6 +810,7 @@ public static class CanonicalSpaceCGaValidations
     public static void ValidatePointPlaneDistance(CanonicalCGaGeometricSpace space, int euclideanDim)
     {
         var normal = RandomGenerator.GetMathNetRealVector(euclideanDim, 1);
+        normal /= normal.L2Norm(); // n · (δ n) = δ needs a unit normal
         var distance = RandomGenerator.NextDouble() * 3.0 + 1.0;
 
         // Point on plane: p = distance * normal
@@ -1235,13 +1234,15 @@ public static class CanonicalSpaceCGaValidations
         var inverted = cgaPoint.ToVector().Clone();
         inversion.MapVector(cgaPoint.ToVector(), inverted);
 
-        // Inverted point should remain null
-        var nullCheck = space.MinkowskiSpaceBase.InnerProduct(inverted, inverted);
+        // Inverted point should remain null (relative to |v|²: the inversion rescales the weight)
+        var nullCheck = space.MinkowskiSpaceBase.InnerProduct(inverted, inverted)
+                        / Math.Max(1.0, inverted.DotProduct(inverted));
         nullCheck.Should().BeApproximately(0.0, space.Tolerances.Geometric * 100,
             "Inverted point should remain null");
 
-        // Verify the inversion formula: |p' - c| = r² / |p - c|
-        var invertedEuclidean = inverted.SubVector(0, euclideanDim);
+        // Verify the inversion formula: |p' - c| = r² / |p - c|, with p' read after dividing by the e_o weight
+        var eoWeight = inverted[euclideanDim + 1] - inverted[euclideanDim];
+        var invertedEuclidean = inverted.SubVector(0, euclideanDim) / eoWeight;
         var originalDist = (point - center).L2Norm();
         var invertedDist = (invertedEuclidean - center).L2Norm();
         var expectedInvertedDist = rSq / originalDist;
@@ -1315,13 +1316,20 @@ public static class CanonicalSpaceCGaValidations
         rotor.Should().NotBeNull("Circular rotation should construct");
         (rotor.Count % 2).Should().Be(0, "Circular rotation should be an even versor");
 
-        // Verify the rotor preserves the center point (it should lie on the rotation axis)
-        var cgaCenter = space.Point(center);
-        var mappedCenter = cgaCenter.ToVector().Clone();
-        rotor.MapVector(cgaCenter.ToVector(), mappedCenter);
-        var mappedCenterEuclidean = mappedCenter.SubVector(0, euclideanDim);
+        // The fixed set of the rotation is its axis circle (sphere ∩ plane through the center, orthogonal to the
+        // normal), not the center. Check a point of that circle.
+        var unit = normal / normal.L2Norm();
+        var t = RandomGenerator.GetMathNetRealVector(euclideanDim, 1);
+        t -= t.DotProduct(unit) * unit;
+        var onCircle = center + radius * t / t.L2Norm();
+
+        var cgaPoint = space.Point(onCircle);
+        var mapped = cgaPoint.ToVector().Clone();
+        rotor.MapVector(cgaPoint.ToVector(), mapped);
+        var eoWeight = mapped[euclideanDim + 1] - mapped[euclideanDim];
+        var mappedEuclidean = mapped.SubVector(0, euclideanDim) / eoWeight;
         for (var i = 0; i < euclideanDim; i++)
-            mappedCenterEuclidean[i].Should().BeApproximately(center[i], space.Tolerances.Geometric * 100,
+            mappedEuclidean[i].Should().BeApproximately(onCircle[i], space.Tolerances.Geometric * 100,
                 $"Circular rotation should preserve points on its axis [{i}]");
     }
 
@@ -1374,7 +1382,7 @@ public static class CanonicalSpaceCGaValidations
         planeNormal = planeNormal / planeNormal.L2Norm();
         var planeDist = sphereCenter.DotProduct(planeNormal);
 
-        var planeBivector = 
+        var planeBivector =
             EuclideanQuadraticSpace
                 .Euclidean(euclideanDim)
                 .Vector(planeNormal).GaUndual();
@@ -1388,7 +1396,9 @@ public static class CanonicalSpaceCGaValidations
         var mapped = cgaPoint.ToVector().Clone();
         circleReflector.MapVector(cgaPoint.ToVector(), mapped);
 
-        var nullCheck = space.MinkowskiSpaceBase.InnerProduct(mapped, mapped);
+        // Relative to |v|²: the reflection rescales the weight of the point
+        var nullCheck = space.MinkowskiSpaceBase.InnerProduct(mapped, mapped)
+                        / Math.Max(1.0, mapped.DotProduct(mapped));
         nullCheck.Should().BeApproximately(0.0, space.Tolerances.Geometric * 200,
             "Circle reflection should preserve null structure");
     }
@@ -1508,7 +1518,8 @@ public static class CanonicalSpaceCGaValidations
     /// </summary>
     public static void ValidateScrewMotion(CanonicalCGaGeometricSpace space, int euclideanDim)
     {
-        if (euclideanDim < 3) return;
+        // ScrewMotion3D is defined for n = 3 only
+        if (euclideanDim != 3) return;
 
         var axisPoint = LinFloat64Vector3D.Create(
             RandomGenerator.NextDouble(),
@@ -1629,7 +1640,7 @@ public static class CanonicalSpaceCGaValidations
         var reflectedNearby = cgaNearby.ToVector().Clone();
         reflector.MapVector(cgaNearby.ToVector(), reflectedNearby);
         var reflectedNearbyEuclidean = reflectedNearby.SubVector(0, euclideanDim);
-        var expectedNearby = point * 2.0 - offset;
+        var expectedNearby = point * 2.0 - nearbyPoint; // 2p - x (was point * 2 - offset = 2p - x + p)
         for (var i = 0; i < euclideanDim; i++)
             reflectedNearbyEuclidean[i].Should().BeApproximately(expectedNearby[i], space.Tolerances.Geometric * 100,
                 $"PGA point reflection should map x to 2p - x [{i}]");

@@ -2363,15 +2363,35 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         }
         
         
+        // <summary>
+        // Upper bound on the singular-value noise that the residual computation can add to a
+        // direction whose true principal sine is zero. The residual is a k_large-term product of
+        // O(1) orthonormal entries followed by one subtraction, so each entry carries at most
+        // ~(k_large + 1)/2 rounding units, and the spectral-norm perturbation of an n × k matrix
+        // of such noise is bounded by (√n + √k)·(k_large + 1)/2·eps; the factor 8 absorbs
+        // accumulation-order differences between BLAS back-ends. Measured on shared pairs:
+        // ~5e-17 median, ~1.5e-16 worst for n ≤ 11 — two orders above the actual noise and three
+        // orders below the smallest angle (1e-12) that the accuracy evaluator constructs.
+        // </summary>
+        private static double PrincipalSineNoiseFloor(int spaceDimensions, int angleCount, int largeBasisCount)
+            => 8.0 * (Math.Sqrt(spaceDimensions) + 
+                      Math.Sqrt(angleCount)) * (largeBasisCount + 1) * Float64Utils.MachineEpsilon;
+
         /// <summary>
         /// Computes the principal angles 0 ≤ θ₁ ≤ ⋯ ≤ θ_k ≤ π/2 between the subspaces spanned by two
         /// Euclidean-orthonormal bases (Knyazev–Argentati method): with (Q_small, Q_large) the bases
         /// ordered by column count and C = Q_largeᵀ·Q_small, the cosines are the singular values of C
-        /// and the sines are the singular values of the residual Q_small − Q_large·C. Each angle is
-        /// recovered from its sine (arcsin) when cos²θ ≥ ½ — the regime where the sine is the better
-        /// conditioned quantity — and from its cosine (arccos) otherwise, giving full accuracy over
-        /// the whole interval [0, π/2]. The k = smaller column count angles are returned in ascending
-        /// order; an empty basis yields an empty result. Cost O(n·k_large·k_small).
+        /// and the sines are the singular values of the residual Q_small − Q_large·C, refined by one
+        /// more projection pass so that the rounding error of C and of the product Q_large·C (all of
+        /// which lies inside span(Q_large)) is removed before the second SVD. A direction shared by
+        /// the two subspaces — a computed sine at the rounding-noise floor — is reported as an angle
+        /// of exactly zero, the same convention the indefinite metric branch already uses. Two lines
+        /// take an exact half-angle shortcut, θ = 2·asin(‖b ∓ a‖/2), accurate to relative eps on all
+        /// of [0, π/2]. Each angle is otherwise recovered from its sine (arcsin) when cos²θ ≥ ½ —
+        /// the regime where the sine is the better conditioned quantity — and from its cosine
+        /// (arccos) otherwise. The k = smaller column count angles are returned in ascending order;
+        /// an empty basis yields an empty result. Cost O(n·k_large·k_small), about 5/3 of the old
+        /// constant because of the refinement pass.
         /// </summary>
         /// <param name="qa">Matrix whose columns form the first orthonormal basis.</param>
         /// <param name="qb">Matrix whose columns form the second orthonormal basis.</param>
@@ -2383,18 +2403,49 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
             var k = small.ColumnCount;
             if (k == 0) return [];
 
+            var n = small.RowCount;
+            var kLarge = large.ColumnCount;
+
+            // Two lines: ‖b ∓ a‖ is computed from the stored columns themselves (Sterbenz-exact
+            // whenever the lines are close), and ‖b ∓ a‖ = 2·sin(θ/2) for unit vectors, so the
+            // half-angle formula below carries full relative accuracy for every θ ∈ [0, π/2]
+            // (its argument never exceeds sin(π/4) = √2/2, where arcsin is well conditioned).
+            if (kLarge == 1)
+            {
+                var a = large.Column(0);
+                var b = small.Column(0);
+                var d = a.DotProduct(b) >= 0.0 ? b - a : b + a;
+                return [2.0 * Math.Asin(Math.Min(1.0, d.L2Norm() / 2.0))];
+            }
+
             // cosines of the principal angles: singular values of C = Q_largeᵀ·Q_small (descending)
             var cross = large.TransposeThisAndMultiply(small);
             var cosines = cross.Svd(false).S;
-            // sines: singular values of the residual Q_small − Q_large·C (descending)
-            var sines = (small - large * cross).Svd(false).S;
 
+            // sines: singular values of the residual Q_small − Q_large·C (descending), after one
+            // refinement pass. The first pass inherits the whole rounding error of the cross-Gram
+            // through Q_large·C; that error — like the accumulation error of the product itself —
+            // lies inside span(Q_large), and the second projection removes it, leaving only the
+            // final entry-wise rounding of the subtraction (~eps per entry).
+            var residual = small - large * cross;
+            residual = residual - large * large.TransposeThisAndMultiply(residual);
+            var sines = residual.Svd(false).S;
+
+            var noise = PrincipalSineNoiseFloor(n, k, kLarge);
             var angles = new double[k];
             for (var i = 0; i < k; i++)
             {
                 // i-th smallest angle: cosine at position i, sine at the mirrored position k−1−i
                 var c = Math.Min(1.0, cosines[i]);
-                var s = Math.Min(1.0, sines[k - 1 - i]);
+                var s = sines[k - 1 - i];
+
+                // A direction shared by the two subspaces has sine 0; a computed singular value at
+                // the noise floor is rounding junk, and reporting it as a ~1e-15 angle leaks noise
+                // into gap, geodesic, chordal and Fréchet consumers (the indefinite metric branch
+                // already zeroes exactly-shared directions; see GetPrincipalAngles).
+                if (s <= noise) s = 0.0;
+                else if (s > 1.0) s = 1.0;
+
                 // cos²θ ≥ ½ ⇒ take θ from the sine; otherwise from the cosine
                 angles[i] = c * c >= 0.5 ? Math.Asin(s) : Math.Acos(c);
             }
@@ -2405,7 +2456,11 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         /// <summary>
         /// Computes sin θ_max, the sine of the largest principal angle between two subspaces of equal
         /// dimension given by Euclidean-orthonormal bases: it is the largest singular value of the
-        /// residual Q_b − Q_a·(Q_aᵀ·Q_b), clamped to at most 1. sin θ_max = 1 exactly when some
+        /// residual Q_b − Q_a·(Q_aᵀ·Q_b), refined by one more projection pass (the refinement removes
+        /// the rounding error of the projection coefficients, which lies inside span(Q_a)), clamped
+        /// to at most 1. Two lines use the exact identity sin θ = ‖b ∓ a‖·√((1 + |a·b|)/2), accurate
+        /// to relative eps even as θ → 0. When every direction is shared — the top singular value is
+        /// at the rounding-noise floor — the result is exactly 0. sin θ_max = 1 exactly when some
         /// direction of one subspace is orthogonal to the entire other subspace (θ_max = π/2).
         /// </summary>
         /// <param name="qa">Matrix whose columns form the first orthonormal basis.</param>
@@ -2413,9 +2468,28 @@ namespace GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical
         /// <returns>The largest principal sine, in [0, 1].</returns>
         public static double LargestPrincipalSine(this RealMatrix qa, RealMatrix qb)
         {
+            // Two lines: sin θ = ‖b ∓ a‖·√((1 + |a·b|)/2) is an exact identity for unit vectors and
+            // is evaluated on the stored columns, so it stays accurate to relative eps as θ → 0.
+            if (qa.ColumnCount == 1 && qb.ColumnCount == 1)
+            {
+                var a = qa.Column(0);
+                var b = qb.Column(0);
+                var s = a.DotProduct(b);
+                var d = s >= 0.0 ? b - a : b + a;
+                return Math.Min(1.0, d.L2Norm() * Math.Sqrt(0.5 * (1.0 + Math.Min(1.0, Math.Abs(s)))));
+            }
+
             // residual of projecting Q_b off span(Q_a); its top singular value is sin θ_max
             var residual = qb - qa * qa.TransposeThisAndMultiply(qb);
-            return Math.Min(1.0, residual.Svd(false).S[0]);
+            residual = residual - qa * qa.TransposeThisAndMultiply(residual);
+
+            if (residual.ColumnCount == 0) return 0.0;
+
+            var s1 = residual.Svd(false).S[0];
+
+            // All directions shared: the top singular value is pure rounding noise ⇒ sin θ_max = 0.
+            var noise = PrincipalSineNoiseFloor(qa.RowCount, Math.Min(qa.ColumnCount, qb.ColumnCount), qa.ColumnCount);
+            return s1 <= noise ? 0.0 : Math.Min(1.0, s1);
         }
     }
 }

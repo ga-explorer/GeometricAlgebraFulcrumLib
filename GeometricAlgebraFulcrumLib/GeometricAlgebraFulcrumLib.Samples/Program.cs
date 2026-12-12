@@ -1,14 +1,8 @@
-using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.MatrixFunctions;
-using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces;
-using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Geometry;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Samples;
-using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations.Bivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations.Similitudes;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations.Spaces;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Validations.Subspaces;
-using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float256;
-using GeometricAlgebraFulcrumLib.Samples.Research;
 
 namespace GeometricAlgebraFulcrumLib.Samples
 {
@@ -223,13 +217,8 @@ namespace GeometricAlgebraFulcrumLib.Samples
             Algebra.Matlab.GeometricAlgebra.Samples1.Example3();
         }
 
-        static void Main(string[] args)
+        public static void RunNuGASamples()
         {
-            //for (var i = 0; i < 10; i++)
-            //    UavTrajectoryOptimization.IllustratedExample();
-
-            //RunAlgebraSamples();
-
             //EdlMultiPointGeneticOptimizer.Example1();
             //DiagonalCGaValidations.ValidateAll();
             //DiagonalCGaDecoderValidations.ValidateAll();
@@ -247,8 +236,9 @@ namespace GeometricAlgebraFulcrumLib.Samples
             const int trials = 100;
             var dimensionList = new[] {2, 3, 4, 5, 6, 7};
             
+            // CanonicalCGaAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // WittCGaAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
             // CGaImplementationComparisonEvaluator.RunFullComparisons(dimensionList, trials);
-            // WittSpaceCGaAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
             
             // GrassmannSpaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
             // GrassmannSubspaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
@@ -271,7 +261,7 @@ namespace GeometricAlgebraFulcrumLib.Samples
             // WittSimilitudeAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
 
             // SylvesterSpaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
-            // SylvesterSubspaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            SylvesterSubspaceAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
             // SylvesterBivectorAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
             // SylvesterSimilitudeAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
 
@@ -287,8 +277,8 @@ namespace GeometricAlgebraFulcrumLib.Samples
             
             // SpacesAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
             // SubspacesAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
-            BivectorsAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
-            SimilitudesAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // BivectorsAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
+            // SimilitudesAccuracyEvaluator.RunFullBenchmarks(dimensionList, trials);
             
             // PseudoEuclideanAccuracyEvaluator.RunFullBenchmarks(
             //     [(10, 0), (0, 10), (7, 3), (3, 7), (5, 5)],
@@ -296,6 +286,16 @@ namespace GeometricAlgebraFulcrumLib.Samples
             // );
 
             //QuadraticSpaceValidations.ValidateAll();
+        }
+        
+        static void Main(string[] args)
+        {
+            // for (var i = 0; i < 10; i++)
+            //    UavTrajectoryOptimization.IllustratedExample();
+
+            //RunAlgebraSamples();
+
+            RunNuGASamples();
 
             //GeometricAlgebraFulcrumLib.Utilities.Structures.Gpu.Samples2.RunSamples();
             //GeometricAlgebraFulcrumLib.Modeling.Graphics.Rendering.ILGPU.Samples.SceneSamples.RenderAllPrimitivesScene();

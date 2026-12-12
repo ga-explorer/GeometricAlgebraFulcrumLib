@@ -5,6 +5,7 @@ using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.Matrices;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Bivectors;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Similitudes;
 using GeometricAlgebraFulcrumLib.Algebra.LinearAlgebra.Numerical.QuadraticSpaces.Subspaces;
+using GeometricAlgebraFulcrumLib.Algebra.Scalars.Float64;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Double;
 
@@ -189,13 +190,16 @@ public class SylvesterQuadraticSpace :
         new SylvesterQuadraticSpace(CanonicalQuadraticSpace.Galilean(dimensions), tolerances.SetDimensions(dimensions));
 
     /// <summary>
-    /// Creates a space whose base is the canonical diagonal space with the given diagonal values and unit scales,
-    /// so M is that diagonal matrix.
+    /// Creates a space whose base is the canonical diagonal space with the signs of the given diagonal values and whose
+    /// squared scales are their absolute values (1 on zero entries), so M is that diagonal matrix.
     /// </summary>
     /// <param name="metricMatrixDiagonalValues">The diagonal entries of M.</param>
     /// <returns>The diagonal Sylvester space.</returns>
     public static SylvesterQuadraticSpace Diagonal(double[] metricMatrixDiagonalValues) =>
-        new SylvesterQuadraticSpace(CanonicalQuadraticSpace.Canonical(metricMatrixDiagonalValues));
+        DiagonalCore(
+            RealVector.Build.DenseOfArray(metricMatrixDiagonalValues),
+            NumericalLinearAlgebraTolerances.FromDimensions(metricMatrixDiagonalValues.Length)
+        );
 
     /// <summary>
     /// Creates a diagonal space from an array of diagonal values, with tolerances built from a single zero tolerance.
@@ -208,7 +212,10 @@ public class SylvesterQuadraticSpace :
     {
         // The dimension count is the length of the diagonal array
         var dimensions = metricMatrixDiagonalValues.Length;
-        return new SylvesterQuadraticSpace(CanonicalQuadraticSpace.Canonical(metricMatrixDiagonalValues), NumericalLinearAlgebraTolerances.FromDimensions(dimensions, zeroTolerance));
+        return DiagonalCore(
+            RealVector.Build.DenseOfArray(metricMatrixDiagonalValues),
+            NumericalLinearAlgebraTolerances.FromDimensions(dimensions, zeroTolerance)
+        );
     }
 
     /// <summary>
@@ -222,16 +229,23 @@ public class SylvesterQuadraticSpace :
     {
         // The dimension count is the length of the diagonal array
         var dimensions = metricMatrixDiagonalValues.Length;
-        return new SylvesterQuadraticSpace(CanonicalQuadraticSpace.Canonical(metricMatrixDiagonalValues), tolerances.SetDimensions(dimensions));
+        return DiagonalCore(
+            RealVector.Build.DenseOfArray(metricMatrixDiagonalValues),
+            tolerances.SetDimensions(dimensions)
+        );
     }
 
     /// <summary>
-    /// Creates a diagonal space from a vector of diagonal values, with unit scales.
+    /// Creates a diagonal space from a vector of diagonal values: the signs go to the canonical base and the absolute
+    /// values to the squared scales, so M is that diagonal matrix.
     /// </summary>
     /// <param name="metricMatrixDiagonal">The diagonal entries of M.</param>
     /// <returns>The diagonal Sylvester space.</returns>
     public static SylvesterQuadraticSpace Diagonal(RealVector metricMatrixDiagonal) =>
-        new SylvesterQuadraticSpace(CanonicalQuadraticSpace.Canonical(metricMatrixDiagonal));
+        DiagonalCore(
+            metricMatrixDiagonal,
+            NumericalLinearAlgebraTolerances.FromDimensions(metricMatrixDiagonal.Count)
+        );
 
     /// <summary>
     /// Creates a diagonal space from a vector of diagonal values, with tolerances built from a single zero tolerance.
@@ -243,7 +257,10 @@ public class SylvesterQuadraticSpace :
     {
         // The dimension count is the number of entries of the diagonal vector
         var dimensions = metricMatrixDiagonal.Count;
-        return new SylvesterQuadraticSpace(CanonicalQuadraticSpace.Canonical(metricMatrixDiagonal), NumericalLinearAlgebraTolerances.FromDimensions(dimensions, zeroTolerance));
+        return DiagonalCore(
+            metricMatrixDiagonal,
+            NumericalLinearAlgebraTolerances.FromDimensions(dimensions, zeroTolerance)
+        );
     }
 
     /// <summary>
@@ -257,7 +274,57 @@ public class SylvesterQuadraticSpace :
     {
         // The dimension count is the number of entries of the diagonal vector
         var dimensions = metricMatrixDiagonal.Count;
-        return new SylvesterQuadraticSpace(CanonicalQuadraticSpace.Canonical(metricMatrixDiagonal), tolerances.SetDimensions(dimensions));
+        return DiagonalCore(
+            metricMatrixDiagonal,
+            tolerances.SetDimensions(dimensions)
+        );
+    }
+
+    /// <summary>
+    /// NEW. Shared body of the Diagonal factories. A canonical space holds only the signs η ∈ {-1, 0, +1}, so the
+    /// diagonal d is split into η = sign(d) for the base and s = |d| (1 where d = 0) for the squared scaling vector,
+    /// with the identity frame. Then M = diag(s∘η) = diag(d) exactly. When every |dᵢ| is 0 or 1 the scales are all
+    /// one and the space is the plain wrapper of the canonical space, as before.
+    /// </summary>
+    /// <param name="metricMatrixDiagonal">The diagonal entries of M.</param>
+    /// <param name="tolerances">The tolerances, already set to the dimension count.</param>
+    /// <returns>The diagonal Sylvester space.</returns>
+    /// <exception cref="ArgumentException">An entry is NaN or infinite.</exception>
+    private static SylvesterQuadraticSpace DiagonalCore(RealVector metricMatrixDiagonal, NumericalLinearAlgebraTolerances tolerances)
+    {
+        ArgumentNullException.ThrowIfNull(metricMatrixDiagonal);
+        ArgumentNullException.ThrowIfNull(tolerances);
+
+        var n = metricMatrixDiagonal.Count;
+        var signs = new double[n];
+        var squaredScales = new double[n];
+        var unitScales = true;
+
+        for (var i = 0; i < n; i++)
+        {
+            var d = metricMatrixDiagonal[i];
+
+            if (!double.IsFinite(d))
+                throw new ArgumentException("Metric diagonal entries must be finite.", nameof(metricMatrixDiagonal));
+
+            signs[i] = Math.Sign(d);
+            squaredScales[i] = d == 0.0 ? 1.0 : Math.Abs(d);
+
+            if (!squaredScales[i].IsOne())
+                unitScales = false;
+        }
+
+        var baseMetricSpace = CanonicalQuadraticSpace.Canonical(signs, tolerances);
+
+        if (unitScales)
+            return new SylvesterQuadraticSpace(baseMetricSpace, tolerances);
+
+        return new SylvesterQuadraticSpace(
+            baseMetricSpace,
+            RealVector.Build.DenseOfArray(squaredScales),
+            RealMatrix.Build.DiagonalIdentity(n),
+            tolerances
+        );
     }
 
     /// <summary>
@@ -640,14 +707,6 @@ public class SylvesterQuadraticSpace :
     /// <param name="tolerances">The tolerances to use.</param>
     private SylvesterQuadraticSpace(CanonicalQuadraticSpace baseMetricSpace, NumericalLinearAlgebraTolerances tolerances)
         : this(baseMetricSpace, RealVector.Build.Dense(baseMetricSpace.Dimensions, 1d), RealMatrix.Build.DiagonalIdentity(baseMetricSpace.Dimensions), tolerances) { }
-
-    /// <summary>
-    /// Creates a space on the given base with the given squared scales and the identity frame, using the base's tolerances.
-    /// </summary>
-    /// <param name="baseMetricSpace">The canonical base space.</param>
-    /// <param name="squaredScalingVector">The squared scales s.</param>
-    private SylvesterQuadraticSpace(CanonicalQuadraticSpace baseMetricSpace, RealVector squaredScalingVector)
-        : this(baseMetricSpace, squaredScalingVector, RealMatrix.Build.DiagonalIdentity(baseMetricSpace.Dimensions), baseMetricSpace.Tolerances) { }
 
     /// <summary>
     /// Creates a space on the given base with unit scales and the given orthogonal frame, using the base's tolerances.

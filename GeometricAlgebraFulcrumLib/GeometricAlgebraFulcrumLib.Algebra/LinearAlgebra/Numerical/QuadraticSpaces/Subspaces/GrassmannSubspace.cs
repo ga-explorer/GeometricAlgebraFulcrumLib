@@ -2565,7 +2565,9 @@ public sealed class GrassmannSubspace : IReadOnlyList<RealVector>
 
     /// <summary>
     /// Inverse of the orthogonal projection of a vector onto this subspace: (P·v)⁻¹ = P·v / ‖P·v‖². The division is
-    /// done as (x/‖x‖)/‖x‖ with x = Qᵀv, so ‖x‖² is never formed. Throws if the projection is zero.
+    /// done as (x/‖x‖)/‖x‖ with x = Qᵀv, so ‖x‖² is never formed. The unit direction Q·x/‖x‖ is the basis and 1/‖x‖ is
+    /// the weight, so a long input vector does not fall under the zero tolerance of Vector(). Throws if the projection
+    /// is zero.
     /// </summary>
     /// <param name="vector">The vector whose projection is inverted.</param>
     public GrassmannSubspace InverseProjectionOfVector(RealVector vector)
@@ -2580,7 +2582,8 @@ public sealed class GrassmannSubspace : IReadOnlyList<RealVector>
         if (!(xNorm > 0.0) || !double.IsFinite(xNorm))
             throw new InvalidOperationException("The projection of the vector onto the subspace is null or zero. Its inverse is undefined.");
 
-        return BaseGrassmannSpace.Vector(BasisMatrix * (x / xNorm / xNorm));
+        // Unit direction as the basis, length 1/‖x‖ as the weight.
+        return BaseGrassmannSpace.Vector(BasisMatrix * (x / xNorm), 1.0 / xNorm);
     }
 
     /// <summary>

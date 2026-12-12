@@ -4406,13 +4406,13 @@ public class WittCGaGeometricSpace
     private bool IsPointMetricOrthogonalTo(WittSubspace cgaBlade, RealVector point)
     {
         ArgumentNullException.ThrowIfNull(point);
-
+    
         if (cgaBlade.SubspaceDimensions == 0)
-            return cgaBlade.Weight == 0.0;
-
+            return true;
+    
         var p = Point(point).ToVector();
         var cross = cgaBlade.GetMetricCrossVector(p);
-
+    
         return cross.L2Norm() <= Tolerances.Geometric * p.L2Norm();
     }
 
